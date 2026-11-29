@@ -1,0 +1,41 @@
+{
+  "features": [
+    "Hour",
+    "DayOfWeek",
+    "Month",
+    "Year",
+    "PdDistrict",
+    "Address"
+  ],
+  "target": "class",
+  "continuous": [
+    "Hour"
+  ],
+  "categorical": [
+    "DayOfWeek",
+    "Month",
+    "Year",
+    "PdDistrict",
+    "Address"
+  ],
+  "raw_sha256": "3453a216756c9025fb2576e323dc72f7d3dae2e01a597763f52b58a6285ef918",
+  "prepared_sha256": "c0c0719894293eb2f701dab78346e45b5cea6a22cec04467cb858e4cc802f8b2",
+  "original_rows": 2215023,
+  "original_features": 9,
+  "original_feature_names": [
+    "Hour",
+    "DayOfWeek",
+    "Month",
+    "Year",
+    "PdDistrict",
+    "Address"
+  ],
+  "dropped_classes": {},
+  "source_url": "https://data.openml.org/datasets/0004/42732/dataset_42732.pq",
+  "dynamic_types": false,
+  "missing_treatments": {},
+  "excluded_features": [],
+  "dataset": "OML51:openml_42732",
+  "used_rows": 2215023,
+  "cohort": "OML51"
+}

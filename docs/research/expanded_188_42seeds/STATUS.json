@@ -2,9 +2,9 @@
   "datasets": 188,
   "complete_datasets": 180,
   "expected_models": 31584,
-  "complete_models": 30412,
+  "complete_models": 30417,
   "expected_rows": 379008,
-  "complete_rows": 364944,
-  "missing_models": 1172,
+  "complete_rows": 365004,
+  "missing_models": 1167,
   "status": "INCOMPLETE"
 }
