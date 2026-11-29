@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fdm-prism"
+version = "0.1.0"
+description = "FDM API v1 adapter for the pinned PRISM_Lung custom backend"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = ["federated-decision-making>=0.1,<0.2", "federated-prism==0.1.0", "numpy==1.26.4", "pandas==2.2.3", "scikit-learn==1.5.2", "scipy==1.17.1"]
+
+[project.entry-points."federated_decision_making.algorithms"]
+prism = "fdm_prism:PrismPlugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]

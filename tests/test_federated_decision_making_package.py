@@ -43,7 +43,9 @@ def test_split_holdout_invariant_and_disjoint(split):
     assert c==set(ref.__row_id__)
 
 
-def test_registered_plugin_capabilities_and_unimplemented_errors():
+def test_registered_plugin_capabilities_and_unimplemented_errors(monkeypatch):
+    # Test the missing-plugin contract independently of installed optional adapters.
+    monkeypatch.setattr("federated_decision_making.registry.entry_points", lambda **kwargs: ())
     assert load_algorithm('majority').capabilities.algorithm=='majority'
     assert load_algorithm('lem2').capabilities.supports_rules
     for unknown in ['prism','ripper','drsa']:
@@ -107,7 +109,9 @@ def test_cli_lem2_adapter_centralized_and_federated(tmp_path):
         assert rec['n_test']>0
 
 
-def test_spark_task_function_without_spark_runtime(tmp_path):
+def test_spark_task_function_without_spark_runtime(tmp_path, monkeypatch):
+    # Deliberately simulate an executor where optional PRISM is not installed.
+    monkeypatch.setattr("federated_decision_making.registry.entry_points", lambda **kwargs: ())
     f=tmp_path/'toy.csv';sample().to_csv(f,index=False)
     job=make_case(f).__dict__
     result=process(job)

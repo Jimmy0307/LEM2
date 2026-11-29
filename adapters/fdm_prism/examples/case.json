@@ -1,0 +1,19 @@
+{
+  "dataset_id": "prism_synthetic_demo",
+  "csv": "adapters/fdm_prism/examples/synthetic.csv",
+  "target": "target",
+  "features": [
+    "x",
+    "z",
+    "category"
+  ],
+  "algorithm": "prism",
+  "scenario": "FED_IID",
+  "seed": 38,
+  "split": "64_16_20",
+  "options": {
+    "bins": 3,
+    "method": "equal_width",
+    "min_coverage": 1
+  }
+}

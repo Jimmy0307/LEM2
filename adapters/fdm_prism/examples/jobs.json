@@ -1,0 +1,141 @@
+{
+  "api_version": "1.0",
+  "jobs": [
+    {
+      "dataset_id": "prism_synthetic_demo",
+      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "target": "target",
+      "features": [
+        "x",
+        "z",
+        "category"
+      ],
+      "algorithm": "prism",
+      "scenario": "CENTRALIZED",
+      "seed": 38,
+      "split": "64_16_20",
+      "options": {
+        "bins": 3,
+        "method": "equal_width",
+        "min_coverage": 1
+      }
+    },
+    {
+      "dataset_id": "prism_synthetic_demo",
+      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "target": "target",
+      "features": [
+        "x",
+        "z",
+        "category"
+      ],
+      "algorithm": "majority",
+      "scenario": "CENTRALIZED",
+      "seed": 38,
+      "split": "64_16_20",
+      "options": {}
+    },
+    {
+      "dataset_id": "prism_synthetic_demo",
+      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "target": "target",
+      "features": [
+        "x",
+        "z",
+        "category"
+      ],
+      "algorithm": "prism",
+      "scenario": "FED_IID",
+      "seed": 38,
+      "split": "64_16_20",
+      "options": {
+        "bins": 3,
+        "method": "equal_width",
+        "min_coverage": 1
+      }
+    },
+    {
+      "dataset_id": "prism_synthetic_demo",
+      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "target": "target",
+      "features": [
+        "x",
+        "z",
+        "category"
+      ],
+      "algorithm": "majority",
+      "scenario": "FED_IID",
+      "seed": 38,
+      "split": "64_16_20",
+      "options": {}
+    },
+    {
+      "dataset_id": "prism_synthetic_demo",
+      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "target": "target",
+      "features": [
+        "x",
+        "z",
+        "category"
+      ],
+      "algorithm": "prism",
+      "scenario": "FED_A05",
+      "seed": 38,
+      "split": "64_16_20",
+      "options": {
+        "bins": 3,
+        "method": "equal_width",
+        "min_coverage": 1
+      }
+    },
+    {
+      "dataset_id": "prism_synthetic_demo",
+      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "target": "target",
+      "features": [
+        "x",
+        "z",
+        "category"
+      ],
+      "algorithm": "majority",
+      "scenario": "FED_A05",
+      "seed": 38,
+      "split": "64_16_20",
+      "options": {}
+    },
+    {
+      "dataset_id": "prism_synthetic_demo",
+      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "target": "target",
+      "features": [
+        "x",
+        "z",
+        "category"
+      ],
+      "algorithm": "prism",
+      "scenario": "FED_A01",
+      "seed": 38,
+      "split": "64_16_20",
+      "options": {
+        "bins": 3,
+        "method": "equal_width",
+        "min_coverage": 1
+      }
+    },
+    {
+      "dataset_id": "prism_synthetic_demo",
+      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "target": "target",
+      "features": [
+        "x",
+        "z",
+        "category"
+      ],
+      "algorithm": "majority",
+      "scenario": "FED_A01",
+      "seed": 38,
+      "split": "64_16_20",
+      "options": {}
+    }
+  ]
+}
