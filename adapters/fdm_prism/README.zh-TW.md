@@ -8,20 +8,51 @@
 
 使用 Python 3.12 的獨立虛擬環境。先以具權限的 Git 方式取得並固定 PRISM_Lung 版本，不將憑證寫入 requirements 或 Git。`federated-prism` 由該 repository 安裝，不假設它已發布於 PyPI。
 
+Clone 指令需等 `feature/prism-adapter` 發布後使用。本機審查可使用既有功能分支目錄，從建立虛擬環境的步驟開始。Jimmy 需能讀取 PRISM_Lung；若沒有權限，須另外取得由固定版原始碼建置的 Wheel。
+
 ```bash
-# FDM：feature/prism-adapter，以 research/modular-platform-handover-20261123 為基底
-python3 -m venv .venv
-.venv/bin/python -m pip install -r /path/to/PRISM_Lung/requirements.txt
-.venv/bin/python -m pip install /path/to/PRISM_Lung
+mkdir fdm-prism-review
+cd fdm-prism-review
+git clone --branch feature/prism-adapter https://github.com/Jimmy0307/LEM2.git fdm
+git clone git@github.com:xinwen0317/PRISM_Lung.git prism-source
+git -C prism-source checkout --detach 1bc47e0f0849afba1217cac49b87f73b9d3fa887
+cd fdm
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r ../prism-source/requirements.txt
+.venv/bin/python -m pip install ../prism-source
 .venv/bin/python -m pip install '.[test]' ./adapters/fdm_prism
-.venv/bin/fdm algorithms
-.venv/bin/python -m pytest -q adapters/fdm_prism/tests
+PYTHONPATH="$PWD" .venv/bin/fdm algorithms
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q \
+  tests/test_federated_decision_making_package.py adapters/fdm_prism/tests
 .venv/bin/fdm run --case adapters/fdm_prism/examples/case.json --output /tmp/fdm-prism-example
 ```
 
 命令從 FDM repository 根目錄執行。修改 case JSON 的 `algorithm` 為 `prism`，設定支援的 scenario 與 PRISM 專用參數。範例只包含合成資料；真實資料必須明訂 CSV、target 與 features。結果寫入獨立 FDM 目錄，不轉換或混用舊 PRISM／LEM2 Checkpoint。
 
 Adapter 固定執行套件版本，並遞迴核對 `federated_prism` 全部 Python 原始碼 hash。即使套件版本未變，程式遭修改也會在 Checkpoint 身分／續跑核對前拒絕執行。升級需重新驗證並版控 Adapter。可建置 Wheel，不將工作站路徑寫入套件。
+
+## 範例實際跑哪些設定
+
+| 設定 | 本次範例 |
+| --- | --- |
+| Dataset | 60 列合成資料 |
+| Features | `x`、`z`、`category`，明訂 3 欄 |
+| Seed | **只有 38**，不是 Seed 1–42 |
+| Split | `64_16_20`，與 `60_20_20` 不同 |
+| Clients | CLI 聯邦情境固定 3 個；集中式 1 個 |
+| 前處理 | equal_width、3 bins、min_coverage=1 |
+| 單一 case | FED_IID、PRISM |
+| 批次 manifest | 4 個 Scenarios × PRISM／majority，共 8 個模型 |
+
+`case.json` 執行一個模型。驗證八模型批次、續跑與四組配對比較：
+
+```bash
+.venv/bin/fdm batch --manifest adapters/fdm_prism/examples/jobs.json --output outputs/prism_review
+.venv/bin/fdm batch --manifest adapters/fdm_prism/examples/jobs.json --output outputs/prism_review
+.venv/bin/fdm compare --results outputs/prism_review --baseline majority --csv outputs/prism_review/paired.csv
+```
+
+預期：`prism` 顯示 AVAILABLE、39 項測試通過；首次批次 8 個 SUCCESS，再次執行 8 個 SKIPPED_VERIFIED，比較產生 4 組配對。這是整合驗收，不代表已重現歷史 PRISM 或完成 188 Dataset／42 Seeds。正式 Benchmark 需另行審定資料、Features、Seeds 與 Split，不混用不同切分的配對結果。
 
 ## 介面與內容保留
 
