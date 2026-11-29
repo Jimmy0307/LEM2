@@ -1,0 +1,11 @@
+test_exact_vendored_source (original_backend_tests.GitHubBackendTests.test_exact_vendored_source) ... ok
+test_tokens_preserve_more_than_ten_bins_without_qcut (original_backend_tests.GitHubBackendTests.test_tokens_preserve_more_than_ten_bins_without_qcut) ... ok
+test_direct_upstream_order_matches_adapter_and_unknowns (original_backend_tests.GitHubBackendTests.test_direct_upstream_order_matches_adapter_and_unknowns) ... ok
+test_multiple_conditions_and_nominal_identity (original_backend_tests.GitHubBackendTests.test_multiple_conditions_and_nominal_identity) ... ok
+test_single_class_and_no_rules_do_not_fabricate_true_rules (original_backend_tests.GitHubBackendTests.test_single_class_and_no_rules_do_not_fabricate_true_rules) ... ok
+test_zero_rule_means_saved_as_null_with_explicit_status (original_backend_tests.GitHubBackendTests.test_zero_rule_means_saved_as_null_with_explicit_status) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.353s
+
+OK
