@@ -223,6 +223,30 @@ def _profile(frame, rules, ctx, target, budget, policies=()):
     return result
 
 
+def _request_identity(case, source_sha, engine, options):
+    # The resolved path is not scientific identity: the bytes and schema are.
+    fields = asdict(case)
+    fields.pop("csv")
+    fields["options"] = options
+    request = {"case": fields, "source_sha256": source_sha, "engine": engine,
+               "contract": "layer2-controlled-v1"}
+    return digest(request)[:24], request
+
+
+def _integrity(record):
+    return digest({k: record[k] for k in ("run_id", "request_contract", "pair_contract",
+                   "pair_sha256", "metrics", "model_diagnostics")})
+
+
+def load_verified(path, request, run_id):
+    rec = json.loads(Path(path).read_text(encoding="utf-8"))
+    if (rec.get("status") != "SUCCESS" or rec.get("run_id") != run_id
+            or rec.get("request_contract") != request
+            or rec.get("integrity_sha256") != _integrity(rec)):
+        raise RuntimeError("CONTROLLED_CHECKPOINT_CONTRACT_MISMATCH")
+    return rec
+
+
 def run_controlled(case, source_bytes=None, engine=None):
     from fedrs.predict import POLICIES, build_context
     from roughset.reduct import select_minimum_reduct
@@ -268,7 +292,7 @@ def run_controlled(case, source_bytes=None, engine=None):
             "features": list(case.features), "split_row_hashes": hashes,
             "client_partition_sha256": partition_hash, "preprocessing_sha256": prep_sha,
             "engine": engine, "partition_status": status, "partition_attempts": attempts}
-    run_id = digest({"pair": pair, "algorithm": case.algorithm, "options": options})[:24]
+    run_id, request = _request_identity(case, source_sha, engine, options)
     # Per-arm runtime is NOT scientific identity; keep outside model_diagnostics.
     timing = {name: {k: v.pop(k) for k in ("reduct_seconds", "induction_seconds")}
               for name, v in diagnostics.items()}
@@ -297,7 +321,7 @@ def run_controlled(case, source_bytes=None, engine=None):
     rule_records = [{"conditions": list(r.conditions), "decision": str(r.decision),
                      "sources": provenance[r.key], "global_support": int(ctx.weights[i])}
                     for i, r in enumerate(rules)]
-    return {"status": "SUCCESS", "run_id": run_id, "source_sha256": source_sha,
+    record = {"status": "SUCCESS", "run_id": run_id, "source_sha256": source_sha,
             "software_sha": engine["code_sha256"], "algorithm": case.algorithm,
             "feature_mode": options["feature_mode"], "case": asdict(case),
             "pair_contract": pair, "pair_sha256": digest(pair),
@@ -305,12 +329,53 @@ def run_controlled(case, source_bytes=None, engine=None):
             "rules": rule_records, "coverage": coverage, "default_class": ctx.default_class,
             "support_scope": "POOLED_TRAIN_ANTECEDENT_AND_DECISION",
             "research_mode": "CONTROLLED_NOT_NATIVE", "privacy": "OFFLINE_POOLED_SIMULATION"},
-            "timings": timing, "wall_seconds": perf_counter()-started}
+            "timings": timing, "wall_seconds": perf_counter()-started,
+            "request_contract": request}
+    # Normalize tuples before comparing with a JSON-reloaded checkpoint.
+    record = json.loads(json.dumps(record, ensure_ascii=False, allow_nan=False))
+    record["integrity_sha256"] = _integrity(record)
+    return record
+
+
+def paired_rows(records):
+    """Exact pairs only; never choose a baseline or policy based on test scores."""
+    groups = {}
+    for rec in records:
+        key = (rec["pair_sha256"], rec["algorithm"], rec["feature_mode"])
+        if key in groups:
+            raise ValueError("AMBIGUOUS_ARM: one configured model per pair/algorithm/feature_mode")
+        groups[key] = rec
+    output = []
+    for (pair, algorithm, mode), rec in groups.items():
+        baselines = []
+        if algorithm != "lem2":
+            baselines.append(("ALGORITHM_EFFECT", groups.get((pair, "lem2", mode))))
+        if mode == "REDUCT":
+            baselines.append(("REDUCT_EFFECT", groups.get((pair, algorithm, "ALL_FEATURES"))))
+        for kind, baseline in baselines:
+            if baseline is None:
+                continue
+            ref = {(r["rule_variant"],r["selection_policy"]):r for r in baseline["metrics"]}
+            for row in rec["metrics"]:
+                other = ref[(row["rule_variant"],row["selection_policy"])]
+                output.append({"comparison": kind, "pair_sha256": pair,
+                    "dataset": row["dataset"], "seed": row["seed"],
+                    "scenario": rec["case"]["scenario"], "algorithm": algorithm,
+                    "feature_mode": mode, "baseline_algorithm": baseline["algorithm"],
+                    "baseline_feature_mode": baseline["feature_mode"],
+                    "rule_variant":row["rule_variant"],"selection_policy":row["selection_policy"],
+                    "run_id":rec["run_id"],"baseline_run_id":baseline["run_id"],
+                    **{metric: row[metric] for metric in ("accuracy_pct","balanced_accuracy_pct","test_coverage_pct","conflict_rate_pct")},
+                    **{"baseline_"+metric:other[metric] for metric in ("accuracy_pct","balanced_accuracy_pct","test_coverage_pct","conflict_rate_pct")},
+                    **{metric+"_difference_pp":row[metric]-other[metric] for metric in ("accuracy_pct","balanced_accuracy_pct","test_coverage_pct","conflict_rate_pct")}})
+    return output
 
 
 def export_results(records, output):
     """Exact FULL19 per arm/variant; metadata and split coverage in separate tables."""
     output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    comparisons = paired_rows(records)
     rows, coverage, index = [], [], []
     for rec in records:
         arm = {"algorithm": rec["algorithm"], "feature_mode": rec["feature_mode"],
@@ -328,28 +393,57 @@ def export_results(records, output):
         pd.DataFrame(coverage).to_csv(output/"SPLIT_COVERAGE.csv", index=False)
         for (algorithm, mode, variant), group in df.groupby(["algorithm","feature_mode","rule_variant"]):
             group[list(FULL19)].to_csv(output/f"FULL19_{algorithm}_{mode}_{variant}.csv", index=False)
+    if comparisons:
+        pd.DataFrame(comparisons).to_csv(output/"PAIRED_EFFECTS.csv", index=False)
     (output/"RUN_INDEX.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def run_batch(manifest, output):
-    """Conservative sequential runner. No unbounded parallelism; fail cases explicitly."""
+def run_batch(manifest, output, timeout=2700):
+    """Sequential, isolated, resumable models; POSIX legacy deadline runner."""
+    from experiments.full_scale_20261118.runner import invoke_with_deadline
+    if timeout <= 0:
+        raise ValueError("timeout must be positive")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
-    records, failures = [], []
+    cases = load_manifest(Path(manifest))
+    # Prevent old CSV tables from being mistaken for another experiment.
+    manifest_sha = digest([asdict(c) for c in cases])
+    export = output/"exports"/manifest_sha[:24]
+    export.mkdir(parents=True, exist_ok=True)
+    records, failures, seen, skipped, success = [], [], set(), 0, 0
     engine = engine_identity()
-    for case in load_manifest(Path(manifest)):
+    for case in cases:
         try:
-            # Recompute on rerun; checkpoint comparison catches scientific drift.
-            # True skip-before-fit is not implemented in this initial lane.
-            record = run_controlled(case, engine=engine)
-            write_checkpoint(record, output)
-            if record["run_id"] not in {r["run_id"] for r in records}:
-                records.append(record)
+            options = _settings(case)
+            source = Path(case.csv).read_bytes()
+            run_id, request = _request_identity(case, hashlib.sha256(source).hexdigest(), engine, options)
+            request = json.loads(json.dumps(request))
+            if run_id in seen:
+                raise ValueError("DUPLICATE_MANIFEST_CASE")
+            seen.add(run_id)
+            checkpoint = output/(run_id+".json")
+            if checkpoint.exists():
+                record = load_verified(checkpoint, request, run_id)
+                skipped += 1
+            else:
+                event = invoke_with_deadline(run_controlled, (case, source, engine), timeout)
+                if event["status"] != "OK":
+                    failures.append({"case": asdict(case), "error": event["status"], "message": event["error"]})
+                    continue
+                record = event["value"]
+                write_checkpoint(record, output)
+                success += 1
+            records.append(record)
         except Exception as exc:
             failures.append({"case": asdict(case), "error": type(exc).__name__, "message": str(exc)})
-    export_results(records, output)
-    summary = {"successful_unique_cases": len(records), "failed": len(failures), "failures": failures,
-               "note": "Recomputed current manifest only; historical checkpoints untouched."}
+    # This directory is owned by a single manifest; remove stale CSVs on retry.
+    for path in export.glob("*.csv"):
+        path.unlink()
+    export_results(records, export)
+    summary = {"successful_unique_cases": len(records), "new_success": success,
+               "skipped_verified": skipped, "failed": len(failures), "failures": failures,
+               "exports": str(export), "manifest_sha256": manifest_sha,
+               "note": "Current manifest only; historical checkpoints untouched."}
     (output/"CONTROLLED_SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     return summary
 
@@ -358,8 +452,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--timeout", type=float, default=2700)
     args = parser.parse_args()
-    result = run_batch(args.manifest, args.output)
+    result = run_batch(args.manifest, args.output, args.timeout)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(bool(result["failed"]))
 

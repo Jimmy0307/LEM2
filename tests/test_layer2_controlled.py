@@ -112,3 +112,31 @@ def test_invalid_options_and_memory_limits(tmp_path,engine):
         run_controlled(c,engine=engine)
     with pytest.raises(ValueError,match="Unknown controlled options"):
         _settings(replace(c, options={"selection_policy":"FIRST_MATCH"}))
+
+
+def test_checkpoint_json_roundtrip_and_strict_pairs(tmp_path, engine):
+    from federated_decision_making.layer2 import load_verified, paired_rows
+    from federated_decision_making.runner import write_checkpoint
+    c=case(tmp_path)
+    rec=run_controlled(c,engine=engine)
+    path,created=write_checkpoint(rec,tmp_path)
+    assert created
+    assert load_verified(path,rec["request_contract"],rec["run_id"])==rec
+    assert write_checkpoint(rec,tmp_path)[1] is False
+    full=run_controlled(replace(c,options={"feature_mode":"ALL_FEATURES"}),engine=engine)
+    pairs=paired_rows([rec,full])
+    assert len(pairs)==12 and {x["comparison"] for x in pairs}=={"REDUCT_EFFECT"}
+    with pytest.raises(ValueError,match="AMBIGUOUS_ARM"):
+        paired_rows([rec,rec])
+    bad=json.loads(path.read_text())
+    bad["metrics"][0]["accuracy_pct"]=-1
+    path.write_text(json.dumps(bad))
+    with pytest.raises(RuntimeError,match="CHECKPOINT"):
+        load_verified(path,rec["request_contract"],rec["run_id"])
+
+
+def test_prism_empty_features_legal():
+    pytest.importorskip("fdm_prism")
+    frame=pd.DataFrame({"d":["A","A"]})
+    rules,_=induce_local("prism",frame,[],"d","c",1)
+    assert len(rules)==1 and not rules[0].conditions

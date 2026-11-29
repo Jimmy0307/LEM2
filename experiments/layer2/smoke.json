@@ -2,8 +2,8 @@
   "api_version": "1.0",
   "jobs": [
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -20,8 +20,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -38,8 +38,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -56,8 +56,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -74,8 +74,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -92,8 +92,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -110,8 +110,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -128,8 +128,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -146,8 +146,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -164,8 +164,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -182,8 +182,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -200,8 +200,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -218,8 +218,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -236,8 +236,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -254,8 +254,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -272,8 +272,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -290,8 +290,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -308,8 +308,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -326,8 +326,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -344,8 +344,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -362,8 +362,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -380,8 +380,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -398,8 +398,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",
@@ -416,8 +416,8 @@
       }
     },
     {
-      "dataset_id": "prism_synthetic_demo",
-      "csv": "adapters/fdm_prism/examples/synthetic.csv",
+      "dataset_id": "layer2_synthetic_360",
+      "csv": "experiments/layer2/synthetic.csv",
       "target": "target",
       "features": [
         "x",

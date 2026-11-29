@@ -1,0 +1,40 @@
+name: Layer 2 isolated smoke
+on:
+  push:
+    branches: [feature/layer2-controlled-rule-comparison]
+    paths: ['src/federated_decision_making/layer2*.py', 'tests/test_layer2_controlled.py', 'experiments/layer2/**', '.github/workflows/layer2-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: '.'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned environment
+        run: |
+          python -m pip install -r adapters/fdm_prism/vendor/PRISM_Lung/requirements.txt
+          python -m pip install -e adapters/fdm_prism/vendor/PRISM_Lung
+          python -m pip install -e '.[test]' -e adapters/fdm_prism
+          python -m pip check
+      - name: API, native PRISM and controlled lane tests
+        run: python -m pytest -q tests/test_federated_decision_making_package.py adapters/fdm_prism/tests tests/test_layer2_controlled.py
+      - name: Synthetic comparison and verified resume
+        run: |
+          python -m federated_decision_making.layer2 --manifest experiments/layer2/smoke.json --output /tmp/layer2-smoke --timeout 60
+          python -m federated_decision_making.layer2 --manifest experiments/layer2/smoke.json --output /tmp/layer2-smoke --timeout 60
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path('/tmp/layer2-smoke/CONTROLLED_SUMMARY.json').read_text())
+          assert report['skipped_verified']==24 and report['failed']==0, report
+          PY
