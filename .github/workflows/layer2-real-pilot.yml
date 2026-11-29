@@ -1,0 +1,38 @@
+name: Layer 2 small real-data pilot
+on:
+  push:
+    branches: [feature/layer2-controlled-rule-comparison]
+    paths: ['experiments/layer2/real_pilot.py', '.github/workflows/layer2-real-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: '.'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install -r adapters/fdm_prism/vendor/PRISM_Lung/requirements.txt
+          python -m pip install -e adapters/fdm_prism/vendor/PRISM_Lung
+          python -m pip install -e '.[test]' -e adapters/fdm_prism
+          python -m pip check
+      - name: Run real-data pilot and verify outputs
+        run: python experiments/layer2/real_pilot.py --output /tmp/layer2-real-pilot
+      - name: Preserve pilot evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layer2-real-pilot
+          path: /tmp/layer2-real-pilot/
+          retention-days: 14
