@@ -1,0 +1,39 @@
+name: Layer 2 feature ladder and RIPPER trace
+on:
+  push:
+    branches: [feature/layer2-controlled-rule-comparison]
+    paths: ['experiments/layer2/high_feature_pilot.py', '.github/workflows/layer2-high-feature.yml']
+permissions:
+  contents: read
+jobs:
+  high-feature:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: '.'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install -r adapters/fdm_prism/vendor/PRISM_Lung/requirements.txt
+          python -m pip install -e adapters/fdm_prism/vendor/PRISM_Lung
+          python -m pip install -e '.[test]' -e adapters/fdm_prism
+          python -m pip check
+      - name: Check reduct parity and layer 2 regressions
+        run: python -m pytest -q tests/test_layer2_controlled.py teacher_demo/test_reduct_fast.py
+      - name: Execute high-feature pilot
+        run: python experiments/layer2/high_feature_pilot.py --output /tmp/layer2-high-feature
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layer2-high-feature
+          path: /tmp/layer2-high-feature/
+          retention-days: 14
