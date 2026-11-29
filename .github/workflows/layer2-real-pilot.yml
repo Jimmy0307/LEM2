@@ -2,7 +2,7 @@ name: Layer 2 small real-data pilot
 on:
   push:
     branches: [feature/layer2-controlled-rule-comparison]
-    paths: ['experiments/layer2/real_pilot.py', '.github/workflows/layer2-real-pilot.yml']
+    paths: ['src/federated_decision_making/layer2*.py', 'experiments/layer2/real_pilot.py', '.github/workflows/layer2-real-pilot.yml']
   workflow_dispatch:
 permissions:
   contents: read

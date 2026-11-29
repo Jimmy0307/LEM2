@@ -60,10 +60,10 @@ def main():
     records = [json.loads((out/"results"/(r["run_id"]+".json")).read_text()) for r in index]
     counts = Counter((r["case"]["dataset_id"],r["algorithm"]) for r in records)
     required = {(d,a,m,s) for d,_,_ in DATASETS for a in ALGORITHMS
-                for m in FEATURE_MODES for s in ("CENTRALIZED","FED_IID")}
+                for m in FEATURE_MODES for s in SCENARIOS}
     actual = {(r["case"]["dataset_id"],r["algorithm"],r["feature_mode"],r["case"]["scenario"])
               for r in records}
-    assert required <= actual, {"missing_central_or_iid":sorted(required-actual)}
+    assert required <= actual, {"missing_cases":sorted(required-actual),"failures":batch["failures"]}
     groups = {}
     parity = 0
     nonzero = Counter()
@@ -124,17 +124,8 @@ def main():
     assert all(len(v)==1 for v in groups.values()),"Mismatched row/preprocessing fingerprints"
     assert all(nonzero[(d,a)]>0 for d,_,_ in DATASETS for a in ALGORITHMS),"Engine did not produce rules on any arm"
     assert parity==12,"Missing frozen LEM2 parity cases"
-    # Tiny non-IID stratified grow/prune failures are known, explicit prototype limitations.
-    # Anything else is an integration failure, not a pass.
-    unexpected=[]
-    for f in batch["failures"]:
-        c=f["case"]
-        message=f["message"]
-        expected=(c["algorithm"]=="ripper_prototype" and c["scenario"] in ("FED_A05","FED_A01")
-                  and f["error"]=="ValueError" and ("least populated class" in message
-                  or "number of classes" in message or "train set will be empty" in message))
-        if not expected:
-            unexpected.append(f)
+    unexpected=list(batch["failures"])
+    zero_rule_cases=[{k:x[k] for k in ("dataset","algorithm","mode","scenario","rules")} for x in summary if x["rules"]==0]
     pd.DataFrame(summary).to_csv(out/"PILOT_FIXED_POLICY.csv",index=False)
     full = pd.read_csv(export/"CONTROLLED_RESULTS.csv")
     paired = pd.read_csv(export/"PAIRED_EFFECTS.csv")
@@ -145,7 +136,7 @@ def main():
         assert tuple(pd.read_csv(f).columns)==FULL19
     report={"seed":SEED,"datasets":data_info,"expected_models":len(jobs),
             "success":len(records),"failed":batch["failed"],"failures":batch["failures"],
-            "unexpected_failures":unexpected,"full19_rows":len(full),
+            "unexpected_failures":unexpected,"zero_rule_cases":zero_rule_cases,"full19_rows":len(full),
             "coverage_rows":len(coverage),"paired_rows":len(paired),
             "row_hash_groups":len(groups),"lem2_legacy_parity_models":parity,
             "success_by_dataset_algorithm":[{"dataset":d,"algorithm":a,"success":counts[(d,a)],"expected":8}
@@ -156,11 +147,11 @@ def main():
     print("PILOT_REPORT_BEGIN")
     print(json.dumps(report,ensure_ascii=False))
     print("PILOT_REPORT_END")
-    assert not unexpected,unexpected
-    # Re-run to prove verified skip even when known prototype cases fail.
+    assert not unexpected and len(records)==len(jobs),unexpected
+    # Re-run to prove verified skip for every corrected case.
     resume=run_batch(manifest,out/"results",timeout=60)
     assert resume["skipped_verified"]==len(records) and resume["new_success"]==0
-    assert resume["failed"]==batch["failed"]
+    assert resume["failed"]==0
     print("PILOT_RESUME",json.dumps({"skipped_verified":resume["skipped_verified"],"failed":resume["failed"]}))
 
 

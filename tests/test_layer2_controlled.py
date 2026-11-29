@@ -140,3 +140,58 @@ def test_prism_empty_features_legal():
     frame=pd.DataFrame({"d":["A","A"]})
     rules,_=induce_local("prism",frame,[],"d","c",1)
     assert len(rules)==1 and not rules[0].conditions
+
+
+def test_corrected_singleton_partition_no_leakage():
+    from federated_decision_making.layer2_ripper_corrected import local_split
+    y=np.array(["A","B","B","C","C","C","C"])
+    g,p=local_split(y,np.random.default_rng(38))
+    assert set(g)|set(p)==set(range(len(y)))
+    assert not (set(g)&set(p))
+    assert set(y[g])==set(y) and 0 in g and 0 not in p
+    g2,p2=local_split(y,np.random.default_rng(38))
+    assert np.array_equal(g,g2) and np.array_equal(p,p2)
+
+
+def test_corrected_mdl_counts_and_model_cost():
+    from federated_decision_making.layer2_ripper_corrected import data_dl,theory_dl,_choose_bits
+    assert _choose_bits(5,2)==pytest.approx(np.log2(10))
+    assert data_dl(100,100,10,10)>data_dl(100,100,0,0)
+    assert theory_dl([(("a","x"),)],5)>theory_dl([],5)
+    with pytest.raises(ValueError): data_dl(2,2,3,0)
+
+
+def test_corrected_rare_class_and_residual():
+    from federated_decision_making.layer2_ripper_corrected import fit_corrected
+    df=pd.DataFrame({"x":["rare"]+["b"]*12+["c"]*18,
+                     "d":["A"]+["B"]*12+["C"]*18})
+    rules,meta=fit_corrected(df,["x"],"d",38)
+    assert meta["implementation"].startswith("RIPPER_CONTROLLED_V2")
+    assert meta["split_events"][0]["singleton_classes"]==["A"]
+    assert all(e["grow_rows"]+e["prune_rows"]==e["active_rows"] for e in meta["split_events"])
+    assert rules and all(terms for terms,_ in rules)
+    for prev,cur in zip(meta["classes"],meta["classes"][1:]):
+        assert cur["active_rows"]==prev["remaining_rows"]
+    assert fit_corrected(df,["x"],"d",38)==(rules,meta)
+
+
+def test_corrected_pure_client_default_not_vote():
+    from federated_decision_making.layer2_ripper_corrected import fit_corrected
+    rules,meta=fit_corrected(pd.DataFrame({"x":["a","b"],"d":["A","A"]}),["x"],"d",38)
+    assert not rules and meta["native_default"]=="A"
+    assert meta["status"]=="SINGLE_CLASS_DEFAULT_ONLY"
+
+
+def test_corrected_two_classes_each_singleton():
+    from federated_decision_making.layer2_ripper_corrected import fit_corrected
+    rules,meta=fit_corrected(pd.DataFrame({"x":["a","b"],"d":["A","B"]}),["x"],"d",38)
+    assert meta["split_events"] and not meta["split_events"][0]["pruning_available"]
+    assert all(terms for terms,_ in rules)
+
+
+def test_corrected_all_shared_outputs(tmp_path,engine):
+    c=case(tmp_path,algorithm="ripper_corrected",options={"feature_mode":"ALL_FEATURES"})
+    result=run_controlled(c,engine=engine)
+    assert len(result["metrics"])==12
+    assert result["model_diagnostics"]["local"]["central"]["native"]["implementation"].startswith("RIPPER_CONTROLLED_V2")
+    assert all(r["conditions"] for r in result["model_diagnostics"]["rules"])

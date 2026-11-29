@@ -19,7 +19,8 @@ from .runner import Case, _split, write_checkpoint
 from .batch import load_manifest
 from .evaluation import scores
 
-ALGORITHMS = ("lem2", "prism", "ripper_prototype")
+ALGORITHMS = ("lem2", "prism", "ripper_corrected")
+LEGACY_ALGORITHMS = ("ripper_prototype",)
 FEATURE_MODES = ("ALL_FEATURES", "REDUCT")
 VARIANTS = ("A_ALL_RULES", "B2_TRUE_AS_FALLBACK")
 SCENARIOS = ("CENTRALIZED", "FED_IID", "FED_A05", "FED_A01")
@@ -67,7 +68,7 @@ def _settings(case):
     if set(options) - allowed:
         raise ValueError("Unknown controlled options: " + str(sorted(set(options) - allowed)))
     mode = options.get("feature_mode", "REDUCT")
-    if case.algorithm not in ALGORITHMS or mode not in FEATURE_MODES:
+    if case.algorithm not in ALGORITHMS + LEGACY_ALGORITHMS or mode not in FEATURE_MODES:
         raise ValueError("Unsupported controlled algorithm or feature mode")
     if case.scenario not in SCENARIOS or case.split not in ("64_16_20", "60_20_20", "80_20"):
         raise ValueError("Unsupported scenario or split")
@@ -117,6 +118,11 @@ def induce_local(algorithm, frame, attrs, target, source, seed, min_coverage=1):
         rules = tuple(Rule(tuple(r.conditions), r.label, source) for r in core.rules)
         return rules, {"native_local_support": [r.support for r in core.rules],
                        "unresolved": core.unresolved, "stop_reasons": core.stop_reasons}
+    if algorithm == "ripper_corrected":
+        from .layer2_ripper_corrected import fit_corrected
+        learned, meta = fit_corrected(frame, attrs, target, seed)
+        return tuple(Rule(tuple(conditions), decision, source)
+                     for conditions, decision in learned), meta
     if algorithm == "ripper_prototype":
         from .layer2_ripper import fit_prototype
         learned, meta = fit_prototype(frame, attrs, target, seed)
@@ -328,7 +334,8 @@ def run_controlled(case, source_bytes=None, engine=None):
             "metrics": rows, "model_diagnostics": {"preprocessing": prep, "local": diagnostics,
             "rules": rule_records, "coverage": coverage, "default_class": ctx.default_class,
             "support_scope": "POOLED_TRAIN_ANTECEDENT_AND_DECISION",
-            "research_mode": "CONTROLLED_NOT_NATIVE", "privacy": "OFFLINE_POOLED_SIMULATION"},
+            "research_mode": "CONTROLLED_NOT_NATIVE", "privacy": "OFFLINE_POOLED_SIMULATION",
+            "rule_status": "EXPLICIT_RULES" if rules else "NO_EXPLICIT_RULES"},
             "timings": timing, "wall_seconds": perf_counter()-started,
             "request_contract": request}
     # Normalize tuples before comparing with a JSON-reloaded checkpoint.
