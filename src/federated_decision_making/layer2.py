@@ -22,6 +22,7 @@ from .evaluation import scores
 ALGORITHMS = ("lem2", "prism", "ripper_corrected")
 LEGACY_ALGORITHMS = ("ripper_prototype",)
 FEATURE_MODES = ("ALL_FEATURES", "REDUCT")
+EXPERIMENTAL_FEATURE_MODES = ("GREEDY_POS",)
 VARIANTS = ("A_ALL_RULES", "B2_TRUE_AS_FALLBACK")
 SCENARIOS = ("CENTRALIZED", "FED_IID", "FED_A05", "FED_A01")
 FULL19 = (
@@ -64,11 +65,11 @@ def engine_identity():
 def _settings(case):
     options = dict(case.options)
     allowed = {"feature_mode", "continuous", "categorical", "bins", "min_coverage",
-               "max_reduct_features", "max_matrix_mib"}
+               "max_reduct_features", "max_matrix_mib", "reduct_engine"}
     if set(options) - allowed:
         raise ValueError("Unknown controlled options: " + str(sorted(set(options) - allowed)))
     mode = options.get("feature_mode", "REDUCT")
-    if case.algorithm not in ALGORITHMS + LEGACY_ALGORITHMS or mode not in FEATURE_MODES:
+    if case.algorithm not in ALGORITHMS + LEGACY_ALGORITHMS or mode not in FEATURE_MODES + EXPERIMENTAL_FEATURE_MODES:
         raise ValueError("Unsupported controlled algorithm or feature mode")
     if case.scenario not in SCENARIOS or case.split not in ("64_16_20", "60_20_20", "80_20"):
         raise ValueError("Unsupported scenario or split")
@@ -86,6 +87,10 @@ def _settings(case):
         options[key] = value
     if case.algorithm != "prism" and options["min_coverage"] != 1:
         raise ValueError("min_coverage is PRISM-specific")
+    engine = options.get("reduct_engine", "CANONICAL")
+    if engine not in ("CANONICAL", "EXACT_CACHE") or (mode != "REDUCT" and engine != "CANONICAL"):
+        raise ValueError("Invalid reduct_engine for feature mode")
+    options["reduct_engine"] = engine
     options["feature_mode"] = mode
     return options
 
@@ -271,15 +276,35 @@ def run_controlled(case, source_bytes=None, engine=None):
         if options["feature_mode"] == "REDUCT":
             if len(attrs) > options["max_reduct_features"]:
                 raise RuntimeError("EXACT_REDUCT_FEATURE_LIMIT: no silent feature cap or approximation")
-            sel = select_minimum_reduct(frame, attrs, case.target)
-            selected = list(sel.selected_reduct)
+            if options["reduct_engine"] == "EXACT_CACHE":
+                from roughset.reduct_fast import exact_cached
+                # Canonical selection sorts each candidate before comparing it.
+                # Sort inputs so cached lexicographic tie selection is identical.
+                # Bound the cache-based path independently from the user cap.
+                if len(attrs) > 16:
+                    raise RuntimeError("EXACT_CACHE_HARD_LIMIT_16")
+                fast = exact_cached(frame, sorted(attrs), case.target,
+                                    max_features=options["max_reduct_features"])
+                selected = list(fast.selected)
+                sel = asdict(fast)
+                sel.pop("selection_seconds")
+            else:
+                canonical = select_minimum_reduct(frame, attrs, case.target)
+                selected = list(canonical.selected_reduct)
+                sel = asdict(canonical)
+        elif options["feature_mode"] == "GREEDY_POS":
+            from roughset.reduct_fast import greedy_pos
+            greedy = greedy_pos(frame, attrs, case.target)
+            selected = list(greedy.selected)
+            sel = asdict(greedy)
+            sel.pop("selection_seconds")
         else:
             sel = None
         reduct_seconds = perf_counter() - start
         start = perf_counter()
         local[name], native = induce_local(case.algorithm, frame, selected, case.target,
                                            name, case.seed, options["min_coverage"])
-        diagnostics[name] = {"features": selected, "reduct": asdict(sel) if sel else None,
+        diagnostics[name] = {"features": selected, "reduct": sel,
                              "rule_count": len(local[name]), "native": native,
                              "reduct_seconds": reduct_seconds,
                              "induction_seconds": perf_counter() - start}
@@ -357,8 +382,8 @@ def paired_rows(records):
         baselines = []
         if algorithm != "lem2":
             baselines.append(("ALGORITHM_EFFECT", groups.get((pair, "lem2", mode))))
-        if mode == "REDUCT":
-            baselines.append(("REDUCT_EFFECT", groups.get((pair, algorithm, "ALL_FEATURES"))))
+        if mode in ("REDUCT", "GREEDY_POS"):
+            baselines.append(("REDUCT_EFFECT" if mode == "REDUCT" else "GREEDY_POS_EFFECT", groups.get((pair, algorithm, "ALL_FEATURES"))))
         for kind, baseline in baselines:
             if baseline is None:
                 continue

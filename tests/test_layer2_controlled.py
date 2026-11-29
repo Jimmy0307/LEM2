@@ -195,3 +195,21 @@ def test_corrected_all_shared_outputs(tmp_path,engine):
     assert len(result["metrics"])==12
     assert result["model_diagnostics"]["local"]["central"]["native"]["implementation"].startswith("RIPPER_CONTROLLED_V2")
     assert all(r["conditions"] for r in result["model_diagnostics"]["rules"])
+
+
+def test_layer2_exact_cache_parity_unsorted_attrs(tmp_path,engine):
+    c=case(tmp_path,options={"feature_mode":"REDUCT"})
+    a=run_controlled(c,engine=engine)
+    b=run_controlled(replace(c,options={"feature_mode":"REDUCT","reduct_engine":"EXACT_CACHE"}),engine=engine)
+    assert a["metrics"]==b["metrics"]
+    assert a["model_diagnostics"]["rules"]==b["model_diagnostics"]["rules"]
+    assert a["pair_sha256"]==b["pair_sha256"] and a["run_id"]!=b["run_id"]
+    assert b["model_diagnostics"]["local"]["central"]["reduct"]["is_minimum_cardinality"]
+
+
+def test_layer2_greedy_mode_preserves_pos(tmp_path,engine):
+    c=case(tmp_path,options={"feature_mode":"GREEDY_POS"})
+    b=run_controlled(c,engine=engine)
+    red=b["model_diagnostics"]["local"]["central"]["reduct"]
+    assert red["positive_region"]==red["full_positive_region"]
+    assert not red["is_minimum_cardinality"]

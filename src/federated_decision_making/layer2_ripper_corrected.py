@@ -76,7 +76,7 @@ def fit_corrected(frame, attrs, target, seed, optimizations=2):
     default = order[-1]
     meta = {"implementation":VERSION,"native_default":default,"class_order":order,
             "class_counts":{str(k):int(v) for k,v in counts.items()},
-            "classes":[],"split_events":[],"optimizations":optimizations}
+            "classes":[],"split_events":[],"growth_events":[],"deletion_events":[],"optimizations":optimizations}
     if len(order)==1 or not attrs:
         meta["status"] = "SINGLE_CLASS_DEFAULT_ONLY" if len(order)==1 else "EMPTY_FEATURE_SET_DEFAULT_ONLY"
         meta["native_training_accuracy"] = float(np.mean(labels==default))
@@ -146,10 +146,25 @@ def fit_corrected(frame, attrs, target, seed, optimizations=2):
         best_dl=length(rules,active,pos)
         while (remaining&pos).any():
             g,p=split(remaining,stage)
-            terms=prune_rule(grow_rule(g,pos),p,pos)
-            if not acceptable(terms,remaining,pos): break
+            grown=grow_rule(g,pos)
+            terms=prune_rule(grown,p,pos)
+            h=remaining&match(terms)
+            event={"stage":stage,"remaining_positive":int((remaining&pos).sum()),
+                   "remaining_negative":int((remaining&~pos).sum()),
+                   "grown_terms":len(grown),"pruned_terms":len(terms),
+                   "matched_positive":int((h&pos).sum()),"matched_negative":int((h&~pos).sum())}
+            if not acceptable(terms,remaining,pos):
+                event["reason"]="NO_GROWN_CONDITIONS" if not terms else "ERROR_GE_HALF_OR_NO_POSITIVE"
+                meta["growth_events"].append(event)
+                break
             trial=rules+[terms]; dl=length(trial,active,pos)
-            if dl>best_dl+64: break
+            event.update(candidate_dl=dl,best_dl=best_dl)
+            if dl>best_dl+64:
+                event["reason"]="DL_SURPLUS"
+                meta["growth_events"].append(event)
+                break
+            event["reason"]="ACCEPTED"
+            meta["growth_events"].append(event)
             best_dl=min(best_dl,dl)
             rules=trial
             new_remaining=remaining&~match(terms)
@@ -160,7 +175,10 @@ def fit_corrected(frame, attrs, target, seed, optimizations=2):
         # Remove redundant rules or rules whose deletion improves the total DL.
         for i in range(len(rules)-1,-1,-1):
             without=rules[:i]+rules[i+1:]
-            if length(without,active,pos)<=length(rules,active,pos)+1e-10:
+            before,after=length(rules,active,pos),length(without,active,pos)
+            if after<=before+1e-10:
+                meta["deletion_events"].append({"terms":len(rules[i]),"before_dl":before,"after_dl":after,
+                    "class":str(labels[np.flatnonzero(pos)[0]])})
                 rules=without
         return rules
     remaining=np.ones(N,dtype=bool); all_rules=[]
