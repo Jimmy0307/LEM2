@@ -1,0 +1,24 @@
+# Layer 2 — controlled rule induction comparison (candidate)
+
+Base: feature/prism-adapter @ 1837ace4. Independent, additive research lane; native PRISM, native LEM2, FDM API v1 and historical CSV/checkpoints are not modified.
+
+## Design
+
+One shared, train-only EQUAL_WIDTH discretizer (3 bins by default, legacy right-closed boundary); fixed source rows and outer split; frozen full-scale client allocation including explicitly recorded constrained retry. For each algorithm run ALL_FEATURES and per-client exact minimum-cardinality REDUCT. Both arms use all declared columns as input budget; no silent six-column cap. Reduct exceeding the configured exact search limit fails, never silently approximates. The same rule contract, stable UNION, pooled positive support, six existing fedrs resolvers and A/B2 TRUE variants are applied. RIPPER default class is metadata only. One induction per case, twelve output rows; no test-based selection.
+
+- lem2: frozen induction, no change.
+- prism: vendored Custom PRISM core on the shared discrete table, not the native adapter's preprocessing/predictor. This is a controlled variant, not the historical PRISM experiment.
+- ripper_prototype: the supplied student script's FOIL/prefix pruning/positive-only covering/simplified DL/one-pass optimization extracted into a deterministic candidate. Vector masks and caller seed replace repeated row loops and fixed seed. Tiny stratified splits fail explicitly; single-class and empty-feature cases export no explicit rules (native default metadata). It is NOT canonical RIPPER/JRip and cannot support a standard-RIPPER conclusion. Independent reference parity and corrected canonical MDL/covering/optimization are a separate release gate.
+
+Train, validation and test coverage (explicit hit, nonempty, TRUE-only, candidate and conflict) are separately exported; all six metrics are computed on test. Validation is descriptive only. Pooled support remains an offline simulation, not a secure federated protocol.
+
+## Run
+
+Use the Python 3.12 PRISM adapter install instructions (including the vendored dependency), from repository root with legacy modules importable. This is not a standalone wheel-only engine.
+
+    PYTHONPATH="$PWD" python -m pytest -q tests/test_layer2_controlled.py
+    PYTHONPATH="$PWD" python -m federated_decision_making.layer2 --manifest experiments/layer2/smoke.json --output outputs/layer2_smoke
+
+Outputs: per-case immutable JSON, CONTROLLED_RESULTS.csv (FULL19 + arm/variant/run metadata), exact FULL19 per arm and variant, SPLIT_COVERAGE.csv, RUN_INDEX.json, CONTROLLED_SUMMARY.json. Pair SHA includes source, row IDs (ordered), clients, preprocessing, seed, scenario, engine and runtime. For comparison also explicitly fix arm-specific options; do not select winners from Test or combine duplicate arms. CSV input is the same reviewed cleaned source for all algorithms. Failed cases are not zero scores. Re-run recomputes and verifies existing receipts; pre-fit checkpoint skipping, isolated hard deadline and Spark/Docker are not implemented in this lane. Run small pilot first; never launch 188x42 until review, resource limits and RIPPER canonical validation. Dense pooled support has a configurable allocation guard (not a whole-process memory limit). Exact REDUCT defaults to 12 attributes maximum, configurable by a reviewed manifest.
+
+Status: candidate implementation; tests included but runtime/CI must be independently verified. Do not merge or report full benchmark completion solely on this commit.
