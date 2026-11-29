@@ -1,0 +1,26 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+!.env.example
+.cache/
+cache/
+results/
+external_data/
+external_backends/
+audit/
+*.pkl
+*.npz
+*.npy
+*.sqlite*
+*.zip
+*.tar*
+# Selected original source snapshot; retain its nested historical source paths.
+!sources/original/audit/
+!sources/original/audit/**

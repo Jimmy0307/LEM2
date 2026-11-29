@@ -1,0 +1,20 @@
+[
+  {
+    "dataset": "synthetic_demo",
+    "clients": 2,
+    "bins": 2,
+    "seed": 38,
+    "train_fraction": 0.8,
+    "path": "local_accuracy_seed38.json.gz",
+    "sha256": "2dd4dee2fcfa204492612ca840f1b7fcd26c8ff980916963996943e258986196"
+  },
+  {
+    "dataset": "synthetic_demo",
+    "clients": 2,
+    "bins": 2,
+    "seed": 39,
+    "train_fraction": 0.8,
+    "path": "local_accuracy_seed39.json.gz",
+    "sha256": "2aa7a05c5c9dab7112e9b7659339c8abca1143c70fdd7d30636fc1065a5735db"
+  }
+]

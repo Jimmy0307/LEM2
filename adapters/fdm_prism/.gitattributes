@@ -1,0 +1,2 @@
+# Preserve archived source bytes and original whitespace for provenance checks.
+vendor/PRISM_Lung/** -text -whitespace

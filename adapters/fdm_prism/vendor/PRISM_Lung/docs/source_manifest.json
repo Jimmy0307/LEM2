@@ -1,0 +1,29 @@
+{
+  "source_bundle": "/home/lung/prism_runs/he_20261119_141959",
+  "source_files": {
+    "project/inference.py": "2b34643ef67559799a0f5a37208ddddb2fccedc62322ed842c23b17e3a0a8064",
+    "project/server.py": "95b7816cfa257d100e3b26537894b813ebb87c8964d8f5a295ce8a7db1871b9a",
+    "project/splitter.py": "dfd4643cb069f2f26736fbabec1b2111ab90bc1ba0e27a59506e21c769eac68b",
+    "project/config.py": "2ed13052c7755c544b013c1f1e5f4d2068ad70d0e3f052551f102d4d014516e5",
+    "project/backends.py": "925f1bfe96d1702fb60b39644e30973cec3a69893807a2a68a32ceace3655df2",
+    "project/datasets.py": "67450cb1498655a5ccd86b16bace30217661a86c3f6b5f20ee6eac25cac3df8a",
+    "project/client.py": "fd595964c46072e87e6848ebcd9a173ebf0a0501fdc3c6997920dce65c44cb67",
+    "project/aggregator.py": "bfb4e5340a16e5bf5d299a2319e66aeb751a44a9a9770f12d3ada32dc3c10d39",
+    "project/discretizer.py": "56f1d4be1abc088c1ad436d05b42413ec22ed94d5014eec4595e27b047cecb3c",
+    "project/prism.py": "c40216dabce3fa1532b7914962272bcaed5138c5fb5f6c9af644c1cf8048488a",
+    "implementation/binning.py": "0570c296ba12e91a4fc42d0bebbce6a0f21446227352fee797c3148bc999e376",
+    "implementation/publish.py": "5393baeecb471cbf93a6a1456e28b084a79cc26bfa88427dff436a91b7d192a9",
+    "implementation/verify.py": "60d4fbd4a205f50b1fc4000d04c52cbd7992aac4ba10c08a4ece2620dce66fb5",
+    "implementation/worker.py": "068b5ae1c29df4016a624c58ea974ff719ed4001598c67d0fb146dbcc2935663",
+    "implementation/runner.py": "71aedd664d88a99ae5e4b49f337a51d9149c80410b38c945866367cb39d582cb",
+    "implementation/fast_frame.py": "077aa6cfdd2d3624482f4f19c3328e84cec26ca5d40b9162e9f6cb081e4edd2b",
+    "implementation/common.py": "d763ff8bfa783c5f617876d488da8b00d59e6e6b27c6fe0811794fbc0a083f18",
+    "implementation/eta_monitor.py": "9e42e96b42f87e58662a4538add266bc1770cac30b960ce43182b0af4a46743c"
+  },
+  "missing": [
+    "github_prism_adapter.py",
+    "third-party backend source, URL, pinned commit and license",
+    "open_popup_simple.py and Custom_Conflict_Popup_v3"
+  ],
+  "algorithm_core_changed": false
+}

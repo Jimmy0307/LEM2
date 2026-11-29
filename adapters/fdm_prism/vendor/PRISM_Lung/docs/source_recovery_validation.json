@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "archive_files_byte_identical": 77,
+  "manifest_source_hashes_verified": 52,
+  "framework_core_byte_parity": [
+    "custom",
+    "equal_width",
+    "FIRST_MATCH"
+  ],
+  "existing_framework_tests_passed": 7,
+  "synthetic_targets": [
+    "A",
+    "B",
+    "C"
+  ],
+  "synthetic_attribute_client_local_accuracy": true,
+  "offline_preview_generated": true,
+  "interactive_gui_tested": false,
+  "github_runtime_available": false,
+  "full_grid_run": false,
+  "source_zip_sha256": "8576870a78a258a9118b1cb538f5f1227964fc16df8e58633322a796e61dc0b0"
+}

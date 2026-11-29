@@ -1,0 +1,2023 @@
+{
+  "created_at": "2026-11-29T00:46:35.069166+08:00",
+  "source_root": "/home/xinwen/projects/federated_prism_project (2)",
+  "source_git": {
+    "is_repository": false,
+    "HEAD": null,
+    "remote": null,
+    "working_tree_changes": "NOT_AVAILABLE: source root and project/ have no .git; no historical root commit can be asserted; supplied bytes/hash preserved."
+  },
+  "AGENTS": {
+    "applicable_files": [],
+    "search_scope": [
+      "/AGENTS.md",
+      "/home/AGENTS.md",
+      "/home/xinwen/AGENTS.md",
+      "/home/xinwen/projects/AGENTS.md",
+      "/home/xinwen/projects/federated_prism_project (2)/AGENTS.md",
+      "recursive source directory"
+    ]
+  },
+  "integration_target": {
+    "repository_url": "https://github.com/xinwen0317/PRISM_Lung",
+    "branch": "integration/prism-framework",
+    "requested_commit": "35633a1c67a190746e9e93ac985dddaa61181bde",
+    "branch_HEAD": "35633a1c67a190746e9e93ac985dddaa61181bde",
+    "tree_truncated": false,
+    "paths": [
+      {
+        "path": ".gitignore",
+        "git_blob_sha1": "5e30fd00a205b5b49fc6225b4bb32e2c6b5d8be1",
+        "size": 208
+      },
+      {
+        "path": "README.md",
+        "git_blob_sha1": "8cafe976d4b2cb023dda1eb4c665adb16789caf7",
+        "size": 16055
+      },
+      {
+        "path": "README.zh-TW.md",
+        "git_blob_sha1": "4ed076ae8f7bdfa7118871cb0dbcc7b53cd29e9d",
+        "size": 14437
+      },
+      {
+        "path": "docs/NOTICE.md",
+        "git_blob_sha1": "a03e31eb413a48c5102cc90f15ee40d15040898c",
+        "size": 1531
+      },
+      {
+        "path": "docs/algorithms.md",
+        "git_blob_sha1": "8ce7f671d17ea2d1931c924053d30c0ed679478e",
+        "size": 3575
+      },
+      {
+        "path": "docs/algorithms.zh-TW.md",
+        "git_blob_sha1": "ca7664f4676feccaae92a10db6116999c640978c",
+        "size": 3042
+      },
+      {
+        "path": "docs/datasets.json",
+        "git_blob_sha1": "d874a70506a74596239d83ba526930fea449507a",
+        "size": 9833
+      },
+      {
+        "path": "docs/original_backend_dispatch.py",
+        "git_blob_sha1": "2fe1386c2461a47e03b8d95026f5d980231c7e93",
+        "size": 1893
+      },
+      {
+        "path": "docs/source_manifest.json",
+        "git_blob_sha1": "b4492478cf2a63f84d08dc26321bfe32c5a3b5f2",
+        "size": 2056
+      },
+      {
+        "path": "docs/validation.json",
+        "git_blob_sha1": "2e4f6d0270297b48b5e9bb1443bf2cdbca0386f8",
+        "size": 2453
+      },
+      {
+        "path": "examples/summary.csv",
+        "git_blob_sha1": "142736b7c2b6ef82a7dd753b1f47350296deb2b3",
+        "size": 194
+      },
+      {
+        "path": "examples/synthetic.csv",
+        "git_blob_sha1": "7855bffaf451f4f5cb252fb227cf8294cdc50735",
+        "size": 649
+      },
+      {
+        "path": "experiments/__init__.py",
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "experiments/configs/historical_defaults.json",
+        "git_blob_sha1": "1703ba297062b077aedefce1e35ece69b5f22c47",
+        "size": 891
+      },
+      {
+        "path": "experiments/configs/smoke.json",
+        "git_blob_sha1": "0f859fd6bcd702697fb383848ad7f8c0ab8c3f9c",
+        "size": 490
+      },
+      {
+        "path": "experiments/configs/workstation_check.json",
+        "git_blob_sha1": "15f9ce284c76900e66ca07caffb15c9de355fb16",
+        "size": 732
+      },
+      {
+        "path": "experiments/verify_workstation.py",
+        "git_blob_sha1": "327c6471451d19494e82f2bec6cbae9228a549cc",
+        "size": 6396
+      },
+      {
+        "path": "federated_prism/__init__.py",
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "federated_prism/aggregation.py",
+        "git_blob_sha1": "b5a1be32ad8c2b2b239dc9f1c116b627f25e01b0",
+        "size": 2386
+      },
+      {
+        "path": "federated_prism/algorithms/__init__.py",
+        "git_blob_sha1": "bbe41abb91ea392d1a6d897cd365e89ce2225f0b",
+        "size": 301
+      },
+      {
+        "path": "federated_prism/algorithms/base.py",
+        "git_blob_sha1": "3112c83394b01765b07f6731f362a0498f57a02f",
+        "size": 692
+      },
+      {
+        "path": "federated_prism/algorithms/custom.py",
+        "git_blob_sha1": "b06497f3a4002fdc8178fa11428c0bdc45fa8c3a",
+        "size": 1082
+      },
+      {
+        "path": "federated_prism/algorithms/custom_core.py",
+        "git_blob_sha1": "c9139680a91206693d90ac1fe4b38cf5a009f287",
+        "size": 5835
+      },
+      {
+        "path": "federated_prism/algorithms/github.py",
+        "git_blob_sha1": "6f14bc093c618eb13a0e6647a3ec0caae2b4487c",
+        "size": 590
+      },
+      {
+        "path": "federated_prism/datasets.py",
+        "git_blob_sha1": "de39470347c7345d30d0617fca38bef6a581fbaa",
+        "size": 3786
+      },
+      {
+        "path": "federated_prism/equal_width.py",
+        "git_blob_sha1": "aca8c301e2adcb134453e62cc5647a510e1c2464",
+        "size": 2301
+      },
+      {
+        "path": "federated_prism/evaluation.py",
+        "git_blob_sha1": "85f836805cf42120425f457c6e2217ea695d9c2e",
+        "size": 1793
+      },
+      {
+        "path": "federated_prism/experiments.py",
+        "git_blob_sha1": "dafa5f55290c562d23b417b8a109e698105a16d1",
+        "size": 11847
+      },
+      {
+        "path": "federated_prism/inference.py",
+        "git_blob_sha1": "ca4f7590bebe06986f7df9d4a6166ebd2e5b1021",
+        "size": 502
+      },
+      {
+        "path": "federated_prism/io.py",
+        "git_blob_sha1": "63d8a3a1d91c94bb12946c1b8198893e3b370673",
+        "size": 840
+      },
+      {
+        "path": "federated_prism/partitioning.py",
+        "git_blob_sha1": "8ac2713d0f1324d525d29b9e7ad3070a61fa9527",
+        "size": 2103
+      },
+      {
+        "path": "federated_prism/preprocessing.py",
+        "git_blob_sha1": "203cd6435d34f61413263986bbb88abfbb48105f",
+        "size": 2776
+      },
+      {
+        "path": "open_popup_simple.py",
+        "git_blob_sha1": "3a6aa8339557be9cd4f7844d2e62134068f131fe",
+        "size": 163
+      },
+      {
+        "path": "pyproject.toml",
+        "git_blob_sha1": "024b4b4fb019c4a8ab7ff67cb2fa1e6216c183d8",
+        "size": 393
+      },
+      {
+        "path": "requirements.txt",
+        "git_blob_sha1": "e37108d41c1155eed22cef9e4a4131fda793eb0d",
+        "size": 62
+      },
+      {
+        "path": "run_experiment.py",
+        "git_blob_sha1": "bedd6bf2a23d1621583ad0709840db7bc165fe73",
+        "size": 392
+      },
+      {
+        "path": "tests/__init__.py",
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "tests/fixtures/workstation_synthetic.json",
+        "git_blob_sha1": "b64e5f59af702866036f73212dd5d52606823aac",
+        "size": 8186
+      },
+      {
+        "path": "tests/test_regression.py",
+        "git_blob_sha1": "88c875f9b16091e948bed751c922776fd80127c6",
+        "size": 7521
+      },
+      {
+        "path": "visualization/__init__.py",
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "visualization/popup.py",
+        "git_blob_sha1": "c1fdc7c2d0614e358190c8f137b6c44d84a52767",
+        "size": 1986
+      }
+    ],
+    "github_backend_is_placeholder": true,
+    "popup_is_replacement_summary_not_original": true,
+    "recorded_source_manifest": {
+      "source_bundle": "/home/lung/prism_runs/he_20261119_141959",
+      "source_files": {
+        "project/inference.py": "2b34643ef67559799a0f5a37208ddddb2fccedc62322ed842c23b17e3a0a8064",
+        "project/server.py": "95b7816cfa257d100e3b26537894b813ebb87c8964d8f5a295ce8a7db1871b9a",
+        "project/splitter.py": "dfd4643cb069f2f26736fbabec1b2111ab90bc1ba0e27a59506e21c769eac68b",
+        "project/config.py": "2ed13052c7755c544b013c1f1e5f4d2068ad70d0e3f052551f102d4d014516e5",
+        "project/backends.py": "925f1bfe96d1702fb60b39644e30973cec3a69893807a2a68a32ceace3655df2",
+        "project/datasets.py": "67450cb1498655a5ccd86b16bace30217661a86c3f6b5f20ee6eac25cac3df8a",
+        "project/client.py": "fd595964c46072e87e6848ebcd9a173ebf0a0501fdc3c6997920dce65c44cb67",
+        "project/aggregator.py": "bfb4e5340a16e5bf5d299a2319e66aeb751a44a9a9770f12d3ada32dc3c10d39",
+        "project/discretizer.py": "56f1d4be1abc088c1ad436d05b42413ec22ed94d5014eec4595e27b047cecb3c",
+        "project/prism.py": "c40216dabce3fa1532b7914962272bcaed5138c5fb5f6c9af644c1cf8048488a",
+        "implementation/binning.py": "0570c296ba12e91a4fc42d0bebbce6a0f21446227352fee797c3148bc999e376",
+        "implementation/publish.py": "5393baeecb471cbf93a6a1456e28b084a79cc26bfa88427dff436a91b7d192a9",
+        "implementation/verify.py": "60d4fbd4a205f50b1fc4000d04c52cbd7992aac4ba10c08a4ece2620dce66fb5",
+        "implementation/worker.py": "068b5ae1c29df4016a624c58ea974ff719ed4001598c67d0fb146dbcc2935663",
+        "implementation/runner.py": "71aedd664d88a99ae5e4b49f337a51d9149c80410b38c945866367cb39d582cb",
+        "implementation/fast_frame.py": "077aa6cfdd2d3624482f4f19c3328e84cec26ca5d40b9162e9f6cb081e4edd2b",
+        "implementation/common.py": "d763ff8bfa783c5f617876d488da8b00d59e6e6b27c6fe0811794fbc0a083f18",
+        "implementation/eta_monitor.py": "9e42e96b42f87e58662a4538add266bc1770cac30b960ce43182b0af4a46743c"
+      },
+      "missing": [
+        "github_prism_adapter.py",
+        "third-party backend source, URL, pinned commit and license",
+        "open_popup_simple.py and Custom_Conflict_Popup_v3"
+      ],
+      "algorithm_core_changed": false
+    }
+  },
+  "third_party": {
+    "repository_url": "https://github.com/Brett-Kennedy/PRISM-Rules",
+    "local_checkout": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/upstream",
+    "HEAD": "43ba1c7e352118629b73ba41f17a286dc07e67e0",
+    "remotes": {
+      "origin": "https://github.com/Brett-Kennedy/PRISM-Rules.git"
+    },
+    "working_tree_porcelain": "",
+    "pinned_tree_paths": [
+      "Examples/PRISM Rules - All Columns.ipynb",
+      "Examples/PRISM Rules Examples.ipynb",
+      "README.md",
+      "prism_rules.py"
+    ],
+    "actual_imported_source": "/home/xinwen/projects/federated_prism_project (2)/project/third_party/prism_rules/prism_rules.py",
+    "source_sha256": "4b5f9a3db72de0aebb7b3de0bed8a595753b5eb32a8d243574d9cef6331b0aac",
+    "commit_blob_sha256": "4b5f9a3db72de0aebb7b3de0bed8a595753b5eb32a8d243574d9cef6331b0aac",
+    "git_blob_sha1": "b2a13ea99037ce31cdd0ba9b96513c5ce7466ec4",
+    "upstream_program_byte_identical": true,
+    "local_program_modifications": [],
+    "license_status": "UNKNOWN_NO_EXPLICIT_LICENSE_AT_PINNED_COMMIT",
+    "license_file": null,
+    "README_permission_is_not_standard_license": true,
+    "source_code_included": false,
+    "excluded_paths": [
+      "/home/xinwen/projects/federated_prism_project (2)/project/third_party/prism_rules/prism_rules.py",
+      "/home/xinwen/projects/federated_prism_project (2)/project/third_party/prism_rules/UPSTREAM_README.md"
+    ],
+    "reason": "User explicitly prohibits packaging third-party code with unknown licensing; no license fabricated or latest version substituted.",
+    "runtime_dependencies": [
+      "numpy",
+      "pandas"
+    ],
+    "read_only_remote_tree_crosscheck": {
+      "repository_url": "https://github.com/Brett-Kennedy/PRISM-Rules",
+      "commit": "43ba1c7e352118629b73ba41f17a286dc07e67e0",
+      "tree": [
+        {
+          "path": "Examples",
+          "type": "tree",
+          "git_blob_sha1": "b15be871aad1d95393eba0f603d4b6fcc411976e"
+        },
+        {
+          "path": "Examples/PRISM Rules - All Columns.ipynb",
+          "type": "blob",
+          "git_blob_sha1": "2384e9f62bf8c8880f59068e172dd7e7309c47ab",
+          "size": 75062
+        },
+        {
+          "path": "Examples/PRISM Rules Examples.ipynb",
+          "type": "blob",
+          "git_blob_sha1": "01ba00997bf969d05ddbf375c5e1528c2f60bd9f",
+          "size": 156477
+        },
+        {
+          "path": "README.md",
+          "type": "blob",
+          "git_blob_sha1": "619a9d4bbee4044b82e94287fbe916fa7e7314c7",
+          "size": 14363
+        },
+        {
+          "path": "prism_rules.py",
+          "type": "blob",
+          "git_blob_sha1": "b2a13ea99037ce31cdd0ba9b96513c5ce7466ec4",
+          "size": 15768
+        }
+      ],
+      "license_file_at_pinned_commit": false
+    }
+  },
+  "files": [
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/github_prism_adapter.py",
+      "package_path": "project/github_prism_adapter.py",
+      "sha256": "0a7ce4026ce88541fa1db499ac851c45ddbd0c971147aaf1e67daf4782e11d7c",
+      "bytes": 11052,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "config",
+        "contextlib",
+        "hashlib",
+        "io",
+        "json",
+        "numpy",
+        "pandas",
+        "pathlib",
+        "prism",
+        "third_party.prism_rules.prism_rules"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/github_prism_adapter.py",
+        "sha256": "0a7ce4026ce88541fa1db499ac851c45ddbd0c971147aaf1e67daf4782e11d7c",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/backends.py",
+      "package_path": "project/backends.py",
+      "sha256": "925f1bfe96d1702fb60b39644e30973cec3a69893807a2a68a32ceace3655df2",
+      "bytes": 1893,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "github_prism_adapter",
+        "hashlib",
+        "pathlib",
+        "prism"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/backends.py",
+        "sha256": "925f1bfe96d1702fb60b39644e30973cec3a69893807a2a68a32ceace3655df2",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/prism.py",
+      "package_path": "project/prism.py",
+      "sha256": "c40216dabce3fa1532b7914962272bcaed5138c5fb5f6c9af644c1cf8048488a",
+      "bytes": 5835,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "numbers",
+        "numpy"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/prism.py",
+        "sha256": "c40216dabce3fa1532b7914962272bcaed5138c5fb5f6c9af644c1cf8048488a",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/config.py",
+      "package_path": "project/config.py",
+      "sha256": "2ed13052c7755c544b013c1f1e5f4d2068ad70d0e3f052551f102d4d014516e5",
+      "bytes": 1658,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "dataclasses",
+        "math",
+        "numbers",
+        "pathlib"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/config.py",
+        "sha256": "2ed13052c7755c544b013c1f1e5f4d2068ad70d0e3f052551f102d4d014516e5",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/client.py",
+      "package_path": "project/client.py",
+      "sha256": "fd595964c46072e87e6848ebcd9a173ebf0a0501fdc3c6997920dce65c44cb67",
+      "bytes": 1345,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "backends"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/client.py",
+        "sha256": "fd595964c46072e87e6848ebcd9a173ebf0a0501fdc3c6997920dce65c44cb67",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/server.py",
+      "package_path": "project/server.py",
+      "sha256": "95b7816cfa257d100e3b26537894b813ebb87c8964d8f5a295ce8a7db1871b9a",
+      "bytes": 1550,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [
+        {
+          "compared_to": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/server.py",
+          "reference_sha256": "e81be79ff47e07d5571b15e401b57a23a5a390764da0e6b353184aeea16ed268",
+          "diff_path": "evidence/first_party_differences/project/server.diff",
+          "interpretation": "Observed byte difference; not assumed to be an algorithm change."
+        }
+      ],
+      "imports": [
+        "aggregator",
+        "collections",
+        "discretizer",
+        "inference"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/server.py",
+        "sha256": "e81be79ff47e07d5571b15e401b57a23a5a390764da0e6b353184aeea16ed268",
+        "byte_identical": false
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/datasets.py",
+      "package_path": "project/datasets.py",
+      "sha256": "67450cb1498655a5ccd86b16bace30217661a86c3f6b5f20ee6eac25cac3df8a",
+      "bytes": 3782,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "csv",
+        "hashlib",
+        "numpy",
+        "pandas",
+        "pathlib"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/datasets.py",
+        "sha256": "67450cb1498655a5ccd86b16bace30217661a86c3f6b5f20ee6eac25cac3df8a",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/splitter.py",
+      "package_path": "project/splitter.py",
+      "sha256": "dfd4643cb069f2f26736fbabec1b2111ab90bc1ba0e27a59506e21c769eac68b",
+      "bytes": 1271,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "numpy",
+        "sklearn.model_selection"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/splitter.py",
+        "sha256": "dfd4643cb069f2f26736fbabec1b2111ab90bc1ba0e27a59506e21c769eac68b",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/discretizer.py",
+      "package_path": "project/discretizer.py",
+      "sha256": "56f1d4be1abc088c1ad436d05b42413ec22ed94d5014eec4595e27b047cecb3c",
+      "bytes": 2301,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "numpy",
+        "pandas"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/discretizer.py",
+        "sha256": "56f1d4be1abc088c1ad436d05b42413ec22ed94d5014eec4595e27b047cecb3c",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/aggregator.py",
+      "package_path": "project/aggregator.py",
+      "sha256": "bfb4e5340a16e5bf5d299a2319e66aeb751a44a9a9770f12d3ada32dc3c10d39",
+      "bytes": 401,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/aggregator.py",
+        "sha256": "bfb4e5340a16e5bf5d299a2319e66aeb751a44a9a9770f12d3ada32dc3c10d39",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/inference.py",
+      "package_path": "project/inference.py",
+      "sha256": "2b34643ef67559799a0f5a37208ddddb2fccedc62322ed842c23b17e3a0a8064",
+      "bytes": 502,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [
+        {
+          "compared_to": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/inference.py",
+          "reference_sha256": "82f70674225b34ab55a2cdc05f5db9f9e47a57a71692fdc26db14fcda4bdd486",
+          "diff_path": "evidence/first_party_differences/project/inference.diff",
+          "interpretation": "Observed byte difference; not assumed to be an algorithm change."
+        }
+      ],
+      "imports": [
+        "numpy"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/inference.py",
+        "sha256": "82f70674225b34ab55a2cdc05f5db9f9e47a57a71692fdc26db14fcda4bdd486",
+        "byte_identical": false
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/metrics.py",
+      "package_path": "project/metrics.py",
+      "sha256": "11bae7fea2e74e0bf4399389aadf85b0b9da66eb211ef99399389153172ad743",
+      "bytes": 750,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "numpy",
+        "sklearn.metrics"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/metrics.py",
+        "sha256": "11bae7fea2e74e0bf4399389aadf85b0b9da66eb211ef99399389153172ad743",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/main.py",
+      "package_path": "project/main.py",
+      "sha256": "351876718894a873740b8d9f0738e51923ade7026080a2f69abca2fb20c49df8",
+      "bytes": 12391,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "argparse",
+        "backends",
+        "client",
+        "config",
+        "dataclasses",
+        "datasets",
+        "datetime",
+        "hashlib",
+        "inference",
+        "json",
+        "metrics",
+        "numpy",
+        "pandas",
+        "pathlib",
+        "server",
+        "splitter",
+        "time"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/main.py",
+        "sha256": "351876718894a873740b8d9f0738e51923ade7026080a2f69abca2fb20c49df8",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/run_experiment.py",
+      "package_path": "project/run_experiment.py",
+      "sha256": "57ed03c078745805fb2bfb2f214b891a7ace8bcb8fa2c7cbb1d83397565183c6",
+      "bytes": 5103,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [
+        {
+          "compared_to": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/run_experiment.py",
+          "reference_sha256": "b307fca0966e9048acf14975d4aa2979ad070c610850ec7c88bbb4286e773e2a",
+          "diff_path": "evidence/first_party_differences/project/run_experiment.diff",
+          "interpretation": "Observed byte difference; not assumed to be an algorithm change."
+        }
+      ],
+      "imports": [
+        "backends",
+        "config",
+        "dataclasses",
+        "datetime",
+        "json",
+        "main",
+        "pandas",
+        "pathlib",
+        "zoneinfo"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/run_experiment.py",
+        "sha256": "b307fca0966e9048acf14975d4aa2979ad070c610850ec7c88bbb4286e773e2a",
+        "byte_identical": false
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/run_paper_grid.py",
+      "package_path": "project/run_paper_grid.py",
+      "sha256": "dbf49306065283c877be5c63369d9ea7997ba312869d67d3a7d17a84f17d310a",
+      "bytes": 2625,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "grid_experiment",
+        "os"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/run_paper_grid.py",
+        "sha256": "dbf49306065283c877be5c63369d9ea7997ba312869d67d3a7d17a84f17d310a",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/grid_experiment.py",
+      "package_path": "project/grid_experiment.py",
+      "sha256": "351362cb37f8fdc41b3ebf01ad1e56cf243bbbf17b210d13af721806b6d323a5",
+      "bytes": 21132,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "backends",
+        "concurrent.futures",
+        "config",
+        "datasets",
+        "datetime",
+        "hashlib",
+        "importlib",
+        "json",
+        "main",
+        "numpy",
+        "pandas",
+        "pathlib",
+        "platform",
+        "plotting",
+        "shutil",
+        "zoneinfo"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/grid_experiment.py",
+        "sha256": "351362cb37f8fdc41b3ebf01ad1e56cf243bbbf17b210d13af721806b6d323a5",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/plotting.py",
+      "package_path": "project/plotting.py",
+      "sha256": "8421e0ec4a5e78fcbd617aba7951c78950a5d4151d03c59a7b76dc01d13a73d7",
+      "bytes": 4016,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "matplotlib",
+        "matplotlib.pyplot",
+        "numpy",
+        "pathlib"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/plotting.py",
+        "sha256": "8421e0ec4a5e78fcbd617aba7951c78950a5d4151d03c59a7b76dc01d13a73d7",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/requirements.txt",
+      "package_path": "project/requirements.txt",
+      "sha256": "1a6507408e86524ee093913b329dc23237208471b4dea25ce172283d51fb292a",
+      "bytes": 66,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/requirements.txt",
+        "sha256": "1a6507408e86524ee093913b329dc23237208471b4dea25ce172283d51fb292a",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/README.md",
+      "package_path": "project/README.md",
+      "sha256": "613a8d0fe1849d8f2f940cba9c3e6c61c5350032d7d731bc823f464f84993414",
+      "bytes": 25592,
+      "role": "original backend and common federated pipeline",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/README.md",
+        "sha256": "613a8d0fe1849d8f2f940cba9c3e6c61c5350032d7d731bc823f464f84993414",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/tests/test_github_backend.py",
+      "package_path": "project/tests/test_github_backend.py",
+      "sha256": "6222c1a29a54d66b250ee0fc86706323379e733b175da6cc5d2552fae923a9b9",
+      "bytes": 12545,
+      "role": "original small-test source; data-dependent/grid tests are not automatically executed",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "config",
+        "contextlib",
+        "dataclasses",
+        "datasets",
+        "github_prism_adapter",
+        "grid_experiment",
+        "inference",
+        "io",
+        "json",
+        "main",
+        "numpy",
+        "pandas",
+        "pathlib",
+        "prism",
+        "run_paper_grid",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/tests/test_github_backend.py",
+        "sha256": "6222c1a29a54d66b250ee0fc86706323379e733b175da6cc5d2552fae923a9b9",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/tests/test_min_coverage.py",
+      "package_path": "project/tests/test_min_coverage.py",
+      "sha256": "8fa9ee056939e446629ea66a97c8d758545f47c120587dfbb831cf56fa537cee",
+      "bytes": 5783,
+      "role": "original small-test source; data-dependent/grid tests are not automatically executed",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "config",
+        "contextlib",
+        "grid_experiment",
+        "io",
+        "json",
+        "numpy",
+        "pandas",
+        "pathlib",
+        "prism",
+        "sys",
+        "tempfile",
+        "unittest"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/tests/test_min_coverage.py",
+        "sha256": "8fa9ee056939e446629ea66a97c8d758545f47c120587dfbb831cf56fa537cee",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/tests/test_datasets.py",
+      "package_path": "project/tests/test_datasets.py",
+      "sha256": "715d134a9a36b9fec7e62d85f04e4ba89d4f42994d14ee8e9ecaae73eba4d4d7",
+      "bytes": 7455,
+      "role": "original small-test source; data-dependent/grid tests are not automatically executed",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "contextlib",
+        "datasets",
+        "io",
+        "json",
+        "os",
+        "pathlib",
+        "run_experiment",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "unittest.mock"
+      ],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/tests/test_datasets.py",
+        "sha256": "715d134a9a36b9fec7e62d85f04e4ba89d4f42994d14ee8e9ecaae73eba4d4d7",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/third_party/prism_rules/SOURCE.json",
+      "package_path": "project/third_party/prism_rules/SOURCE.json",
+      "sha256": "0fb994e58e811e2851f056027b232c193d3190fff644a42a6dd8a99ff12b26b2",
+      "bytes": 676,
+      "role": "local provenance/notice, not upstream program or license grant",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/third_party/prism_rules/SOURCE.json",
+        "sha256": "0fb994e58e811e2851f056027b232c193d3190fff644a42a6dd8a99ff12b26b2",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/third_party/prism_rules/NOTICE.md",
+      "package_path": "project/third_party/prism_rules/NOTICE.md",
+      "sha256": "8c1ba418e5ac7bddfbe94946456e7ac3e279059851fc80a95f7e95bbe0cf8eef",
+      "bytes": 967,
+      "role": "local provenance/notice, not upstream program or license grant",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "historical_reference_comparison": {
+        "path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/third_party/prism_rules/NOTICE.md",
+        "sha256": "8c1ba418e5ac7bddfbe94946456e7ac3e279059851fc80a95f7e95bbe0cf8eef",
+        "byte_identical": true
+      }
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/open_popup_simple.py",
+      "package_path": "open_popup_simple.py",
+      "sha256": "4d24b10747d036dda7892bc8f11dae9ae89a199c07931a34ce1c2c62a1e0cb17",
+      "bytes": 825,
+      "role": "original baseline-only simple popup launcher, external historical results required",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "pathlib",
+        "simple_view",
+        "sys"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/README.md",
+      "package_path": "Custom_Conflict_Popup_v3/README.md",
+      "sha256": "f2ef3f1d056eb9868fd6b278c3d9ce40f484975a5497ce9be4a05fdf827175bf",
+      "bytes": 21347,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": []
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/README_SIMPLE.md",
+      "package_path": "Custom_Conflict_Popup_v3/README_SIMPLE.md",
+      "sha256": "c6ffb18ee1a76ff11cb7bc38c4d830734be3d00879d7155a1e70f2cceccab42a",
+      "bytes": 1817,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": []
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/attribute_bins.py",
+      "package_path": "Custom_Conflict_Popup_v3/attribute_bins.py",
+      "sha256": "c85b557b8a4ce964ce8cbadae030e30b5626645dd30cd79b92d213a8919602e4",
+      "bytes": 8995,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "csv_data",
+        "json",
+        "math",
+        "pathlib",
+        "statistics",
+        "tkinter"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/attribute_client_view.py",
+      "package_path": "Custom_Conflict_Popup_v3/attribute_client_view.py",
+      "sha256": "f009dfcfdda7145fb2034f00ec436caddb7da85dfceacd06c5997ebf4512403c",
+      "bytes": 10148,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "attribute_bins",
+        "csv",
+        "csv_data",
+        "functools",
+        "gzip",
+        "hashlib",
+        "json",
+        "local_accuracy_view",
+        "pathlib",
+        "tkinter"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/coverage_metrics.py",
+      "package_path": "Custom_Conflict_Popup_v3/coverage_metrics.py",
+      "sha256": "9de2d780a75e95cf655667e6ece9e8ab5599a79867b4b9f9692c960df2670de5",
+      "bytes": 2029,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "__future__",
+        "numpy"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/csv_data.py",
+      "package_path": "Custom_Conflict_Popup_v3/csv_data.py",
+      "sha256": "7a9ef3a02ec20ca9139cde36526ef676e20e115ef6db8b7b8961a1eb90e94af9",
+      "bytes": 13188,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "__future__",
+        "collections",
+        "csv",
+        "hashlib",
+        "io",
+        "math",
+        "pathlib",
+        "statistics"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/heatmap_layout.py",
+      "package_path": "Custom_Conflict_Popup_v3/heatmap_layout.py",
+      "sha256": "32542de8cab324aa13fbf3dceeb86dc67a6d5d0d6a3199cd3db3b364cc495960",
+      "bytes": 7477,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "math",
+        "matplotlib.artist",
+        "matplotlib.patches",
+        "matplotlib.text",
+        "matplotlib.ticker",
+        "numpy",
+        "textwrap"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/local_accuracy_view.py",
+      "package_path": "Custom_Conflict_Popup_v3/local_accuracy_view.py",
+      "sha256": "94fa44c2412242bc6f43e572503cf2997202117b62676f77a511622d225154d8",
+      "bytes": 1843,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "functools",
+        "gzip",
+        "hashlib",
+        "json",
+        "pathlib"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/multivariate_view.py",
+      "package_path": "Custom_Conflict_Popup_v3/multivariate_view.py",
+      "sha256": "6315be270945ed34315fe64d39049ac0de18c186790ba6a5832dbdcfe17dd601",
+      "bytes": 13145,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "functools",
+        "json",
+        "matplotlib.backends.backend_tkagg",
+        "matplotlib.figure",
+        "matplotlib.ticker",
+        "numpy",
+        "pandas",
+        "pathlib",
+        "tkinter"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/paired_binning_view.py",
+      "package_path": "Custom_Conflict_Popup_v3/paired_binning_view.py",
+      "sha256": "34e6579b93cf3bb654624c90f3b72ede7d62ba4c4140eacb8d59571bcc46af57",
+      "bytes": 16037,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "csv",
+        "functools",
+        "heatmap_layout",
+        "json",
+        "math",
+        "matplotlib",
+        "matplotlib.colors",
+        "numpy",
+        "pathlib",
+        "statistics",
+        "tkinter"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/regression_view.py",
+      "package_path": "Custom_Conflict_Popup_v3/regression_view.py",
+      "sha256": "d448d6ae2d108f12a139b9b1748026ae595204ca6de95fceec6bcf1ae069899a",
+      "bytes": 6738,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "csv",
+        "csv_data",
+        "hashlib",
+        "json",
+        "math",
+        "matplotlib.backends.backend_tkagg",
+        "matplotlib.figure",
+        "multivariate_view",
+        "numpy",
+        "pathlib",
+        "tkinter"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/requirements.txt",
+      "package_path": "Custom_Conflict_Popup_v3/requirements.txt",
+      "sha256": "e52ed15eed004edf129bb674f84cb263f750a8f3976facc7199928aeb170120f",
+      "bytes": 16,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": []
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/run_preview.py",
+      "package_path": "Custom_Conflict_Popup_v3/run_preview.py",
+      "sha256": "472249b514b3cc9f8e3bca672dab59c16b089d248311e2f0b57659072a80fffd",
+      "bytes": 27170,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "__future__",
+        "argparse",
+        "attribute_bins",
+        "attribute_client_view",
+        "csv_data",
+        "functools",
+        "heatmap_layout",
+        "matplotlib",
+        "matplotlib.backends.backend_agg",
+        "matplotlib.backends.backend_tkagg",
+        "matplotlib.figure",
+        "numpy",
+        "paired_binning_view",
+        "pathlib",
+        "regression_view",
+        "sys",
+        "tkinter"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/simple_data.py",
+      "package_path": "Custom_Conflict_Popup_v3/simple_data.py",
+      "sha256": "0e7f41a602ecaef68e12273e3f2454b21c3b1c7149e95e1bd5527ec1d3d35335",
+      "bytes": 4342,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "collections",
+        "csv",
+        "csv_data",
+        "pathlib"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/simple_plot.py",
+      "package_path": "Custom_Conflict_Popup_v3/simple_plot.py",
+      "sha256": "32f3fa6d7b9e93cbeac7b14f6c4592025616089c1690e79bd7a13b0c937811c5",
+      "bytes": 3123,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "heatmap_layout",
+        "matplotlib",
+        "numpy",
+        "run_preview"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/Custom_Conflict_Popup_v3/simple_view.py",
+      "package_path": "Custom_Conflict_Popup_v3/simple_view.py",
+      "sha256": "f1b0538033e833935a7b3e9e165f63d37954af1252d3f45af34cfce283d06567",
+      "bytes": 13271,
+      "role": "original V3 popup source and necessary lazy-import modules",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "attribute_bins",
+        "attribute_client_view",
+        "csv_data",
+        "heatmap_layout",
+        "math",
+        "matplotlib.backends.backend_tkagg",
+        "matplotlib.figure",
+        "pathlib",
+        "run_preview",
+        "simple_data",
+        "simple_plot",
+        "tkinter"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/audit/workstation_handoff_20261119_141959_736573/viewer/he_view.py",
+      "package_path": "audit/workstation_handoff_20261119_141959_736573/viewer/he_view.py",
+      "sha256": "c22f8c2c6731fe19c3d7363dfd92bd1e8919c5949f7fdd6b2506371fe6475b52",
+      "bytes": 15791,
+      "role": "current HE-aware simple popup variant; historical result directories not bundled",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "attribute_bins",
+        "attribute_client_view",
+        "csv_data",
+        "he_data",
+        "he_plot",
+        "heatmap_layout",
+        "json",
+        "math",
+        "matplotlib.backends.backend_tkagg",
+        "matplotlib.figure",
+        "pathlib",
+        "run_preview",
+        "tkinter"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/audit/workstation_handoff_20261119_141959_736573/viewer/he_data.py",
+      "package_path": "audit/workstation_handoff_20261119_141959_736573/viewer/he_data.py",
+      "sha256": "9d57a772cf97cf85a1f34e4a7df58714ea03d59f3945641f11d8188956651f09",
+      "bytes": 13287,
+      "role": "current HE-aware simple popup variant; historical result directories not bundled",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "attribute_bins",
+        "collections",
+        "csv",
+        "csv_data",
+        "datetime",
+        "gzip",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "simple_data",
+        "statistics",
+        "sys"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/audit/workstation_handoff_20261119_141959_736573/viewer/he_plot.py",
+      "package_path": "audit/workstation_handoff_20261119_141959_736573/viewer/he_plot.py",
+      "sha256": "6771af2feab51b6ccbaa8ddbb13200115a25e01016f4a3cabae07ac99b03a981",
+      "bytes": 4296,
+      "role": "current HE-aware simple popup variant; historical result directories not bundled",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "he_data",
+        "heatmap_layout",
+        "matplotlib",
+        "numpy",
+        "run_preview"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/audit/workstation_handoff_20261119_141959_736573/viewer/attribute_client_view.py",
+      "package_path": "audit/workstation_handoff_20261119_141959_736573/viewer/attribute_client_view.py",
+      "sha256": "f73b012616f5c5abf6a374714a1af9f6a59baf65a5df5e56fe2a116df8c00c1f",
+      "bytes": 10743,
+      "role": "current HE-aware simple popup variant; historical result directories not bundled",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "attribute_bins",
+        "csv",
+        "csv_data",
+        "functools",
+        "gzip",
+        "hashlib",
+        "json",
+        "local_accuracy_view",
+        "pathlib",
+        "tkinter"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/audit/workstation_handoff_20261119_141959_736573/open_popup.py",
+      "package_path": "audit/workstation_handoff_20261119_141959_736573/open_popup.py",
+      "sha256": "848b501478028e3949e73b445857d9a3a2dd79bc9735ba7397145662309b2ae1",
+      "bytes": 356,
+      "role": "HE-aware original launcher",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "he_view",
+        "pathlib",
+        "sys"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/audit/workstation_handoff_20261119_141959_736573/bundle/implementation/binning.py",
+      "package_path": "audit/workstation_handoff_20261119_141959_736573/bundle/implementation/binning.py",
+      "sha256": "0570c296ba12e91a4fc42d0bebbce6a0f21446227352fee797c3148bc999e376",
+      "bytes": 4917,
+      "role": "training-only ECDF/equal-width and array representation reference; no result cache",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "common",
+        "discretizer",
+        "fast_frame",
+        "numpy",
+        "pandas"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/audit/workstation_handoff_20261119_141959_736573/bundle/implementation/common.py",
+      "package_path": "audit/workstation_handoff_20261119_141959_736573/bundle/implementation/common.py",
+      "sha256": "d763ff8bfa783c5f617876d488da8b00d59e6e6b27c6fe0811794fbc0a083f18",
+      "bytes": 2311,
+      "role": "training-only ECDF/equal-width and array representation reference; no result cache",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "csv",
+        "datetime",
+        "gzip",
+        "hashlib",
+        "json",
+        "math",
+        "os",
+        "pathlib",
+        "pickle",
+        "platform",
+        "statistics",
+        "sys",
+        "time",
+        "zoneinfo"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/audit/workstation_handoff_20261119_141959_736573/bundle/implementation/fast_frame.py",
+      "package_path": "audit/workstation_handoff_20261119_141959_736573/bundle/implementation/fast_frame.py",
+      "sha256": "077aa6cfdd2d3624482f4f19c3328e84cec26ca5d40b9162e9f6cb081e4edd2b",
+      "bytes": 1183,
+      "role": "training-only ECDF/equal-width and array representation reference; no result cache",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": [],
+      "imports": [
+        "numpy",
+        "pandas"
+      ]
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/audit/workstation_handoff_20261119_141959_736573/bundle/settings.json",
+      "package_path": "audit/workstation_handoff_20261119_141959_736573/bundle/settings.json",
+      "sha256": "b6c012201b95d1d80fbc2bff3e2abf023a9954e49ff0a4beb2a2e3ac1d471514",
+      "bytes": 3078,
+      "role": "frozen workstation settings and source fingerprints",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": []
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/environment.json",
+      "package_path": "audit/github_backend_20261015_105604/environment.json",
+      "sha256": "84fc552fe4985a992bd1e7dd7acad87e0849f69ae2e54462fff1c1d053df2b66",
+      "bytes": 577,
+      "role": "small historical validation/provenance only; no grid artifacts",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": []
+    },
+    {
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/validation.json",
+      "package_path": "audit/github_backend_20261015_105604/validation.json",
+      "sha256": "7d8143c8b5e442e02ac6f6e63e45f59b5569a2e3f3ec21de872463af63a7b60b",
+      "bytes": 3968,
+      "role": "small historical validation/provenance only; no grid artifacts",
+      "copy_status": "byte_identical",
+      "git_revision": null,
+      "known_modifications": []
+    }
+  ],
+  "source_to_target_comparisons": [
+    {
+      "source": "project/prism.py",
+      "target": "federated_prism/algorithms/custom_core.py",
+      "source_git_blob_sha1": "c9139680a91206693d90ac1fe4b38cf5a009f287",
+      "target_blob_sha1": "c9139680a91206693d90ac1fe4b38cf5a009f287",
+      "exact_bytes_equal": true,
+      "automatic_overwrite_recommended": false
+    },
+    {
+      "source": "project/datasets.py",
+      "target": "federated_prism/datasets.py",
+      "source_git_blob_sha1": "0653e43b673ee83262d86d62ab761fb2d1ebb449",
+      "target_blob_sha1": "de39470347c7345d30d0617fca38bef6a581fbaa",
+      "exact_bytes_equal": false,
+      "automatic_overwrite_recommended": false
+    },
+    {
+      "source": "project/discretizer.py",
+      "target": "federated_prism/equal_width.py",
+      "source_git_blob_sha1": "aca8c301e2adcb134453e62cc5647a510e1c2464",
+      "target_blob_sha1": "aca8c301e2adcb134453e62cc5647a510e1c2464",
+      "exact_bytes_equal": true,
+      "automatic_overwrite_recommended": false
+    },
+    {
+      "source": "project/inference.py",
+      "target": "federated_prism/inference.py",
+      "source_git_blob_sha1": "ca4f7590bebe06986f7df9d4a6166ebd2e5b1021",
+      "target_blob_sha1": "ca4f7590bebe06986f7df9d4a6166ebd2e5b1021",
+      "exact_bytes_equal": true,
+      "automatic_overwrite_recommended": false
+    },
+    {
+      "source": "project/github_prism_adapter.py",
+      "target": "federated_prism/algorithms/github.py",
+      "source_git_blob_sha1": "b8e6e824fed6eb5972444a4f1174569589d025ca",
+      "target_blob_sha1": "6f14bc093c618eb13a0e6647a3ec0caae2b4487c",
+      "exact_bytes_equal": false,
+      "automatic_overwrite_recommended": false
+    },
+    {
+      "source": "open_popup_simple.py",
+      "target": "open_popup_simple.py",
+      "source_git_blob_sha1": "4eae9bf481460f2e900783a7d3b16a3b35617377",
+      "target_blob_sha1": "3a6aa8339557be9cd4f7844d2e62134068f131fe",
+      "exact_bytes_equal": false,
+      "automatic_overwrite_recommended": false
+    }
+  ],
+  "missing_or_excluded": [
+    {
+      "path": "project/third_party/prism_rules/prism_rules.py",
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/third_party/prism_rules/prism_rules.py",
+      "sha256": "4b5f9a3db72de0aebb7b3de0bed8a595753b5eb32a8d243574d9cef6331b0aac",
+      "reason": "LICENSE_UNRESOLVED_EXCLUDED",
+      "effect": "github adapter cannot import or run from this package until exact source and redistribution rights are resolved; never substitute custom or a different package."
+    },
+    {
+      "path": "project/third_party/prism_rules/LICENSE",
+      "source_path": null,
+      "sha256": null,
+      "reason": "No LICENSE/COPYING at pinned commit; unknown, not fabricated."
+    },
+    {
+      "path": "project/third_party/prism_rules/UPSTREAM_README.md",
+      "source_path": "/home/xinwen/projects/federated_prism_project (2)/project/third_party/prism_rules/UPSTREAM_README.md",
+      "sha256": "ff8539401bacf98d51c329b7edae9e196c13c3285dc42de79bb65f7f621e46e7",
+      "reason": "Upstream documentation also not copied under uncertain licensing."
+    },
+    {
+      "path": "historical results / original datasets / caches / venv",
+      "reason": "INTENTIONALLY_EXCLUDED",
+      "effect": "Original root popup retains its original external RESULTS_ROOT; use the synthetic demonstration entry or explicitly provide compatible saved viewer data."
+    }
+  ],
+  "entrypoints": {
+    "original_training": "project/run_experiment.py -> Config -> main.run -> Client.learn -> backends.make_model -> GitHubPRISM.fit -> pinned PrismRules.get_prism_rules",
+    "grid": "project/run_paper_grid.py -> grid_experiment.run_grid -> main.run",
+    "original_popup": "open_popup_simple.py -> Custom_Conflict_Popup_v3/simple_view.py -> simple_data/csv_data/simple_plot; lazy Attribute/local modules retained",
+    "current_HE_popup": "audit/workstation_handoff_20261119_141959_736573/open_popup.py -> viewer/he_view.py -> he_data.py/he_plot.py; depends on external historical views and extension mappings",
+    "portable_demo": "examples/open_popup_demo.py; --preview uses synthetic saved fixture; native GUI requires desktop Tk"
+  },
+  "integration_cautions": [
+    "No modifications, commits, pushes, training process interruption or integration overwrite were performed.",
+    "This is an original-source handoff, not an already-integrated PRISM_Lung implementation.",
+    "Adapter imports top-level prism/config; target framework uses federated_prism namespaces and requires an explicit adapter integration step.",
+    "Original project/splitter.py restricts clients to 2,3,4,5; workstation framework has expanded partitioning. Do not overwrite its validated behavior.",
+    "Original project/main.py is equal-width only; the bounded binning.py snapshot documents separate HE ECDF flow.",
+    "Root baseline-only simple popup and later HE-aware simple popup are distinct versions; preserve their identities and external result dependencies.",
+    "Existing project README and original notices are kept as project documents; no new Markdown work report is generated."
+  ],
+  "validation": {
+    "status": "PASS_WITH_EXPLICIT_LICENSE_BLOCK",
+    "reference_source_backend": {
+      "status": "PASS",
+      "backend_reference_tests": 6,
+      "popup_synthetic_three_classes": true,
+      "popup_global_client_attribute_counts": true,
+      "popup_local_accuracy": true,
+      "popup_preview": true,
+      "native_gui": {
+        "status": "TK_AVAILABLE",
+        "interactive_window_test": false
+      },
+      "original_files_unchanged": true,
+      "source_copies_byte_identical": true,
+      "third_party_source_intentionally_not_distributed": true,
+      "packaged_github_backend_executable": false,
+      "no_full_grid": true
+    },
+    "popup_synthetic": "PASS, copied original modules, 3 classes, global/client bins, local accuracy and offline preview; native Tk initialized, no interactive mouse test",
+    "distributable_github_backend": "BLOCKED_MISSING_LICENSE_AND_EXCLUDED_VENDOR; passing reference tests does not make the package github backend executable",
+    "target_branch_and_commit_verified_read_only": true,
+    "source_files_unchanged": true,
+    "no_source_repository_commits_or_pushes": true,
+    "no_large_training_or_grid": true
+  },
+  "behavior_findings": {
+    "upstream_candidates": "On the currently covered residual conjunction, traverse DataFrame columns in order, then unique values in appearance order; positive frequency must be >= min_coverage; compare floating probability then target-positive frequency; exact ties retain first encountered.",
+    "classes_and_rules": "Targets use ascending integer codes assigned by first label appearance, not lexicographic original labels. Per-class original data resets; generated rule lists preserve native order. Removal uses set(index) difference, which can affect subsequent row/unique-value traversal; not normalized by adapter.",
+    "stopping": "Per-class loop requires remaining positives > min_coverage (strict >). Search excludes used columns; when selecting the last available feature upstream breaks before appending that term. Chosen rule is the earliest prefix with maximal probability, then min_prob=0.75 checked. Impure rules are permitted by github, unlike custom strict purity. These are observed source behaviors, not corrected.",
+    "removal_and_support": "Upstream removes all residual rows matching an emitted rule, including negatives. Rule.support / residual_positive_support count target positives among residual conjunction matches, not total matching rows and not pooled global support. Full-local support/probability are separately saved. Union keeps the first local support; it is not a sum over all clients.",
+    "numeric_bins": "Client applies common global training-derived bins first. Adapter requires numeric_bin_counts schema and bijects every numeric bin ID to __global_bin_N__ string. All upstream columns including target are nonnumeric; qcut is not called, bin_ranges remains {}, and per-row IDs round-trip even with 12 bins. Nominal strings retain equality semantics.",
+    "single_class": "Raw upstream removes constant target and raises KeyError. Adapter records skipped_single_class_target_would_be_dropped, emits zero rules and unresolved positives; no fabricated TRUE rule. Shared local/global training-majority fallback is then used. Empty input is rejected, not silently repaired.",
+    "native_and_federated_prediction": "For a local model, adapted rule matching agrees with native predict(..., leave_unknown=True), preserving class/rule first-match order. Unmatched native results are NO PREDICTION; shared inference supplies its explicit training-majority fallback and matched=False/rule_id=-1. Native default tie can differ: synthetic zero-rule case native=B, explicit lexical training-majority fallback=A. Global union first-match is a federation step and need not match any individual local model.",
+    "rule_and_metadata": "Shared dataclass Rule fields: conditions, label, support; identity canonical condition set + label. main export: conditions, class, local_support_first_occurrence; backend_details includes all client/local origins. Adapter retains raw upstream predict_dict, returned strings, token maps, class codes, term probabilities/frequencies, residual counts/probability, full-local counts/probability and unresolved diagnostics. Full field names and generated tiny examples are in verification/backend_observations.json.",
+    "source_locations": {
+      "project/github_prism_adapter.py": {
+        "source_information": {
+          "start_line": 21,
+          "end_line": 27
+        },
+        "plain": {
+          "start_line": 30,
+          "end_line": 35
+        },
+        "GitHubPRISM": {
+          "start_line": 38,
+          "end_line": 183
+        },
+        "__init__": {
+          "start_line": 39,
+          "end_line": 47
+        },
+        "encode": {
+          "start_line": 49,
+          "end_line": 65
+        },
+        "_translate_rules": {
+          "start_line": 67,
+          "end_line": 115
+        },
+        "fit": {
+          "start_line": 117,
+          "end_line": 183
+        }
+      },
+      "project/third_party/prism_rules/prism_rules.py": {
+        "PrismRules": {
+          "start_line": 6,
+          "end_line": 318
+        },
+        "__init__": {
+          "start_line": 7,
+          "end_line": 31
+        },
+        "__get_next_term": {
+          "start_line": 33,
+          "end_line": 63
+        },
+        "__get_next_rule": {
+          "start_line": 65,
+          "end_line": 118
+        },
+        "__get_rules_for_target_val": {
+          "start_line": 120,
+          "end_line": 178
+        },
+        "__display_rules": {
+          "start_line": 180,
+          "end_line": 193
+        },
+        "get_prism_rules": {
+          "start_line": 195,
+          "end_line": 264
+        },
+        "predict": {
+          "start_line": 266,
+          "end_line": 312
+        },
+        "get_bin_ranges": {
+          "start_line": 314,
+          "end_line": 318
+        }
+      },
+      "project/prism.py": {
+        "Rule": {
+          "start_line": 8,
+          "end_line": 28
+        },
+        "PRISM": {
+          "start_line": 30,
+          "end_line": 115
+        },
+        "key": {
+          "start_line": 14,
+          "end_line": 16
+        },
+        "matches": {
+          "start_line": 18,
+          "end_line": 23
+        },
+        "text": {
+          "start_line": 25,
+          "end_line": 28
+        },
+        "__init__": {
+          "start_line": 32,
+          "end_line": 40
+        },
+        "fit": {
+          "start_line": 42,
+          "end_line": 115
+        }
+      },
+      "project/inference.py": {
+        "predict": {
+          "start_line": 4,
+          "end_line": 12
+        }
+      },
+      "project/main.py": {
+        "_saved_partition": {
+          "start_line": 20,
+          "end_line": 31
+        },
+        "run": {
+          "start_line": 34,
+          "end_line": 154
+        },
+        "main": {
+          "start_line": 156,
+          "end_line": 182
+        }
+      }
+    }
+  },
+  "portable_usage": {
+    "popup_demo": "Use a compatible Python and install requirements-verified.txt; run examples/open_popup_demo.py. For headless validation use --preview /absolute/path/demo.png. The demo is hand-authored synthetic saved-output data, not research evidence.",
+    "original_popup": "open_popup_simple.py is byte-identical and retains RESULTS_ROOT pointing to audit/pima_binning_full_grid_20261112_125102_600555/views. Those large historical results are intentionally external. Select a compatible folder or adapt the configuration in a future integration checkout, not the preserved original.",
+    "HE_popup": "The optional audit/workstation_handoff_20261119_141959_736573/viewer sources retain dynamic root and historical view dependencies. No full result tree or data_manifest/codes is packaged. They are source references, not claimed to be portable without explicit result-path configuration.",
+    "GitHub_backend": "Do not enable until redistribution permission/license for the exact pinned source is clarified and that source is restored at project/third_party/prism_rules/prism_rules.py with the recorded SHA. No auto-download or replacement is implemented.",
+    "reference_test_runner": "verification/verify_sources_reference.py ran on the original local project with the original vendor available; it intentionally records an original-source path and is not a standalone no-vendor package test."
+  },
+  "payload_files": {
+    "requirements-verified.txt": {
+      "sha256": "5b3f7dd1d90d72c914c550f80c75def8d2092bcf28ca0d6050490418f7653d55",
+      "bytes": 159,
+      "origin": "generated_fixture_or_validation"
+    },
+    "open_popup_simple.py": {
+      "sha256": "4d24b10747d036dda7892bc8f11dae9ae89a199c07931a34ce1c2c62a1e0cb17",
+      "bytes": 825,
+      "origin": "original_source"
+    },
+    "evidence/upstream_verification.json": {
+      "sha256": "1cc09561fb46fa9f39941be6b84deba6ffe9d2056c7a0ccd8a6acdaefddd9483",
+      "bytes": 2669,
+      "origin": "generated_fixture_or_validation"
+    },
+    "evidence/github_readonly_evidence.json": {
+      "sha256": "46184d95b821ffb02f9609201fa8080d08989bdf6bef2c879687dff140f9b5ad",
+      "bytes": 9957,
+      "origin": "generated_fixture_or_validation"
+    },
+    "evidence/current_environment.json": {
+      "sha256": "40dd856d80c6cd64d34094fde781aff3ab71d50b8731813f03c16a96844b993d",
+      "bytes": 665,
+      "origin": "generated_fixture_or_validation"
+    },
+    "verification/backend_observations.json": {
+      "sha256": "2e63f00fcbe54f4fd834a2725f471fd8d31db84dd53f61809a92bb25c800a3de",
+      "bytes": 3449,
+      "origin": "generated_fixture_or_validation"
+    },
+    "verification/synthetic_popup.png": {
+      "sha256": "cd7bc839ab42768de271ca59aad9c140cf054cef2a43706de4ef6cbe01c341b7",
+      "bytes": 59449,
+      "origin": "generated_fixture_or_validation"
+    },
+    "verification/backend_tests.log": {
+      "sha256": "fdd9c97d8ae6ba37cd12f8467398690ab21f3bf7e8dc267bffa8a00762bbbcd1",
+      "bytes": 998,
+      "origin": "generated_fixture_or_validation"
+    },
+    "verification/verify_sources_reference.py": {
+      "sha256": "c6d68461e590048398fde2e469c1e0d9d5c68b18a456dba7316589b29704aef8",
+      "bytes": 5384,
+      "origin": "generated_fixture_or_validation"
+    },
+    "verification/validation.json": {
+      "sha256": "e5b6f557bad7b6f0c6da62e3ea7b30e804545977e77d5cf9e2915d195c93a3f4",
+      "bytes": 497,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/open_popup_demo.py": {
+      "sha256": "9836c5f804e4841dddd326be08981e0ea3809fdf3eb070d45bb30f784d23a03a",
+      "bytes": 1144,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/synthetic_fixture_notice.json": {
+      "sha256": "8be50cec37e45ff8eefbb7604105203c6f77cbb8e7acebd321d7280606519d53",
+      "bytes": 228,
+      "origin": "generated_fixture_or_validation"
+    },
+    "project/inference.py": {
+      "sha256": "2b34643ef67559799a0f5a37208ddddb2fccedc62322ed842c23b17e3a0a8064",
+      "bytes": 502,
+      "origin": "original_source"
+    },
+    "project/prism.py": {
+      "sha256": "c40216dabce3fa1532b7914962272bcaed5138c5fb5f6c9af644c1cf8048488a",
+      "bytes": 5835,
+      "origin": "original_source"
+    },
+    "project/github_prism_adapter.py": {
+      "sha256": "0a7ce4026ce88541fa1db499ac851c45ddbd0c971147aaf1e67daf4782e11d7c",
+      "bytes": 11052,
+      "origin": "original_source"
+    },
+    "project/client.py": {
+      "sha256": "fd595964c46072e87e6848ebcd9a173ebf0a0501fdc3c6997920dce65c44cb67",
+      "bytes": 1345,
+      "origin": "original_source"
+    },
+    "project/plotting.py": {
+      "sha256": "8421e0ec4a5e78fcbd617aba7951c78950a5d4151d03c59a7b76dc01d13a73d7",
+      "bytes": 4016,
+      "origin": "original_source"
+    },
+    "project/README.md": {
+      "sha256": "613a8d0fe1849d8f2f940cba9c3e6c61c5350032d7d731bc823f464f84993414",
+      "bytes": 25592,
+      "origin": "original_source"
+    },
+    "project/aggregator.py": {
+      "sha256": "bfb4e5340a16e5bf5d299a2319e66aeb751a44a9a9770f12d3ada32dc3c10d39",
+      "bytes": 401,
+      "origin": "original_source"
+    },
+    "project/grid_experiment.py": {
+      "sha256": "351362cb37f8fdc41b3ebf01ad1e56cf243bbbf17b210d13af721806b6d323a5",
+      "bytes": 21132,
+      "origin": "original_source"
+    },
+    "project/metrics.py": {
+      "sha256": "11bae7fea2e74e0bf4399389aadf85b0b9da66eb211ef99399389153172ad743",
+      "bytes": 750,
+      "origin": "original_source"
+    },
+    "project/run_experiment.py": {
+      "sha256": "57ed03c078745805fb2bfb2f214b891a7ace8bcb8fa2c7cbb1d83397565183c6",
+      "bytes": 5103,
+      "origin": "original_source"
+    },
+    "project/backends.py": {
+      "sha256": "925f1bfe96d1702fb60b39644e30973cec3a69893807a2a68a32ceace3655df2",
+      "bytes": 1893,
+      "origin": "original_source"
+    },
+    "project/config.py": {
+      "sha256": "2ed13052c7755c544b013c1f1e5f4d2068ad70d0e3f052551f102d4d014516e5",
+      "bytes": 1658,
+      "origin": "original_source"
+    },
+    "project/server.py": {
+      "sha256": "95b7816cfa257d100e3b26537894b813ebb87c8964d8f5a295ce8a7db1871b9a",
+      "bytes": 1550,
+      "origin": "original_source"
+    },
+    "project/requirements.txt": {
+      "sha256": "1a6507408e86524ee093913b329dc23237208471b4dea25ce172283d51fb292a",
+      "bytes": 66,
+      "origin": "original_source"
+    },
+    "project/main.py": {
+      "sha256": "351876718894a873740b8d9f0738e51923ade7026080a2f69abca2fb20c49df8",
+      "bytes": 12391,
+      "origin": "original_source"
+    },
+    "project/run_paper_grid.py": {
+      "sha256": "dbf49306065283c877be5c63369d9ea7997ba312869d67d3a7d17a84f17d310a",
+      "bytes": 2625,
+      "origin": "original_source"
+    },
+    "project/discretizer.py": {
+      "sha256": "56f1d4be1abc088c1ad436d05b42413ec22ed94d5014eec4595e27b047cecb3c",
+      "bytes": 2301,
+      "origin": "original_source"
+    },
+    "project/splitter.py": {
+      "sha256": "dfd4643cb069f2f26736fbabec1b2111ab90bc1ba0e27a59506e21c769eac68b",
+      "bytes": 1271,
+      "origin": "original_source"
+    },
+    "project/datasets.py": {
+      "sha256": "67450cb1498655a5ccd86b16bace30217661a86c3f6b5f20ee6eac25cac3df8a",
+      "bytes": 3782,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/paired_binning_view.py": {
+      "sha256": "34e6579b93cf3bb654624c90f3b72ede7d62ba4c4140eacb8d59571bcc46af57",
+      "bytes": 16037,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/regression_view.py": {
+      "sha256": "d448d6ae2d108f12a139b9b1748026ae595204ca6de95fceec6bcf1ae069899a",
+      "bytes": 6738,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/simple_data.py": {
+      "sha256": "0e7f41a602ecaef68e12273e3f2454b21c3b1c7149e95e1bd5527ec1d3d35335",
+      "bytes": 4342,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/README.md": {
+      "sha256": "f2ef3f1d056eb9868fd6b278c3d9ce40f484975a5497ce9be4a05fdf827175bf",
+      "bytes": 21347,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/multivariate_view.py": {
+      "sha256": "6315be270945ed34315fe64d39049ac0de18c186790ba6a5832dbdcfe17dd601",
+      "bytes": 13145,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/simple_view.py": {
+      "sha256": "f1b0538033e833935a7b3e9e165f63d37954af1252d3f45af34cfce283d06567",
+      "bytes": 13271,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/csv_data.py": {
+      "sha256": "7a9ef3a02ec20ca9139cde36526ef676e20e115ef6db8b7b8961a1eb90e94af9",
+      "bytes": 13188,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/local_accuracy_view.py": {
+      "sha256": "94fa44c2412242bc6f43e572503cf2997202117b62676f77a511622d225154d8",
+      "bytes": 1843,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/README_SIMPLE.md": {
+      "sha256": "c6ffb18ee1a76ff11cb7bc38c4d830734be3d00879d7155a1e70f2cceccab42a",
+      "bytes": 1817,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/heatmap_layout.py": {
+      "sha256": "32542de8cab324aa13fbf3dceeb86dc67a6d5d0d6a3199cd3db3b364cc495960",
+      "bytes": 7477,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/attribute_bins.py": {
+      "sha256": "c85b557b8a4ce964ce8cbadae030e30b5626645dd30cd79b92d213a8919602e4",
+      "bytes": 8995,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/requirements.txt": {
+      "sha256": "e52ed15eed004edf129bb674f84cb263f750a8f3976facc7199928aeb170120f",
+      "bytes": 16,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/run_preview.py": {
+      "sha256": "472249b514b3cc9f8e3bca672dab59c16b089d248311e2f0b57659072a80fffd",
+      "bytes": 27170,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/attribute_client_view.py": {
+      "sha256": "f009dfcfdda7145fb2034f00ec436caddb7da85dfceacd06c5997ebf4512403c",
+      "bytes": 10148,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/simple_plot.py": {
+      "sha256": "32f3fa6d7b9e93cbeac7b14f6c4592025616089c1690e79bd7a13b0c937811c5",
+      "bytes": 3123,
+      "origin": "original_source"
+    },
+    "Custom_Conflict_Popup_v3/coverage_metrics.py": {
+      "sha256": "9de2d780a75e95cf655667e6ece9e8ab5599a79867b4b9f9692c960df2670de5",
+      "bytes": 2029,
+      "origin": "original_source"
+    },
+    "evidence/first_party_differences/project/server.diff": {
+      "sha256": "e7db786276970c4ce75736523f17c074411b9c381709d6e518802191e0bf8dc9",
+      "bytes": 962,
+      "origin": "generated_fixture_or_validation"
+    },
+    "evidence/first_party_differences/project/inference.diff": {
+      "sha256": "a0f128f3e88138709030676d2ba296571ae7cfaaecaff102e4c6dea6f8b2050b",
+      "bytes": 782,
+      "origin": "generated_fixture_or_validation"
+    },
+    "evidence/first_party_differences/project/run_experiment.diff": {
+      "sha256": "5cb676ada73feb81f0fd47641a711632bdf0595c45aa095cfc059e1acd93eb57",
+      "bytes": 717,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/popup/train_80/target_coverage_by_model.csv": {
+      "sha256": "02f13cfc7637de301b99871b5266947faf5e5cf6b3e0735e56162a2d1f2a8c5f",
+      "bytes": 354,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/popup/train_80/models.csv": {
+      "sha256": "415020d483f78f3ef45633f216ad7f651f8ed4ec8e22860712df7c09be9a2a74",
+      "bytes": 631,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/popup/train_80/local_accuracy_seed38.json.gz": {
+      "sha256": "2dd4dee2fcfa204492612ca840f1b7fcd26c8ff980916963996943e258986196",
+      "bytes": 314,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/popup/train_80/client_bins_seed38.json.gz": {
+      "sha256": "d56c61070b7a252a4539de979ff64f3e81f2b38e0b6240ed2dd4633d17b17911",
+      "bytes": 270,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/popup/train_80/attribute_bins_by_model.json": {
+      "sha256": "1e9d86d7c42c0f62100e66875390b341f834c2223d065e3769fb8588e40128c1",
+      "bytes": 1166,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/popup/train_80/local_accuracy_index.json": {
+      "sha256": "1a13a4c021dc48088a5917b0617e9a3f18b0a371378c008e766e83f246db9a59",
+      "bytes": 490,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/popup/train_80/client_bins_seed39.json.gz": {
+      "sha256": "a08a135bb6c767d9fa1fd4af430652aece584e967e77ea09d2c02db535d034c3",
+      "bytes": 271,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/popup/train_80/client_bins_index.json": {
+      "sha256": "78d6454b74b6c70770b2aa41d3cacd10a17e18b94355f7b674746c10358297c8",
+      "bytes": 484,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/popup/train_80/local_accuracy_seed39.json.gz": {
+      "sha256": "2aa7a05c5c9dab7112e9b7659339c8abca1143c70fdd7d30636fc1065a5735db",
+      "bytes": 314,
+      "origin": "generated_fixture_or_validation"
+    },
+    "examples/popup/train_80/summary_by_configuration.csv": {
+      "sha256": "dcd30356cf4202dfce01e9dbde9db1cae6486b2e32b9dd076cf7f84fd5fdce82",
+      "bytes": 253,
+      "origin": "generated_fixture_or_validation"
+    },
+    "project/tests/test_datasets.py": {
+      "sha256": "715d134a9a36b9fec7e62d85f04e4ba89d4f42994d14ee8e9ecaae73eba4d4d7",
+      "bytes": 7455,
+      "origin": "original_source"
+    },
+    "project/tests/test_github_backend.py": {
+      "sha256": "6222c1a29a54d66b250ee0fc86706323379e733b175da6cc5d2552fae923a9b9",
+      "bytes": 12545,
+      "origin": "original_source"
+    },
+    "project/tests/test_min_coverage.py": {
+      "sha256": "8fa9ee056939e446629ea66a97c8d758545f47c120587dfbb831cf56fa537cee",
+      "bytes": 5783,
+      "origin": "original_source"
+    },
+    "project/third_party/prism_rules/NOTICE.md": {
+      "sha256": "8c1ba418e5ac7bddfbe94946456e7ac3e279059851fc80a95f7e95bbe0cf8eef",
+      "bytes": 967,
+      "origin": "original_source"
+    },
+    "project/third_party/prism_rules/SOURCE.json": {
+      "sha256": "0fb994e58e811e2851f056027b232c193d3190fff644a42a6dd8a99ff12b26b2",
+      "bytes": 676,
+      "origin": "original_source"
+    },
+    "audit/workstation_handoff_20261119_141959_736573/open_popup.py": {
+      "sha256": "848b501478028e3949e73b445857d9a3a2dd79bc9735ba7397145662309b2ae1",
+      "bytes": 356,
+      "origin": "original_source"
+    },
+    "audit/github_backend_20261015_105604/environment.json": {
+      "sha256": "84fc552fe4985a992bd1e7dd7acad87e0849f69ae2e54462fff1c1d053df2b66",
+      "bytes": 577,
+      "origin": "original_source"
+    },
+    "audit/github_backend_20261015_105604/validation.json": {
+      "sha256": "7d8143c8b5e442e02ac6f6e63e45f59b5569a2e3f3ec21de872463af63a7b60b",
+      "bytes": 3968,
+      "origin": "original_source"
+    },
+    "audit/workstation_handoff_20261119_141959_736573/bundle/settings.json": {
+      "sha256": "b6c012201b95d1d80fbc2bff3e2abf023a9954e49ff0a4beb2a2e3ac1d471514",
+      "bytes": 3078,
+      "origin": "original_source"
+    },
+    "audit/workstation_handoff_20261119_141959_736573/viewer/he_data.py": {
+      "sha256": "9d57a772cf97cf85a1f34e4a7df58714ea03d59f3945641f11d8188956651f09",
+      "bytes": 13287,
+      "origin": "original_source"
+    },
+    "audit/workstation_handoff_20261119_141959_736573/viewer/he_view.py": {
+      "sha256": "c22f8c2c6731fe19c3d7363dfd92bd1e8919c5949f7fdd6b2506371fe6475b52",
+      "bytes": 15791,
+      "origin": "original_source"
+    },
+    "audit/workstation_handoff_20261119_141959_736573/viewer/attribute_client_view.py": {
+      "sha256": "f73b012616f5c5abf6a374714a1af9f6a59baf65a5df5e56fe2a116df8c00c1f",
+      "bytes": 10743,
+      "origin": "original_source"
+    },
+    "audit/workstation_handoff_20261119_141959_736573/viewer/he_plot.py": {
+      "sha256": "6771af2feab51b6ccbaa8ddbb13200115a25e01016f4a3cabae07ac99b03a981",
+      "bytes": 4296,
+      "origin": "original_source"
+    },
+    "audit/workstation_handoff_20261119_141959_736573/bundle/implementation/fast_frame.py": {
+      "sha256": "077aa6cfdd2d3624482f4f19c3328e84cec26ca5d40b9162e9f6cb081e4edd2b",
+      "bytes": 1183,
+      "origin": "original_source"
+    },
+    "audit/workstation_handoff_20261119_141959_736573/bundle/implementation/common.py": {
+      "sha256": "d763ff8bfa783c5f617876d488da8b00d59e6e6b27c6fe0811794fbc0a083f18",
+      "bytes": 2311,
+      "origin": "original_source"
+    },
+    "audit/workstation_handoff_20261119_141959_736573/bundle/implementation/binning.py": {
+      "sha256": "0570c296ba12e91a4fc42d0bebbce6a0f21446227352fee797c3148bc999e376",
+      "bytes": 4917,
+      "origin": "original_source"
+    }
+  }
+}

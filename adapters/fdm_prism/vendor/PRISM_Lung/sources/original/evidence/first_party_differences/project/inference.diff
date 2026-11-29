@@ -1,0 +1,17 @@
+--- /home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/inference.py
++++ /home/xinwen/projects/federated_prism_project (2)/project/inference.py
+@@ -1,12 +1,8 @@
+ """Ordered first-match prediction with a training-majority default."""
+ import numpy as np
++#依序判斷 test
++def predict(X, rules, majority_class):
+ 
+-def predict(X, rules, majority_class):
+-    """Return predictions, explicit-rule coverage mask, and matched rule IDs.
+-
+-    IDs are zero-based; -1 denotes fallback. Conflicting rules are resolved
+-    by sequence order, not voting or global sorting.
+-    """
+     predictions = np.full(len(X), majority_class, dtype=object)
+     matched = np.zeros(len(X), dtype=bool)
+     rule_ids = np.full(len(X), -1, dtype=int)

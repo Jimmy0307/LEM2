@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "backend_reference_tests": 6,
+  "popup_synthetic_three_classes": true,
+  "popup_global_client_attribute_counts": true,
+  "popup_local_accuracy": true,
+  "popup_preview": true,
+  "native_gui": {
+    "status": "TK_AVAILABLE",
+    "interactive_window_test": false
+  },
+  "original_files_unchanged": true,
+  "source_copies_byte_identical": true,
+  "third_party_source_intentionally_not_distributed": true,
+  "packaged_github_backend_executable": false,
+  "no_full_grid": true
+}

@@ -1,0 +1,21 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "executable": "/home/xinwen/projects/federated_prism_project (2)/project/.venv/bin/python",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "matplotlib": "3.9.2",
+    "scipy": "1.17.1",
+    "pillow": "12.3.0",
+    "python-dateutil": "2.9.0.post0",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "system_GUI_dependencies": [
+    "tkinter/Tcl/Tk",
+    "desktop DISPLAY for native windows",
+    "installed CJK font optional; no unlicensed font is bundled"
+  ]
+}

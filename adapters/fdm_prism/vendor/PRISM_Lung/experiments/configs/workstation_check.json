@@ -1,0 +1,40 @@
+{
+  "datasets": [
+    {
+      "name": "cardiotocography",
+      "csv_path": "/home/lung/prism_runs/he_20261119_141959/data/cardiotocography/clean.csv",
+      "target_column": "NSP",
+      "categorical_columns": [
+        "Tendency"
+      ]
+    }
+  ],
+  "clients": [
+    10
+  ],
+  "bins": [
+    7
+  ],
+  "seeds": [
+    38
+  ],
+  "train_fractions": [
+    0.8
+  ],
+  "backends": [
+    "custom"
+  ],
+  "methods": [
+    "equal_width",
+    "histogram_equalization"
+  ],
+  "workers": 1,
+  "stratify": false,
+  "parameters": {
+    "custom": {
+      "min_coverage": 1
+    }
+  },
+  "output_dir": "results/historical-check",
+  "partition_path": "/home/lung/prism_runs/he_20261119_141959/partitions/cardiotocography/train_80/c10_seed38.json"
+}

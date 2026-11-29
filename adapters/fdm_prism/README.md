@@ -6,21 +6,17 @@ This optional wheel registers `prism` through the FDM entry-point registry. It c
 
 ## Install and run
 
-Use Python 3.12 in an independent virtual environment. Obtain PRISM_Lung using your authorized Git access; do not add credentials to requirements or Git. Pin its checkout before installation. `federated-prism` is a prerequisite supplied by that repository, not an assumed public PyPI package.
+Use Python 3.12 in an independent virtual environment. Install `federated-prism` from the included source directory rather than PyPI. The snapshot contains the upstream source, tests, docs and synthetic examples; it excludes the upstream .git, environments, real datasets and runtime outputs.
 
-The clone commands require `feature/prism-adapter` to be published. For local review, use the existing feature-branch checkout and begin at virtual-environment creation. Jimmy needs read access to PRISM_Lung, or a separately supplied wheel built from the pinned source.
+The complete tracked first-party PRISM_Lung snapshot is included under `vendor/PRISM_Lung`; Jimmy only needs this FDM branch. The origin revision remains recorded for traceability.
 
 ```bash
-mkdir fdm-prism-review
+git clone --branch feature/prism-adapter https://github.com/Jimmy0307/LEM2.git fdm-prism-review
 cd fdm-prism-review
-git clone --branch feature/prism-adapter https://github.com/Jimmy0307/LEM2.git fdm
-git clone git@github.com:xinwen0317/PRISM_Lung.git prism-source
-git -C prism-source checkout --detach 1bc47e0f0849afba1217cac49b87f73b9d3fa887
-cd fdm
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r ../prism-source/requirements.txt
-.venv/bin/python -m pip install ../prism-source
-.venv/bin/python -m pip install '.[test]' ./adapters/fdm_prism
+.venv/bin/python -m pip install -r adapters/fdm_prism/vendor/PRISM_Lung/requirements.txt
+.venv/bin/python -m pip install -e adapters/fdm_prism/vendor/PRISM_Lung
+.venv/bin/python -m pip install -e '.[test]' -e ./adapters/fdm_prism
 PYTHONPATH="$PWD" .venv/bin/fdm algorithms
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q \
   tests/test_federated_decision_making_package.py adapters/fdm_prism/tests
@@ -80,3 +76,15 @@ This integration does not grant a new license to PRISM_Lung or FDM. The upstream
 Review target: `research/modular-platform-handover-20261123`. This branch is for collaborator review; it is not an automatic merge or a completed large benchmark.
 
 For simultaneous legacy LEM2 discovery in a source checkout, use `PYTHONPATH="$PWD" .venv/bin/fdm algorithms`. A core-only wheel correctly reports LEM2 MISSING_ENGINE until the separate legacy engine is available; PRISM remains usable without it.
+
+## Edit the included implementation
+
+Edit `vendor/PRISM_Lung/federated_prism/` in this branch; no separate repository access is required. Keep `sources/original` as provenance evidence. To review a change and update the executable source pin:
+
+```bash
+.venv/bin/python adapters/fdm_prism/tools/source_pin.py --write
+(cd adapters/fdm_prism/vendor/PRISM_Lung && ../../../../.venv/bin/python -m unittest discover -v)
+.venv/bin/python -m pytest -q tests/test_federated_decision_making_package.py adapters/fdm_prism/tests
+```
+
+The pin refresh is an explicit record of edited bytes, not proof that outputs are equivalent. Review the diff and passing parity evidence before committing. A changed adapter pin creates new checkpoint identities; keep old results separate. If the algorithm intentionally changes, version and describe the new method rather than claiming unchanged parity. Rebuild wheels after source changes.

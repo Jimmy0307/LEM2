@@ -73,7 +73,7 @@ class PrismModel:
         # Normalize NumPy scalars identically before/after JSON checkpoint reload.
         from federated_prism.io import encode
         return json.loads(encode({
-            "adapter_version": "0.1.0", "prism_revision": PRISM_REVISION,
+            "adapter_version": "0.1.1", "prism_revision": PRISM_REVISION,
             "prism_source_sha256": EXPECTED_SOURCE_SHA256, "runtime": RUNTIME,
             "backend": "custom", "n_rules": len(self.rules), "rules": self.records,
             "local_exports": [{"client_name": name, "native": e.native, "metadata": e.metadata}

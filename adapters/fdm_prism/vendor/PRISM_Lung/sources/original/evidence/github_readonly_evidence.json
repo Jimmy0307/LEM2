@@ -1,0 +1,284 @@
+{
+  "checked_at_client_date": "2026-11-29",
+  "target": {
+    "repository_url": "https://github.com/xinwen0317/PRISM_Lung",
+    "branch": "integration/prism-framework",
+    "requested_commit": "35633a1c67a190746e9e93ac985dddaa61181bde",
+    "branch_HEAD": "35633a1c67a190746e9e93ac985dddaa61181bde",
+    "tree_truncated": false,
+    "paths": [
+      {
+        "path": ".gitignore",
+        "git_blob_sha1": "5e30fd00a205b5b49fc6225b4bb32e2c6b5d8be1",
+        "size": 208
+      },
+      {
+        "path": "README.md",
+        "git_blob_sha1": "8cafe976d4b2cb023dda1eb4c665adb16789caf7",
+        "size": 16055
+      },
+      {
+        "path": "README.zh-TW.md",
+        "git_blob_sha1": "4ed076ae8f7bdfa7118871cb0dbcc7b53cd29e9d",
+        "size": 14437
+      },
+      {
+        "path": "docs/NOTICE.md",
+        "git_blob_sha1": "a03e31eb413a48c5102cc90f15ee40d15040898c",
+        "size": 1531
+      },
+      {
+        "path": "docs/algorithms.md",
+        "git_blob_sha1": "8ce7f671d17ea2d1931c924053d30c0ed679478e",
+        "size": 3575
+      },
+      {
+        "path": "docs/algorithms.zh-TW.md",
+        "git_blob_sha1": "ca7664f4676feccaae92a10db6116999c640978c",
+        "size": 3042
+      },
+      {
+        "path": "docs/datasets.json",
+        "git_blob_sha1": "d874a70506a74596239d83ba526930fea449507a",
+        "size": 9833
+      },
+      {
+        "path": "docs/original_backend_dispatch.py",
+        "git_blob_sha1": "2fe1386c2461a47e03b8d95026f5d980231c7e93",
+        "size": 1893
+      },
+      {
+        "path": "docs/source_manifest.json",
+        "git_blob_sha1": "b4492478cf2a63f84d08dc26321bfe32c5a3b5f2",
+        "size": 2056
+      },
+      {
+        "path": "docs/validation.json",
+        "git_blob_sha1": "2e4f6d0270297b48b5e9bb1443bf2cdbca0386f8",
+        "size": 2453
+      },
+      {
+        "path": "examples/summary.csv",
+        "git_blob_sha1": "142736b7c2b6ef82a7dd753b1f47350296deb2b3",
+        "size": 194
+      },
+      {
+        "path": "examples/synthetic.csv",
+        "git_blob_sha1": "7855bffaf451f4f5cb252fb227cf8294cdc50735",
+        "size": 649
+      },
+      {
+        "path": "experiments/__init__.py",
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "experiments/configs/historical_defaults.json",
+        "git_blob_sha1": "1703ba297062b077aedefce1e35ece69b5f22c47",
+        "size": 891
+      },
+      {
+        "path": "experiments/configs/smoke.json",
+        "git_blob_sha1": "0f859fd6bcd702697fb383848ad7f8c0ab8c3f9c",
+        "size": 490
+      },
+      {
+        "path": "experiments/configs/workstation_check.json",
+        "git_blob_sha1": "15f9ce284c76900e66ca07caffb15c9de355fb16",
+        "size": 732
+      },
+      {
+        "path": "experiments/verify_workstation.py",
+        "git_blob_sha1": "327c6471451d19494e82f2bec6cbae9228a549cc",
+        "size": 6396
+      },
+      {
+        "path": "federated_prism/__init__.py",
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "federated_prism/aggregation.py",
+        "git_blob_sha1": "b5a1be32ad8c2b2b239dc9f1c116b627f25e01b0",
+        "size": 2386
+      },
+      {
+        "path": "federated_prism/algorithms/__init__.py",
+        "git_blob_sha1": "bbe41abb91ea392d1a6d897cd365e89ce2225f0b",
+        "size": 301
+      },
+      {
+        "path": "federated_prism/algorithms/base.py",
+        "git_blob_sha1": "3112c83394b01765b07f6731f362a0498f57a02f",
+        "size": 692
+      },
+      {
+        "path": "federated_prism/algorithms/custom.py",
+        "git_blob_sha1": "b06497f3a4002fdc8178fa11428c0bdc45fa8c3a",
+        "size": 1082
+      },
+      {
+        "path": "federated_prism/algorithms/custom_core.py",
+        "git_blob_sha1": "c9139680a91206693d90ac1fe4b38cf5a009f287",
+        "size": 5835
+      },
+      {
+        "path": "federated_prism/algorithms/github.py",
+        "git_blob_sha1": "6f14bc093c618eb13a0e6647a3ec0caae2b4487c",
+        "size": 590
+      },
+      {
+        "path": "federated_prism/datasets.py",
+        "git_blob_sha1": "de39470347c7345d30d0617fca38bef6a581fbaa",
+        "size": 3786
+      },
+      {
+        "path": "federated_prism/equal_width.py",
+        "git_blob_sha1": "aca8c301e2adcb134453e62cc5647a510e1c2464",
+        "size": 2301
+      },
+      {
+        "path": "federated_prism/evaluation.py",
+        "git_blob_sha1": "85f836805cf42120425f457c6e2217ea695d9c2e",
+        "size": 1793
+      },
+      {
+        "path": "federated_prism/experiments.py",
+        "git_blob_sha1": "dafa5f55290c562d23b417b8a109e698105a16d1",
+        "size": 11847
+      },
+      {
+        "path": "federated_prism/inference.py",
+        "git_blob_sha1": "ca4f7590bebe06986f7df9d4a6166ebd2e5b1021",
+        "size": 502
+      },
+      {
+        "path": "federated_prism/io.py",
+        "git_blob_sha1": "63d8a3a1d91c94bb12946c1b8198893e3b370673",
+        "size": 840
+      },
+      {
+        "path": "federated_prism/partitioning.py",
+        "git_blob_sha1": "8ac2713d0f1324d525d29b9e7ad3070a61fa9527",
+        "size": 2103
+      },
+      {
+        "path": "federated_prism/preprocessing.py",
+        "git_blob_sha1": "203cd6435d34f61413263986bbb88abfbb48105f",
+        "size": 2776
+      },
+      {
+        "path": "open_popup_simple.py",
+        "git_blob_sha1": "3a6aa8339557be9cd4f7844d2e62134068f131fe",
+        "size": 163
+      },
+      {
+        "path": "pyproject.toml",
+        "git_blob_sha1": "024b4b4fb019c4a8ab7ff67cb2fa1e6216c183d8",
+        "size": 393
+      },
+      {
+        "path": "requirements.txt",
+        "git_blob_sha1": "e37108d41c1155eed22cef9e4a4131fda793eb0d",
+        "size": 62
+      },
+      {
+        "path": "run_experiment.py",
+        "git_blob_sha1": "bedd6bf2a23d1621583ad0709840db7bc165fe73",
+        "size": 392
+      },
+      {
+        "path": "tests/__init__.py",
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "tests/fixtures/workstation_synthetic.json",
+        "git_blob_sha1": "b64e5f59af702866036f73212dd5d52606823aac",
+        "size": 8186
+      },
+      {
+        "path": "tests/test_regression.py",
+        "git_blob_sha1": "88c875f9b16091e948bed751c922776fd80127c6",
+        "size": 7521
+      },
+      {
+        "path": "visualization/__init__.py",
+        "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0
+      },
+      {
+        "path": "visualization/popup.py",
+        "git_blob_sha1": "c1fdc7c2d0614e358190c8f137b6c44d84a52767",
+        "size": 1986
+      }
+    ],
+    "github_backend_is_placeholder": true,
+    "popup_is_replacement_summary_not_original": true,
+    "recorded_source_manifest": {
+      "source_bundle": "/home/lung/prism_runs/he_20261119_141959",
+      "source_files": {
+        "project/inference.py": "2b34643ef67559799a0f5a37208ddddb2fccedc62322ed842c23b17e3a0a8064",
+        "project/server.py": "95b7816cfa257d100e3b26537894b813ebb87c8964d8f5a295ce8a7db1871b9a",
+        "project/splitter.py": "dfd4643cb069f2f26736fbabec1b2111ab90bc1ba0e27a59506e21c769eac68b",
+        "project/config.py": "2ed13052c7755c544b013c1f1e5f4d2068ad70d0e3f052551f102d4d014516e5",
+        "project/backends.py": "925f1bfe96d1702fb60b39644e30973cec3a69893807a2a68a32ceace3655df2",
+        "project/datasets.py": "67450cb1498655a5ccd86b16bace30217661a86c3f6b5f20ee6eac25cac3df8a",
+        "project/client.py": "fd595964c46072e87e6848ebcd9a173ebf0a0501fdc3c6997920dce65c44cb67",
+        "project/aggregator.py": "bfb4e5340a16e5bf5d299a2319e66aeb751a44a9a9770f12d3ada32dc3c10d39",
+        "project/discretizer.py": "56f1d4be1abc088c1ad436d05b42413ec22ed94d5014eec4595e27b047cecb3c",
+        "project/prism.py": "c40216dabce3fa1532b7914962272bcaed5138c5fb5f6c9af644c1cf8048488a",
+        "implementation/binning.py": "0570c296ba12e91a4fc42d0bebbce6a0f21446227352fee797c3148bc999e376",
+        "implementation/publish.py": "5393baeecb471cbf93a6a1456e28b084a79cc26bfa88427dff436a91b7d192a9",
+        "implementation/verify.py": "60d4fbd4a205f50b1fc4000d04c52cbd7992aac4ba10c08a4ece2620dce66fb5",
+        "implementation/worker.py": "068b5ae1c29df4016a624c58ea974ff719ed4001598c67d0fb146dbcc2935663",
+        "implementation/runner.py": "71aedd664d88a99ae5e4b49f337a51d9149c80410b38c945866367cb39d582cb",
+        "implementation/fast_frame.py": "077aa6cfdd2d3624482f4f19c3328e84cec26ca5d40b9162e9f6cb081e4edd2b",
+        "implementation/common.py": "d763ff8bfa783c5f617876d488da8b00d59e6e6b27c6fe0811794fbc0a083f18",
+        "implementation/eta_monitor.py": "9e42e96b42f87e58662a4538add266bc1770cac30b960ce43182b0af4a46743c"
+      },
+      "missing": [
+        "github_prism_adapter.py",
+        "third-party backend source, URL, pinned commit and license",
+        "open_popup_simple.py and Custom_Conflict_Popup_v3"
+      ],
+      "algorithm_core_changed": false
+    }
+  },
+  "upstream": {
+    "repository_url": "https://github.com/Brett-Kennedy/PRISM-Rules",
+    "commit": "43ba1c7e352118629b73ba41f17a286dc07e67e0",
+    "tree": [
+      {
+        "path": "Examples",
+        "type": "tree",
+        "git_blob_sha1": "b15be871aad1d95393eba0f603d4b6fcc411976e"
+      },
+      {
+        "path": "Examples/PRISM Rules - All Columns.ipynb",
+        "type": "blob",
+        "git_blob_sha1": "2384e9f62bf8c8880f59068e172dd7e7309c47ab",
+        "size": 75062
+      },
+      {
+        "path": "Examples/PRISM Rules Examples.ipynb",
+        "type": "blob",
+        "git_blob_sha1": "01ba00997bf969d05ddbf375c5e1528c2f60bd9f",
+        "size": 156477
+      },
+      {
+        "path": "README.md",
+        "type": "blob",
+        "git_blob_sha1": "619a9d4bbee4044b82e94287fbe916fa7e7314c7",
+        "size": 14363
+      },
+      {
+        "path": "prism_rules.py",
+        "type": "blob",
+        "git_blob_sha1": "b2a13ea99037ce31cdd0ba9b96513c5ce7466ec4",
+        "size": 15768
+      }
+    ],
+    "license_file_at_pinned_commit": false
+  }
+}

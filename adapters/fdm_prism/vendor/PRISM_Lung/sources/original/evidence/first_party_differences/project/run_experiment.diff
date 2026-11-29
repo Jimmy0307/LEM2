@@ -1,0 +1,11 @@
+--- /home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/implementation/run_experiment.py
++++ /home/xinwen/projects/federated_prism_project (2)/project/run_experiment.py
+@@ -37,7 +37,7 @@
+ 
+ CLIENTS = 5
+ BINS = 7
+-PRISM_BACKEND = "github"  # "custom" / "github"；GitHub 對照版本，不是已確認的論文原版。
++PRISM_BACKEND = "github"  # "custom" / "github"；GitHub 對照版本。
+ GITHUB_MIN_COVERAGE = 10  # 僅供 github backend 使用。
+ GITHUB_MIN_PROB = 0.75  # 僅供 github backend；不改 custom 的 100% purity。
+ MIN_COVERAGE = 1  # 僅供 custom backend； 候選條件在剩餘 conjunction 中須涵蓋的目標類別正例數；比較時可改為 10。

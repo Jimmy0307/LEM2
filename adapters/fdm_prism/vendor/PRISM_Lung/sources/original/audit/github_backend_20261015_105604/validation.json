@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "project": "/home/xinwen/projects/federated_prism_project (2)/project",
+  "module_paths": {
+    "main": "/home/xinwen/projects/federated_prism_project (2)/project/main.py",
+    "datasets": "/home/xinwen/projects/federated_prism_project (2)/project/datasets.py",
+    "prism": "/home/xinwen/projects/federated_prism_project (2)/project/prism.py"
+  },
+  "provenance": {
+    "source": "/home/xinwen/projects/federated_prism_project (2)/project/data/cleveland.csv",
+    "sha256": "ccb1189689f090e772dd8ed2a4f6cd9268a882f92c568a7b8159474df325ebd0",
+    "target_column": "target",
+    "feature_names": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ],
+    "excluded_columns": [],
+    "rows": 297,
+    "features": 13,
+    "dropped_missing": 6
+  },
+  "cleaned_data_sha256": "0a2964545bb218a3c5da150bdb0e39e40a55ce3039eb5630307eed48c6747cf8",
+  "source": {
+    "repository_url": "https://github.com/Brett-Kennedy/PRISM-Rules",
+    "commit": "43ba1c7e352118629b73ba41f17a286dc07e67e0",
+    "source_file": "prism_rules.py",
+    "source_sha256": "4b5f9a3db72de0aebb7b3de0bed8a595753b5eb32a8d243574d9cef6331b0aac",
+    "git_blob_sha1": "b2a13ea99037ce31cdd0ba9b96513c5ce7466ec4",
+    "retrieved_at_utc": "2026-10-15T02:56:42.075925+00:00",
+    "verification": "git clone; exact commit object and git show commit:path; bytes unchanged",
+    "license": "Pinned commit has no LICENSE/COPYING or standard license identifier. Upstream README Installation permits downloading/including its Python file; no broader license inferred.",
+    "modifications": []
+  },
+  "checks": [
+    {
+      "seed": 38,
+      "baseline_custom_identical_files": [
+        "rules.json",
+        "rules.txt",
+        "bins.json",
+        "predictions.csv",
+        "local_rules.json",
+        "local_predictions.csv",
+        "rule_sources.json"
+      ],
+      "shared_saved_split_data_bins_and_fallback_verified": true
+    },
+    {
+      "seed": 39,
+      "baseline_custom_identical_files": [
+        "rules.json",
+        "rules.txt",
+        "bins.json",
+        "predictions.csv",
+        "local_rules.json",
+        "local_predictions.csv",
+        "rule_sources.json"
+      ],
+      "shared_saved_split_data_bins_and_fallback_verified": true
+    },
+    {
+      "seed": 40,
+      "baseline_custom_identical_files": [
+        "rules.json",
+        "rules.txt",
+        "bins.json",
+        "predictions.csv",
+        "local_rules.json",
+        "local_predictions.csv",
+        "rule_sources.json"
+      ],
+      "shared_saved_split_data_bins_and_fallback_verified": true
+    },
+    {
+      "seed": 41,
+      "baseline_custom_identical_files": [
+        "rules.json",
+        "rules.txt",
+        "bins.json",
+        "predictions.csv",
+        "local_rules.json",
+        "local_predictions.csv",
+        "rule_sources.json"
+      ],
+      "shared_saved_split_data_bins_and_fallback_verified": true
+    },
+    {
+      "seed": 42,
+      "baseline_custom_identical_files": [
+        "rules.json",
+        "rules.txt",
+        "bins.json",
+        "predictions.csv",
+        "local_rules.json",
+        "local_predictions.csv",
+        "rule_sources.json"
+      ],
+      "shared_saved_split_data_bins_and_fallback_verified": true
+    }
+  ],
+  "independently_scored_global_runs": 10,
+  "independently_scored_local_runs": 50,
+  "independently_rerun_upstream_clients": 25,
+  "upstream_local_rules_verified": 57,
+  "impure_upstream_local_rules": 33,
+  "upstream_qcut_calls": 0,
+  "protected_existing_files_unchanged": 5726,
+  "paths": {
+    "custom": "/home/xinwen/projects/federated_prism_project (2)/project/results/cleveland_c5_k7_custom_mincov1_20261015_110333_027745",
+    "github": "/home/xinwen/projects/federated_prism_project (2)/project/results/cleveland_c5_k7_github_mincov10_minprob0p75_src43ba1c7e_20261015_110335_936104"
+  }
+}

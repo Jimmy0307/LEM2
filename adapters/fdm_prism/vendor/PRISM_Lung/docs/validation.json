@@ -1,0 +1,83 @@
+{
+  "arbitrary_cwd_entry": "PASS: executed absolute entry from /tmp",
+  "date": "2026-11-28",
+  "github_backend": {
+    "reason": "original adapter, upstream URL, commit and license absent; explicit failure path tested",
+    "status": "NOT_VALIDATED"
+  },
+  "gui": {
+    "csv_load": "PASS",
+    "interactive": "NOT_TESTED",
+    "python_parse": "PASS",
+    "window_creation": "NOT_TESTED: tkinter unavailable in validation interpreter"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.17.1"
+  },
+  "python": "3.12.3",
+  "resume": "PASS: unchanged reused; changed config/data invalidates; corrupt artifact retrains",
+  "source_integrity": "PASS: all recorded source hashes unchanged; custom/equal-width/FIRST_MATCH cores byte-identical",
+  "unit_tests": {
+    "failed": 0,
+    "passed": 7
+  },
+  "wheel_build": "PASS: isolated setuptools build",
+  "workers_two_smoke": "PASS",
+  "workstation_comparison": [
+    {
+      "accuracy": 0.8685446009389671,
+      "backend": "custom",
+      "bins": 7,
+      "clients": 10,
+      "conflict_groups": 14,
+      "exact": [
+        "all-row preprocessing codes",
+        "local diagnostics",
+        "local rules/order/support",
+        "global rules/order/support",
+        "client/local-rule sources",
+        "per-row predictions/matched/first rule ID",
+        "target coverage",
+        "classification/coverage/conflict metrics",
+        "shared-test local accuracy/fallback"
+      ],
+      "global_rules": 311,
+      "local_rules": 461,
+      "method": "equal_width",
+      "overall_coverage": 1.0,
+      "seed": 38,
+      "status": "PASS",
+      "test_rows": 426,
+      "train_rows": 1700
+    },
+    {
+      "accuracy": 0.8262910798122066,
+      "backend": "custom",
+      "bins": 7,
+      "clients": 10,
+      "conflict_groups": 3,
+      "exact": [
+        "all-row preprocessing codes",
+        "local diagnostics",
+        "local rules/order/support",
+        "global rules/order/support",
+        "client/local-rule sources",
+        "per-row predictions/matched/first rule ID",
+        "target coverage",
+        "classification/coverage/conflict metrics",
+        "shared-test local accuracy/fallback"
+      ],
+      "global_rules": 319,
+      "local_rules": 390,
+      "method": "histogram_equalization",
+      "overall_coverage": 1.0,
+      "seed": 38,
+      "status": "PASS",
+      "test_rows": 426,
+      "train_rows": 1700
+    }
+  ]
+}

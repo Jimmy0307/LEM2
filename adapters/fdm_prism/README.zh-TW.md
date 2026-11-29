@@ -6,25 +6,20 @@
 
 ## 安裝與執行
 
-使用 Python 3.12 的獨立虛擬環境。先以具權限的 Git 方式取得並固定 PRISM_Lung 版本，不將憑證寫入 requirements 或 Git。`federated-prism` 由該 repository 安裝，不假設它已發布於 PyPI。
+使用 Python 3.12 的獨立虛擬環境。PRISM_Lung 完整追蹤快照已放在 `vendor/PRISM_Lung`，包含原始碼、測試、說明與合成範例；不含其 .git、虛擬環境、真實資料或執行結果。`federated-prism` 直接由這份原始碼安裝。
 
-Clone 指令需等 `feature/prism-adapter` 發布後使用。本機審查可使用既有功能分支目錄，從建立虛擬環境的步驟開始。Jimmy 需能讀取 PRISM_Lung；若沒有權限，須另外取得由固定版原始碼建置的 Wheel。
+Jimmy 只需要 Clone 這個 FDM 分支，不必另外取得 PRISM_Lung 存取權。原始來源版本仍保留在 PROVENANCE.json，方便追溯。
 
 ```bash
-mkdir fdm-prism-review
+git clone --branch feature/prism-adapter https://github.com/Jimmy0307/LEM2.git fdm-prism-review
 cd fdm-prism-review
-git clone --branch feature/prism-adapter https://github.com/Jimmy0307/LEM2.git fdm
-git clone git@github.com:xinwen0317/PRISM_Lung.git prism-source
-git -C prism-source checkout --detach 1bc47e0f0849afba1217cac49b87f73b9d3fa887
-cd fdm
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r ../prism-source/requirements.txt
-.venv/bin/python -m pip install ../prism-source
-.venv/bin/python -m pip install '.[test]' ./adapters/fdm_prism
+.venv/bin/python -m pip install -r adapters/fdm_prism/vendor/PRISM_Lung/requirements.txt
+.venv/bin/python -m pip install -e adapters/fdm_prism/vendor/PRISM_Lung
+.venv/bin/python -m pip install -e '.[test]' -e ./adapters/fdm_prism
 PYTHONPATH="$PWD" .venv/bin/fdm algorithms
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q \
   tests/test_federated_decision_making_package.py adapters/fdm_prism/tests
-.venv/bin/fdm run --case adapters/fdm_prism/examples/case.json --output /tmp/fdm-prism-example
 ```
 
 命令從 FDM repository 根目錄執行。修改 case JSON 的 `algorithm` 為 `prism`，設定支援的 scenario 與 PRISM 專用參數。範例只包含合成資料；真實資料必須明訂 CSV、target 與 features。結果寫入獨立 FDM 目錄，不轉換或混用舊 PRISM／LEM2 Checkpoint。
@@ -75,3 +70,15 @@ FDM 的切分、分層 IID 與 Dirichlet 分配，與 PRISM 原本未分層 spli
 PR 目標為 `research/modular-platform-handover-20261123`，由合作者審查；此整合不代表已合併或完成大型 Benchmark。
 
 若也要在原始碼 checkout 中使用舊 LEM2 引擎，執行 `PYTHONPATH="$PWD" .venv/bin/fdm algorithms`。純 Core Wheel 未提供 legacy engine 時，LEM2 顯示 MISSING_ENGINE 是預期行為，PRISM 可獨立執行。
+
+## 直接修改內附演算法
+
+在本分支修改 `vendor/PRISM_Lung/federated_prism/` 即可；`sources/original` 保留作為原始證據。審查改動後，明確更新來源 hash 並重新驗證：
+
+```bash
+.venv/bin/python adapters/fdm_prism/tools/source_pin.py --write
+(cd adapters/fdm_prism/vendor/PRISM_Lung && ../../../../.venv/bin/python -m unittest discover -v)
+.venv/bin/python -m pytest -q tests/test_federated_decision_making_package.py adapters/fdm_prism/tests
+```
+
+更新 hash 只記錄修改後的內容，不等於證明演算法結果一致。Commit 前須檢查 Diff 與對照測試。Pin 改變會產生新的 Checkpoint 身分，舊結果保留；若刻意修改演算法，需版控並說明新方法，不能宣稱結果不變。修改來源後須重新建置 Wheel。

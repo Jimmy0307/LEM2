@@ -1,0 +1,6 @@
+{
+  "synthetic": true,
+  "no_training": true,
+  "no_real_dataset_rows": true,
+  "purpose": "Portable popup parser, 3-class Target Coverage, Attribute, client distribution and Local Accuracy fixture; not experimental evidence."
+}

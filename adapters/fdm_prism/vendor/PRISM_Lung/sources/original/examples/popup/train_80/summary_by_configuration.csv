@@ -1,0 +1,2 @@
+﻿dataset,backend,clients,bins,successful_models,conflict_groups_mean,conflict_groups_sample_SD_ddof1,conflict_ratio_mean,conflict_ratio_sample_SD_ddof1,shared_IF_groups_mean,shared_IF_groups_sample_SD_ddof1
+synthetic_demo,custom,2,2,2,1,0,0.5,0,1,0

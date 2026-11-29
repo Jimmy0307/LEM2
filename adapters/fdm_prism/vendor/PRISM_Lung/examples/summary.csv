@@ -1,0 +1,3 @@
+﻿dataset,backend,method,clients,bins,seed,accuracy,overall_test_coverage,conflict_groups
+synthetic,custom,equal_width,2,3,38,1.0,1.0,0
+synthetic,custom,histogram_equalization,2,3,38,1.0,1.0,0

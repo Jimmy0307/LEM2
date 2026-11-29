@@ -1,0 +1,36 @@
+{
+  "datasets": [
+    {
+      "name": "synthetic",
+      "csv_path": "examples/synthetic.csv",
+      "target_column": "target"
+    }
+  ],
+  "clients": [
+    2
+  ],
+  "bins": [
+    3
+  ],
+  "seeds": [
+    38
+  ],
+  "train_fractions": [
+    0.8
+  ],
+  "backends": [
+    "custom"
+  ],
+  "methods": [
+    "equal_width",
+    "histogram_equalization"
+  ],
+  "workers": 1,
+  "stratify": false,
+  "parameters": {
+    "custom": {
+      "min_coverage": 1
+    }
+  },
+  "output_dir": "results/smoke"
+}

@@ -1,0 +1,154 @@
+{
+  "adapter_file": "/home/xinwen/projects/federated_prism_project (2)/project/github_prism_adapter.py",
+  "upstream_file": "third_party.prism_rules.prism_rules",
+  "upstream_module_file": "/home/xinwen/projects/federated_prism_project (2)/project/third_party/prism_rules/prism_rules.py",
+  "unit_tests": 6,
+  "default_parameters": {
+    "min_coverage": 10,
+    "min_prob": 0.75,
+    "nbins": 3,
+    "verbose": 0
+  },
+  "internal_bin_ranges": {},
+  "default_case_rule_order": [
+    "B",
+    "A"
+  ],
+  "translated_rules": [
+    {
+      "conditions": [
+        [
+          "a",
+          1
+        ]
+      ],
+      "THEN": "B",
+      "support": 15
+    },
+    {
+      "conditions": [
+        [
+          "a",
+          2
+        ]
+      ],
+      "THEN": "A",
+      "support": 15
+    }
+  ],
+  "upstream_predict_dict": {
+    "0": [
+      [
+        [
+          "a",
+          "__global_bin_1__",
+          1.0,
+          15
+        ]
+      ]
+    ],
+    "1": [
+      [
+        [
+          "a",
+          "__global_bin_2__",
+          1.0,
+          15
+        ]
+      ]
+    ]
+  },
+  "token_mappings": {
+    "a": {
+      "kind": "numeric_global_bin",
+      "values": [
+        {
+          "value": 1,
+          "token": "__global_bin_1__"
+        },
+        {
+          "value": 2,
+          "token": "__global_bin_2__"
+        },
+        {
+          "value": 3,
+          "token": "__global_bin_3__"
+        }
+      ]
+    },
+    "b": {
+      "kind": "numeric_global_bin",
+      "values": [
+        {
+          "value": 1,
+          "token": "__global_bin_1__"
+        },
+        {
+          "value": 2,
+          "token": "__global_bin_2__"
+        },
+        {
+          "value": 3,
+          "token": "__global_bin_3__"
+        }
+      ]
+    },
+    "nominal": {
+      "kind": "nominal_identity",
+      "values": [
+        {
+          "value": "x",
+          "token": "x"
+        },
+        {
+          "value": "y",
+          "token": "y"
+        }
+      ]
+    }
+  },
+  "metadata_fields": [
+    "input_feature_order",
+    "input_rows",
+    "internal_bin_ranges",
+    "nbins_note",
+    "parameters",
+    "rules",
+    "source",
+    "token_mappings",
+    "training_status",
+    "upstream_constant_features_removed",
+    "upstream_diagnostic_limit",
+    "upstream_int_to_values_map",
+    "upstream_predict_dict",
+    "upstream_returned_rule_strings",
+    "upstream_stdout"
+  ],
+  "per_rule_metadata_fields": [
+    "class",
+    "class_rule_index",
+    "coverage_of_original_target_positives",
+    "coverage_of_remaining_target_positives",
+    "full_local_matching_rows",
+    "full_local_positive_support",
+    "full_local_probability",
+    "local_rule_id",
+    "remaining_rows_before_rule",
+    "remaining_target_positives_before_rule",
+    "residual_matching_rows",
+    "residual_positive_support",
+    "residual_probability",
+    "statistics_note",
+    "terms",
+    "upstream_class_code",
+    "upstream_terms"
+  ],
+  "zero_rule_native_default": [
+    "B"
+  ],
+  "zero_rule_federated_explicit_majority": [
+    "A"
+  ],
+  "native_default_difference_explanation": "Native default tie uses first-appearance integer class coding; federated fallback is a supplied training majority with lexicographic label ties. Matched predictions preserve native first-match order; defaults are not interchangeable.",
+  "note": "Executed against original local source; vendor is excluded from distributable package due to missing license. No full grid or real dataset used."
+}

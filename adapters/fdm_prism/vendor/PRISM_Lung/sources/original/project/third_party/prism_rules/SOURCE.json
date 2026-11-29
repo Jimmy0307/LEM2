@@ -1,0 +1,11 @@
+{
+  "repository_url": "https://github.com/Brett-Kennedy/PRISM-Rules",
+  "commit": "43ba1c7e352118629b73ba41f17a286dc07e67e0",
+  "source_file": "prism_rules.py",
+  "source_sha256": "4b5f9a3db72de0aebb7b3de0bed8a595753b5eb32a8d243574d9cef6331b0aac",
+  "git_blob_sha1": "b2a13ea99037ce31cdd0ba9b96513c5ce7466ec4",
+  "retrieved_at_utc": "2026-10-15T02:56:42.075925+00:00",
+  "verification": "git clone; exact commit object and git show commit:path; bytes unchanged",
+  "license": "Pinned commit has no LICENSE/COPYING or standard license identifier. Upstream README Installation permits downloading/including its Python file; no broader license inferred.",
+  "modifications": []
+}

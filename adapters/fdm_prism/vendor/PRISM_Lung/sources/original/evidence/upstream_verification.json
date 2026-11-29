@@ -1,0 +1,70 @@
+{
+  "repository_url": "https://github.com/Brett-Kennedy/PRISM-Rules",
+  "local_checkout": "/home/xinwen/projects/federated_prism_project (2)/audit/github_backend_20261015_105604/upstream",
+  "HEAD": "43ba1c7e352118629b73ba41f17a286dc07e67e0",
+  "remotes": {
+    "origin": "https://github.com/Brett-Kennedy/PRISM-Rules.git"
+  },
+  "working_tree_porcelain": "",
+  "pinned_tree_paths": [
+    "Examples/PRISM Rules - All Columns.ipynb",
+    "Examples/PRISM Rules Examples.ipynb",
+    "README.md",
+    "prism_rules.py"
+  ],
+  "actual_imported_source": "/home/xinwen/projects/federated_prism_project (2)/project/third_party/prism_rules/prism_rules.py",
+  "source_sha256": "4b5f9a3db72de0aebb7b3de0bed8a595753b5eb32a8d243574d9cef6331b0aac",
+  "commit_blob_sha256": "4b5f9a3db72de0aebb7b3de0bed8a595753b5eb32a8d243574d9cef6331b0aac",
+  "git_blob_sha1": "b2a13ea99037ce31cdd0ba9b96513c5ce7466ec4",
+  "upstream_program_byte_identical": true,
+  "local_program_modifications": [],
+  "license_status": "UNKNOWN_NO_EXPLICIT_LICENSE_AT_PINNED_COMMIT",
+  "license_file": null,
+  "README_permission_is_not_standard_license": true,
+  "source_code_included": false,
+  "excluded_paths": [
+    "/home/xinwen/projects/federated_prism_project (2)/project/third_party/prism_rules/prism_rules.py",
+    "/home/xinwen/projects/federated_prism_project (2)/project/third_party/prism_rules/UPSTREAM_README.md"
+  ],
+  "reason": "User explicitly prohibits packaging third-party code with unknown licensing; no license fabricated or latest version substituted.",
+  "runtime_dependencies": [
+    "numpy",
+    "pandas"
+  ],
+  "read_only_remote_tree_crosscheck": {
+    "repository_url": "https://github.com/Brett-Kennedy/PRISM-Rules",
+    "commit": "43ba1c7e352118629b73ba41f17a286dc07e67e0",
+    "tree": [
+      {
+        "path": "Examples",
+        "type": "tree",
+        "git_blob_sha1": "b15be871aad1d95393eba0f603d4b6fcc411976e"
+      },
+      {
+        "path": "Examples/PRISM Rules - All Columns.ipynb",
+        "type": "blob",
+        "git_blob_sha1": "2384e9f62bf8c8880f59068e172dd7e7309c47ab",
+        "size": 75062
+      },
+      {
+        "path": "Examples/PRISM Rules Examples.ipynb",
+        "type": "blob",
+        "git_blob_sha1": "01ba00997bf969d05ddbf375c5e1528c2f60bd9f",
+        "size": 156477
+      },
+      {
+        "path": "README.md",
+        "type": "blob",
+        "git_blob_sha1": "619a9d4bbee4044b82e94287fbe916fa7e7314c7",
+        "size": 14363
+      },
+      {
+        "path": "prism_rules.py",
+        "type": "blob",
+        "git_blob_sha1": "b2a13ea99037ce31cdd0ba9b96513c5ce7466ec4",
+        "size": 15768
+      }
+    ],
+    "license_file_at_pinned_commit": false
+  }
+}

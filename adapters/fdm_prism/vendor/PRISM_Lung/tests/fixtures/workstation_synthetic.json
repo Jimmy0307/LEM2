@@ -1,0 +1,486 @@
+{
+  "source": "byte-preserved workstation modules before integration",
+  "source_core_sha256": "c40216dabce3fa1532b7914962272bcaed5138c5fb5f6c9af644c1cf8048488a",
+  "indices": {
+    "train": [
+      26,
+      46,
+      39,
+      42,
+      9,
+      40,
+      21,
+      38,
+      24,
+      44,
+      5,
+      52,
+      36,
+      56,
+      47,
+      55,
+      15,
+      20,
+      12,
+      27,
+      34,
+      49,
+      14,
+      3,
+      31,
+      29,
+      18,
+      43,
+      41,
+      45,
+      7,
+      57,
+      35,
+      13,
+      1,
+      10,
+      30,
+      48,
+      28,
+      25,
+      23,
+      59,
+      2,
+      4,
+      19,
+      53,
+      11,
+      33
+    ],
+    "test": [
+      32,
+      8,
+      17,
+      51,
+      0,
+      54,
+      16,
+      6,
+      58,
+      50,
+      22,
+      37
+    ],
+    "clients": [
+      [
+        43,
+        42,
+        41,
+        36,
+        13,
+        15,
+        55,
+        46,
+        19,
+        18,
+        31,
+        26,
+        35,
+        59,
+        44,
+        14,
+        48,
+        34,
+        38,
+        49,
+        3,
+        10,
+        45,
+        7
+      ],
+      [
+        9,
+        24,
+        20,
+        28,
+        53,
+        52,
+        1,
+        27,
+        5,
+        25,
+        2,
+        23,
+        57,
+        21,
+        29,
+        40,
+        12,
+        33,
+        4,
+        56,
+        39,
+        11,
+        30,
+        47
+      ]
+    ]
+  },
+  "methods": {
+    "equal_width": {
+      "local_rules": [
+        [
+          {
+            "conditions": [
+              [
+                "x",
+                3
+              ]
+            ],
+            "label": "blue",
+            "support": 9
+          },
+          {
+            "conditions": [
+              [
+                "x",
+                1
+              ]
+            ],
+            "label": "red",
+            "support": 8
+          },
+          {
+            "conditions": [
+              [
+                "x",
+                2
+              ]
+            ],
+            "label": "red",
+            "support": 7
+          }
+        ],
+        [
+          {
+            "conditions": [
+              [
+                "x",
+                3
+              ]
+            ],
+            "label": "blue",
+            "support": 12
+          },
+          {
+            "conditions": [
+              [
+                "x",
+                1
+              ]
+            ],
+            "label": "red",
+            "support": 6
+          },
+          {
+            "conditions": [
+              [
+                "x",
+                2
+              ]
+            ],
+            "label": "red",
+            "support": 6
+          }
+        ]
+      ],
+      "diagnostics": [
+        {
+          "unresolved": {},
+          "stop_reasons": {},
+          "candidate_statistics": {
+            "blue": {
+              "evaluated": 9,
+              "zero_positive": 2,
+              "rejected_below_min_coverage": 0,
+              "eligible": 7
+            },
+            "red": {
+              "evaluated": 17,
+              "zero_positive": 2,
+              "rejected_below_min_coverage": 0,
+              "eligible": 15
+            }
+          }
+        },
+        {
+          "unresolved": {},
+          "stop_reasons": {},
+          "candidate_statistics": {
+            "blue": {
+              "evaluated": 9,
+              "zero_positive": 2,
+              "rejected_below_min_coverage": 0,
+              "eligible": 7
+            },
+            "red": {
+              "evaluated": 17,
+              "zero_positive": 3,
+              "rejected_below_min_coverage": 0,
+              "eligible": 14
+            }
+          }
+        }
+      ],
+      "global_rules": [
+        {
+          "conditions": [
+            [
+              "x",
+              3
+            ]
+          ],
+          "label": "blue",
+          "support": 9
+        },
+        {
+          "conditions": [
+            [
+              "x",
+              1
+            ]
+          ],
+          "label": "red",
+          "support": 8
+        },
+        {
+          "conditions": [
+            [
+              "x",
+              2
+            ]
+          ],
+          "label": "red",
+          "support": 7
+        }
+      ],
+      "predictions": [
+        "blue",
+        "red",
+        "red",
+        "red",
+        "red",
+        "blue",
+        "red",
+        "blue",
+        "red",
+        "red",
+        "red",
+        "red"
+      ],
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        2
+      ]
+    },
+    "histogram_equalization": {
+      "local_rules": [
+        [
+          {
+            "conditions": [
+              [
+                "x",
+                3
+              ]
+            ],
+            "label": "blue",
+            "support": 9
+          },
+          {
+            "conditions": [
+              [
+                "x",
+                1
+              ]
+            ],
+            "label": "red",
+            "support": 8
+          },
+          {
+            "conditions": [
+              [
+                "x",
+                2
+              ]
+            ],
+            "label": "red",
+            "support": 7
+          }
+        ],
+        [
+          {
+            "conditions": [
+              [
+                "x",
+                3
+              ]
+            ],
+            "label": "blue",
+            "support": 12
+          },
+          {
+            "conditions": [
+              [
+                "x",
+                1
+              ]
+            ],
+            "label": "red",
+            "support": 6
+          },
+          {
+            "conditions": [
+              [
+                "x",
+                2
+              ]
+            ],
+            "label": "red",
+            "support": 6
+          }
+        ]
+      ],
+      "diagnostics": [
+        {
+          "unresolved": {},
+          "stop_reasons": {},
+          "candidate_statistics": {
+            "blue": {
+              "evaluated": 9,
+              "zero_positive": 2,
+              "rejected_below_min_coverage": 0,
+              "eligible": 7
+            },
+            "red": {
+              "evaluated": 17,
+              "zero_positive": 2,
+              "rejected_below_min_coverage": 0,
+              "eligible": 15
+            }
+          }
+        },
+        {
+          "unresolved": {},
+          "stop_reasons": {},
+          "candidate_statistics": {
+            "blue": {
+              "evaluated": 9,
+              "zero_positive": 2,
+              "rejected_below_min_coverage": 0,
+              "eligible": 7
+            },
+            "red": {
+              "evaluated": 17,
+              "zero_positive": 2,
+              "rejected_below_min_coverage": 0,
+              "eligible": 15
+            }
+          }
+        }
+      ],
+      "global_rules": [
+        {
+          "conditions": [
+            [
+              "x",
+              3
+            ]
+          ],
+          "label": "blue",
+          "support": 9
+        },
+        {
+          "conditions": [
+            [
+              "x",
+              1
+            ]
+          ],
+          "label": "red",
+          "support": 8
+        },
+        {
+          "conditions": [
+            [
+              "x",
+              2
+            ]
+          ],
+          "label": "red",
+          "support": 7
+        }
+      ],
+      "predictions": [
+        "blue",
+        "red",
+        "red",
+        "red",
+        "red",
+        "blue",
+        "red",
+        "blue",
+        "red",
+        "red",
+        "red",
+        "red"
+      ],
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        2
+      ]
+    }
+  }
+}

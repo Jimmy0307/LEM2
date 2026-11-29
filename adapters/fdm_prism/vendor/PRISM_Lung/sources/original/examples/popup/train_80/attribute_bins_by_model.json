@@ -1,0 +1,72 @@
+[
+  {
+    "dataset": "synthetic_demo",
+    "backend": "custom",
+    "clients": 2,
+    "bins": 2,
+    "seed": 38,
+    "attributes": [
+      {
+        "name": "synthetic_numeric",
+        "kind": "numeric",
+        "edges": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "counts": [
+          6,
+          6
+        ],
+        "train_iqr": 0.5
+      },
+      {
+        "name": "synthetic_category",
+        "kind": "categorical",
+        "categories": [
+          "x",
+          "y"
+        ],
+        "counts": [
+          8,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "synthetic_demo",
+    "backend": "custom",
+    "clients": 2,
+    "bins": 2,
+    "seed": 39,
+    "attributes": [
+      {
+        "name": "synthetic_numeric",
+        "kind": "numeric",
+        "edges": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "counts": [
+          6,
+          6
+        ],
+        "train_iqr": 0.5
+      },
+      {
+        "name": "synthetic_category",
+        "kind": "categorical",
+        "categories": [
+          "x",
+          "y"
+        ],
+        "counts": [
+          8,
+          4
+        ]
+      }
+    ]
+  }
+]

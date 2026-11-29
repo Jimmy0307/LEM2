@@ -1,15 +1,20 @@
 {
   "adapter": "fdm-prism",
-  "adapter_version": "0.1.0",
+  "adapter_version": "0.1.1",
   "upstream_repository": "https://github.com/xinwen0317/PRISM_Lung",
   "upstream_revision": "1bc47e0f0849afba1217cac49b87f73b9d3fa887",
   "upstream_package_sha256": "c216a17cf21926b73771fb205ed1d217cf9c0790295f01097caf0de1466d1d73",
   "backend": "custom",
   "integration_base": "f96b051d584b942562456d1c4f7309c4112e4679",
   "target_branch": "research/modular-platform-handover-20261123",
-  "source_code_copied": false,
+  "source_code_copied": true,
   "new_license_assigned": false,
   "validation_scope": "same-row synthetic parity, installed wheel API, CLI batch/resume/paired baseline",
   "large_benchmark_executed": false,
-  "third_party_github_backend_enabled": false
+  "third_party_github_backend_enabled": false,
+  "vendored_path": "adapters/fdm_prism/vendor/PRISM_Lung",
+  "vendor_scope": "Full tracked upstream snapshot; no .git, environment, real datasets, runtime caches or excluded third-party backend",
+  "vendored_files": 124,
+  "vendored_package_sha256": "c216a17cf21926b73771fb205ed1d217cf9c0790295f01097caf0de1466d1d73",
+  "vendored_modified_from_origin": false
 }

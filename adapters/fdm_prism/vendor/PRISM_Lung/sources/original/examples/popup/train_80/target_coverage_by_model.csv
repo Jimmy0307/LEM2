@@ -1,0 +1,7 @@
+﻿dataset,backend,clients,bins,seed,target_class,target_test_rows,target_test_covered_rows,target_test_coverage
+synthetic_demo,custom,2,2,38,A,1,1,1.0
+synthetic_demo,custom,2,2,38,B,1,1,1.0
+synthetic_demo,custom,2,2,38,C,1,0,0.0
+synthetic_demo,custom,2,2,39,A,1,1,1.0
+synthetic_demo,custom,2,2,39,B,1,1,1.0
+synthetic_demo,custom,2,2,39,C,1,0,0.0
