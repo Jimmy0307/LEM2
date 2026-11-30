@@ -1,0 +1,10 @@
+﻿Check,Observed,Expected,Status
+Replay rows,11952.0,11952,PASS
+Missing exact-key joins to main results,0.0,0,PASS
+Accuracy/Coverage/Conflict parity mismatches,0.0,0,PASS
+Noninteger reconstructed count cells,0.0,0,PASS
+Maximum correct-count integer residual,4.263256414560601e-14,0,PASS
+Overall and Covered equation failures,0.0,0,PASS
+Exact Central/Fed IID pairs,2988.0,2988,PASS
+Paired stage-identity max absolute error pp,1.9872992140790302e-14,0,PASS
+Seed38 feature-pair row/partition hashes equal,10.0,10,PASS

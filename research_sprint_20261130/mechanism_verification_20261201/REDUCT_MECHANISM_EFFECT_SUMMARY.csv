@@ -1,0 +1,6 @@
+﻿Dataset,Feature_Count,Paired_Seeds,Paired_Model_Rows,Mean_Central_Accuracy_R2_minus_R0_pp,Mean_Fed_IID_Accuracy_R2_minus_R0_pp,Mean_Central_Coverage_Delta_pp,Mean_Fed_IID_Coverage_Delta_pp,Mean_Central_Conflict_Delta_pp,Mean_Fed_IID_Conflict_Delta_pp,Mean_Central_Rule_Count_Delta,Mean_Fed_IID_Rule_Count_Delta,Mean_Central_Candidate_Coverage_Delta_pp,Mean_Fed_IID_Candidate_Coverage_Delta_pp,Mean_Central_Reduct_Size_Delta,Mean_Fed_IID_Reduct_Size_Delta
+sklearn_breast_cancer_first12,12,1,1,0.0,-0.8849557522124059,0.0,0.0,0.0,-0.8849557522123881,0.0,-1.0,0.0,0.0,0.0,-9.0
+sklearn_breast_cancer_first6,6,10,10,0.0,-0.26548672566372034,-0.08849557522123916,-0.08849557522124059,0.0,-4.4408920985006264e-17,-0.2,-0.2,-0.08849557522123916,-0.17699115044247407,-0.2,-1.5
+sklearn_iris,4,10,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.7,0.0,0.0,-0.7,-6.4
+sklearn_wine,13,1,1,-2.7777777777777715,0.0,-2.7777777777778,0.0,-5.555555555555555,25.0,2.0,3.0,-8.333333333333343,5.555555555555557,-6.0,-27.0
+sklearn_wine_first6,6,10,10,0.0,-0.27777777777777857,0.0,0.27777777777777574,0.0,-0.8333333333333325,0.0,0.8,0.0,-0.8333333333333343,0.0,-2.0
