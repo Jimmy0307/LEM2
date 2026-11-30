@@ -1,0 +1,1422 @@
+{
+  "algorithm": "prism",
+  "case": {
+    "algorithm": "prism",
+    "csv": "/home/user/lem2_runs/layer2_ripper_default_20261130_final/datasets/breast_cancer_first6.csv",
+    "dataset_id": "breast_cancer_first6",
+    "features": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6"
+    ],
+    "options": {
+      "bins": 3,
+      "continuous": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6"
+      ],
+      "feature_mode": "REDUCT"
+    },
+    "ordinal_directions": {},
+    "scenario": "FED_IID",
+    "seed": 43,
+    "split": "64_16_20",
+    "target": "target"
+  },
+  "feature_mode": "REDUCT",
+  "integrity_sha256": "6f9352ea3069a3e7b0a41ce33f4e503279947372b85563e0f1f68966925da1f1",
+  "metrics": [
+    {
+      "accuracy_pct": 85.84070796460178,
+      "balanced_accuracy_pct": 82.897384305835,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 43,
+      "selection_policy": "FIRST_MATCH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    },
+    {
+      "accuracy_pct": 85.84070796460178,
+      "balanced_accuracy_pct": 82.897384305835,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 43,
+      "selection_policy": "SIMPLE_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    },
+    {
+      "accuracy_pct": 84.95575221238938,
+      "balanced_accuracy_pct": 82.19315895372233,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 43,
+      "selection_policy": "STANDARD_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    },
+    {
+      "accuracy_pct": 85.84070796460178,
+      "balanced_accuracy_pct": 83.86988598256204,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 43,
+      "selection_policy": "GLOBAL_STRENGTH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    },
+    {
+      "accuracy_pct": 83.1858407079646,
+      "balanced_accuracy_pct": 79.81220657276995,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 43,
+      "selection_policy": "POPULATION_STANDARD",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    },
+    {
+      "accuracy_pct": 84.070796460177,
+      "balanced_accuracy_pct": 81.48893360160966,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 43,
+      "selection_policy": "POPULATION_GLOBAL",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    },
+    {
+      "accuracy_pct": 85.84070796460178,
+      "balanced_accuracy_pct": 82.897384305835,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 43,
+      "selection_policy": "FIRST_MATCH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    },
+    {
+      "accuracy_pct": 85.84070796460178,
+      "balanced_accuracy_pct": 82.897384305835,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 43,
+      "selection_policy": "SIMPLE_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    },
+    {
+      "accuracy_pct": 84.95575221238938,
+      "balanced_accuracy_pct": 82.19315895372233,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 43,
+      "selection_policy": "STANDARD_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    },
+    {
+      "accuracy_pct": 85.84070796460178,
+      "balanced_accuracy_pct": 83.86988598256204,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 43,
+      "selection_policy": "GLOBAL_STRENGTH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    },
+    {
+      "accuracy_pct": 83.1858407079646,
+      "balanced_accuracy_pct": 79.81220657276995,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 43,
+      "selection_policy": "POPULATION_STANDARD",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    },
+    {
+      "accuracy_pct": 84.070796460177,
+      "balanced_accuracy_pct": 81.48893360160966,
+      "candidate_coverage_pct": 77.87610619469027,
+      "client_count": 3,
+      "conflict_rate_pct": 7.079646017699115,
+      "covered_count": 99,
+      "dataset": "breast_cancer_first6",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 14,
+      "rule_count": 25,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 43,
+      "selection_policy": "POPULATION_GLOBAL",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 87.61061946902655,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 88
+    }
+  ],
+  "model_diagnostics": {
+    "coverage": {
+      "test": {
+        "A_ALL_RULES": {
+          "conflict_count": 8,
+          "conflict_pct": 7.079646017699115,
+          "covered_count": 99,
+          "covered_pct": 87.61061946902655,
+          "no_match_count": 14,
+          "nonempty_covered_count": 99,
+          "nonempty_covered_pct": 87.61061946902655,
+          "rows": 113,
+          "true_in_candidate_count": 88,
+          "true_in_candidate_pct": 77.87610619469027,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        },
+        "B2_TRUE_AS_FALLBACK": {
+          "conflict_count": 8,
+          "conflict_pct": 7.079646017699115,
+          "covered_count": 99,
+          "covered_pct": 87.61061946902655,
+          "no_match_count": 14,
+          "nonempty_covered_count": 99,
+          "nonempty_covered_pct": 87.61061946902655,
+          "rows": 113,
+          "true_in_candidate_count": 88,
+          "true_in_candidate_pct": 77.87610619469027,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        }
+      },
+      "train": {
+        "A_ALL_RULES": {
+          "conflict_count": 11,
+          "conflict_pct": 3.0136986301369864,
+          "covered_count": 332,
+          "covered_pct": 90.95890410958904,
+          "no_match_count": 33,
+          "nonempty_covered_count": 332,
+          "nonempty_covered_pct": 90.95890410958904,
+          "rows": 365,
+          "true_in_candidate_count": 311,
+          "true_in_candidate_pct": 85.20547945205479,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        },
+        "B2_TRUE_AS_FALLBACK": {
+          "conflict_count": 11,
+          "conflict_pct": 3.0136986301369864,
+          "covered_count": 332,
+          "covered_pct": 90.95890410958904,
+          "no_match_count": 33,
+          "nonempty_covered_count": 332,
+          "nonempty_covered_pct": 90.95890410958904,
+          "rows": 365,
+          "true_in_candidate_count": 311,
+          "true_in_candidate_pct": 85.20547945205479,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        }
+      },
+      "validation": {
+        "A_ALL_RULES": {
+          "conflict_count": 9,
+          "conflict_pct": 9.89010989010989,
+          "covered_count": 86,
+          "covered_pct": 94.50549450549451,
+          "no_match_count": 5,
+          "nonempty_covered_count": 86,
+          "nonempty_covered_pct": 94.50549450549451,
+          "rows": 91,
+          "true_in_candidate_count": 81,
+          "true_in_candidate_pct": 89.01098901098901,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        },
+        "B2_TRUE_AS_FALLBACK": {
+          "conflict_count": 9,
+          "conflict_pct": 9.89010989010989,
+          "covered_count": 86,
+          "covered_pct": 94.50549450549451,
+          "no_match_count": 5,
+          "nonempty_covered_count": 86,
+          "nonempty_covered_pct": 94.50549450549451,
+          "rows": 91,
+          "true_in_candidate_count": 81,
+          "true_in_candidate_pct": 89.01098901098901,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        }
+      }
+    },
+    "default_class": "benign",
+    "default_class_source": "SHARED_POOLED_MAJORITY",
+    "local": {
+      "Client_1": {
+        "features": [
+          "f1_bin",
+          "f2_bin",
+          "f3_bin",
+          "f4_bin",
+          "f5_bin",
+          "f6_bin"
+        ],
+        "native": {
+          "native_local_support": [
+            3,
+            2,
+            2,
+            1,
+            14,
+            4,
+            7,
+            2,
+            17,
+            6,
+            1,
+            3
+          ],
+          "stop_reasons": {
+            "benign": {
+              "covered_positives": 30,
+              "covered_rows": 31,
+              "max_candidate_positive_support": 30,
+              "min_coverage": 1,
+              "partial_conditions": [
+                [
+                  "f1_bin",
+                  "Low"
+                ],
+                [
+                  "f2_bin",
+                  "Low"
+                ],
+                [
+                  "f6_bin",
+                  "Low"
+                ],
+                [
+                  "f3_bin",
+                  "Low"
+                ],
+                [
+                  "f4_bin",
+                  "Low"
+                ],
+                [
+                  "f5_bin",
+                  "Medium"
+                ]
+              ],
+              "reason": "cannot_form_pure_rule",
+              "remaining_positive_count": 51,
+              "unused_features": []
+            },
+            "malignant": {
+              "covered_positives": 1,
+              "covered_rows": 2,
+              "max_candidate_positive_support": 1,
+              "min_coverage": 1,
+              "partial_conditions": [
+                [
+                  "f4_bin",
+                  "Medium"
+                ],
+                [
+                  "f1_bin",
+                  "Medium"
+                ],
+                [
+                  "f2_bin",
+                  "Low"
+                ],
+                [
+                  "f3_bin",
+                  "Medium"
+                ],
+                [
+                  "f5_bin",
+                  "Low"
+                ],
+                [
+                  "f6_bin",
+                  "Low"
+                ]
+              ],
+              "reason": "cannot_form_pure_rule",
+              "remaining_positive_count": 10,
+              "unused_features": []
+            }
+          },
+          "unresolved": {
+            "benign": 51,
+            "malignant": 10
+          }
+        },
+        "reduct": {
+          "candidate_count": 1,
+          "candidate_reducts": [
+            [
+              "f1_bin",
+              "f2_bin",
+              "f3_bin",
+              "f4_bin",
+              "f5_bin",
+              "f6_bin"
+            ]
+          ],
+          "full_dependency": 0.5203252032520326,
+          "full_feature_count": 6,
+          "minimum_reduct_size": 6,
+          "selected_dependency": 0.5203252032520326,
+          "selected_reduct": [
+            "f1_bin",
+            "f2_bin",
+            "f3_bin",
+            "f4_bin",
+            "f5_bin",
+            "f6_bin"
+          ],
+          "selection_policy": "lexicographic_first_among_minimum_cardinality"
+        },
+        "rule_count": 12
+      },
+      "Client_2": {
+        "features": [
+          "f1_bin",
+          "f2_bin",
+          "f3_bin",
+          "f4_bin",
+          "f5_bin",
+          "f6_bin"
+        ],
+        "native": {
+          "native_local_support": [
+            14,
+            1,
+            2,
+            17,
+            1,
+            3,
+            8,
+            1,
+            1,
+            1
+          ],
+          "stop_reasons": {
+            "benign": {
+              "covered_positives": 30,
+              "covered_rows": 31,
+              "max_candidate_positive_support": 30,
+              "min_coverage": 1,
+              "partial_conditions": [
+                [
+                  "f1_bin",
+                  "Low"
+                ],
+                [
+                  "f6_bin",
+                  "Low"
+                ],
+                [
+                  "f2_bin",
+                  "Low"
+                ],
+                [
+                  "f3_bin",
+                  "Low"
+                ],
+                [
+                  "f4_bin",
+                  "Low"
+                ],
+                [
+                  "f5_bin",
+                  "Medium"
+                ]
+              ],
+              "reason": "cannot_form_pure_rule",
+              "remaining_positive_count": 59,
+              "unused_features": []
+            },
+            "malignant": {
+              "covered_positives": 3,
+              "covered_rows": 5,
+              "max_candidate_positive_support": 3,
+              "min_coverage": 1,
+              "partial_conditions": [
+                [
+                  "f6_bin",
+                  "Medium"
+                ],
+                [
+                  "f2_bin",
+                  "Medium"
+                ],
+                [
+                  "f1_bin",
+                  "Low"
+                ],
+                [
+                  "f3_bin",
+                  "Low"
+                ],
+                [
+                  "f4_bin",
+                  "Low"
+                ],
+                [
+                  "f5_bin",
+                  "Medium"
+                ]
+              ],
+              "reason": "cannot_form_pure_rule",
+              "remaining_positive_count": 13,
+              "unused_features": []
+            }
+          },
+          "unresolved": {
+            "benign": 59,
+            "malignant": 13
+          }
+        },
+        "reduct": {
+          "candidate_count": 1,
+          "candidate_reducts": [
+            [
+              "f1_bin",
+              "f2_bin",
+              "f3_bin",
+              "f4_bin",
+              "f5_bin",
+              "f6_bin"
+            ]
+          ],
+          "full_dependency": 0.4628099173553719,
+          "full_feature_count": 6,
+          "minimum_reduct_size": 6,
+          "selected_dependency": 0.4628099173553719,
+          "selected_reduct": [
+            "f1_bin",
+            "f2_bin",
+            "f3_bin",
+            "f4_bin",
+            "f5_bin",
+            "f6_bin"
+          ],
+          "selection_policy": "lexicographic_first_among_minimum_cardinality"
+        },
+        "rule_count": 10
+      },
+      "Client_3": {
+        "features": [
+          "f1_bin",
+          "f2_bin",
+          "f3_bin",
+          "f4_bin",
+          "f5_bin",
+          "f6_bin"
+        ],
+        "native": {
+          "native_local_support": [
+            61,
+            4,
+            23,
+            2,
+            1,
+            10,
+            1,
+            1
+          ],
+          "stop_reasons": {
+            "benign": {
+              "covered_positives": 8,
+              "covered_rows": 9,
+              "max_candidate_positive_support": 8,
+              "min_coverage": 1,
+              "partial_conditions": [
+                [
+                  "f1_bin",
+                  "Low"
+                ],
+                [
+                  "f5_bin",
+                  "Medium"
+                ],
+                [
+                  "f2_bin",
+                  "Low"
+                ],
+                [
+                  "f3_bin",
+                  "Low"
+                ],
+                [
+                  "f4_bin",
+                  "Low"
+                ],
+                [
+                  "f6_bin",
+                  "Medium"
+                ]
+              ],
+              "reason": "cannot_form_pure_rule",
+              "remaining_positive_count": 11,
+              "unused_features": []
+            },
+            "malignant": {
+              "covered_positives": 2,
+              "covered_rows": 3,
+              "max_candidate_positive_support": 2,
+              "min_coverage": 1,
+              "partial_conditions": [
+                [
+                  "f1_bin",
+                  "Medium"
+                ],
+                [
+                  "f2_bin",
+                  "Medium"
+                ],
+                [
+                  "f3_bin",
+                  "Medium"
+                ],
+                [
+                  "f4_bin",
+                  "Low"
+                ],
+                [
+                  "f5_bin",
+                  "Medium"
+                ],
+                [
+                  "f6_bin",
+                  "Low"
+                ]
+              ],
+              "reason": "cannot_form_pure_rule",
+              "remaining_positive_count": 7,
+              "unused_features": []
+            }
+          },
+          "unresolved": {
+            "benign": 11,
+            "malignant": 7
+          }
+        },
+        "reduct": {
+          "candidate_count": 1,
+          "candidate_reducts": [
+            [
+              "f1_bin",
+              "f2_bin",
+              "f3_bin",
+              "f4_bin",
+              "f5_bin",
+              "f6_bin"
+            ]
+          ],
+          "full_dependency": 0.8677685950413223,
+          "full_feature_count": 6,
+          "minimum_reduct_size": 6,
+          "selected_dependency": 0.8677685950413223,
+          "selected_reduct": [
+            "f1_bin",
+            "f2_bin",
+            "f3_bin",
+            "f4_bin",
+            "f5_bin",
+            "f6_bin"
+          ],
+          "selection_policy": "lexicographic_first_among_minimum_cardinality"
+        },
+        "rule_count": 8
+      }
+    },
+    "preprocessing": {
+      "boundary": "right_closed",
+      "categorical": [],
+      "condition_columns": [
+        "f1_bin",
+        "f2_bin",
+        "f3_bin",
+        "f4_bin",
+        "f5_bin",
+        "f6_bin"
+      ],
+      "continuous": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6"
+      ],
+      "cuts": {
+        "f1": [
+          14.497333333333334,
+          21.30366666666667
+        ],
+        "f2": [
+          20.013333333333335,
+          29.64666666666667
+        ],
+        "f3": [
+          94.78,
+          141.64
+        ],
+        "f4": [
+          946.5999999999999,
+          1722.8
+        ],
+        "f5": [
+          0.08332,
+          0.11401
+        ],
+        "f6": [
+          0.10848666666666668,
+          0.19759333333333334
+        ]
+      },
+      "fitted_on": "TRAIN_CLIENTS_ONLY",
+      "labels": {
+        "f1": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f2": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f3": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f4": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f5": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f6": [
+          "Low",
+          "Medium",
+          "High"
+        ]
+      },
+      "method": "EQUAL_WIDTH_3"
+    },
+    "privacy": "OFFLINE_POOLED_SIMULATION",
+    "research_mode": "CONTROLLED_NOT_NATIVE",
+    "rule_status": "EXPLICIT_RULES",
+    "rules": [
+      {
+        "conditions": [
+          [
+            "f3_bin",
+            "Low"
+          ],
+          [
+            "f1_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 4,
+        "sources": [
+          "Client_1",
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "Low"
+          ],
+          [
+            "f2_bin",
+            "High"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 3,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "Low"
+          ],
+          [
+            "f5_bin",
+            "High"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 11,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "Low"
+          ],
+          [
+            "f3_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 1,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "Low"
+          ],
+          [
+            "f6_bin",
+            "Low"
+          ],
+          [
+            "f2_bin",
+            "Low"
+          ],
+          [
+            "f5_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 34,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "Low"
+          ],
+          [
+            "f6_bin",
+            "Low"
+          ],
+          [
+            "f5_bin",
+            "Medium"
+          ],
+          [
+            "f2_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 21,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f6_bin",
+            "High"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 20,
+        "sources": [
+          "Client_1",
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "High"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 13,
+        "sources": [
+          "Client_1",
+          "Client_2",
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f4_bin",
+            "Medium"
+          ],
+          [
+            "f5_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 53,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f5_bin",
+            "High"
+          ],
+          [
+            "f1_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 20,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f3_bin",
+            "Medium"
+          ],
+          [
+            "f2_bin",
+            "High"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 4,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f3_bin",
+            "Medium"
+          ],
+          [
+            "f2_bin",
+            "Medium"
+          ],
+          [
+            "f6_bin",
+            "Low"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 17,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f5_bin",
+            "Low"
+          ],
+          [
+            "f1_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 55,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "Low"
+          ],
+          [
+            "f6_bin",
+            "Low"
+          ],
+          [
+            "f5_bin",
+            "High"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 5,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f4_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 63,
+        "sources": [
+          "Client_2",
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f6_bin",
+            "High"
+          ],
+          [
+            "f1_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 13,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f3_bin",
+            "Medium"
+          ],
+          [
+            "f2_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 60,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f6_bin",
+            "Medium"
+          ],
+          [
+            "f2_bin",
+            "High"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 3,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f6_bin",
+            "High"
+          ],
+          [
+            "f2_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 13,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f6_bin",
+            "Medium"
+          ],
+          [
+            "f2_bin",
+            "Medium"
+          ],
+          [
+            "f5_bin",
+            "High"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 10,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "Low"
+          ],
+          [
+            "f6_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 174,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "Low"
+          ],
+          [
+            "f5_bin",
+            "Medium"
+          ],
+          [
+            "f2_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 28,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "Medium"
+          ],
+          [
+            "f6_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 64,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "Medium"
+          ],
+          [
+            "f3_bin",
+            "Low"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 1,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "Medium"
+          ],
+          [
+            "f5_bin",
+            "Low"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 5,
+        "sources": [
+          "Client_3"
+        ]
+      }
+    ],
+    "support_scope": "POOLED_TRAIN_ANTECEDENT_AND_DECISION"
+  },
+  "pair_contract": {
+    "client_partition_sha256": "ac3ab7a755e6ab3280d84cf0e0ce337b45f031d97a3f4c3fbbf6de85941b001b",
+    "dataset": "breast_cancer_first6",
+    "engine": {
+      "code_sha256": "20ab36b06fef4ea68b1bd6ba8d33a97dcd69cd7fd04686c5b33ebf9306d0f6cb",
+      "prism_source_sha256": "c216a17cf21926b73771fb205ed1d217cf9c0790295f01097caf0de1466d1d73",
+      "runtime": {
+        "federated-prism": "0.1.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "python": "3.12.3",
+        "scikit-learn": "1.5.2",
+        "scipy": "1.17.1"
+      }
+    },
+    "features": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6"
+    ],
+    "partition_attempts": 1,
+    "partition_status": "ORIGINAL_OK",
+    "preprocessing_sha256": "b03167b18ab0dc7581c7cf4aeef51bc207e9f2a06ca96fbd9db29fc913d9eec3",
+    "scenario": "FED_IID",
+    "seed": 43,
+    "source_sha256": "a40a408b6f894e2f43e730cc03b74226d709507fe783bb5d73df3f27d088e62c",
+    "split": "64_16_20",
+    "split_row_hashes": {
+      "test": "1f273a7037b86cc5495be93adbdf53dfd6fb68a3a2087505958327171fcb978d",
+      "train": "7189a776739603148a7a3be1c446a7af739fa751ec3d6daf0ded17dff04e7823",
+      "validation": "30646fdc1c6d0526391779b93a8c9e88b8f5af194ebc471de0e7ba34771d8dfd"
+    },
+    "target": "target"
+  },
+  "pair_sha256": "55db9f4deaf4e1164092c1ce171aca2e9f69fb9fba4e757f50542a3f93ff9c03",
+  "request_contract": {
+    "case": {
+      "algorithm": "prism",
+      "dataset_id": "breast_cancer_first6",
+      "features": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6"
+      ],
+      "options": {
+        "bins": 3,
+        "continuous": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6"
+        ],
+        "feature_mode": "REDUCT",
+        "max_matrix_mib": 256,
+        "max_reduct_features": 12,
+        "min_coverage": 1,
+        "reduct_engine": "CANONICAL"
+      },
+      "ordinal_directions": {},
+      "scenario": "FED_IID",
+      "seed": 43,
+      "split": "64_16_20",
+      "target": "target"
+    },
+    "contract": "layer2-controlled-v1",
+    "engine": {
+      "code_sha256": "20ab36b06fef4ea68b1bd6ba8d33a97dcd69cd7fd04686c5b33ebf9306d0f6cb",
+      "prism_source_sha256": "c216a17cf21926b73771fb205ed1d217cf9c0790295f01097caf0de1466d1d73",
+      "runtime": {
+        "federated-prism": "0.1.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "python": "3.12.3",
+        "scikit-learn": "1.5.2",
+        "scipy": "1.17.1"
+      }
+    },
+    "source_sha256": "a40a408b6f894e2f43e730cc03b74226d709507fe783bb5d73df3f27d088e62c"
+  },
+  "run_id": "f96950989fae9da65d7a787e",
+  "software_sha": "20ab36b06fef4ea68b1bd6ba8d33a97dcd69cd7fd04686c5b33ebf9306d0f6cb",
+  "source_sha256": "a40a408b6f894e2f43e730cc03b74226d709507fe783bb5d73df3f27d088e62c",
+  "status": "SUCCESS",
+  "timings": {
+    "Client_1": {
+      "induction_seconds": 0.025458020012592897,
+      "reduct_seconds": 0.1584682859829627
+    },
+    "Client_2": {
+      "induction_seconds": 0.036226135009201244,
+      "reduct_seconds": 0.1156819199968595
+    },
+    "Client_3": {
+      "induction_seconds": 0.017742358992109075,
+      "reduct_seconds": 0.1436465959995985
+    }
+  },
+  "wall_seconds": 0.5550688020011876
+}

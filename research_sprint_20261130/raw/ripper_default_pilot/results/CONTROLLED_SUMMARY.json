@@ -1,0 +1,10 @@
+{
+  "successful_unique_cases": 960,
+  "new_success": 960,
+  "skipped_verified": 0,
+  "failed": 0,
+  "failures": [],
+  "exports": "/home/user/lem2_runs/layer2_ripper_default_20261130_final/results/exports/785e9eac470bedcb14385c79",
+  "manifest_sha256": "785e9eac470bedcb14385c795ee9b2cf5669433c01b598412bb37d10b5b8c28a",
+  "note": "Current manifest only; historical checkpoints untouched."
+}

@@ -1,0 +1,1129 @@
+{
+  "algorithm": "ripper_corrected",
+  "case": {
+    "algorithm": "ripper_corrected",
+    "csv": "/home/user/lem2_runs/layer2_ripper_default_20261130_final/datasets/iris.csv",
+    "dataset_id": "iris",
+    "features": [
+      "f1",
+      "f2",
+      "f3",
+      "f4"
+    ],
+    "options": {
+      "bins": 3,
+      "continuous": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "default_class": "NATIVE_RIPPER_DEFAULT",
+      "feature_mode": "ALL_FEATURES"
+    },
+    "ordinal_directions": {},
+    "scenario": "FED_A05",
+    "seed": 41,
+    "split": "64_16_20",
+    "target": "target"
+  },
+  "feature_mode": "ALL_FEATURES",
+  "integrity_sha256": "21dfd63efcd947be8ded168608b328d10ffa2faef6c66907dd96dcd14c8ed17b",
+  "metrics": [
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 41,
+      "selection_policy": "FIRST_MATCH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    },
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 41,
+      "selection_policy": "SIMPLE_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    },
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 41,
+      "selection_policy": "STANDARD_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    },
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 41,
+      "selection_policy": "GLOBAL_STRENGTH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    },
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 41,
+      "selection_policy": "POPULATION_STANDARD",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    },
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 41,
+      "selection_policy": "POPULATION_GLOBAL",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    },
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 41,
+      "selection_policy": "FIRST_MATCH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    },
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 41,
+      "selection_policy": "SIMPLE_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    },
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 41,
+      "selection_policy": "STANDARD_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    },
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 41,
+      "selection_policy": "GLOBAL_STRENGTH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    },
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 41,
+      "selection_policy": "POPULATION_STANDARD",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    },
+    {
+      "accuracy_pct": 96.66666666666667,
+      "balanced_accuracy_pct": 96.66666666666667,
+      "candidate_coverage_pct": 96.66666666666667,
+      "client_count": 3,
+      "conflict_rate_pct": 0.0,
+      "covered_count": 30,
+      "dataset": "iris",
+      "dirichlet_alpha": 0.5,
+      "distribution": "DIRICHLET_NONIID",
+      "no_match_count": 0,
+      "rule_count": 3,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 41,
+      "selection_policy": "POPULATION_GLOBAL",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 30,
+      "train_rows": 96,
+      "true_in_candidate_count": 29
+    }
+  ],
+  "model_diagnostics": {
+    "coverage": {
+      "test": {
+        "A_ALL_RULES": {
+          "conflict_count": 0,
+          "conflict_pct": 0.0,
+          "covered_count": 30,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 30,
+          "nonempty_covered_pct": 100.0,
+          "rows": 30,
+          "true_in_candidate_count": 29,
+          "true_in_candidate_pct": 96.66666666666667,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        },
+        "B2_TRUE_AS_FALLBACK": {
+          "conflict_count": 0,
+          "conflict_pct": 0.0,
+          "covered_count": 30,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 30,
+          "nonempty_covered_pct": 100.0,
+          "rows": 30,
+          "true_in_candidate_count": 29,
+          "true_in_candidate_pct": 96.66666666666667,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        }
+      },
+      "train": {
+        "A_ALL_RULES": {
+          "conflict_count": 0,
+          "conflict_pct": 0.0,
+          "covered_count": 96,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 96,
+          "nonempty_covered_pct": 100.0,
+          "rows": 96,
+          "true_in_candidate_count": 93,
+          "true_in_candidate_pct": 96.875,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        },
+        "B2_TRUE_AS_FALLBACK": {
+          "conflict_count": 0,
+          "conflict_pct": 0.0,
+          "covered_count": 96,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 96,
+          "nonempty_covered_pct": 100.0,
+          "rows": 96,
+          "true_in_candidate_count": 93,
+          "true_in_candidate_pct": 96.875,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        }
+      },
+      "validation": {
+        "A_ALL_RULES": {
+          "conflict_count": 0,
+          "conflict_pct": 0.0,
+          "covered_count": 24,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 24,
+          "nonempty_covered_pct": 100.0,
+          "rows": 24,
+          "true_in_candidate_count": 22,
+          "true_in_candidate_pct": 91.66666666666667,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        },
+        "B2_TRUE_AS_FALLBACK": {
+          "conflict_count": 0,
+          "conflict_pct": 0.0,
+          "covered_count": 24,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 24,
+          "nonempty_covered_pct": 100.0,
+          "rows": 24,
+          "true_in_candidate_count": 22,
+          "true_in_candidate_pct": 91.66666666666667,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        }
+      }
+    },
+    "default_class": "versicolor",
+    "default_class_source": "NATIVE_RIPPER_DEFAULT",
+    "local": {
+      "Client_1": {
+        "features": [
+          "f1_bin",
+          "f2_bin",
+          "f3_bin",
+          "f4_bin"
+        ],
+        "native": {
+          "class_counts": {
+            "setosa": 19,
+            "versicolor": 19,
+            "virginica": 8
+          },
+          "class_order": [
+            "virginica",
+            "setosa",
+            "versicolor"
+          ],
+          "classes": [
+            {
+              "active_rows": 46,
+              "class": "virginica",
+              "covered_negative": 1,
+              "covered_positive": 7,
+              "covered_rows": 8,
+              "final_dl": 27.832890014164732,
+              "final_rules": 1,
+              "initial_dl": 27.832890014164732,
+              "initial_rules": 1,
+              "remaining_rows": 38
+            },
+            {
+              "active_rows": 38,
+              "class": "setosa",
+              "covered_negative": 0,
+              "covered_positive": 19,
+              "covered_rows": 19,
+              "final_dl": 19.584962500721154,
+              "final_rules": 1,
+              "initial_dl": 19.584962500721154,
+              "initial_rules": 1,
+              "remaining_rows": 19
+            }
+          ],
+          "deletion_events": [],
+          "growth_events": [
+            {
+              "best_dl": 34.95910314848527,
+              "candidate_dl": 27.832890014164732,
+              "grown_terms": 1,
+              "matched_negative": 1,
+              "matched_positive": 7,
+              "pruned_terms": 1,
+              "reason": "ACCEPTED",
+              "remaining_negative": 38,
+              "remaining_positive": 8,
+              "stage": "virginica:build"
+            },
+            {
+              "grown_terms": 1,
+              "matched_negative": 1,
+              "matched_positive": 1,
+              "pruned_terms": 1,
+              "reason": "ERROR_GE_HALF_OR_NO_POSITIVE",
+              "remaining_negative": 37,
+              "remaining_positive": 1,
+              "stage": "virginica:build"
+            },
+            {
+              "grown_terms": 1,
+              "matched_negative": 1,
+              "matched_positive": 1,
+              "pruned_terms": 1,
+              "reason": "ERROR_GE_HALF_OR_NO_POSITIVE",
+              "remaining_negative": 37,
+              "remaining_positive": 1,
+              "stage": "virginica:residual"
+            },
+            {
+              "grown_terms": 1,
+              "matched_negative": 1,
+              "matched_positive": 1,
+              "pruned_terms": 1,
+              "reason": "ERROR_GE_HALF_OR_NO_POSITIVE",
+              "remaining_negative": 37,
+              "remaining_positive": 1,
+              "stage": "virginica:residual"
+            },
+            {
+              "best_dl": 42.04079785839119,
+              "candidate_dl": 19.584962500721154,
+              "grown_terms": 1,
+              "matched_negative": 0,
+              "matched_positive": 19,
+              "pruned_terms": 1,
+              "reason": "ACCEPTED",
+              "remaining_negative": 19,
+              "remaining_positive": 19,
+              "stage": "setosa:build"
+            }
+          ],
+          "implementation": "RIPPER_CONTROLLED_V2_ENUMERATIVE_MDL",
+          "native_default": "versicolor",
+          "native_default_rows": 19,
+          "native_training_accuracy": 0.9565217391304348,
+          "optimizations": 2,
+          "split_events": [
+            {
+              "active_rows": 46,
+              "grow_rows": 31,
+              "prune_rows": 15,
+              "pruning_available": true,
+              "singleton_classes": [],
+              "stage": "virginica:build"
+            },
+            {
+              "active_rows": 38,
+              "grow_rows": 26,
+              "prune_rows": 12,
+              "pruning_available": true,
+              "singleton_classes": [
+                "virginica"
+              ],
+              "stage": "virginica:build"
+            },
+            {
+              "active_rows": 46,
+              "grow_rows": 31,
+              "prune_rows": 15,
+              "pruning_available": true,
+              "singleton_classes": [],
+              "stage": "virginica:opt0"
+            },
+            {
+              "active_rows": 38,
+              "grow_rows": 26,
+              "prune_rows": 12,
+              "pruning_available": true,
+              "singleton_classes": [
+                "virginica"
+              ],
+              "stage": "virginica:residual"
+            },
+            {
+              "active_rows": 46,
+              "grow_rows": 31,
+              "prune_rows": 15,
+              "pruning_available": true,
+              "singleton_classes": [],
+              "stage": "virginica:opt1"
+            },
+            {
+              "active_rows": 38,
+              "grow_rows": 26,
+              "prune_rows": 12,
+              "pruning_available": true,
+              "singleton_classes": [
+                "virginica"
+              ],
+              "stage": "virginica:residual"
+            },
+            {
+              "active_rows": 38,
+              "grow_rows": 26,
+              "prune_rows": 12,
+              "pruning_available": true,
+              "singleton_classes": [
+                "virginica"
+              ],
+              "stage": "setosa:build"
+            },
+            {
+              "active_rows": 38,
+              "grow_rows": 26,
+              "prune_rows": 12,
+              "pruning_available": true,
+              "singleton_classes": [
+                "virginica"
+              ],
+              "stage": "setosa:opt0"
+            },
+            {
+              "active_rows": 38,
+              "grow_rows": 26,
+              "prune_rows": 12,
+              "pruning_available": true,
+              "singleton_classes": [
+                "virginica"
+              ],
+              "stage": "setosa:opt1"
+            }
+          ],
+          "status": "EXPLICIT_RULES"
+        },
+        "reduct": null,
+        "rule_count": 2
+      },
+      "Client_2": {
+        "features": [
+          "f1_bin",
+          "f2_bin",
+          "f3_bin",
+          "f4_bin"
+        ],
+        "native": {
+          "class_counts": {
+            "setosa": 1,
+            "versicolor": 2,
+            "virginica": 1
+          },
+          "class_order": [
+            "setosa",
+            "virginica",
+            "versicolor"
+          ],
+          "classes": [
+            {
+              "active_rows": 4,
+              "class": "setosa",
+              "covered_negative": 0,
+              "covered_positive": 0,
+              "covered_rows": 0,
+              "final_dl": 5.999999999999998,
+              "final_rules": 0,
+              "initial_dl": 5.999999999999998,
+              "initial_rules": 0,
+              "remaining_rows": 4
+            },
+            {
+              "active_rows": 4,
+              "class": "virginica",
+              "covered_negative": 0,
+              "covered_positive": 0,
+              "covered_rows": 0,
+              "final_dl": 5.999999999999998,
+              "final_rules": 0,
+              "initial_dl": 12.4594316186373,
+              "initial_rules": 1,
+              "remaining_rows": 4
+            }
+          ],
+          "deletion_events": [
+            {
+              "after_dl": 5.999999999999998,
+              "before_dl": 12.4594316186373,
+              "class": "setosa",
+              "terms": 1
+            },
+            {
+              "after_dl": 5.999999999999998,
+              "before_dl": 12.4594316186373,
+              "class": "virginica",
+              "terms": 1
+            },
+            {
+              "after_dl": 5.999999999999998,
+              "before_dl": 12.4594316186373,
+              "class": "virginica",
+              "terms": 1
+            }
+          ],
+          "growth_events": [
+            {
+              "grown_terms": 1,
+              "matched_negative": 1,
+              "matched_positive": 1,
+              "pruned_terms": 1,
+              "reason": "ERROR_GE_HALF_OR_NO_POSITIVE",
+              "remaining_negative": 3,
+              "remaining_positive": 1,
+              "stage": "setosa:build"
+            },
+            {
+              "best_dl": 5.999999999999998,
+              "candidate_dl": 12.4594316186373,
+              "grown_terms": 1,
+              "matched_negative": 0,
+              "matched_positive": 1,
+              "pruned_terms": 1,
+              "reason": "ACCEPTED",
+              "remaining_negative": 3,
+              "remaining_positive": 1,
+              "stage": "setosa:residual"
+            },
+            {
+              "grown_terms": 1,
+              "matched_negative": 1,
+              "matched_positive": 1,
+              "pruned_terms": 1,
+              "reason": "ERROR_GE_HALF_OR_NO_POSITIVE",
+              "remaining_negative": 3,
+              "remaining_positive": 1,
+              "stage": "setosa:residual"
+            },
+            {
+              "best_dl": 5.999999999999998,
+              "candidate_dl": 12.4594316186373,
+              "grown_terms": 1,
+              "matched_negative": 0,
+              "matched_positive": 1,
+              "pruned_terms": 1,
+              "reason": "ACCEPTED",
+              "remaining_negative": 3,
+              "remaining_positive": 1,
+              "stage": "virginica:build"
+            },
+            {
+              "best_dl": 5.999999999999998,
+              "candidate_dl": 12.4594316186373,
+              "grown_terms": 1,
+              "matched_negative": 0,
+              "matched_positive": 1,
+              "pruned_terms": 1,
+              "reason": "ACCEPTED",
+              "remaining_negative": 3,
+              "remaining_positive": 1,
+              "stage": "virginica:residual"
+            }
+          ],
+          "implementation": "RIPPER_CONTROLLED_V2_ENUMERATIVE_MDL",
+          "native_default": "versicolor",
+          "native_default_rows": 4,
+          "native_training_accuracy": 0.5,
+          "optimizations": 2,
+          "split_events": [
+            {
+              "active_rows": 4,
+              "grow_rows": 3,
+              "prune_rows": 1,
+              "pruning_available": true,
+              "singleton_classes": [
+                "setosa",
+                "virginica"
+              ],
+              "stage": "setosa:build"
+            },
+            {
+              "active_rows": 4,
+              "grow_rows": 3,
+              "prune_rows": 1,
+              "pruning_available": true,
+              "singleton_classes": [
+                "setosa",
+                "virginica"
+              ],
+              "stage": "setosa:residual"
+            },
+            {
+              "active_rows": 4,
+              "grow_rows": 3,
+              "prune_rows": 1,
+              "pruning_available": true,
+              "singleton_classes": [
+                "setosa",
+                "virginica"
+              ],
+              "stage": "setosa:residual"
+            },
+            {
+              "active_rows": 4,
+              "grow_rows": 3,
+              "prune_rows": 1,
+              "pruning_available": true,
+              "singleton_classes": [
+                "setosa",
+                "virginica"
+              ],
+              "stage": "virginica:build"
+            },
+            {
+              "active_rows": 4,
+              "grow_rows": 3,
+              "prune_rows": 1,
+              "pruning_available": true,
+              "singleton_classes": [
+                "setosa",
+                "virginica"
+              ],
+              "stage": "virginica:opt0"
+            },
+            {
+              "active_rows": 4,
+              "grow_rows": 3,
+              "prune_rows": 1,
+              "pruning_available": true,
+              "singleton_classes": [
+                "setosa",
+                "virginica"
+              ],
+              "stage": "virginica:residual"
+            }
+          ],
+          "status": "MDL_DEFAULT_ONLY"
+        },
+        "reduct": null,
+        "rule_count": 0
+      },
+      "Client_3": {
+        "features": [
+          "f1_bin",
+          "f2_bin",
+          "f3_bin",
+          "f4_bin"
+        ],
+        "native": {
+          "class_counts": {
+            "setosa": 12,
+            "versicolor": 11,
+            "virginica": 23
+          },
+          "class_order": [
+            "versicolor",
+            "setosa",
+            "virginica"
+          ],
+          "classes": [
+            {
+              "active_rows": 46,
+              "class": "versicolor",
+              "covered_negative": 1,
+              "covered_positive": 11,
+              "covered_rows": 12,
+              "final_dl": 23.169925001442305,
+              "final_rules": 1,
+              "initial_dl": 23.169925001442305,
+              "initial_rules": 1,
+              "remaining_rows": 34
+            },
+            {
+              "active_rows": 34,
+              "class": "setosa",
+              "covered_negative": 0,
+              "covered_positive": 12,
+              "covered_rows": 12,
+              "final_dl": 18.584962500721154,
+              "final_rules": 1,
+              "initial_dl": 18.584962500721154,
+              "initial_rules": 1,
+              "remaining_rows": 22
+            }
+          ],
+          "deletion_events": [],
+          "growth_events": [
+            {
+              "best_dl": 40.63512431403315,
+              "candidate_dl": 23.169925001442305,
+              "grown_terms": 1,
+              "matched_negative": 1,
+              "matched_positive": 11,
+              "pruned_terms": 1,
+              "reason": "ACCEPTED",
+              "remaining_negative": 35,
+              "remaining_positive": 11,
+              "stage": "versicolor:build"
+            },
+            {
+              "best_dl": 36.03053241657142,
+              "candidate_dl": 18.584962500721154,
+              "grown_terms": 1,
+              "matched_negative": 0,
+              "matched_positive": 12,
+              "pruned_terms": 1,
+              "reason": "ACCEPTED",
+              "remaining_negative": 22,
+              "remaining_positive": 12,
+              "stage": "setosa:build"
+            }
+          ],
+          "implementation": "RIPPER_CONTROLLED_V2_ENUMERATIVE_MDL",
+          "native_default": "virginica",
+          "native_default_rows": 22,
+          "native_training_accuracy": 0.9782608695652174,
+          "optimizations": 2,
+          "split_events": [
+            {
+              "active_rows": 46,
+              "grow_rows": 30,
+              "prune_rows": 16,
+              "pruning_available": true,
+              "singleton_classes": [],
+              "stage": "versicolor:build"
+            },
+            {
+              "active_rows": 46,
+              "grow_rows": 30,
+              "prune_rows": 16,
+              "pruning_available": true,
+              "singleton_classes": [],
+              "stage": "versicolor:opt0"
+            },
+            {
+              "active_rows": 46,
+              "grow_rows": 30,
+              "prune_rows": 16,
+              "pruning_available": true,
+              "singleton_classes": [],
+              "stage": "versicolor:opt1"
+            },
+            {
+              "active_rows": 34,
+              "grow_rows": 23,
+              "prune_rows": 11,
+              "pruning_available": true,
+              "singleton_classes": [],
+              "stage": "setosa:build"
+            },
+            {
+              "active_rows": 34,
+              "grow_rows": 23,
+              "prune_rows": 11,
+              "pruning_available": true,
+              "singleton_classes": [],
+              "stage": "setosa:opt0"
+            },
+            {
+              "active_rows": 34,
+              "grow_rows": 23,
+              "prune_rows": 11,
+              "pruning_available": true,
+              "singleton_classes": [],
+              "stage": "setosa:opt1"
+            }
+          ],
+          "status": "EXPLICIT_RULES"
+        },
+        "reduct": null,
+        "rule_count": 2
+      }
+    },
+    "preprocessing": {
+      "boundary": "right_closed",
+      "categorical": [],
+      "condition_columns": [
+        "f1_bin",
+        "f2_bin",
+        "f3_bin",
+        "f4_bin"
+      ],
+      "continuous": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "cuts": {
+        "f1": [
+          5.5,
+          6.6
+        ],
+        "f2": [
+          2.6666666666666665,
+          3.333333333333333
+        ],
+        "f3": [
+          2.966666666666667,
+          4.933333333333334
+        ],
+        "f4": [
+          0.8999999999999999,
+          1.7
+        ]
+      },
+      "fitted_on": "TRAIN_CLIENTS_ONLY",
+      "labels": {
+        "f1": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f2": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f3": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f4": [
+          "Low",
+          "Medium",
+          "High"
+        ]
+      },
+      "method": "EQUAL_WIDTH_3"
+    },
+    "privacy": "OFFLINE_POOLED_SIMULATION",
+    "research_mode": "CONTROLLED_NOT_NATIVE",
+    "rule_status": "EXPLICIT_RULES",
+    "rules": [
+      {
+        "conditions": [
+          [
+            "f4_bin",
+            "High"
+          ]
+        ],
+        "decision": "virginica",
+        "global_support": 30,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f3_bin",
+            "Low"
+          ]
+        ],
+        "decision": "setosa",
+        "global_support": 32,
+        "sources": [
+          "Client_1",
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f4_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "versicolor",
+        "global_support": 31,
+        "sources": [
+          "Client_3"
+        ]
+      }
+    ],
+    "support_scope": "POOLED_TRAIN_ANTECEDENT_AND_DECISION"
+  },
+  "pair_contract": {
+    "client_partition_sha256": "f4024371b9f98a5e036e662a34be205f7c390318857b89a21d46b723eb7971eb",
+    "dataset": "iris",
+    "engine": {
+      "code_sha256": "20ab36b06fef4ea68b1bd6ba8d33a97dcd69cd7fd04686c5b33ebf9306d0f6cb",
+      "prism_source_sha256": "c216a17cf21926b73771fb205ed1d217cf9c0790295f01097caf0de1466d1d73",
+      "runtime": {
+        "federated-prism": "0.1.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "python": "3.12.3",
+        "scikit-learn": "1.5.2",
+        "scipy": "1.17.1"
+      }
+    },
+    "features": [
+      "f1",
+      "f2",
+      "f3",
+      "f4"
+    ],
+    "partition_attempts": 1,
+    "partition_status": "ORIGINAL_OK",
+    "preprocessing_sha256": "a6de2b104e2360f53bd50278d954b30a26a74d79e9bcd928bf0299c865b9418d",
+    "scenario": "FED_A05",
+    "seed": 41,
+    "source_sha256": "e9dd2c7045090908841722003fba9012ab719ac11619a1566ddac354e4f3c2ff",
+    "split": "64_16_20",
+    "split_row_hashes": {
+      "test": "dba27b859a066f9b9100b213dd6ea0f60eeb8984400ba5c74273f8645c13693f",
+      "train": "8b2ac719c3800c56c26016ff67f039136bc3edd33fb6bbe5552b388825f383fb",
+      "validation": "6f548bc183c026423c12648e9630ea01ef01cc3a3803cdffef69a2b2c510d735"
+    },
+    "target": "target"
+  },
+  "pair_sha256": "5c30eaca89f9c55f1300d2ee1c38acd0c2ec3b99ef0f98f83823a2ae89555ca9",
+  "request_contract": {
+    "case": {
+      "algorithm": "ripper_corrected",
+      "dataset_id": "iris",
+      "features": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "options": {
+        "bins": 3,
+        "continuous": [
+          "f1",
+          "f2",
+          "f3",
+          "f4"
+        ],
+        "default_class": "NATIVE_RIPPER_DEFAULT",
+        "feature_mode": "ALL_FEATURES",
+        "max_matrix_mib": 256,
+        "max_reduct_features": 12,
+        "min_coverage": 1,
+        "reduct_engine": "CANONICAL"
+      },
+      "ordinal_directions": {},
+      "scenario": "FED_A05",
+      "seed": 41,
+      "split": "64_16_20",
+      "target": "target"
+    },
+    "contract": "layer2-controlled-v1",
+    "engine": {
+      "code_sha256": "20ab36b06fef4ea68b1bd6ba8d33a97dcd69cd7fd04686c5b33ebf9306d0f6cb",
+      "prism_source_sha256": "c216a17cf21926b73771fb205ed1d217cf9c0790295f01097caf0de1466d1d73",
+      "runtime": {
+        "federated-prism": "0.1.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "python": "3.12.3",
+        "scikit-learn": "1.5.2",
+        "scipy": "1.17.1"
+      }
+    },
+    "source_sha256": "e9dd2c7045090908841722003fba9012ab719ac11619a1566ddac354e4f3c2ff"
+  },
+  "run_id": "1cf49f07b21a16a310270c04",
+  "software_sha": "20ab36b06fef4ea68b1bd6ba8d33a97dcd69cd7fd04686c5b33ebf9306d0f6cb",
+  "source_sha256": "e9dd2c7045090908841722003fba9012ab719ac11619a1566ddac354e4f3c2ff",
+  "status": "SUCCESS",
+  "timings": {
+    "Client_1": {
+      "induction_seconds": 0.0057406290143262595,
+      "reduct_seconds": 5.198002327233553e-06
+    },
+    "Client_2": {
+      "induction_seconds": 0.003204858978278935,
+      "reduct_seconds": 1.2370001059025526e-06
+    },
+    "Client_3": {
+      "induction_seconds": 0.003556758019840345,
+      "reduct_seconds": 1.020991476252675e-06
+    }
+  },
+  "wall_seconds": 0.05380489700473845
+}

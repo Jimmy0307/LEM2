@@ -1,0 +1,1838 @@
+{
+  "algorithm": "lem2",
+  "case": {
+    "algorithm": "lem2",
+    "csv": "/home/user/lem2_runs/layer2_high_feature_20261130/datasets/cancer30.csv",
+    "dataset_id": "cancer30",
+    "features": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f27",
+      "f28",
+      "f29",
+      "f30"
+    ],
+    "options": {
+      "bins": 3,
+      "continuous": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f17",
+        "f18",
+        "f19",
+        "f20",
+        "f21",
+        "f22",
+        "f23",
+        "f24",
+        "f25",
+        "f26",
+        "f27",
+        "f28",
+        "f29",
+        "f30"
+      ],
+      "feature_mode": "GREEDY_POS"
+    },
+    "ordinal_directions": {},
+    "scenario": "FED_IID",
+    "seed": 38,
+    "split": "64_16_20",
+    "target": "target"
+  },
+  "feature_mode": "GREEDY_POS",
+  "integrity_sha256": "d36b52aea307c29b874f76cf9d8ef9dd8a845564ad6eee451696bb272f9180f4",
+  "metrics": [
+    {
+      "accuracy_pct": 87.61061946902655,
+      "balanced_accuracy_pct": 86.25083836351442,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 38,
+      "selection_policy": "FIRST_MATCH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    },
+    {
+      "accuracy_pct": 92.92035398230088,
+      "balanced_accuracy_pct": 91.44869215291752,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 38,
+      "selection_policy": "SIMPLE_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    },
+    {
+      "accuracy_pct": 91.1504424778761,
+      "balanced_accuracy_pct": 89.06773977196512,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 38,
+      "selection_policy": "STANDARD_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    },
+    {
+      "accuracy_pct": 91.1504424778761,
+      "balanced_accuracy_pct": 89.55399061032864,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 38,
+      "selection_policy": "GLOBAL_STRENGTH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    },
+    {
+      "accuracy_pct": 89.38053097345133,
+      "balanced_accuracy_pct": 86.68678739101274,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 38,
+      "selection_policy": "POPULATION_STANDARD",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    },
+    {
+      "accuracy_pct": 87.61061946902655,
+      "balanced_accuracy_pct": 86.25083836351442,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "A_ALL_RULES",
+      "seed": 38,
+      "selection_policy": "POPULATION_GLOBAL",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    },
+    {
+      "accuracy_pct": 87.61061946902655,
+      "balanced_accuracy_pct": 86.25083836351442,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 38,
+      "selection_policy": "FIRST_MATCH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    },
+    {
+      "accuracy_pct": 92.92035398230088,
+      "balanced_accuracy_pct": 91.44869215291752,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 38,
+      "selection_policy": "SIMPLE_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    },
+    {
+      "accuracy_pct": 91.1504424778761,
+      "balanced_accuracy_pct": 89.06773977196512,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 38,
+      "selection_policy": "STANDARD_VOTING",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    },
+    {
+      "accuracy_pct": 91.1504424778761,
+      "balanced_accuracy_pct": 89.55399061032864,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 38,
+      "selection_policy": "GLOBAL_STRENGTH",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    },
+    {
+      "accuracy_pct": 89.38053097345133,
+      "balanced_accuracy_pct": 86.68678739101274,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 38,
+      "selection_policy": "POPULATION_STANDARD",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    },
+    {
+      "accuracy_pct": 87.61061946902655,
+      "balanced_accuracy_pct": 86.25083836351442,
+      "candidate_coverage_pct": 97.34513274336283,
+      "client_count": 3,
+      "conflict_rate_pct": 20.353982300884955,
+      "covered_count": 113,
+      "dataset": "cancer30",
+      "dirichlet_alpha": null,
+      "distribution": "IID",
+      "no_match_count": 0,
+      "rule_count": 41,
+      "rule_variant": "B2_TRUE_AS_FALLBACK",
+      "seed": 38,
+      "selection_policy": "POPULATION_GLOBAL",
+      "split_mode": "NESTED_64_16_20",
+      "system": "FEDERATED",
+      "test_coverage_pct": 100.0,
+      "test_rows": 113,
+      "train_rows": 365,
+      "true_in_candidate_count": 110
+    }
+  ],
+  "model_diagnostics": {
+    "coverage": {
+      "test": {
+        "A_ALL_RULES": {
+          "conflict_count": 23,
+          "conflict_pct": 20.353982300884955,
+          "covered_count": 113,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 113,
+          "nonempty_covered_pct": 100.0,
+          "rows": 113,
+          "true_in_candidate_count": 110,
+          "true_in_candidate_pct": 97.34513274336283,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        },
+        "B2_TRUE_AS_FALLBACK": {
+          "conflict_count": 23,
+          "conflict_pct": 20.353982300884955,
+          "covered_count": 113,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 113,
+          "nonempty_covered_pct": 100.0,
+          "rows": 113,
+          "true_in_candidate_count": 110,
+          "true_in_candidate_pct": 97.34513274336283,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        }
+      },
+      "train": {
+        "A_ALL_RULES": {
+          "conflict_count": 66,
+          "conflict_pct": 18.08219178082192,
+          "covered_count": 365,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 365,
+          "nonempty_covered_pct": 100.0,
+          "rows": 365,
+          "true_in_candidate_count": 364,
+          "true_in_candidate_pct": 99.72602739726027,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        },
+        "B2_TRUE_AS_FALLBACK": {
+          "conflict_count": 66,
+          "conflict_pct": 18.08219178082192,
+          "covered_count": 365,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 365,
+          "nonempty_covered_pct": 100.0,
+          "rows": 365,
+          "true_in_candidate_count": 364,
+          "true_in_candidate_pct": 99.72602739726027,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        }
+      },
+      "validation": {
+        "A_ALL_RULES": {
+          "conflict_count": 20,
+          "conflict_pct": 21.978021978021978,
+          "covered_count": 91,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 91,
+          "nonempty_covered_pct": 100.0,
+          "rows": 91,
+          "true_in_candidate_count": 91,
+          "true_in_candidate_pct": 100.0,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        },
+        "B2_TRUE_AS_FALLBACK": {
+          "conflict_count": 20,
+          "conflict_pct": 21.978021978021978,
+          "covered_count": 91,
+          "covered_pct": 100.0,
+          "no_match_count": 0,
+          "nonempty_covered_count": 91,
+          "nonempty_covered_pct": 100.0,
+          "rows": 91,
+          "true_in_candidate_count": 91,
+          "true_in_candidate_pct": 100.0,
+          "true_only_count": 0,
+          "true_only_pct": 0.0
+        }
+      }
+    },
+    "default_class": "benign",
+    "default_class_source": "SHARED_POOLED_MAJORITY",
+    "local": {
+      "Client_1": {
+        "features": [
+          "f2_bin",
+          "f3_bin",
+          "f5_bin",
+          "f9_bin",
+          "f12_bin",
+          "f21_bin",
+          "f25_bin",
+          "f27_bin"
+        ],
+        "native": {},
+        "reduct": {
+          "algorithm": "GREEDY_POS_EXPERIMENTAL",
+          "cache_entries": 783,
+          "candidate_count": -1,
+          "feature_count": 30,
+          "full_positive_region": 123,
+          "is_minimum_cardinality": false,
+          "n_rows": 123,
+          "positive_region": 123,
+          "positive_region_queries": 301,
+          "reduct_size": 8,
+          "selected": [
+            "f2_bin",
+            "f3_bin",
+            "f5_bin",
+            "f9_bin",
+            "f12_bin",
+            "f21_bin",
+            "f25_bin",
+            "f27_bin"
+          ]
+        },
+        "rule_count": 14
+      },
+      "Client_2": {
+        "features": [
+          "f1_bin",
+          "f2_bin",
+          "f5_bin",
+          "f23_bin",
+          "f26_bin"
+        ],
+        "native": {},
+        "reduct": {
+          "algorithm": "GREEDY_POS_EXPERIMENTAL",
+          "cache_entries": 374,
+          "candidate_count": -1,
+          "feature_count": 30,
+          "full_positive_region": 121,
+          "is_minimum_cardinality": false,
+          "n_rows": 121,
+          "positive_region": 121,
+          "positive_region_queries": 232,
+          "reduct_size": 5,
+          "selected": [
+            "f1_bin",
+            "f2_bin",
+            "f5_bin",
+            "f23_bin",
+            "f26_bin"
+          ]
+        },
+        "rule_count": 10
+      },
+      "Client_3": {
+        "features": [
+          "f2_bin",
+          "f5_bin",
+          "f6_bin",
+          "f10_bin",
+          "f11_bin",
+          "f12_bin",
+          "f16_bin",
+          "f23_bin",
+          "f28_bin",
+          "f29_bin"
+        ],
+        "native": {},
+        "reduct": {
+          "algorithm": "GREEDY_POS_EXPERIMENTAL",
+          "cache_entries": 664,
+          "candidate_count": -1,
+          "feature_count": 30,
+          "full_positive_region": 117,
+          "is_minimum_cardinality": false,
+          "n_rows": 121,
+          "positive_region": 117,
+          "positive_region_queries": 301,
+          "reduct_size": 10,
+          "selected": [
+            "f2_bin",
+            "f5_bin",
+            "f6_bin",
+            "f10_bin",
+            "f11_bin",
+            "f12_bin",
+            "f16_bin",
+            "f23_bin",
+            "f28_bin",
+            "f29_bin"
+          ]
+        },
+        "rule_count": 17
+      }
+    },
+    "preprocessing": {
+      "boundary": "right_closed",
+      "categorical": [],
+      "condition_columns": [
+        "f1_bin",
+        "f2_bin",
+        "f3_bin",
+        "f4_bin",
+        "f5_bin",
+        "f6_bin",
+        "f7_bin",
+        "f8_bin",
+        "f9_bin",
+        "f10_bin",
+        "f11_bin",
+        "f12_bin",
+        "f13_bin",
+        "f14_bin",
+        "f15_bin",
+        "f16_bin",
+        "f17_bin",
+        "f18_bin",
+        "f19_bin",
+        "f20_bin",
+        "f21_bin",
+        "f22_bin",
+        "f23_bin",
+        "f24_bin",
+        "f25_bin",
+        "f26_bin",
+        "f27_bin",
+        "f28_bin",
+        "f29_bin",
+        "f30_bin"
+      ],
+      "continuous": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f17",
+        "f18",
+        "f19",
+        "f20",
+        "f21",
+        "f22",
+        "f23",
+        "f24",
+        "f25",
+        "f26",
+        "f27",
+        "f28",
+        "f29",
+        "f30"
+      ],
+      "cuts": {
+        "f1": [
+          14.024,
+          21.067
+        ],
+        "f10": [
+          0.06522333333333333,
+          0.08048666666666666
+        ],
+        "f11": [
+          1.032,
+          1.9525000000000001
+        ],
+        "f12": [
+          1.4294666666666669,
+          2.4987333333333335
+        ],
+        "f13": [
+          7.840933333333333,
+          14.910466666666666
+        ],
+        "f14": [
+          185.55200000000005,
+          363.8760000000001
+        ],
+        "f15": [
+          0.009554666666666666,
+          0.016442333333333333
+        ],
+        "f16": [
+          0.04663466666666666,
+          0.09101733333333333
+        ],
+        "f17": [
+          0.132,
+          0.264
+        ],
+        "f18": [
+          0.017596666666666667,
+          0.03519333333333333
+        ],
+        "f19": [
+          0.03157133333333334,
+          0.05526066666666667
+        ],
+        "f2": [
+          17.743333333333332,
+          25.776666666666667
+        ],
+        "f20": [
+          0.010580133333333333,
+          0.020210066666666665
+        ],
+        "f21": [
+          17.299999999999997,
+          26.669999999999998
+        ],
+        "f22": [
+          23.15,
+          34.28
+        ],
+        "f23": [
+          117.33999999999999,
+          184.26999999999998
+        ],
+        "f24": [
+          1541.4666666666667,
+          2897.733333333333
+        ],
+        "f25": [
+          0.12696666666666667,
+          0.17268333333333333
+        ],
+        "f26": [
+          0.37554666666666675,
+          0.7167733333333335
+        ],
+        "f27": [
+          0.38999999999999996,
+          0.7799999999999999
+        ],
+        "f28": [
+          0.09699999999999999,
+          0.19399999999999998
+        ],
+        "f29": [
+          0.28959999999999997,
+          0.42269999999999996
+        ],
+        "f3": [
+          92.02666666666667,
+          140.26333333333335
+        ],
+        "f30": [
+          0.10586,
+          0.15667999999999999
+        ],
+        "f4": [
+          929.3333333333334,
+          1715.1666666666667
+        ],
+        "f5": [
+          0.08332,
+          0.11401
+        ],
+        "f6": [
+          0.12805333333333332,
+          0.23672666666666667
+        ],
+        "f7": [
+          0.14226666666666668,
+          0.28453333333333336
+        ],
+        "f8": [
+          0.06706666666666666,
+          0.13413333333333333
+        ],
+        "f9": [
+          0.17913333333333334,
+          0.24156666666666665
+        ]
+      },
+      "fitted_on": "TRAIN_CLIENTS_ONLY",
+      "labels": {
+        "f1": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f10": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f11": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f12": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f13": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f14": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f15": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f16": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f17": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f18": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f19": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f2": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f20": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f21": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f22": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f23": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f24": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f25": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f26": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f27": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f28": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f29": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f3": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f30": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f4": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f5": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f6": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f7": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f8": [
+          "Low",
+          "Medium",
+          "High"
+        ],
+        "f9": [
+          "Low",
+          "Medium",
+          "High"
+        ]
+      },
+      "method": "EQUAL_WIDTH_3"
+    },
+    "privacy": "OFFLINE_POOLED_SIMULATION",
+    "research_mode": "CONTROLLED_NOT_NATIVE",
+    "rule_status": "EXPLICIT_RULES",
+    "rules": [
+      {
+        "conditions": [
+          [
+            "f2_bin",
+            "Medium"
+          ],
+          [
+            "f21_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 70,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f5_bin",
+            "Medium"
+          ],
+          [
+            "f3_bin",
+            "Medium"
+          ],
+          [
+            "f9_bin",
+            "Medium"
+          ],
+          [
+            "f25_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 48,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f27_bin",
+            "Medium"
+          ],
+          [
+            "f2_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 52,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f2_bin",
+            "High"
+          ],
+          [
+            "f27_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 9,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f2_bin",
+            "High"
+          ],
+          [
+            "f21_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 11,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f27_bin",
+            "High"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 9,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f12_bin",
+            "Medium"
+          ],
+          [
+            "f25_bin",
+            "Low"
+          ],
+          [
+            "f9_bin",
+            "Low"
+          ],
+          [
+            "f2_bin",
+            "Medium"
+          ],
+          [
+            "f5_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 4,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f27_bin",
+            "Low"
+          ],
+          [
+            "f3_bin",
+            "Low"
+          ],
+          [
+            "f25_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 97,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f21_bin",
+            "Low"
+          ],
+          [
+            "f25_bin",
+            "Low"
+          ],
+          [
+            "f12_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 80,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f25_bin",
+            "Low"
+          ],
+          [
+            "f3_bin",
+            "Low"
+          ],
+          [
+            "f9_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 33,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f27_bin",
+            "Low"
+          ],
+          [
+            "f2_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 120,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f21_bin",
+            "Low"
+          ],
+          [
+            "f2_bin",
+            "High"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 11,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f21_bin",
+            "Low"
+          ],
+          [
+            "f5_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 61,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f2_bin",
+            "Low"
+          ],
+          [
+            "f3_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 107,
+        "sources": [
+          "Client_1"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f5_bin",
+            "Medium"
+          ],
+          [
+            "f23_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 78,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f2_bin",
+            "Medium"
+          ],
+          [
+            "f26_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 42,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f5_bin",
+            "High"
+          ],
+          [
+            "f1_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 10,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f26_bin",
+            "High"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 8,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f1_bin",
+            "High"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 17,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f2_bin",
+            "High"
+          ],
+          [
+            "f1_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 12,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f26_bin",
+            "Low"
+          ],
+          [
+            "f1_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 188,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f23_bin",
+            "Low"
+          ],
+          [
+            "f2_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 124,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f26_bin",
+            "Low"
+          ],
+          [
+            "f2_bin",
+            "Medium"
+          ],
+          [
+            "f23_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 89,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f5_bin",
+            "Low"
+          ],
+          [
+            "f23_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 2,
+        "sources": [
+          "Client_2"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f23_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 95,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f16_bin",
+            "Low"
+          ],
+          [
+            "f6_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 57,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f23_bin",
+            "High"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 13,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f2_bin",
+            "Medium"
+          ],
+          [
+            "f5_bin",
+            "High"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 15,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f28_bin",
+            "Medium"
+          ],
+          [
+            "f5_bin",
+            "Low"
+          ],
+          [
+            "f29_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 2,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f11_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 9,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f28_bin",
+            "Medium"
+          ],
+          [
+            "f2_bin",
+            "Medium"
+          ],
+          [
+            "f29_bin",
+            "Low"
+          ],
+          [
+            "f10_bin",
+            "Low"
+          ],
+          [
+            "f5_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "malignant",
+        "global_support": 13,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f16_bin",
+            "Low"
+          ],
+          [
+            "f28_bin",
+            "Low"
+          ],
+          [
+            "f5_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 53,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f23_bin",
+            "Low"
+          ],
+          [
+            "f10_bin",
+            "Low"
+          ],
+          [
+            "f2_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 85,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f11_bin",
+            "Low"
+          ],
+          [
+            "f28_bin",
+            "Low"
+          ],
+          [
+            "f12_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 50,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f23_bin",
+            "Low"
+          ],
+          [
+            "f5_bin",
+            "Medium"
+          ],
+          [
+            "f29_bin",
+            "Medium"
+          ],
+          [
+            "f6_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 55,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f23_bin",
+            "Low"
+          ],
+          [
+            "f16_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 12,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f6_bin",
+            "Low"
+          ],
+          [
+            "f5_bin",
+            "Medium"
+          ],
+          [
+            "f10_bin",
+            "Medium"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 37,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f23_bin",
+            "Low"
+          ],
+          [
+            "f10_bin",
+            "Low"
+          ],
+          [
+            "f2_bin",
+            "High"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 11,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f16_bin",
+            "High"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 2,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f12_bin",
+            "Low"
+          ],
+          [
+            "f6_bin",
+            "Low"
+          ],
+          [
+            "f5_bin",
+            "High"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 5,
+        "sources": [
+          "Client_3"
+        ]
+      },
+      {
+        "conditions": [
+          [
+            "f5_bin",
+            "Low"
+          ],
+          [
+            "f29_bin",
+            "Low"
+          ],
+          [
+            "f23_bin",
+            "Low"
+          ]
+        ],
+        "decision": "benign",
+        "global_support": 51,
+        "sources": [
+          "Client_3"
+        ]
+      }
+    ],
+    "support_scope": "POOLED_TRAIN_ANTECEDENT_AND_DECISION"
+  },
+  "pair_contract": {
+    "client_partition_sha256": "e21a29b1bbf60e9215c2915a4ec691072708f5dcb9710fe8b7de2abdcad6bb8e",
+    "dataset": "cancer30",
+    "engine": {
+      "code_sha256": "20ab36b06fef4ea68b1bd6ba8d33a97dcd69cd7fd04686c5b33ebf9306d0f6cb",
+      "prism_source_sha256": "c216a17cf21926b73771fb205ed1d217cf9c0790295f01097caf0de1466d1d73",
+      "runtime": {
+        "federated-prism": "0.1.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "python": "3.12.3",
+        "scikit-learn": "1.5.2",
+        "scipy": "1.17.1"
+      }
+    },
+    "features": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f27",
+      "f28",
+      "f29",
+      "f30"
+    ],
+    "partition_attempts": 1,
+    "partition_status": "ORIGINAL_OK",
+    "preprocessing_sha256": "9e366a4ff3b15a998129a47a15ba81f00a63836e154877238e70933da27f054f",
+    "scenario": "FED_IID",
+    "seed": 38,
+    "source_sha256": "d588e67ffe373e8a8835d4d9fc1302a0ac49cb096cf33a7bc9327a6d94a18cbd",
+    "split": "64_16_20",
+    "split_row_hashes": {
+      "test": "23bb9d025e2d9d857e0e1c75d3eb5157bddf90f6d4bbae88e0af84a520a7a6b3",
+      "train": "0ff31be7a02f7366ca37ce9cec1fa5fdd621dc7567628615a740560203988bb5",
+      "validation": "4cf4e6a33dfbf95a96621fb3802a64c9fa9573b4b960c88375b2bd23b4667367"
+    },
+    "target": "target"
+  },
+  "pair_sha256": "b27bcced8e6e4671c187bc7ac7809ab00c494bb326535f58286a7f6413c3a628",
+  "request_contract": {
+    "case": {
+      "algorithm": "lem2",
+      "dataset_id": "cancer30",
+      "features": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15",
+        "f16",
+        "f17",
+        "f18",
+        "f19",
+        "f20",
+        "f21",
+        "f22",
+        "f23",
+        "f24",
+        "f25",
+        "f26",
+        "f27",
+        "f28",
+        "f29",
+        "f30"
+      ],
+      "options": {
+        "bins": 3,
+        "continuous": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7",
+          "f8",
+          "f9",
+          "f10",
+          "f11",
+          "f12",
+          "f13",
+          "f14",
+          "f15",
+          "f16",
+          "f17",
+          "f18",
+          "f19",
+          "f20",
+          "f21",
+          "f22",
+          "f23",
+          "f24",
+          "f25",
+          "f26",
+          "f27",
+          "f28",
+          "f29",
+          "f30"
+        ],
+        "feature_mode": "GREEDY_POS",
+        "max_matrix_mib": 256,
+        "max_reduct_features": 12,
+        "min_coverage": 1,
+        "reduct_engine": "CANONICAL"
+      },
+      "ordinal_directions": {},
+      "scenario": "FED_IID",
+      "seed": 38,
+      "split": "64_16_20",
+      "target": "target"
+    },
+    "contract": "layer2-controlled-v1",
+    "engine": {
+      "code_sha256": "20ab36b06fef4ea68b1bd6ba8d33a97dcd69cd7fd04686c5b33ebf9306d0f6cb",
+      "prism_source_sha256": "c216a17cf21926b73771fb205ed1d217cf9c0790295f01097caf0de1466d1d73",
+      "runtime": {
+        "federated-prism": "0.1.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "python": "3.12.3",
+        "scikit-learn": "1.5.2",
+        "scipy": "1.17.1"
+      }
+    },
+    "source_sha256": "d588e67ffe373e8a8835d4d9fc1302a0ac49cb096cf33a7bc9327a6d94a18cbd"
+  },
+  "run_id": "dac31b0fb3fc5523e3147624",
+  "software_sha": "20ab36b06fef4ea68b1bd6ba8d33a97dcd69cd7fd04686c5b33ebf9306d0f6cb",
+  "source_sha256": "d588e67ffe373e8a8835d4d9fc1302a0ac49cb096cf33a7bc9327a6d94a18cbd",
+  "status": "SUCCESS",
+  "timings": {
+    "Client_1": {
+      "induction_seconds": 0.022988565993728116,
+      "reduct_seconds": 0.10229078299016692
+    },
+    "Client_2": {
+      "induction_seconds": 0.010266733996104449,
+      "reduct_seconds": 0.05463575100293383
+    },
+    "Client_3": {
+      "induction_seconds": 0.021637143974658102,
+      "reduct_seconds": 0.09075169899733737
+    }
+  },
+  "wall_seconds": 0.4575108290009666
+}

@@ -1,0 +1,10 @@
+{
+  "successful_unique_cases": 72,
+  "new_success": 0,
+  "skipped_verified": 72,
+  "failed": 0,
+  "failures": [],
+  "exports": "/home/user/lem2_runs/layer2_high_feature_20261130/results/exports/9b0fcda9eaad391650efa0ea",
+  "manifest_sha256": "9b0fcda9eaad391650efa0ea99fc541fb94bdb45dbcd76248bff7b5df7263888",
+  "note": "Current manifest only; historical checkpoints untouched."
+}
