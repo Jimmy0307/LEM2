@@ -4,15 +4,57 @@
 <title>188 資料集 × 42 Seeds｜六特徵基準與研究限制 | LEM2</title>
 <meta name="description" content="LEM2 聯邦研究：188 資料集、原始特徵≤6與>6分組、資料列數、42-seed 完成度、Accuracy、Coverage、Conflict，以及六特徵與三客戶端方法限制。">
 <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="./expanded42.css">
-</head><body>
+<style>
+#audit-20261130{margin:24px 0 35px;padding:24px;border:1px solid #a9bdc2;border-radius:12px;background:var(--paper,#fff);color:var(--ink,#17252e);scroll-margin-top:100px}
+#audit-20261130 h2{font-size:clamp(22px,3vw,29px);margin:5px 0 12px}#audit-20261130 h3{margin:25px 0 10px;font-size:18px}#audit-20261130 p{max-width:none;margin:8px 0 13px}#audit-20261130 .au-kicker{font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--muted,#5d6c76)}#audit-20261130 .au-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:15px 0}#audit-20261130 .au-stat{border:1px solid var(--line,#d7dfe4);border-radius:8px;padding:13px}#audit-20261130 .au-stat strong{font-size:27px;display:block;line-height:1.4}#audit-20261130 .au-stat small{color:var(--muted,#5d6c76)}#audit-20261130 .au-scroll{overflow-x:auto}#audit-20261130 table{border-collapse:collapse;width:100%;font-size:14px}#audit-20261130 th,#audit-20261130 td{padding:9px;border-bottom:1px solid var(--line,#d7dfe4);text-align:left;vertical-align:top}#audit-20261130 th{font-weight:700}#audit-20261130 .au-note{border-left:3px solid #b88a42;padding:8px 12px;margin:14px 0;background:var(--warn-bg,rgba(180,140,50,.1))}#audit-20261130 .au-bar{display:flex;height:26px;border-radius:5px;overflow:hidden;margin:8px 0}#audit-20261130 .au-bar span{display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;white-space:nowrap}#audit-20261130 .au-progress{height:9px;border-radius:5px;background:#b7c0c6;overflow:hidden;margin:8px 0 12px}#audit-20261130 .au-progress i{height:100%;display:block;background:#367b68}#audit-20261130 .au-caption{font-size:12px;color:var(--muted,#5d6c76)}#audit-20261130 .au-key{font-weight:700;color:var(--link,#17607a)}
+</style></head><body>
 <div class="site-top"><a class="brand" href="../">LEM2 Research · 教授報告</a><nav aria-label="主要導覽"><a href="../">研究首頁</a><a class="active" aria-current="page" href="./">188 資料 × 42 Seeds</a><a href="https://github.com/Jimmy0307/LEM2/blob/research/expanded-42seeds-20261120/docs/research/teacher_dashboard/full_scale/index.html">歷史 5 Seeds（GitHub）</a><a href="../data_catalog/">歷史資料目錄</a></nav></div>
 <header class="hero new-hero">
-<div class="eyebrow">STUDY INVENTORY · FROZEN 42-SEED INTERIM · 2026-11-23</div>
+<div class="eyebrow">STUDY INVENTORY · 歷史基準 2026-11-23 · 新增 2026-11-30 稽核</div>
 <h1>188 個資料集：<br>六特徵基準實驗與研究限制</h1>
 <p>這一輪先維持<strong>最多六個候選特徵、三個 Client、共同 Target／Feature Schema</strong> 的既有實驗；原始特徵未超過六個者為完整特徵基準，超過六個者為受限特徵測試，未來須另外做特徵擴張消融。</p>
-<div class="quicklinks"><a href="#terms-explained" style="font-weight:800">報告必讀：α／pp／六策略中文說明</a><a href="#policy-zh">新：六策略／整體效益中文報告</a><a href="./timeout/" style="font-weight:800">新增：TIMEOUT／縮放診斷</a><a href="#protocol-verified">實際測試目的／64:16:20</a><a href="#coverage-research">Coverage／Conflict 深度分析</a><a href="#inventory">188 筆完整明細</a><a href="#findings">特徵分組</a><a href="#method">實驗方法與限制</a><a href="#downloads">下載已核驗資料</a></div>
+<div class="quicklinks"><a href="#audit-20261130" style="font-weight:800">11/30 最新會議成果</a><a href="#terms-explained" style="font-weight:800">報告必讀：α／pp／六策略中文說明</a><a href="#policy-zh">新：六策略／整體效益中文報告</a><a href="./timeout/" style="font-weight:800">新增：TIMEOUT／縮放診斷</a><a href="#protocol-verified">實際測試目的／64:16:20</a><a href="#coverage-research">Coverage／Conflict 深度分析</a><a href="#inventory">188 筆完整明細</a><a href="#findings">特徵分組</a><a href="#method">實驗方法與限制</a><a href="#downloads">下載已核驗資料</a></div>
 </header>
 <main class="wrap new-wrap">
+<section id="audit-20261130" aria-labelledby="audit-title">
+<div class="au-kicker">研究進度更新 · 2026-11-30 18:53（台北時間）· INTERIM EVIDENCE</div>
+<h2 id="audit-title">本次會議：六種策略為什麼接近？能否事前選出最佳策略？</h2>
+<p>本輪不只是增加運算量，已定位集中式模型的規則衝突機制，完成抽樣預測重算及結果一致性檢查，並建立真正的 60/20/20 驗證實驗。以下為本機 11/30 稽核回報的中期結果，非全量新協定的最終結論。</p>
+<div class="au-grid"><div class="au-stat"><small>主實驗資料集</small><strong>188</strong><small>42 seeds · 4 scenarios</small></div><div class="au-stat"><small>集中式 NoRule Rate</small><strong>72.5%</strong><small>共同預設類別</small></div><div class="au-stat"><small>集中式 Conflict Rate</small><strong>1.25%</strong><small>策略可發揮的範圍</small></div><div class="au-stat"><small>六策略 Accuracy 差距</small><strong>0.15 pp</strong><small>集中式平均</small></div></div>
+<h3>發現一｜六種 Conflict 方法的數量接近，是因為共用規則集合</h3>
+<div class="au-bar" role="img" aria-label="集中式：無規則72.5%，匹配且無衝突約26.25%，衝突1.25%"><span style="width:72.5%;background:#697c8e">NoRule 72.5%</span><span style="width:26.25%;background:#367b68">26.25%</span><span style="width:1.25%;background:#bd7734"></span></div>
+<p class="au-caption">灰：無規則；綠：命中且無衝突（由其餘比例推算）；橘：衝突 1.25%。比例依稽核回報，四捨五入可能影響差值。</p>
+<p>六種策略在所有已比對模型的 Rule Count、Conflict Count、No-match Count 均相同；在 80 個抽樣模型中，策略間的預測差異只出現在衝突列，且重新計算的 Accuracy 與保存值全部一致。集中式多數資料不進入衝突裁決，因此改變裁決方法只能影響有限的測試資料。這解釋了為何平均 Accuracy 差異小，並提示 Coverage 是另一個研究重點。</p>
+<h3>發現二｜既有六策略 Mean Accuracy（歷史配對基準）</h3>
+<div class="au-scroll"><table><thead><tr><th>策略</th><th>集中式</th><th>聯邦 IID</th><th>α=.5 B2</th><th>α=.1 B2</th></tr></thead><tbody>
+<tr><td>FIRST_MATCH（FM）</td><td>60.00%</td><td>61.48%</td><td>58.18%</td><td>50.66%</td></tr>
+<tr><td>SIMPLE_VOTING（SV）</td><td>60.00%</td><td>62.06%</td><td>59.85%</td><td>54.51%</td></tr>
+<tr><td>STANDARD_VOTING（STV）</td><td>60.15%</td><td>62.45%</td><td>59.89%</td><td>54.94%</td></tr>
+<tr><td>GLOBAL_STRENGTH（GS）</td><td>60.10%</td><td>62.23%</td><td>58.80%</td><td>54.07%</td></tr>
+<tr><td>POPULATION_STANDARD（PS）</td><td>60.15%</td><td>62.41%</td><td>59.74%</td><td>54.87%</td></tr>
+<tr><td>POPULATION_GLOBAL（PG）</td><td>60.10%</td><td>62.11%</td><td>58.37%</td><td>53.83%</td></tr>
+</tbody></table></div>
+<p class="au-caption">來源：既有教授網站 179 個完整來源 × 42 Seeds，先對來源內 Seeds 取平均，再跨來源等權平均；B2 為 TRUE 規則備援版本。此表沿用 11/23 歷史結果，不是新 60/20/20 或最新 188 來源重新彙整。保留所有六策略，因會議 STV 一詞尚未確認；不列標準差。<a href="https://github.com/Jimmy0307/LEM2/blob/7dbbfb76137f1cd12436e599179bdfdbafcf023f/docs/research/expanded_188_42seeds/policy_analysis/policy_ranking.csv">既有排名原始資料</a>。</p>
+<p>在這組固定策略基準中，STV 的 IID Accuracy 比集中式高 2.30 pp，但高度 Non-IID（α=.1）降低到 54.94%。FM 在這張表中只是程式的 FIRST_MATCH；教授所稱「FM 平均」與「純平均」的數學定義仍待確認，不能直接將此表當作該假說的驗證。</p>
+<h3>發現三｜Validation 不一定能辨識哪個策略比較好</h3>
+<div class="au-grid"><div class="au-stat"><small>集中式 Validation 六策略完全同分</small><strong>70.7%</strong><small>實際選擇受 tie-break 影響</small></div></div>
+<p>稽核發現三種選擇規則並存（Accuracy / Balanced Accuracy，以及不同的並列處理順序）。因此「最常被選中」不等於「最常獨立勝出」。正式比較會分開記錄唯一最佳與並列最佳，並鎖定只使用 Validation 的選擇規則，不使用 Test 選方法。最終選擇指標仍待確認。</p>
+<h3>會議要求｜80/20 與真正 60/20/20 的比較</h3>
+<div class="au-scroll"><table><thead><tr><th>協定</th><th>流程</th><th>狀態</th></tr></thead><tbody>
+<tr><td>80/20</td><td>80% 訓練 → 20% Test；固定或 Validation 選定的策略可重用已保存結果（須確認同一設定）</td><td>既有對照</td></tr>
+<tr><td>64/16/20 (#4)</td><td>64% 訓練 → 16% Validation 選六種之一 → 20% Test；可另外對應 80% 模型</td><td>30,756 / 31,248；182 / 186 來源完成</td></tr>
+<tr><td>60/20/20（正式會議比例）</td><td>60% 訓練 → 20% Validation 選六種之一 → 同一外部 20% Test；另比較固定策略的 80% Refit</td><td>732 / 31,248；4 / 186 來源完成，0 failures</td></tr>
+</tbody></table></div>
+<div class="au-note"><strong>方法學更正：</strong>先前稱作「80(60/20)/20」的 #4 數據，實際為 64/16/20，不能當成 60/20/20 結果。新協定使用相同的外部 Test rows（依本機回報）。舊 11/23 頁面的 188 來源歷史批次另有其 64% Development 說明；不可將其與新增 80% Refit 對照無條件視為同一模型。最終比較須按 manifest 核對共同資料集、seed、切分及模型配置。新協定結果未完成，不發布勝負。</div>
+<p><b>#4 64/16/20</b> · 98.43%（任務紀錄進度）</p><div class="au-progress"><i style="width:98.43%"></i></div>
+<p><b>60/20/20</b> · 2.34%（任務紀錄進度）</p><div class="au-progress"><i style="width:2.34%"></i></div>
+<p class="au-caption">18:53 固定快照，不是即時進度；186 × 42 × 4 = 31,248。188 與 186 的共同樣本及排除原因待最終報表揭露。選定策略後是否正式採 80% Refit 仍待教授確認，兩種結果可以分開呈現。</p>
+<h3>實驗結果一致性與交付</h3>
+<div class="au-scroll"><table><thead><tr><th>本機稽核項目</th><th>結果</th></tr></thead><tbody><tr><td>主實驗 GitHub vs 執行目錄</td><td>31,584 / 31,584 檔案 byte-identical</td></tr><tr><td>大型資料集補充結果</td><td>1,008 / 1,008 byte-identical</td></tr><tr><td>#4 與主實驗對應結果</td><td>30,128 / 30,128 模型摘要指標一致（非逐筆 Prediction）</td></tr><tr><td>Docker</td><td>映像檔 checksum 一致，尚待他人獨立重現</td></tr></tbody></table></div>
+<p class="au-caption">來源：2026-11-30 本機稽核回報（原始稽核檔案尚未由本頁獨立重新讀取）。檔案一致不代表所有任務成功，也不等於研究假說成立。</p>
+<h3>後續研究範圍</h3><div class="au-scroll"><table><thead><tr><th>研究項目</th><th>狀態</th></tr></thead><tbody><tr><td>LEM2 / 六種 Conflict 方法 / 隨機平均</td><td>既有主實驗及工程驗證完成；新協定運算中</td></tr><tr><td>純平均、FM 平均、Uni-model / Symmetric</td><td>待確認公式與研究假說</td></tr><tr><td>鄭遠 Missing Data</td><td>待原始方法來源</td></tr><tr><td>RIPPER-style、PRISM</td><td>Pilot 已有，尚未全量；正式名稱及標準 RIPPER 待確認</td></tr><tr><td>DRSA</td><td>尚未接入共同實驗框架；有序決策、準則方向及規則語意需另定</td></tr></tbody></table></div>
+<p class="au-caption">會議需求稽核：11 項中 4 已驗證、3 部分完成、2 運算中、2 待定義。此為研究中期更新，非最終封版。</p>
+</section>
 
 <section class="panel" id="terms-explained" aria-label="教授報告先讀，Alpha、百分點、六策略與B2中文說明">
 <span class="section-tag">報告必讀 · 名詞、分組和數據判讀（繁體中文）</span>
@@ -113,7 +155,7 @@
 <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="31584" aria-valuenow="30078" aria-label="成功完成模型數"><div style="width:95.23%"></div></div>
 <p class="small muted" id="progressText">模型 30,078 / 31,584 成功（95.2%）；這是 2026-11-23 11:42:29 的固定期中快照，不表示所有任務已完成。</p>
 <section class="ops-panel" id="ops-status" aria-label="本機最新進度與 GitHub 存證差異">
-<div class="section-heading"><div><span class="section-tag">LATEST OPERATIONS · 2026-11-23 18:05 · RECONCILIATION</span><h2>最新執行進度：成功、TIMEOUT、待執行分開計算</h2></div></div>
+<div class="section-heading"><div><span class="section-tag">LATEST OPERATIONS · 2026-11-23 18:05 · RECONCILIATION</span><h2>11/23 歷史執行進度：成功、TIMEOUT、待執行分開計算</h2></div></div>
 <p><strong>最新進度為使用者提供的本機彙總，不是逐模型 GitHub checkpoint 驗證。</strong>先前的 30,078 個成功模型與 179 個完整來源均已保留；新的 56 筆 TIMEOUT 只有彙總數據，尚未取得原始 Seed／Scenario 逐筆檔案，因此不修改凍結的 Accuracy、Coverage、Conflict。</p>
 <div class="ops-stats">
 <div><small>成功模型／總目標</small><strong id="opsSuccess">30,078 / 31,584</strong><span>95.2% 有效成功結果 · GitHub 已驗證</span></div>
