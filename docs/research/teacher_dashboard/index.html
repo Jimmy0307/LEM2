@@ -197,6 +197,19 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 <p><b>#4 64/16/20</b> · 98.43%（任務紀錄進度）</p><div class="au-progress"><i style="width:98.43%"></i></div>
 <p><b>60/20/20</b> · 2.34%（任務紀錄進度）</p><div class="au-progress"><i style="width:2.34%"></i></div>
 <p class="au-caption">18:53 固定快照，不是即時進度；186 × 42 × 4 = 31,248。188 與 186 的共同樣本及排除原因待最終報表揭露。選定策略後是否正式採 80% Refit 仍待教授確認，兩種結果可以分開呈現。</p>
+<h3 id="protocol-accuracy-20261130">老師上次看到的 80/20 Accuracy：正名與新舊協定對照</h3>
+<p><strong>更正重點：</strong>上次展示的 179 個完整來源 × 42 Seeds 六策略 Accuracy（上表），實際訓練為 64%，另保留 16% Validation、20% Test。這是歷史固定策略的測試平均，並未利用 Validation 挑選策略。當時的「80/20」指外層切分，不代表使用完整 80% 學習規則。</p>
+<div class="au-scroll"><table><thead><tr><th>研究結果</th><th>集中式</th><th>聯邦 IID</th><th>α=.5 B2</th><th>α=.1 B2</th></tr></thead><tbody>
+<tr><td>歷史 64/16/20，固定 STV（179 來源 × 42 Seeds）</td><td>60.15%</td><td>62.45%</td><td>59.89%</td><td>54.94%</td></tr>
+<tr><td>#4 64/16/20，Validation 選法後測試</td><td colspan="4">待本機匯出選定策略之 Mean Test Accuracy</td></tr>
+<tr><td>#4 真正 80/20，固定相同策略重新評估</td><td colspan="4">待本機匯出配對 Mean Test Accuracy</td></tr>
+<tr><td>60/20/20，已完整完成的四個資料集</td><td colspan="4">待本機 checkpoint 匯出逐資料集與配對平均</td></tr>
+</tbody></table></div>
+<p class="au-caption">已核對 GitHub 的 <a href="https://github.com/Jimmy0307/LEM2/blob/research/protocol-compare-20261128/experiments/protocol_compare_20261128/model.py">#4 model.py</a> 與 <a href="https://github.com/Jimmy0307/LEM2/blob/research/protocol-602020-20261130/experiments/protocol_602020_20261130/model.py">60/20/20 model.py</a>：前者分別學習 64% 和完整 80%，後者學習 60%，並驗證外部 Test row IDs。兩個分支目前可讀取程式，但尚未找到新實驗結果檔；不可將上方歷史值填為新協定結果。</p>
+<h3>60/20/20：先報告四個已完成來源，不等待 186 個全部完成</h3>
+<p>18:53 快照為四個完整來源（4 × 42 × 4 = 672 個完整來源所對應的模型任務）；總已完成 732 個模型，另有部分來源的任務。四個來源的名稱與實際準確度尚待本機輸出核對，不能以任意四個歷史來源代替。正式中期表將以相同 Dataset、Seed、Scenario、Variant 與 Test rows 比較三個協定的 Mean Accuracy，並與全量結果分開。</p>
+<h3>下一階段｜放寬六特徵上限，檢驗 Coverage / Conflict 的變化</h3>
+<p>歷史 188 來源中，26 個原始特徵數不超過六個，162 個超過六個。現有實驗最多使用六個候選特徵，因此結果不能代表完整特徵空間。下一階段建議在相同切分與種子下比較最多 6、8、12 與全特徵（依可用維度及資源）；同步觀察規則數、Coverage、NoRule、Conflict、Mean Accuracy。增加特徵可能細化條件並減少重疊，也可能造成規則過度特定而降低覆蓋；不預設 Conflict 或 Accuracy 一定上升。先選代表性資料集做特徵消融，再擴大運算。</p>
 <h3>實驗結果一致性與交付</h3>
 <div class="au-scroll"><table><thead><tr><th>本機稽核項目</th><th>結果</th></tr></thead><tbody><tr><td>主實驗 GitHub vs 執行目錄</td><td>31,584 / 31,584 檔案 byte-identical</td></tr><tr><td>大型資料集補充結果</td><td>1,008 / 1,008 byte-identical</td></tr><tr><td>#4 與主實驗對應結果</td><td>30,128 / 30,128 模型摘要指標一致（非逐筆 Prediction）</td></tr><tr><td>Docker</td><td>映像檔 checksum 一致，尚待他人獨立重現</td></tr></tbody></table></div>
 <p class="au-caption">來源：2026-11-30 本機稽核回報（原始稽核檔案尚未由本頁獨立重新讀取）。檔案一致不代表所有任務成功，也不等於研究假說成立。</p>
