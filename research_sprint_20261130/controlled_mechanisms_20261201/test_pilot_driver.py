@@ -160,3 +160,22 @@ def test_checkpoint_write_error_does_not_relabel_completed_fit_as_failed(monkeyp
         )
 
     assert [row["Status"] for row in rows] == ["STARTED", "COMPLETED"]
+
+
+def test_successful_mechanism_result_rows_have_completed_status(monkeypatch: pytest.MonkeyPatch) -> None:
+    namespace = DRIVER["system_descriptor"].__globals__
+    monkeypatch.setitem(namespace, "model_parts", lambda _artifact, _scenario: ((), "major", {}, {}, {}))
+    monkeypatch.setitem(namespace, "metric_bundle", lambda *_args: {"accuracy_pct": 100.0})
+    monkeypatch.setitem(namespace, "rule_stats", lambda _rules: (0, 0.0))
+    setup = {
+        "dataset": "Fixture", "source": Path("fixture.csv"), "source_sha256": "source",
+        "features": ("a",), "train": [1, 2], "test": [3], "train_hash": "train",
+        "test_hash": "test", "split_hash": "split", "partition_hash": "clients",
+        "cutpoint_hash": "cutpoints",
+    }
+
+    row = DRIVER["system_descriptor"](
+        setup, object(), "CENTRALIZED", "R1_SHARED_GLOBAL_REDUCT_CONTROL", 1, "NOT_APPLICABLE_CENTRAL"
+    )
+
+    assert row["Status"] == "COMPLETED"

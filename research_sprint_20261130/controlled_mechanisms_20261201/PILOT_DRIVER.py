@@ -480,7 +480,7 @@ def system_descriptor(setup: dict[str, Any], artifact: Any, scenario: str, reduc
         "Rule_Count": rule_count, "Mean_Rule_Length": mean_length,
         "Reduct_Size": "NOT_APPLICABLE_ALL_FEATURES" if reduct_mode == "R0_ALL_FEATURES" else reduct_size,
         "Reduct_Overlap_vs_Central": "NOT_APPLICABLE_ALL_FEATURES" if reduct_mode == "R0_ALL_FEATURES" else reduct_overlap,
-        "Default_Class": repr(default), **result,
+        "Default_Class": repr(default), "Status": "COMPLETED", **result,
     }
 
 
