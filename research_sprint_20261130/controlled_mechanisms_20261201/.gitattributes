@@ -1,0 +1,5 @@
+*.csv -text
+*.md -text
+*.json -text
+*.py -text
+*.html -text
