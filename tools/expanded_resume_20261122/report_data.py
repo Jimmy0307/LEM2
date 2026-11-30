@@ -121,15 +121,17 @@ def central_vs_fed(df: pd.DataFrame) -> pd.DataFrame:
     return dataset_mean(d, ["scenario", "rule_variant", "selection_policy"], ["delta_acc_pp"])
 
 
-def protocol_tables(p: pd.DataFrame) -> dict:
-    """80/20 holdout vs nested 80(64/16)/20, paired on the same outer test split."""
+def protocol_tables(p: pd.DataFrame, nested: str = "NESTED_64_16_20") -> dict:
+    """80/20 holdout vs a nested protocol (default 80(64/16)/20), paired on the same outer test split.
+
+    `nested="NESTED_60_20_20"` gives the meeting's 80(60/20)/20 arm (tools/p602020_report.py)."""
     key = ["dataset", "seed", "scenario", "rule_variant"]
-    test_n = p[(p.protocol == "NESTED_64_16_20") & (p.split == "test")]
-    val_n = p[(p.protocol == "NESTED_64_16_20") & (p.split == "val")]
+    test_n = p[(p.protocol == nested) & (p.split == "test")]
+    val_n = p[(p.protocol == nested) & (p.split == "val")]
     test_h = p[(p.protocol == "HOLDOUT_80_20") & (p.split == "test")]
     out = {}
     # fixed-policy test means under each protocol
-    both = pd.concat([test_h.assign(proto="HOLDOUT_80_20"), test_n.assign(proto="NESTED_64_16_20")])
+    both = pd.concat([test_h.assign(proto="HOLDOUT_80_20"), test_n.assign(proto=nested)])
     out["fixed_policy"] = dataset_mean(both, ["proto", "scenario", "rule_variant", "selection_policy"],
                                        ["accuracy_pct", "balanced_accuracy_pct"])
     # validation selection (primary: accuracy; secondary: balanced accuracy), tie order = POLICY_ORDER
