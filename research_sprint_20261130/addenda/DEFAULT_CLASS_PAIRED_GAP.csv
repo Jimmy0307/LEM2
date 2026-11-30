@@ -1,0 +1,13 @@
+﻿Dataset_Count,Paired_Models,Seeds,Variant,Policy,Mean_Fed_IID_minus_Centralized_Accuracy_pp,PostFix_Gap,Source_Commit,Evidence_Status
+83,249,1-3,A_ALL_RULES,FIRST_MATCH,0.736205105172509,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys
+83,249,1-3,A_ALL_RULES,GLOBAL_STRENGTH,1.7493532071403095,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys
+83,249,1-3,A_ALL_RULES,POPULATION_GLOBAL,1.5183992791556147,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys
+83,249,1-3,A_ALL_RULES,POPULATION_STANDARD,2.14178363156429,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys
+83,249,1-3,A_ALL_RULES,SIMPLE_VOTING,1.7983288847753796,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys
+83,249,1-3,A_ALL_RULES,STANDARD_VOTING,2.245418171172947,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys
+83,249,1-3,B2_TRUE_AS_FALLBACK,FIRST_MATCH,0.736205105172509,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys
+83,249,1-3,B2_TRUE_AS_FALLBACK,GLOBAL_STRENGTH,1.7493532071403095,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys
+83,249,1-3,B2_TRUE_AS_FALLBACK,POPULATION_GLOBAL,1.5183992791556147,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys
+83,249,1-3,B2_TRUE_AS_FALLBACK,POPULATION_STANDARD,2.14178363156429,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys
+83,249,1-3,B2_TRUE_AS_FALLBACK,SIMPLE_VOTING,1.7983288847753796,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys
+83,249,1-3,B2_TRUE_AS_FALLBACK,STANDARD_VOTING,2.245418171172947,NOT_RECOMPUTED; replay lacks default labels and row predictions,56e293c7ddcaadc39d44d6e7522842c2b04b33e0,HISTORICAL_PRE_FIX_REPLAY; exact matched keys

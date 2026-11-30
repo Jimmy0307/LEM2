@@ -1,0 +1,8 @@
+﻿Left_Scope,Right_Scope,Left_Count,Right_Count,Overlap_Count,Left_Only_IDs,Right_Only_IDs,Rationale_For_Differences
+FULLSCALE_BASE_ALL4_179,FULLSCALE_RETRY2_ALL4_181,179,181,179,,OML51:openml_40996;OML51:openml_42769,No omission/exclusion rationale is asserted unless an artifact explicitly records it.
+EXPANDED42_MAIN_COMPLETE_180,PROTOCOL_COMPLETE_181,180,181,179,UCI20:adult_income,OML51:openml_41027;OML51:openml_42733,No omission/exclusion rationale is asserted unless an artifact explicitly records it.
+FULLSCALE_RETRY2_ALL4_181,PROTOCOL_COMPLETE_181,181,181,179,OML51:openml_42742;UCI20:adult_income,OML51:openml_41027;OML51:openml_42733,No omission/exclusion rationale is asserted unless an artifact explicitly records it.
+EXPANDED42_MAIN_PLANNED_188,PROTOCOL_PLANNED_186,188,186,186,OML51:openml_1169;OML51:openml_42732,,No omission/exclusion rationale is asserted unless an artifact explicitly records it.
+PROTOCOL_PLANNED_186,PROTOCOL_RESULTS_184,186,184,184,OML51:openml_42734;OML51:openml_42742,,No omission/exclusion rationale is asserted unless an artifact explicitly records it.
+FULLSCALE_BASE_FED_IID_180,EXPANDED42_MAIN_COMPLETE_180,180,180,179,OML51:openml_42742,OML51:openml_42769,No omission/exclusion rationale is asserted unless an artifact explicitly records it.
+PROTOCOL_PLANNED_186,P602020_PLANNED_186,186,186,186,,,Exact same dataset ID set in archived status snapshots.

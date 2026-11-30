@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEM2 Research Sprint — Low-Cost Evidence Update</title>
+  <style>
+    :root { color-scheme: light; --ink:#172331; --muted:#536575; --line:#d9e2e8; --blue:#174f74; --pale:#edf5f9; --amber:#fff5dc; --green:#e8f4ed; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f5f7f8; color:var(--ink); font:16px/1.55 system-ui,"Segoe UI",sans-serif; }
+    main { max-width:1200px; margin:0 auto; padding:28px 22px 60px; }
+    h1,h2,h3 { line-height:1.2; }
+    h1 { font-size:2rem; margin:0 0 8px; }
+    h2 { margin-top:34px; padding-bottom:8px; border-bottom:2px solid var(--line); }
+    h3 { margin:22px 0 8px; }
+    .dek,.small { color:var(--muted); }
+    .callout { padding:14px 18px; border-left:5px solid var(--blue); background:var(--pale); margin:18px 0; }
+    .caution { border-left-color:#a76a00; background:var(--amber); }
+    .status { border-left-color:#33744b; background:var(--green); }
+    .scroll { overflow-x:auto; background:white; border:1px solid var(--line); border-radius:8px; }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; }
+    th,td { padding:9px 10px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+    th { background:#eaf0f3; white-space:nowrap; }
+    td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    code { overflow-wrap:anywhere; }
+    a { color:#075c91; }
+    ul { padding-left:24px; }
+    @media print { body{background:white} main{max-width:none;padding:0} .scroll{overflow:visible;border:0} th{background:#eee} }
+  </style>
+</head>
+<body>
+<main>
+  <p class="small">Offline teacher-report draft · Updated 2026-11-30 · No publication or deployment</p>
+  <h1>Centralized / Fed IID and Feature–Conflict Evidence</h1>
+  <p class="dek">Low-cost continuation using existing checkpoints, replay, and feature pilot outputs. No new full-scale training was started.</p>
+
+  <div class="callout status">
+    <strong>Code correction:</strong> commit <code>272c94aaa721111ac0bec0918f5bf2ca45c7ec3e</code> makes tied majority-class selection deterministic under row/client order and preserves the native label type. The existing correctness report records <strong>15 passed</strong>. The fix was not applied to already-running jobs or historical checkpoints.
+  </div>
+  <div class="callout caution">
+    <strong>Accuracy impact is not yet recomputed.</strong> Existing 83-dataset replay has 11,952 model/policy rows and aggregate metrics, but no saved default-class value, training class counts, per-row predictions, or per-row candidate scores. Therefore old-versus-fixed Accuracy and post-fix Centralized/Fed IID gap are marked NOT_RECOMPUTED. The historical replay does support a pre-fix paired comparison; it cannot establish the patch's realized effect.
+  </div>
+
+  <h2>1. Version audit and default-class pathways</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Run</th><th>Commit used</th><th>Default-class behavior at that commit</th><th>Audit status</th></tr></thead>
+    <tbody>
+      <tr><td>#4 protocol comparison</td><td><code>d24d1cc6b23106b7218c1516352e9639dc2c05a5</code></td><td>Legacy: centralized majority uses <code>value_counts().idxmax()</code> then string conversion; federated counts are stringified and ties use Counter insertion order.</td><td>Active at audit; dedicated checkout clean; fix commit is not an ancestor.</td></tr>
+      <tr><td>60/20/20</td><td><code>21ce17d5f35b69c0d99262d41276892a32d66d89</code></td><td>Same legacy implementation, shared scoring path.</td><td>Active at audit; dedicated checkout clean; fix commit is not an ancestor.</td></tr>
+      <tr><td>Historical replay</td><td><code>56e293c7ddcaadc39d44d6e7522842c2b04b33e0</code></td><td>Pre-fix results.</td><td>11,952/11,952 replay keys join to completed results; Accuracy, Coverage, and Conflict have 0 mismatches.</td></tr>
+      <tr><td>Isolated correction</td><td><code>272c94aaa721111ac0bec0918f5bf2ca45c7ec3e</code></td><td>Deterministic tie key: class type name then representation; native label type retained.</td><td>Post-fix real-data replay remains unavailable.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">The FedRS context builder and protocol scoring convert decisions/truth to strings. For ordinary single-type numeric labels, that path can erase a type-only difference; the deterministic choice among tied classes can still change a fallback, and generic roughset evaluation has different native-type behavior.</p>
+
+  <h3>Separate default-related mechanisms</h3>
+  <ul>
+    <li><strong>NoRule fallback:</strong> predictions use the default whenever no rule matches. Its historical accuracy is recorded in the replay; changed post-fix predictions are not.</li>
+    <li><strong>Conflict tie-breaking:</strong> FIRST_MATCH uses the first matching rule, so the default can affect its NoRule rows only. Voting policies can also use the default when it is among tied winning decisions. Candidate scores and row predictions are missing for the old replay.</li>
+    <li><strong>Numeric label type:</strong> old generic majority logic stringified labels; the patch retains native types. No observed numeric-label Accuracy delta can be calculated from aggregate replay rows.</li>
+  </ul>
+
+  <h3>Existing fallback-source sensitivity control (not the code patch)</h3>
+  <p>The reused RIPPER pilot compares its native default with a shared pooled-majority fallback. Across 2,880 paired output rows, default labels differ in 1,080; rule hashes, NoRule rates, and Conflict rates are identical for each paired arm. For FIRST_MATCH, where matched rows take the first rule, the mean Accuracy difference is attributable to the NoRule fallback in this control. These are not pre/post-272c results.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Scenario</th><th>Default changed</th><th>Native default Accuracy mean</th><th>Shared-majority Accuracy mean</th><th>Shared − native (pp)</th></tr></thead>
+    <tbody>
+      <tr><td>Centralized</td><td>40 / 120</td><td class="num">84.855%</td><td class="num">74.966%</td><td class="num">−9.889</td></tr>
+      <tr><td>Fed IID</td><td>40 / 120</td><td class="num">81.249%</td><td class="num">71.916%</td><td class="num">−9.333</td></tr>
+      <tr><td>Non-IID α=0.1</td><td>48 / 120</td><td class="num">64.860%</td><td class="num">59.119%</td><td class="num">−5.741</td></tr>
+      <tr><td>Non-IID α=0.5</td><td>52 / 120</td><td class="num">75.672%</td><td class="num">71.259%</td><td class="num">−4.413</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Historical Centralized–Fed IID Accuracy gap</h3>
+  <p>For <code>A_ALL_RULES / STANDARD_VOTING</code>, the matched 83-dataset, seeds 1–3 replay has 249 paired models and mean <strong>Fed IID − Centralized = +2.245 percentage points</strong>. This is a pre-fix replay result for that sample. No post-fix gap is claimed.</p>
+
+  <h2>2. Conflict decomposition</h2>
+  <p>For a compact comparison, the table below uses <code>A_ALL_RULES / STANDARD_VOTING</code>. Each scenario has 249 model rows: 83 datasets × seeds 1–3. The primary values are equal-weight means of model-level rates. Conditional metrics average only models with a nonzero denominator; those valid-model counts are shown. Candidate Coverage is joined from completed results on exact keys and exact recovered test counts.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Scenario</th><th>Overall Conflict<br>(/ Test)</th><th>Conditional Conflict<br>(/ Covered; valid n)</th><th>Coverage</th><th>NoRule Rate</th><th>Default Accuracy<br>(valid n)</th><th>Rule-covered Accuracy<br>(valid n)</th><th>Conflict-only Accuracy<br>(valid n)</th><th>Candidate Coverage</th></tr></thead>
+    <tbody>
+      <tr><td>Centralized</td><td class="num">2.345%</td><td class="num">4.287% (238)</td><td class="num">44.924%</td><td class="num">55.076%</td><td class="num">51.450% (238)</td><td class="num">78.150% (238)</td><td class="num">60.699% (113)</td><td class="num">37.301%</td></tr>
+      <tr><td>Fed IID</td><td class="num">21.405%</td><td class="num">29.381% (245)</td><td class="num">69.777%</td><td class="num">30.223%</td><td class="num">51.662% (176)</td><td class="num">72.977% (245)</td><td class="num">60.626% (217)</td><td class="num">58.384%</td></tr>
+      <tr><td>Non-IID α=0.1</td><td class="num">72.436%</td><td class="num">73.608% (249)</td><td class="num">95.713%</td><td class="num">4.287%</td><td class="num">28.741% (27)</td><td class="num">57.337% (249)</td><td class="num">53.308% (241)</td><td class="num">81.336%</td></tr>
+      <tr><td>Non-IID α=0.5</td><td class="num">41.292%</td><td class="num">45.623% (249)</td><td class="num">84.574%</td><td class="num">15.426%</td><td class="num">51.824% (113)</td><td class="num">64.506% (249)</td><td class="num">54.757% (235)</td><td class="num">69.919%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Candidate Coverage is the share of all test objects whose true class appears among candidate rule decisions; it is separate from whether any rule matched. Overall Conflict uses all test rows; Conditional Conflict uses covered rows; Default Accuracy uses NoRule rows; Rule-covered Accuracy uses covered rows; Conflict-only Accuracy uses conflict rows. If a denominator is zero, the row is NOT_APPLICABLE, not 0%. Pooled-count ratios are separately available in the CSV and are not mixed with the model-mean columns above.</p>
+
+  <h2>3. Feature scaling: different response by dataset</h2>
+  <p>Matched seed 38, Fed IID, LEM2, ALL_FEATURES, <code>A_ALL_RULES / STANDARD_VOTING</code>. Split-row and client-partition hashes match for each nested feature prefix. F13/F12/F30 are one-seed evidence; do not generalize them across seeds.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Dataset</th><th>Features</th><th>Seed</th><th>Accuracy</th><th>Coverage</th><th>Conflict</th><th>Rule count</th><th>Selected feature count per client</th></tr></thead>
+    <tbody>
+      <tr><td>Wine</td><td>F6</td><td>38</td><td class="num">75.000%</td><td class="num">97.222%</td><td class="num">47.222%</td><td class="num">28</td><td>[6, 6, 6]</td></tr>
+      <tr><td>Wine</td><td>F13 (Full)</td><td>38</td><td class="num">88.889%</td><td class="num">100.000%</td><td class="num">22.222%</td><td class="num">24</td><td>[13, 13, 13]</td></tr>
+      <tr><td>Breast Cancer</td><td>F6</td><td>38</td><td class="num">90.265%</td><td class="num">75.221%</td><td class="num">4.425%</td><td class="num">23</td><td>[6, 6, 6]</td></tr>
+      <tr><td>Breast Cancer</td><td>F12</td><td>38</td><td class="num">92.920%</td><td class="num">100.000%</td><td class="num">17.699%</td><td class="num">42</td><td>[12, 12, 12]</td></tr>
+      <tr><td>Breast Cancer</td><td>F30 (Full)</td><td>38</td><td class="num">92.035%</td><td class="num">100.000%</td><td class="num">18.584%</td><td class="num">36</td><td>[30, 30, 30]</td></tr>
+    </tbody>
+  </table></div>
+  <p>At F6, the existing 10-seed pilot mean conflict is 44.444% for Wine and 7.522% for Breast Cancer. The matched seed-38 contrasts move in different directions: Wine conflict drops from F6 to F13 while Breast Cancer conflict rises from F6 to F12/F30. Coverage also changes for Breast Cancer F6→F12. This shows the response is dataset-dependent in this pilot; it does not establish a global feature-count effect.</p>
+
+  <h2>4. Fixed-condition Local vs Global Positive Region</h2>
+  <p>The B07 synthetic check holds condition set (B=\{f\}) and discretization fixed. The pooled Local POS has 10/10 objects; Global POS has 5/10, and its object IDs are a subset of pooled Local POS. Five objects are local-only positive, including five global-boundary objects that are positive locally. On the three-object probe, Local UNION has 66.667% coverage, 33.333% Conflict, and 33.333% NoRule; Centralized has 33.333% coverage, 0% Conflict, and 66.667% NoRule. This is a fixed-B synthetic result, not a real-data Accuracy law.</p>
+
+  <h2>5. Literature and next evidence</h2>
+  <p>The literature matrix distinguishes classical POS monotonicity from study hypotheses about test coverage, prediction conflict, and Accuracy. Added evidence covers decision-theoretic reduct criteria, rule-set coverage/overlap, and federated rule sharing. See the <a href="LITERATURE_MATRIX_ADDENDUM.md">literature addendum</a>.</p>
+  <ul>
+    <li>To quantify the 272c94a effect: capture each training class count/default class, test row ID and truth label, matched-rule candidate decisions/scores, policy prediction, and baseline code SHA; then replay the saved rows under both code revisions.</li>
+    <li>Keep the run identity fixed: completed #4 and 60/20/20 checkpoints stay tagged with their pre-fix commits. Any post-fix rerun belongs in a new run/manifest/output directory after the current workers finish.</li>
+    <li>Before feature scaling expands, benchmark exact-reduct runtime on the existing high-dimensional pilot and reserve one-seed, one-ordering work first. The F30 GREEDY_POS arm remains separate from EXACT_REDUCT.</li>
+  </ul>
+
+  <h2>Evidence files</h2>
+  <ul>
+    <li><a href="DEFAULT_CLASS_IMPACT_ANALYSIS.csv">Default-class historical replay and post-fix status</a></li>
+    <li><a href="DEFAULT_CLASS_PAIRED_GAP.csv">Pre-fix paired Fed IID / Centralized accuracy gap</a></li>
+    <li><a href="FALLBACK_SOURCE_SENSITIVITY_PILOT.csv">Fallback-source control pilot</a></li>
+    <li><a href="RUNNING_EXPERIMENT_VERSION_AUDIT.csv">Running experiment source audit</a></li>
+    <li><a href="DATASET_SCOPE_RECONCILIATION.csv">Dataset ID scope reconciliation</a></li>
+    <li><a href="DATASET_SCOPE_SET_DIFFS.csv">Exact set differences</a></li>
+    <li><a href="CONFLICT_DECOMPOSITION_RECONCILED.csv">Per-model conflict decomposition</a></li>
+    <li><a href="CONFLICT_DECOMPOSITION_RECONCILED_SUMMARY.csv">Mean and pooled summary, no standard deviations</a></li>
+    <li><a href="FEATURE_SCALING_WINE_BREAST_CANCER.csv">Per-seed Wine and Breast Cancer feature results</a></li>
+    <li><a href="CURRENT_RESOURCE_SNAPSHOT.csv">Current read-only resource snapshot</a></li>
+  </ul>
+  <p class="small">This is an offline working draft. Data snapshots and commit IDs are preserved in the adjacent evidence manifest. It has not been published, merged, or pushed.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Captured_At_UTC,WSL_Memory_Total_GiB,WSL_Memory_Used_GiB,WSL_Memory_Free_GiB,WSL_Memory_Available_GiB,WSL_Swap_Total_GiB,WSL_Swap_Used_MiB,WSL_Load_1m,WSL_Load_5m,WSL_Load_15m,WSL_Logical_CPUs,WSL_Root_Disk_Available_GiB,Windows_D_Free_GiB,Active_Run_1,Run_1_PID,Run_1_Commit,Active_Run_2,Run_2_PID,Run_2_Commit,Decision
+2026-11-30T14:51:45Z,9.7,3.7,2.3,6.0,3.0,206,9.36,9.83,9.96,32,934,578.22,#4 protocol comparison,1839,d24d1cc6b23106b7218c1516352e9639dc2c05a5,60/20/20,80190,21ce17d5f35b69c0d99262d41276892a32d66d89,DEFER_NEW_FITS_UNTIL_ACTIVE_RUNS_FINISH

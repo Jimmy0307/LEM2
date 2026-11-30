@@ -1,0 +1,25 @@
+{
+  "analysis_commit": "2fb5787dc31b0e04023147ff120f47e5bdeecc40",
+  "fix_commit": "272c94aaa721111ac0bec0918f5bf2ca45c7ec3e",
+  "replay_source_commit": "56e293c7ddcaadc39d44d6e7522842c2b04b33e0",
+  "replay": {
+    "replay_rows": 11952,
+    "unique_replay_keys": 11952,
+    "model_rows": 362880,
+    "exact_compound_key_matches": 11952,
+    "missing_model_keys": 0,
+    "accuracy_mismatches": 0,
+    "coverage_mismatches": 0,
+    "conflict_mismatches": 0,
+    "candidate_coverage_nonintegral_recovery_rows": 0
+  },
+  "conflict_summary_rows": 48,
+  "fallback_sensitivity_rows": 2880,
+  "feature_export_rows": 2208,
+  "dataset_scope_membership_rows": 1959,
+  "dataset_scope_comparisons": 7,
+  "running_versions": [
+    "d24d1cc6b23106b7218c1516352e9639dc2c05a5",
+    "21ce17d5f35b69c0d99262d41276892a32d66d89"
+  ]
+}

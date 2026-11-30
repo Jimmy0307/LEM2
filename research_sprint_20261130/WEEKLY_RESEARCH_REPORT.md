@@ -100,3 +100,9 @@ Read-only process and resource checks at 2026-11-30 13:38 UTC confirmed #4 and t
 - This report and a linked teacher-dashboard page draft.
 
 The full weekly sprint is not complete. Pending work includes R1 shared-global-reduct controls; broader paired R0/R2 cases; historical full-scale client row membership (IDs were not exported in the reused checkpoints); selecting representative datasets from the 188-dataset pool; alternate feature orderings; F2/F8/F16; and feature scaling under 80/20 and 60/20/20. No pending item is labeled PASS. New runs are deferred while #4 and 60/20/20 remain active; they are not marked TIMEOUT or RESOURCE_BLOCKED because those cases have not been attempted.
+
+## Low-cost continuation update — 2026-11-30
+
+See [the continuation report](addenda/LOW_COST_CONTINUATION_REPORT.md) and [offline teacher report draft](addenda/TEACHER_REPORT_ADDENDUM.html) for the ID-level scope reconciliation and matched replay decomposition. The replay now joins all 11,952 keys to the completed results with zero Accuracy, Coverage, or Conflict mismatches and recovers Candidate Coverage. It still lacks default-class labels and per-row predictions, so corrected-versus-historical Accuracy and the post-fix Centralized/Fed IID gap remain NOT_RECOMPUTED.
+
+Both active pipelines were confirmed on pre-fix commits `d24d1cc6b23106b7218c1516352e9639dc2c05a5` (#4) and `21ce17d5f35b69c0d99262d41276892a32d66d89` (60/20/20). The existing test report records 15 passed. The seed-38 pilot shows Wine conflict decreasing from F6 to F13 while Breast Cancer conflict rises from F6 to F12/F30. The fixed-condition B07 check confirms Global POS is a subset of pooled Local POS and records separate Local UNION versus Centralized coverage/conflict/NoRule behavior. No broader feature-count or test-Accuracy monotonicity is inferred.
