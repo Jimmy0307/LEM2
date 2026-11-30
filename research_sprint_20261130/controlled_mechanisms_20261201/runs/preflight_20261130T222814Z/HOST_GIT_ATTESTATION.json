@@ -1,0 +1,78 @@
+{
+    "generated_utc":  "2026-11-30T22:27:51.1789220Z",
+    "git_head":  "2da69d3436a6c7776b37185f18ffb9a662e94b9c",
+    "git_branch":  "research/controlled-mechanisms-20261201",
+    "analysis_driver_path":  "research_sprint_20261130/controlled_mechanisms_20261201/PILOT_DRIVER.py",
+    "analysis_driver_head_blob":  "aa9caf71f2bdddd4ab5f299429a3f3bb2ed6c8b5",
+    "analysis_driver_worktree_blob":  "aa9caf71f2bdddd4ab5f299429a3f3bb2ed6c8b5",
+    "analysis_driver_sha256":  "2784ca2a4f81ebee1447775d131f75f6359597155ba13278915fcc0ffeeedbc7",
+    "algorithm_source_commit":  "272c94aaa721111ac0bec0918f5bf2ca45c7ec3e",
+    "algorithm_source_diff_quiet_exit_code":  0,
+    "algorithm_source_files":  {
+                                   "roughset/core.py":  {
+                                                            "commit_blob":  "d5281444b2ad0b93fc0b54c50d5febf494414e12",
+                                                            "worktree_blob":  "d5281444b2ad0b93fc0b54c50d5febf494414e12",
+                                                            "sha256":  "79ab6a040572d11f4cd3a14552fd15c520b5f29fe9317ad47c7a13348eb5ba07"
+                                                        },
+                                   "roughset/evaluation.py":  {
+                                                                  "commit_blob":  "05e7272149b23ba4d4a8ee7330e43495d065626b",
+                                                                  "worktree_blob":  "05e7272149b23ba4d4a8ee7330e43495d065626b",
+                                                                  "sha256":  "8d68dbaa43da3e013a831de591a699a12d912e27f3333a6c0bd1bf5b3caedc8d"
+                                                              },
+                                   "roughset/federated.py":  {
+                                                                 "commit_blob":  "c8e455a5ea61cc0a5e7a4f30daadd39e5f41742c",
+                                                                 "worktree_blob":  "c8e455a5ea61cc0a5e7a4f30daadd39e5f41742c",
+                                                                 "sha256":  "0c93e694c4af1240b5d815f41fc153218077e471773b25efe367378d602bf7e5"
+                                                             },
+                                   "roughset/pipeline.py":  {
+                                                                "commit_blob":  "9a56dd6f3d47b0e35e0e13c4f10c029e6f884a6c",
+                                                                "worktree_blob":  "9a56dd6f3d47b0e35e0e13c4f10c029e6f884a6c",
+                                                                "sha256":  "bbe86e561614843a538a02610fcbc6476497a62e896fda5c14d7c1dac226e0c6"
+                                                            },
+                                   "roughset/preprocessing.py":  {
+                                                                     "commit_blob":  "ace92c848df90ab127b8a5e62b4c29305d614514",
+                                                                     "worktree_blob":  "ace92c848df90ab127b8a5e62b4c29305d614514",
+                                                                     "sha256":  "bc48d814d8a0038430e7a3f13799bcee53422d0bf2f20939d4d1f6f514ba798c"
+                                                                 },
+                                   "roughset/reduct.py":  {
+                                                              "commit_blob":  "34e84093ab0d7b392b684f878f550d2689119d8b",
+                                                              "worktree_blob":  "34e84093ab0d7b392b684f878f550d2689119d8b",
+                                                              "sha256":  "8cf2e4bb5b691bac457cdf00e2da85ba718efbd6fcbf7a91e84fdaebabdfe7ac"
+                                                          },
+                                   "roughset/splitting.py":  {
+                                                                 "commit_blob":  "49e4bd4d0a2282d0ad828bf3dc006c06b20714da",
+                                                                 "worktree_blob":  "49e4bd4d0a2282d0ad828bf3dc006c06b20714da",
+                                                                 "sha256":  "99f20ff26565ef703fd27c6d5946bd5cf3971a5100bccd61c4318de44100c7e6"
+                                                             },
+                                   "fedrs/partition.py":  {
+                                                              "commit_blob":  "8a16ca70e21873a362593b769b428839a45ee836",
+                                                              "worktree_blob":  "8a16ca70e21873a362593b769b428839a45ee836",
+                                                              "sha256":  "600a03f4326d50b593b8bda5fa9fc41996e260bb271c2b26461216888fc49013"
+                                                          },
+                                   "fedrs/discretize.py":  {
+                                                               "commit_blob":  "03a899f50664662fbfdc900d8e604344b89cc823",
+                                                               "worktree_blob":  "03a899f50664662fbfdc900d8e604344b89cc823",
+                                                               "sha256":  "86993847a57d51415310583aa35356090e30965560a44d0784dde2577dff5cc4"
+                                                           },
+                                   "fedrs/experiment.py":  {
+                                                               "commit_blob":  "44b76318ca9358544e31df82b27655fad539cef6",
+                                                               "worktree_blob":  "44b76318ca9358544e31df82b27655fad539cef6",
+                                                               "sha256":  "9b435348c67337e80677863e5cbf78767a3bae8521ccfdbd1f954e653b76c401"
+                                                           },
+                                   "fedrs/induce.py":  {
+                                                           "commit_blob":  "9d238ce2ecc05587704108f81f6c6c41d4c2c8c4",
+                                                           "worktree_blob":  "9d238ce2ecc05587704108f81f6c6c41d4c2c8c4",
+                                                           "sha256":  "11a2149b50c04530b14d372eb1625d6e8f7fb58687b13b428c7e3371e4acb69a"
+                                                       },
+                                   "fedrs/predict.py":  {
+                                                            "commit_blob":  "70085bde55c65acc4a8f4862619a0a39499641c5",
+                                                            "worktree_blob":  "70085bde55c65acc4a8f4862619a0a39499641c5",
+                                                            "sha256":  "7641ffb441b878ac46ba972288c003c46eac200a76bd33d0346a848fc9bc5f1e"
+                                                        },
+                                   "fedrs/metrics.py":  {
+                                                            "commit_blob":  "3a64b9b4ec99ffc9e9161249715ab22d7a1a33a9",
+                                                            "worktree_blob":  "3a64b9b4ec99ffc9e9161249715ab22d7a1a33a9",
+                                                            "sha256":  "49b9917647a07ac1d8b2f76b54f863cfc9b3d53702b83c7e77cbcf3f2c492cec"
+                                                        }
+                               }
+}

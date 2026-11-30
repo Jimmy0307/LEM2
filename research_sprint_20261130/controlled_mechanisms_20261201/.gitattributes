@@ -1,5 +1,6 @@
 *.csv -text
 *.md -text
 *.json -text
+*.jsonl -text
 *.py -text
 *.html -text
