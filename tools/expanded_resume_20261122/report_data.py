@@ -202,6 +202,61 @@ def wide_policy(tab: pd.DataFrame, value: str) -> pd.DataFrame:
     return w.sort_values(["rule_variant", "scenario"])[["scenario", "rule_variant", *[p for p in POLICIES if p in w]]]
 
 
+# ------------------------------------------------------------ protocol labels
+# 2026-11-30 P0 correction: this lane is 80(64/16)/20, NOT the meeting's 80(60/20)/20 (a separate run,
+# tools/p602020_report.py). Labels are constants so a regression test can pin them.
+LABEL_64 = "80(64/16)/20（64% 訓練／16% 驗證／20% 測試）"
+LABEL_80 = "80/20（80% 訓練／20% 測試）"
+FORBIDDEN_LABELS = ("80(60/20)/20", "60/20/20", "60% 訓練", "60/20 驗證")
+
+
+class ProtocolLabelError(ValueError):
+    """Raised before writing when a report would mislabel the 64/16/20 protocol."""
+
+
+def assert_protocol_labels(text: str) -> None:
+    """This report only contains 80/20 and 64/16/20 results; any 60/20 wording is a mislabel."""
+    bad = [lab for lab in FORBIDDEN_LABELS if lab in text]
+    if bad:
+        raise ProtocolLabelError(f"report mislabels the 64/16/20 protocol: {bad}")
+
+
+def render_protocol_section(prot: dict, n_prot_ds: int) -> list:
+    """Section 7: 80/20 vs 80(64/16)/20 on the same outer 20 % test rows."""
+    L = []
+    s = prot["selection"].assign(scenario=lambda d: pd.Categorical(d.scenario, SCENARIOS, ordered=True)).sort_values(["criterion", "rule_variant", "scenario"])
+    L += [f"## 7. #4 協定比較：80/20 vs 80(64/16)/20（{n_prot_ds} 份資料，同一個外層 20% 測試集）",
+          f"- {LABEL_64}：用 64% 學規則，在 16% 驗證集上選出準確率最高的策略（平手依專案固定順序 `fedrs.experiment.POLICY_ORDER`），再看它在測試集的表現。\n"
+          f"- {LABEL_80}：用整個 80% 學規則。\n- 「最佳（事後）」是直接看測試集挑最好的策略，只當上限參考，實務上不可得。\n"
+          "- 會議要求的另一個切分協定是**另一個獨立實驗**，結果在 `protocol_602020/`，不在本節；兩者不可混用。",
+          "### 7.1 以驗證集「準確率」選策略（主要）"]
+    s1 = s[s.criterion == "accuracy_pct"]
+    L.append(md_table(s1, ["scenario", "rule_variant", "nested_selected_test", "nested_oracle_test", "holdout_same_policy_test",
+                           "holdout_oracle_test", "selected_is_best"],
+                      ["情境", "規則版本", "64/16/20：驗證選出的策略（測試準確率）", "64/16/20：最佳（事後）", "80/20：同一策略", "80/20：最佳（事後）", "驗證選中最佳的比例 %（平手算選中）"]))
+    s2 = s[s.criterion == "balanced_accuracy_pct"]
+    L += ["### 7.2 以驗證集「Balanced Accuracy」選策略（次要）",
+          md_table(s2, ["scenario", "rule_variant", "nested_selected_test", "nested_oracle_test", "holdout_same_policy_test",
+                        "holdout_oracle_test", "selected_is_best"],
+                   ["情境", "規則版本", "64/16/20：驗證選出（測試 BA）", "64/16/20：最佳（事後）", "80/20：同一策略", "80/20：最佳（事後）", "驗證選中最佳的比例 %（平手算選中）"])]
+    f = prot["fixed_policy"]
+    for proto, zh in (("HOLDOUT_80_20", LABEL_80), ("NESTED_64_16_20", LABEL_64)):
+        w = wide_policy(f[f.proto == proto], "accuracy_pct")
+        L += [f"### 7.3 固定策略的平均測試準確率：{zh}", md_table(w, list(w.columns), ["情境", "規則版本", *list(w.columns[2:])])]
+    d = prot["holdout_minus_nested"]
+    w = d.pivot_table(index=["scenario", "rule_variant"], columns="selection_policy", values="delta_acc_pp").reset_index()
+    w["scenario"] = pd.Categorical(w.scenario, SCENARIOS, ordered=True)
+    w = w.sort_values(["rule_variant", "scenario"])[["scenario", "rule_variant", *[p for p in POLICIES if p in w]]]
+    L += ["### 7.4 多用 16% 資料學規則的效果（80/20 − 64/16/20，同一策略，百分點）", md_table(w, list(w.columns), ["情境", "規則版本", *list(w.columns[2:])])]
+    c = prot["selection_counts"]
+    c = c[c.criterion == "accuracy_pct"].pivot_table(index=["scenario", "rule_variant"], columns="selected_policy", values="share_pct", fill_value=0).reset_index()
+    c["scenario"] = pd.Categorical(c.scenario, SCENARIOS, ordered=True)
+    c = c.sort_values(["rule_variant", "scenario"])
+    L += ["### 7.5 64/16/20 驗證集選出各策略的比例（%，依模型計；含平手時由平手順序決定的選擇，不等於策略勝率）",
+          md_table(c, list(c.columns), ["情境", "規則版本", *list(c.columns[2:])])]
+    return L
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default="/mnt/d/Desk/LEM2_expanded_resume/report_data")
@@ -298,40 +353,16 @@ def main():
               "合約不同（加速程式、無時限），與主實驗分開陳述；預測結果與原始程式逐值相同（見 `accel_supplementary/`）。",
               md_table(w, list(w.columns), ["情境", "規則版本", *list(w.columns[2:])])]
     if prot:
-        s = prot["selection"].assign(scenario=lambda d: pd.Categorical(d.scenario, SCENARIOS, ordered=True)).sort_values(["criterion", "rule_variant", "scenario"])
-        L += [f"## 7. #4 協定比較：80/20 vs 80(60/20)/20（{n_prot_ds} 份資料，同一個外層 20% 測試集）",
-              "- 80(60/20)/20：用 64% 學規則，在 16% 驗證集上選出準確率最高的策略（平手依專案固定順序），再看它在測試集的表現。\n- 80/20：用整個 80% 學規則。\n- 「最佳（事後）」是直接看測試集挑最好的策略，只當上限參考，實務上不可得。",
-              "### 7.1 以驗證集「準確率」選策略（主要）"]
-        s1 = s[s.criterion == "accuracy_pct"]
-        L.append(md_table(s1, ["scenario", "rule_variant", "nested_selected_test", "nested_oracle_test", "holdout_same_policy_test",
-                               "holdout_oracle_test", "selected_is_best"],
-                          ["情境", "規則版本", "巢狀：驗證選出的策略（測試準確率）", "巢狀：最佳（事後）", "80/20：同一策略", "80/20：最佳（事後）", "驗證選中最佳的比例 %"]))
-        s2 = s[s.criterion == "balanced_accuracy_pct"]
-        L += ["### 7.2 以驗證集「Balanced Accuracy」選策略（次要）",
-              md_table(s2, ["scenario", "rule_variant", "nested_selected_test", "nested_oracle_test", "holdout_same_policy_test",
-                            "holdout_oracle_test", "selected_is_best"],
-                       ["情境", "規則版本", "巢狀：驗證選出（測試 BA）", "巢狀：最佳（事後）", "80/20：同一策略", "80/20：最佳（事後）", "驗證選中最佳的比例 %"])]
-        f = prot["fixed_policy"]
-        for proto, zh in (("HOLDOUT_80_20", "80/20"), ("NESTED_64_16_20", "80(60/20)/20")):
-            w = wide_policy(f[f.proto == proto], "accuracy_pct")
-            L += [f"### 7.3 固定策略的平均測試準確率：{zh}", md_table(w, list(w.columns), ["情境", "規則版本", *list(w.columns[2:])])]
-        d = prot["holdout_minus_nested"]
-        w = d.pivot_table(index=["scenario", "rule_variant"], columns="selection_policy", values="delta_acc_pp").reset_index()
-        w["scenario"] = pd.Categorical(w.scenario, SCENARIOS, ordered=True)
-        w = w.sort_values(["rule_variant", "scenario"])[["scenario", "rule_variant", *[p for p in POLICIES if p in w]]]
-        L += ["### 7.4 多用 20% 資料學規則的效果（80/20 − 巢狀，同一策略，百分點）", md_table(w, list(w.columns), ["情境", "規則版本", *list(w.columns[2:])])]
-        c = prot["selection_counts"]
-        c = c[c.criterion == "accuracy_pct"].pivot_table(index=["scenario", "rule_variant"], columns="selected_policy", values="share_pct", fill_value=0).reset_index()
-        c["scenario"] = pd.Categorical(c.scenario, SCENARIOS, ordered=True)
-        c = c.sort_values(["rule_variant", "scenario"])
-        L += ["### 7.5 驗證集選出各策略的比例（%，依模型計）", md_table(c, list(c.columns), ["情境", "規則版本", *list(c.columns[2:])])]
+        L += render_protocol_section(prot, n_prot_ds)
     elif len(prot_df):
         L += ["## 7. #4 協定比較", f"尚未有任何資料完成全部 168 個模型（目前已完成 {int(prot_st.ok.sum())} 個模型）。"]
     L += ["## 8. 檔案",
           "- 各表 CSV：`T*.csv`（主實驗／補跑）、`P_*.csv`（#4 協定比較）；完成度：`COMPLETENESS_*.csv`。",
           "- 模型層級資料：`MODEL_RESULTS_main_complete.csv.gz`、`MODEL_RESULTS_protocol.csv.gz`、`MODEL_SELECTION_protocol.csv.gz`。",
           "- 限制與無法完成的資料：`../status_20261128/`；記憶體與資料大小：`../memory_analysis/`；加速與補跑：`../accel_supplementary/`。"]
-    (out / "REPORT_DATA.md").write_text("\n\n".join(L) + "\n", encoding="utf-8")
+    text = "\n\n".join(L) + "\n"
+    assert_protocol_labels(text)   # publication gate: a mislabelled report is never written
+    (out / "REPORT_DATA.md").write_text(text, encoding="utf-8")
     print(f"main complete datasets={n_main_ds} supp={len(supp_full)} protocol complete={n_prot_ds} -> {out}")
 
 
