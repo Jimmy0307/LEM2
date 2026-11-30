@@ -19,6 +19,7 @@ from typing import Any, Mapping, Sequence
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "runs"
+ACTIVE_MANIFEST: dict[str, Any] | None = None
 TARGET = "target"
 SEED = 38
 MAX_EXACT_FEATURES = 16
@@ -130,13 +131,92 @@ def stable_hash(value: Any) -> str:
 def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
-        path.write_text("", encoding="utf-8")
+        atomic_write_bytes(path, b"")
         return
     fields = list(dict.fromkeys(key for row in rows for key in row))
-    with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
+    from io import StringIO
+    buffer = StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=fields, extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(rows)
+    atomic_write_bytes(path, buffer.getvalue().encode("utf-8"))
+
+
+def atomic_write_bytes(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    try:
+        with temporary.open("wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
+
+
+def persist_progress_checkpoint(
+    output: Path,
+    manifest: dict[str, Any],
+    execution_rows: list[dict[str, Any]],
+    event: dict[str, Any],
+) -> None:
+    """Persist an append-only build journal and atomic progress snapshots."""
+    model_events = [row for row in execution_rows if row.get("Phase") == "MODEL_BUILD"]
+    manifest["new_training_started"] = any(row.get("Status") in {"STARTED", "COMPLETED", "FAILED"} for row in model_events)
+    manifest["checkpoint_events"] = int(manifest.get("checkpoint_events", 0)) + 1
+    record = {
+        "checkpoint_sequence": manifest["checkpoint_events"],
+        "checkpoint_utc": now_utc(),
+        "run_id": manifest.get("run_id"),
+        "run_status": manifest.get("status"),
+        "execution_event_count": len(execution_rows),
+        "model_build_event_count": len(model_events),
+        "completed_build_count": sum(row.get("Status") == "COMPLETED" for row in model_events),
+        "new_training_started": manifest["new_training_started"],
+        **event,
+    }
+    checkpoint_path = output / "BUILD_CHECKPOINT.jsonl"
+    checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+    with checkpoint_path.open("a", encoding="utf-8", newline="\n") as stream:
+        stream.write(json.dumps(record, ensure_ascii=False, sort_keys=True, default=str) + "\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    log_path = output / "RESOURCE_EXECUTION_LOG.csv"
+    fields = list(dict.fromkeys(key for row in execution_rows for key in row))
+    from io import StringIO
+    buffer = StringIO(newline="")
+    if fields:
+        writer = csv.DictWriter(buffer, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows(execution_rows)
+    atomic_write_bytes(log_path, buffer.getvalue().encode("utf-8"))
+    manifest["latest_checkpoint"] = record
+    manifest_path = output / "RUN_MANIFEST.json"
+    atomic_write_bytes(manifest_path, json.dumps(manifest, indent=2, ensure_ascii=False, default=str).encode("utf-8"))
+
+
+def checkpoint_active_run(execution_rows: list[dict[str, Any]], event: dict[str, Any]) -> None:
+    if ACTIVE_MANIFEST is not None:
+        persist_progress_checkpoint(OUT, ACTIVE_MANIFEST, execution_rows, event)
+
+
+def begin_output_finalization(manifest: dict[str, Any]) -> None:
+    if manifest.get("status") != "FINALIZING":
+        manifest["intended_terminal_status"] = manifest.get("status", "UNKNOWN")
+        manifest["status"] = "FINALIZING"
+    manifest["outputs_complete"] = False
+    manifest["evidence_manifest_exclusions"] = ["RUN_MANIFEST.json", "EVIDENCE_MANIFEST.csv"]
+
+
+def publish_terminal_manifest(output: Path, manifest: dict[str, Any]) -> None:
+    terminal_status = manifest.get("intended_terminal_status")
+    require(bool(terminal_status) and terminal_status != "FINALIZING", "terminal run status was not captured before output finalization")
+    manifest["status"] = terminal_status
+    manifest["outputs_complete"] = True
+    manifest["finalized_utc"] = now_utc()
+    atomic_write_bytes(output / "RUN_MANIFEST.json", json.dumps(manifest, indent=2, ensure_ascii=False, default=str).encode("utf-8"))
 
 
 def old_majority_class(frame: pd.DataFrame, target: str) -> Any:
@@ -833,6 +913,7 @@ def run_one_build(label: str, *, train: pd.DataFrame, test: pd.DataFrame, featur
         allowed = False
         gate_status = "READY_NOT_SCHEDULED_ACTIVE_602020_HIGH_DIM_EXACT_UNMEASURED"
     execution_rows.append({"Phase": "MODEL_BUILD", "Stage": label, "Observed_UTC": snapshot["observed_utc"], "Gate": gate_status, "Resource_JSON": json.dumps(snapshot, sort_keys=True), "Status": "STARTED" if allowed else (gate_status if gate_status.startswith("READY_NOT_SCHEDULED") else "READY_NOT_SCHEDULED")})
+    checkpoint_active_run(execution_rows, {"event_type": "MODEL_BUILD_STARTED" if allowed else "MODEL_BUILD_NOT_STARTED", "stage": label, "gate": gate_status})
     if not allowed:
         return None
     started = time.perf_counter()
@@ -843,12 +924,14 @@ def run_one_build(label: str, *, train: pd.DataFrame, test: pd.DataFrame, featur
             metadata={"dataset": label.split(":")[0], "seed": SEED, "evaluation_mode": "HOLDOUT"},
             order_sensitivity_max_permutations=6,
         )
-        seconds = time.perf_counter() - started
-        execution_rows.append({"Phase": "MODEL_BUILD", "Stage": label, "Observed_UTC": now_utc(), "Gate": gate_status, "Resource_JSON": json.dumps(resource_snapshot(), sort_keys=True), "Status": "COMPLETED", "Elapsed_Seconds": round(seconds, 6), "Central_Rules": len(artifact.central_rules), "Local_Rules": sum(len(x) for x in artifact.local_rules.values()), "Global_Rules": len(artifact.global_rules), "Central_Reduct_Seconds": artifact.central_reduct_seconds, "Mean_Local_Reduct_Seconds": artifact.structural_metrics.get("mean_local_reduct_seconds")})
-        return artifact
     except Exception as exc:
         execution_rows.append({"Phase": "MODEL_BUILD", "Stage": label, "Observed_UTC": now_utc(), "Gate": gate_status, "Resource_JSON": json.dumps(resource_snapshot(), sort_keys=True), "Status": "FAILED", "Elapsed_Seconds": round(time.perf_counter() - started, 6), "Error": f"{type(exc).__name__}: {exc}"})
+        checkpoint_active_run(execution_rows, {"event_type": "MODEL_BUILD_FAILED", "stage": label, "error_type": type(exc).__name__, "error": str(exc)})
         return None
+    seconds = time.perf_counter() - started
+    execution_rows.append({"Phase": "MODEL_BUILD", "Stage": label, "Observed_UTC": now_utc(), "Gate": gate_status, "Resource_JSON": json.dumps(resource_snapshot(), sort_keys=True), "Status": "COMPLETED", "Elapsed_Seconds": round(seconds, 6), "Central_Rules": len(artifact.central_rules), "Local_Rules": sum(len(x) for x in artifact.local_rules.values()), "Global_Rules": len(artifact.global_rules), "Central_Reduct_Seconds": artifact.central_reduct_seconds, "Mean_Local_Reduct_Seconds": artifact.structural_metrics.get("mean_local_reduct_seconds")})
+    checkpoint_active_run(execution_rows, {"event_type": "MODEL_BUILD_COMPLETED", "stage": label})
+    return artifact
 
 
 def run_minimum_feature_scaling_pilot(execution_rows: list[dict[str, Any]], reduct_rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -1135,13 +1218,14 @@ def evidence_manifest() -> list[dict[str, Any]]:
             algorithm_source, analysis_source, provenance = "DATA_ONLY", "DATA_ONLY", "RAW_INPUT; no algorithm execution provenance"
         rows.append({"Artifact": str(path), "SHA256": sha256_file(path), "Bytes": path.stat().st_size, "Kind": "INPUT_READ_ONLY", "Algorithm_Source_Commit": algorithm_source, "Analysis_Code_Commit": analysis_source, "Provenance": provenance})
     for path in sorted(OUT.glob("*")):
-        if path.is_file() and path.name != "EVIDENCE_MANIFEST.csv":
+        if path.is_file() and path.name not in {"EVIDENCE_MANIFEST.csv", "RUN_MANIFEST.json"}:
             rows.append({"Artifact": str(path), "SHA256": sha256_file(path), "Bytes": path.stat().st_size, "Kind": "GENERATED_OUTPUT", "Algorithm_Source_Commit": ALGORITHM_COMMIT, "Analysis_Code_Commit": analysis_commit(), "Provenance": "CONTROLLED_PILOT_OUTPUT"})
     return rows
 
 
 def summarize_and_write(reduct_rows: list[dict[str, Any]], pos_rows: list[dict[str, Any]], default_rows: list[dict[str, Any]], feature_rows: list[dict[str, Any]], completion_rows: list[dict[str, Any]], execution_rows: list[dict[str, Any]], manifest: dict[str, Any], completion_report: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    begin_output_finalization(manifest)
     write_csv(OUT / "DEFAULT_CLASS_PAIRED_IMPACT.csv", default_rows)
     write_csv(OUT / "REDUCT_MECHANISM_RESULTS.csv", reduct_rows)
     write_csv(OUT / "REAL_DATASET_POS_ANALYSIS.csv", pos_rows)
@@ -1151,7 +1235,7 @@ def summarize_and_write(reduct_rows: list[dict[str, Any]], pos_rows: list[dict[s
     attestation_bytes = Path(manifest["host_git_attestation_source_path"]).read_bytes()
     require(sha256_bytes(attestation_bytes) == manifest["host_git_attestation_sha256"], "host Git attestation changed after verification")
     (OUT / "HOST_GIT_ATTESTATION.json").write_bytes(attestation_bytes)
-    (OUT / "RUN_MANIFEST.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    atomic_write_bytes(OUT / "RUN_MANIFEST.json", json.dumps(manifest, indent=2, ensure_ascii=False, default=str).encode("utf-8"))
     completed = [row for row in reduct_rows if row.get("accuracy_pct") not in (None, "")]
     hypotheses = [
         "# Research Hypothesis Evaluation", "",
@@ -1227,7 +1311,7 @@ def summarize_and_write(reduct_rows: list[dict[str, Any]], pos_rows: list[dict[s
 
 
 def main() -> int:
-    global OUT
+    global OUT, ACTIVE_MANIFEST
     parser = argparse.ArgumentParser(description="Resource-aware controlled mechanism pilot; never writes historical runs.")
     parser.add_argument("--preflight", action="store_true", help="Read-only completion/resource audit, synthetic checks, splits and feature reuse; no model induction.")
     parser.add_argument("--run", action="store_true", help="Run one sequential seed-38 pilot if resource gate passes.")
@@ -1261,6 +1345,7 @@ def main() -> int:
         "sources": {name: {"path": str(setup["source"]), "sha256": setup["source_sha256"], "features": setup["features"], "split_hash": setup["split_hash"], "train_row_hash": setup["train_hash"], "test_row_hash": setup["test_hash"], "client_partition_hash": setup["partition_hash"], "train_rows": len(setup["train"]), "test_rows": len(setup["test"]), "client_rows": {client: len(frame) for client, frame in setup["clients"].items()}} for name, setup in setups.items()},
         "historical_completion_snapshot": completion_snapshot,
         "resource_initial": initial_resource,
+        "checkpoint_policy": {"journal": "BUILD_CHECKPOINT.jsonl", "progress_snapshots": ["RESOURCE_EXECUTION_LOG.csv", "RUN_MANIFEST.json"], "write_semantics": "APPEND_ONLY_JOURNAL_AND_ATOMIC_SNAPSHOTS", "model_object_resume": "NOT_IMPLEMENTED; checkpoint preserves per-build state and audit trail"},
         "new_training_started": False,
         "feature_scaling_reuse_rows": len(feature_rows),
         "preflight_checks": check_rows,
@@ -1268,13 +1353,18 @@ def main() -> int:
     if args.preflight:
         manifest["status"] = "PREFLIGHT_PASS_READY" if allowed else "READY_NOT_SCHEDULED"
         summarize_and_write([], [], synthetic_rows(), feature_rows, [], execution_rows, manifest, completion_report)
+        publish_terminal_manifest(OUT, manifest)
         print(json.dumps({"status": manifest["status"], "resource_gate": gate_status, "preflight_checks": check_rows, "feature_reuse_rows": len(feature_rows), "output": str(OUT)}, indent=2))
         return 0
     if not allowed:
         manifest["status"] = "READY_NOT_SCHEDULED"
         summarize_and_write([], [], synthetic_rows(), feature_rows, [{"Dataset": name, "Status": "READY_NOT_SCHEDULED_RESOURCE_GATE"} for name in DATASETS], execution_rows, manifest, completion_report)
+        publish_terminal_manifest(OUT, manifest)
         print(json.dumps({"status": manifest["status"], "resource_gate": gate_status, "output": str(OUT)}, indent=2))
         return 0
+    ACTIVE_MANIFEST = manifest
+    manifest["status"] = "RUNNING"
+    checkpoint_active_run(execution_rows, {"event_type": "RUN_STARTED", "gate": gate_status})
     reduct_rows, pos_rows, default_rows, completion_rows = run_pilot(execution_rows)
     default_rows = append_accuracy_gap_rows(default_rows)
     new_feature_rows, feature_completion = run_minimum_feature_scaling_pilot(execution_rows, reduct_rows)
@@ -1299,7 +1389,11 @@ def main() -> int:
     manifest["completion_by_dataset"] = completion_rows
     manifest["feature_scaling_completion_by_dataset"] = feature_completion
     manifest["execution_summary"] = {"model_build_events": sum(1 for row in execution_rows if row.get("Phase") == "MODEL_BUILD" and row.get("Status") == "COMPLETED"), "failed_or_blocked_events": [row for row in execution_rows if row.get("Phase") == "MODEL_BUILD" and row.get("Status") not in {"COMPLETED", "STARTED"}]}
+    intended_terminal_status = manifest["status"]
+    begin_output_finalization(manifest)
+    checkpoint_active_run(execution_rows, {"event_type": "PILOT_FINALIZATION_STARTED", "intended_terminal_status": intended_terminal_status})
     summarize_and_write(reduct_rows, pos_rows, default_rows, feature_rows, completion_rows, execution_rows, manifest, completion_report)
+    publish_terminal_manifest(OUT, manifest)
     print(json.dumps({"status": manifest["status"], "completion_by_dataset": completion_rows, "feature_scaling_completion": feature_completion, "reduct_rows": len(reduct_rows), "pos_rows": len(pos_rows), "default_rows": len(default_rows), "feature_rows": len(feature_rows), "execution_events": len(execution_rows), "output": str(OUT)}, indent=2))
     return 0
 

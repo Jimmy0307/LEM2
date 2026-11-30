@@ -5,6 +5,9 @@ from __future__ import annotations
 import runpy
 import json
 from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 
 DRIVER_PATH = Path(__file__).with_name("PILOT_DRIVER.py")
@@ -81,3 +84,79 @@ def test_r1_resource_deferred_metadata_does_not_claim_r2_failure() -> None:
 
     assert {row["Status"] for row in rows} == {"READY_NOT_SCHEDULED_DEPENDENCY_R2"}
     assert all(row["Used_Feature_Set"] == "NOT_AVAILABLE_DEPENDENCY_R2" for row in rows)
+
+
+def test_build_progress_checkpoint_appends_and_persists_manifest_and_resource_log(tmp_path: Path) -> None:
+    manifest = {"run_id": "fixture", "status": "RUNNING", "new_training_started": False}
+    events = [{"Phase": "MODEL_BUILD", "Stage": "Iris:R0", "Status": "STARTED"}]
+
+    DRIVER["persist_progress_checkpoint"](
+        tmp_path, manifest, events, {"event_type": "MODEL_BUILD_STARTED", "stage": "Iris:R0"}
+    )
+
+    checkpoint = tmp_path / "BUILD_CHECKPOINT.jsonl"
+    assert checkpoint.is_file()
+    assert manifest["new_training_started"] is True
+    assert json.loads((tmp_path / "RUN_MANIFEST.json").read_text()) == manifest
+    assert len((tmp_path / "RESOURCE_EXECUTION_LOG.csv").read_text().splitlines()) == 2
+    first = json.loads(checkpoint.read_text().splitlines()[0])
+    assert first["event_type"] == "MODEL_BUILD_STARTED"
+    assert first["stage"] == "Iris:R0"
+
+    events.append({"Phase": "MODEL_BUILD", "Stage": "Iris:R0", "Status": "COMPLETED"})
+    DRIVER["persist_progress_checkpoint"](
+        tmp_path, manifest, events, {"event_type": "MODEL_BUILD_COMPLETED", "stage": "Iris:R0"}
+    )
+    assert len(checkpoint.read_text().splitlines()) == 2
+    assert len((tmp_path / "RESOURCE_EXECUTION_LOG.csv").read_text().splitlines()) == 3
+
+
+def test_terminal_manifest_is_published_only_after_output_finalization(tmp_path: Path) -> None:
+    manifest = {"run_id": "fixture", "status": "PILOT_COMPLETED", "new_training_started": True}
+    DRIVER["begin_output_finalization"](manifest)
+    DRIVER["persist_progress_checkpoint"](
+        tmp_path, manifest, [], {"event_type": "FINALIZATION_STARTED"}
+    )
+
+    assert manifest["status"] == "FINALIZING"
+    assert manifest["intended_terminal_status"] == "PILOT_COMPLETED"
+    assert manifest["outputs_complete"] is False
+    assert json.loads((tmp_path / "RUN_MANIFEST.json").read_text())["status"] == "FINALIZING"
+
+    DRIVER["publish_terminal_manifest"](tmp_path, manifest)
+
+    final_manifest = json.loads((tmp_path / "RUN_MANIFEST.json").read_text())
+    assert final_manifest["status"] == "PILOT_COMPLETED"
+    assert final_manifest["outputs_complete"] is True
+
+
+def test_checkpoint_write_error_does_not_relabel_completed_fit_as_failed(monkeypatch: pytest.MonkeyPatch) -> None:
+    namespace = DRIVER["run_one_build"].__globals__
+    snapshot = {
+        "observed_utc": "fixture",
+        "protocol_602020_supervisor_pids": [],
+        "active_602020_worker_pids": [],
+    }
+    artifact = SimpleNamespace(
+        central_rules=(), local_rules={}, global_rules=(), central_reduct_seconds=0.0,
+        structural_metrics={},
+    )
+
+    monkeypatch.setitem(namespace, "ACTIVE_MANIFEST", None)
+    monkeypatch.setitem(namespace, "resource_snapshot", lambda: snapshot)
+    monkeypatch.setitem(namespace, "gate", lambda _snapshot: (True, "PASS"))
+    monkeypatch.setitem(namespace, "build_rule_system", lambda *_args, **_kwargs: artifact)
+
+    def fail_completed_checkpoint(_rows: list[dict[str, object]], event: dict[str, object]) -> None:
+        if event["event_type"] == "MODEL_BUILD_COMPLETED":
+            raise OSError("checkpoint fixture failure")
+
+    monkeypatch.setitem(namespace, "checkpoint_active_run", fail_completed_checkpoint)
+    rows: list[dict[str, object]] = []
+    with pytest.raises(OSError, match="checkpoint fixture failure"):
+        DRIVER["run_one_build"](
+            "Fixture:R0", train=None, test=None, features=(), clients={}, reduct_enabled=False,
+            run_central=True, run_federated=False, execution_rows=rows,
+        )
+
+    assert [row["Status"] for row in rows] == ["STARTED", "COMPLETED"]
