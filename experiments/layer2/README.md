@@ -33,3 +33,32 @@ The method is a corrected RIPPER-style research variant, not exact Cohen RIPPER 
 
 ## High-feature acceptance (seed 38)
 Wine: all 13 original attributes; Cancer: first 12 and all 30. Use shared bins and splits. Exact REDUCT with explicit EXACT_CACHE is enabled for 12/13 attributes (hard maximum 16), sorted feature input to preserve canonical lexicographic choice. GREEDY_POS is a distinct experimental mode, used for 30; it preserves exact integer training POS but does not prove minimum cardinality. The 30-feature exact arm is deliberately not scheduled. Existing REDUCT retains canonical default. Report per-client selected dimension, POS checks, phase times, class counts, stop/deletion reasons and native ordered central RIPPER versus shared policy. The previous 6-feature failure is reconstructed on train only. No test-driven tuning or standard JRip equivalence claim.
+
+
+## RIPPER native default class (2026-11-30, opt-in arm)
+
+Finding from the integration trial: ordered RIPPER learns rules only for the non-default classes and
+answers "everything else" with its default class. In this lane the default was metadata only, so
+uncovered rows fell back to the shared pooled majority. On Iris (seed 38, CENTRALIZED) the learned
+rules covered setosa and versicolor, the three classes tie in train, the shared fallback picked
+setosa, and 9/30 test rows were scored against the wrong "everything else" class.
+
+`options.default_class` makes this explicit and separately identified:
+
+- `SHARED_MAJORITY` (default, historical contract; never written into options, so the *options*
+  identity is unchanged): pooled-majority fallback, same as LEM2 and PRISM. Note: the run ID also
+  includes the engine code hash, which changes with this (or any) code edit, so checkpoints written
+  before this commit are re-run rather than skipped; this is the lane's existing fail-closed policy.
+- `NATIVE_RIPPER_DEFAULT` (ripper_corrected only; ripper_prototype's tie order follows row order and
+  is rejected): fallback = each client's native
+  RIPPER default weighted by client training rows; ties by pooled class frequency, then RIPPER's own
+  order (lexicographically last). CENTRALIZED reproduces the native default exactly.
+
+The default is never added to the rule union (no TRUE rule, no vote). Rules, coverage, conflict and
+the pair SHA are identical between the two arms; only no-match rows (and ties that include the
+fallback class) can change. Fallback class and its source are in `model_diagnostics.default_class`
+and `default_class_source`. LEM2/PRISM reject the option.
+
+Pilot: `experiments/layer2/ripper_default_pilot.py` (Iris / Wine first 6 / Breast Cancer first 6,
+seeds 38-47, both feature modes, four scenarios; LEM2, PRISM and both RIPPER arms on identical pairs;
+means only). This does not make ripper_corrected canonical RIPPER/JRip; reference parity remains open.

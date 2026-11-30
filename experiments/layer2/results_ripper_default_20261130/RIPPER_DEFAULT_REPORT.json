@@ -1,0 +1,186 @@
+{
+  "seeds": [
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "expected_models": 960,
+  "success": 960,
+  "failed": 0,
+  "failures": [],
+  "paired_ripper_rows_checked": 2880,
+  "headline_cell": [
+    "B2_TRUE_AS_FALLBACK",
+    "STANDARD_VOTING"
+  ],
+  "fallback_class_differs_pct_of_ripper_models": 37.5,
+  "overall": [
+    {
+      "scenario": "CENTRALIZED",
+      "arm": "lem2",
+      "accuracy_pct": 86.053,
+      "balanced_accuracy_pct": 84.634,
+      "no_match_pct": 21.59,
+      "conflict_pct": 2.088,
+      "rules": 14.0,
+      "zero_rule_clients": 0.0
+    },
+    {
+      "scenario": "CENTRALIZED",
+      "arm": "prism",
+      "accuracy_pct": 85.622,
+      "balanced_accuracy_pct": 83.785,
+      "no_match_pct": 26.484,
+      "conflict_pct": 1.481,
+      "rules": 11.933,
+      "zero_rule_clients": 0.0
+    },
+    {
+      "scenario": "CENTRALIZED",
+      "arm": "ripper_native_default",
+      "accuracy_pct": 83.837,
+      "balanced_accuracy_pct": 83.044,
+      "no_match_pct": 47.419,
+      "conflict_pct": 1.13,
+      "rules": 3.133,
+      "zero_rule_clients": 0.0
+    },
+    {
+      "scenario": "CENTRALIZED",
+      "arm": "ripper_shared_majority",
+      "accuracy_pct": 73.948,
+      "balanced_accuracy_pct": 73.156,
+      "no_match_pct": 47.419,
+      "conflict_pct": 1.13,
+      "rules": 3.133,
+      "zero_rule_clients": 0.0
+    },
+    {
+      "scenario": "FED_A01",
+      "arm": "lem2",
+      "accuracy_pct": 78.485,
+      "balanced_accuracy_pct": 76.572,
+      "no_match_pct": 0.044,
+      "conflict_pct": 48.173,
+      "rules": 10.517,
+      "zero_rule_clients": 0.0
+    },
+    {
+      "scenario": "FED_A01",
+      "arm": "prism",
+      "accuracy_pct": 74.753,
+      "balanced_accuracy_pct": 72.199,
+      "no_match_pct": 0.0,
+      "conflict_pct": 38.383,
+      "rules": 10.067,
+      "zero_rule_clients": 0.0
+    },
+    {
+      "scenario": "FED_A01",
+      "arm": "ripper_native_default",
+      "accuracy_pct": 64.397,
+      "balanced_accuracy_pct": 60.744,
+      "no_match_pct": 70.522,
+      "conflict_pct": 0.556,
+      "rules": 1.283,
+      "zero_rule_clients": 2.083
+    },
+    {
+      "scenario": "FED_A01",
+      "arm": "ripper_shared_majority",
+      "accuracy_pct": 58.657,
+      "balanced_accuracy_pct": 54.506,
+      "no_match_pct": 70.522,
+      "conflict_pct": 0.556,
+      "rules": 1.283,
+      "zero_rule_clients": 2.083
+    },
+    {
+      "scenario": "FED_A05",
+      "arm": "lem2",
+      "accuracy_pct": 85.297,
+      "balanced_accuracy_pct": 84.522,
+      "no_match_pct": 0.154,
+      "conflict_pct": 38.112,
+      "rules": 18.35,
+      "zero_rule_clients": 0.0
+    },
+    {
+      "scenario": "FED_A05",
+      "arm": "prism",
+      "accuracy_pct": 85.285,
+      "balanced_accuracy_pct": 84.454,
+      "no_match_pct": 0.154,
+      "conflict_pct": 34.855,
+      "rules": 17.467,
+      "zero_rule_clients": 0.0
+    },
+    {
+      "scenario": "FED_A05",
+      "arm": "ripper_native_default",
+      "accuracy_pct": 75.687,
+      "balanced_accuracy_pct": 73.919,
+      "no_match_pct": 34.287,
+      "conflict_pct": 2.941,
+      "rules": 2.95,
+      "zero_rule_clients": 0.917
+    },
+    {
+      "scenario": "FED_A05",
+      "arm": "ripper_shared_majority",
+      "accuracy_pct": 71.274,
+      "balanced_accuracy_pct": 68.664,
+      "no_match_pct": 34.287,
+      "conflict_pct": 2.941,
+      "rules": 2.95,
+      "zero_rule_clients": 0.917
+    },
+    {
+      "scenario": "FED_IID",
+      "arm": "lem2",
+      "accuracy_pct": 88.014,
+      "balanced_accuracy_pct": 87.749,
+      "no_match_pct": 2.758,
+      "conflict_pct": 18.739,
+      "rules": 21.517,
+      "zero_rule_clients": 0.0
+    },
+    {
+      "scenario": "FED_IID",
+      "arm": "prism",
+      "accuracy_pct": 87.609,
+      "balanced_accuracy_pct": 87.334,
+      "no_match_pct": 3.919,
+      "conflict_pct": 15.852,
+      "rules": 21.733,
+      "zero_rule_clients": 0.0
+    },
+    {
+      "scenario": "FED_IID",
+      "arm": "ripper_native_default",
+      "accuracy_pct": 81.064,
+      "balanced_accuracy_pct": 81.647,
+      "no_match_pct": 40.044,
+      "conflict_pct": 2.398,
+      "rules": 4.133,
+      "zero_rule_clients": 0.183
+    },
+    {
+      "scenario": "FED_IID",
+      "arm": "ripper_shared_majority",
+      "accuracy_pct": 71.73,
+      "balanced_accuracy_pct": 72.313,
+      "no_match_pct": 40.044,
+      "conflict_pct": 2.398,
+      "rules": 4.133,
+      "zero_rule_clients": 0.183
+    }
+  ]
+}

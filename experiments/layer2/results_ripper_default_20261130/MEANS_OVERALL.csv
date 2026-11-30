@@ -1,0 +1,17 @@
+scenario,arm,accuracy_pct,balanced_accuracy_pct,no_match_pct,conflict_pct,rules,zero_rule_clients
+CENTRALIZED,lem2,86.053,84.634,21.59,2.088,14.0,0.0
+CENTRALIZED,prism,85.622,83.785,26.484,1.481,11.933,0.0
+CENTRALIZED,ripper_native_default,83.837,83.044,47.419,1.13,3.133,0.0
+CENTRALIZED,ripper_shared_majority,73.948,73.156,47.419,1.13,3.133,0.0
+FED_A01,lem2,78.485,76.572,0.044,48.173,10.517,0.0
+FED_A01,prism,74.753,72.199,0.0,38.383,10.067,0.0
+FED_A01,ripper_native_default,64.397,60.744,70.522,0.556,1.283,2.083
+FED_A01,ripper_shared_majority,58.657,54.506,70.522,0.556,1.283,2.083
+FED_A05,lem2,85.297,84.522,0.154,38.112,18.35,0.0
+FED_A05,prism,85.285,84.454,0.154,34.855,17.467,0.0
+FED_A05,ripper_native_default,75.687,73.919,34.287,2.941,2.95,0.917
+FED_A05,ripper_shared_majority,71.274,68.664,34.287,2.941,2.95,0.917
+FED_IID,lem2,88.014,87.749,2.758,18.739,21.517,0.0
+FED_IID,prism,87.609,87.334,3.919,15.852,21.733,0.0
+FED_IID,ripper_native_default,81.064,81.647,40.044,2.398,4.133,0.183
+FED_IID,ripper_shared_majority,71.73,72.313,40.044,2.398,4.133,0.183

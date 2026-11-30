@@ -213,3 +213,97 @@ def test_layer2_greedy_mode_preserves_pos(tmp_path,engine):
     red=b["model_diagnostics"]["local"]["central"]["reduct"]
     assert red["positive_region"]==red["full_positive_region"]
     assert not red["is_minimum_cardinality"]
+
+
+# --- 2026-11-30: RIPPER native default class as an explicit, opt-in arm ---------------------
+
+def test_default_class_option_validation(tmp_path, engine):
+    with pytest.raises(ValueError):
+        _settings(case(tmp_path, options={"feature_mode": "REDUCT",
+                                          "default_class": "NATIVE_RIPPER_DEFAULT"}))
+    with pytest.raises(ValueError):
+        _settings(case(tmp_path, algorithm="ripper_corrected",
+                       options={"feature_mode": "REDUCT", "default_class": "BOGUS"}))
+    with pytest.raises(ValueError):
+        _settings(case(tmp_path, algorithm="ripper_prototype",
+                       options={"feature_mode": "REDUCT", "default_class": "NATIVE_RIPPER_DEFAULT"}))
+    ok = _settings(case(tmp_path, algorithm="ripper_corrected",
+                        options={"feature_mode": "REDUCT", "default_class": "NATIVE_RIPPER_DEFAULT"}))
+    assert ok["default_class"] == "NATIVE_RIPPER_DEFAULT"
+
+
+def test_explicit_shared_majority_keeps_historical_identity(tmp_path, engine):
+    # Old checkpoints carry no default_class key; spelling the default must not fork run_id.
+    a = _settings(case(tmp_path, algorithm="ripper_corrected", options={"feature_mode": "REDUCT"}))
+    b = _settings(case(tmp_path, algorithm="ripper_corrected",
+                       options={"feature_mode": "REDUCT", "default_class": "SHARED_MAJORITY"}))
+    assert a == b and "default_class" not in b
+
+
+def test_native_default_class_vote():
+    from federated_decision_making.layer2 import native_default_class
+    clients = {"c1": pd.DataFrame({"d": ["A"] * 10}), "c2": pd.DataFrame({"d": ["B"] * 5}),
+               "c3": pd.DataFrame({"d": ["B"] * 8})}
+    diag = {"c1": {"native": {"native_default": "A"}}, "c2": {"native": {"native_default": "B"}},
+            "c3": {"native": {"native_default": "B"}}}
+    assert native_default_class(diag, clients, "d") == "B"          # 13 rows vs 10
+    tie = {"c1": pd.DataFrame({"d": ["A"] * 4 + ["B"]}), "c2": pd.DataFrame({"d": ["B"] * 3 + ["A"] * 2})}
+    tdiag = {"c1": {"native": {"native_default": "A"}}, "c2": {"native": {"native_default": "B"}}}
+    assert native_default_class(tdiag, tie, "d") == "A"             # 5 vs 5 rows; pooled A=6 > B=4
+    even = {"c1": pd.DataFrame({"d": ["A", "B"]}), "c2": pd.DataFrame({"d": ["B", "A"]})}
+    assert native_default_class(tdiag, even, "d") == "B"            # full tie: RIPPER order (last name)
+    with pytest.raises(ValueError):
+        native_default_class({"c1": {"native": {}}}, {"c1": pd.DataFrame({"d": ["A"]})}, "d")
+
+
+@pytest.mark.parametrize("scenario", ["CENTRALIZED", "FED_IID"])
+def test_native_default_arm_pairs_with_shared_arm(tmp_path, engine, scenario):
+    shared = case(tmp_path, algorithm="ripper_corrected", scenario=scenario,
+                  options={"feature_mode": "ALL_FEATURES"})
+    native = replace(shared, options={"feature_mode": "ALL_FEATURES",
+                                      "default_class": "NATIVE_RIPPER_DEFAULT"})
+    a, b = run_controlled(shared, engine=engine), run_controlled(native, engine=engine)
+    assert a["pair_sha256"] == b["pair_sha256"] and a["run_id"] != b["run_id"]
+    assert a["model_diagnostics"]["rules"] == b["model_diagnostics"]["rules"]
+    assert a["model_diagnostics"]["default_class_source"] == "SHARED_POOLED_MAJORITY"
+    assert b["model_diagnostics"]["default_class_source"] == "NATIVE_RIPPER_DEFAULT"
+    local = b["model_diagnostics"]["local"]
+    if scenario == "CENTRALIZED":
+        assert b["model_diagnostics"]["default_class"] == local["central"]["native"]["native_default"]
+    assert all(r["conditions"] for r in b["model_diagnostics"]["rules"])   # default never a rule
+    for x, y in zip(a["metrics"], b["metrics"]):
+        assert (x["covered_count"], x["conflict_rate_pct"]) == (y["covered_count"], y["conflict_rate_pct"])
+
+
+def test_native_default_changes_only_uncovered_rows():
+    # Ordered RIPPER learns rules for minority classes; the default is "everything else".
+    from fedrs.predict import build_context, match_matrix, resolve_scalable, POLICIES
+    from roughset.core import Rule
+    pooled = pd.DataFrame({"a": ["x", "y", "z", "z"], "d": ["A", "B", "C", "C"]})
+    rules = (Rule((("a", "x"),), "A", "c"), Rule((("a", "y"),), "B", "c"))
+    test = pd.DataFrame({"a": ["x", "y", "z"], "d": ["A", "B", "C"]})
+    M = match_matrix(test, rules)
+    for p in POLICIES:
+        shared = resolve_scalable(M, build_context(rules, pooled, "d", "A"), p)
+        native = resolve_scalable(M, build_context(rules, pooled, "d", "C"), p)
+        assert list(shared[:2]) == list(native[:2]) == ["A", "B"]
+        assert shared[2] == "A" and native[2] == "C"
+
+
+def test_export_keeps_two_ripper_default_arms_separate(tmp_path, engine):
+    base = case(tmp_path, algorithm="lem2", options={"feature_mode": "ALL_FEATURES"})
+    shared = replace(base, algorithm="ripper_corrected")
+    native = replace(shared, options={"feature_mode": "ALL_FEATURES", "default_class": "NATIVE_RIPPER_DEFAULT"})
+    recs = [run_controlled(c, engine=engine) for c in (base, shared, native)]
+    export_results(recs, tmp_path / "out")
+    assert (tmp_path / "out" / "FULL19_ripper_corrected_ALL_FEATURES_A_ALL_RULES.csv").exists()
+    assert (tmp_path / "out" / "FULL19_ripper_corrected-NATIVE_RIPPER_DEFAULT_ALL_FEATURES_A_ALL_RULES.csv").exists()
+    paired = pd.read_csv(tmp_path / "out" / "PAIRED_EFFECTS.csv")
+    kinds = paired.groupby(["comparison", "default_class"]).size().to_dict()
+    assert kinds[("ALGORITHM_EFFECT", "SHARED_MAJORITY")] == 12
+    assert kinds[("ALGORITHM_EFFECT", "NATIVE_RIPPER_DEFAULT")] == 12      # vs LEM2 (shared)
+    assert kinds[("NATIVE_DEFAULT_EFFECT", "NATIVE_RIPPER_DEFAULT")] == 12  # vs same RIPPER, shared
+    full = pd.read_csv(tmp_path / "out" / "CONTROLLED_RESULTS.csv")
+    assert set(full.default_class) == {"SHARED_MAJORITY", "NATIVE_RIPPER_DEFAULT"}
+    with pytest.raises(ValueError):
+        export_results(recs + [recs[2]], tmp_path / "dup")

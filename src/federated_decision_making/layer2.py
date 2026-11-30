@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import platform
+from collections import Counter
 from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
@@ -24,6 +25,13 @@ LEGACY_ALGORITHMS = ("ripper_prototype",)
 FEATURE_MODES = ("ALL_FEATURES", "REDUCT")
 EXPERIMENTAL_FEATURE_MODES = ("GREEDY_POS",)
 VARIANTS = ("A_ALL_RULES", "B2_TRUE_AS_FALLBACK")
+# No-match fallback. SHARED_MAJORITY is the historical contract for every arm and is
+# never written into options (old run_ids stay valid). NATIVE_RIPPER_DEFAULT is an
+# explicit, separately identified RIPPER arm: ordered RIPPER learns no rules for its
+# default class, so the shared pooled majority can silently replace "everything else".
+DEFAULT_CLASS_POLICIES = ("SHARED_MAJORITY", "NATIVE_RIPPER_DEFAULT")
+# ripper_prototype is excluded: its native default tie order follows value_counts row order.
+RIPPER_ALGORITHMS = ("ripper_corrected",)
 SCENARIOS = ("CENTRALIZED", "FED_IID", "FED_A05", "FED_A01")
 FULL19 = (
     "dataset", "seed", "distribution", "dirichlet_alpha", "split_mode", "system",
@@ -65,7 +73,7 @@ def engine_identity():
 def _settings(case):
     options = dict(case.options)
     allowed = {"feature_mode", "continuous", "categorical", "bins", "min_coverage",
-               "max_reduct_features", "max_matrix_mib", "reduct_engine"}
+               "max_reduct_features", "max_matrix_mib", "reduct_engine", "default_class"}
     if set(options) - allowed:
         raise ValueError("Unknown controlled options: " + str(sorted(set(options) - allowed)))
     mode = options.get("feature_mode", "REDUCT")
@@ -92,7 +100,31 @@ def _settings(case):
         raise ValueError("Invalid reduct_engine for feature mode")
     options["reduct_engine"] = engine
     options["feature_mode"] = mode
+    default_class = options.pop("default_class", "SHARED_MAJORITY")
+    if default_class not in DEFAULT_CLASS_POLICIES:
+        raise ValueError("default_class must be one of " + str(DEFAULT_CLASS_POLICIES))
+    if default_class != "SHARED_MAJORITY":
+        if case.algorithm not in RIPPER_ALGORITHMS:
+            raise ValueError("NATIVE_RIPPER_DEFAULT is ripper_corrected-specific")
+        options["default_class"] = default_class
     return options
+
+
+def native_default_class(diagnostics, clients, target):
+    """Federated RIPPER fallback from each client's native default (never a rule).
+
+    Client defaults are weighted by client training rows. Ties go to pooled class
+    frequency, then RIPPER's own class order (lexicographically last). One client
+    (CENTRALIZED) therefore reproduces the native RIPPER default exactly.
+    """
+    votes, pooled = Counter(), Counter()
+    for name, frame in clients.items():
+        default = diagnostics[name]["native"].get("native_default")
+        if default is None:
+            raise ValueError("NATIVE_DEFAULT_MISSING: client " + str(name))
+        votes[str(default)] += len(frame)
+        pooled.update(frame[target].astype(str).value_counts().to_dict())
+    return max(votes, key=lambda c: (votes[c], pooled[c], c))
 
 
 def _partition(train, case):
@@ -313,7 +345,11 @@ def run_controlled(case, source_bytes=None, engine=None):
     if len(rules) * len(tables["train"]) > budget:
         raise MemoryError("SUPPORT_MATRIX_BUDGET: no silent sampling or pruning")
     pooled = pd.concat(list(clients.values()), ignore_index=True)
-    ctx = build_context(rules, pooled, case.target, majority_class_from_clients(clients, case.target))
+    if options.get("default_class") == "NATIVE_RIPPER_DEFAULT":
+        fallback, fallback_source = native_default_class(diagnostics, clients, case.target), "NATIVE_RIPPER_DEFAULT"
+    else:
+        fallback, fallback_source = majority_class_from_clients(clients, case.target), "SHARED_POOLED_MAJORITY"
+    ctx = build_context(rules, pooled, case.target, fallback)
     profiles = {k: _profile(v, rules, ctx, case.target, budget,
                             POLICIES if k == "test" else ())
                 for k, v in tables.items()}
@@ -358,6 +394,7 @@ def run_controlled(case, source_bytes=None, engine=None):
             "pair_contract": pair, "pair_sha256": digest(pair),
             "metrics": rows, "model_diagnostics": {"preprocessing": prep, "local": diagnostics,
             "rules": rule_records, "coverage": coverage, "default_class": ctx.default_class,
+            "default_class_source": fallback_source,
             "support_scope": "POOLED_TRAIN_ANTECEDENT_AND_DECISION",
             "research_mode": "CONTROLLED_NOT_NATIVE", "privacy": "OFFLINE_POOLED_SIMULATION",
             "rule_status": "EXPLICIT_RULES" if rules else "NO_EXPLICIT_RULES"},
@@ -369,21 +406,28 @@ def run_controlled(case, source_bytes=None, engine=None):
     return record
 
 
+def arm_default(rec):
+    """No-match fallback arm; records without the option are the historical shared arm."""
+    return rec["case"]["options"].get("default_class", "SHARED_MAJORITY")
+
+
 def paired_rows(records):
     """Exact pairs only; never choose a baseline or policy based on test scores."""
     groups = {}
     for rec in records:
-        key = (rec["pair_sha256"], rec["algorithm"], rec["feature_mode"])
+        key = (rec["pair_sha256"], rec["algorithm"], rec["feature_mode"], arm_default(rec))
         if key in groups:
-            raise ValueError("AMBIGUOUS_ARM: one configured model per pair/algorithm/feature_mode")
+            raise ValueError("AMBIGUOUS_ARM: one configured model per pair/algorithm/feature_mode/default_class")
         groups[key] = rec
     output = []
-    for (pair, algorithm, mode), rec in groups.items():
+    for (pair, algorithm, mode, default), rec in groups.items():
         baselines = []
         if algorithm != "lem2":
-            baselines.append(("ALGORITHM_EFFECT", groups.get((pair, "lem2", mode))))
+            baselines.append(("ALGORITHM_EFFECT", groups.get((pair, "lem2", mode, "SHARED_MAJORITY"))))
         if mode in ("REDUCT", "GREEDY_POS"):
-            baselines.append(("REDUCT_EFFECT" if mode == "REDUCT" else "GREEDY_POS_EFFECT", groups.get((pair, algorithm, "ALL_FEATURES"))))
+            baselines.append(("REDUCT_EFFECT" if mode == "REDUCT" else "GREEDY_POS_EFFECT", groups.get((pair, algorithm, "ALL_FEATURES", default))))
+        if default != "SHARED_MAJORITY":
+            baselines.append(("NATIVE_DEFAULT_EFFECT", groups.get((pair, algorithm, mode, "SHARED_MAJORITY"))))
         for kind, baseline in baselines:
             if baseline is None:
                 continue
@@ -393,7 +437,9 @@ def paired_rows(records):
                 output.append({"comparison": kind, "pair_sha256": pair,
                     "dataset": row["dataset"], "seed": row["seed"],
                     "scenario": rec["case"]["scenario"], "algorithm": algorithm,
-                    "feature_mode": mode, "baseline_algorithm": baseline["algorithm"],
+                    "feature_mode": mode, "default_class": default,
+                    "baseline_default_class": arm_default(baseline),
+                    "baseline_algorithm": baseline["algorithm"],
                     "baseline_feature_mode": baseline["feature_mode"],
                     "rule_variant":row["rule_variant"],"selection_policy":row["selection_policy"],
                     "run_id":rec["run_id"],"baseline_run_id":baseline["run_id"],
@@ -411,6 +457,7 @@ def export_results(records, output):
     rows, coverage, index = [], [], []
     for rec in records:
         arm = {"algorithm": rec["algorithm"], "feature_mode": rec["feature_mode"],
+               "default_class": arm_default(rec),
                "run_id": rec["run_id"], "pair_sha256": rec["pair_sha256"]}
         rows.extend({**arm, **r} for r in rec["metrics"])
         for split, variants in rec["model_diagnostics"]["coverage"].items():
@@ -423,8 +470,10 @@ def export_results(records, output):
         df = pd.DataFrame(rows)
         df.to_csv(output/"CONTROLLED_RESULTS.csv", index=False)
         pd.DataFrame(coverage).to_csv(output/"SPLIT_COVERAGE.csv", index=False)
-        for (algorithm, mode, variant), group in df.groupby(["algorithm","feature_mode","rule_variant"]):
-            group[list(FULL19)].to_csv(output/f"FULL19_{algorithm}_{mode}_{variant}.csv", index=False)
+        for (algorithm, mode, variant, default), group in df.groupby(["algorithm","feature_mode","rule_variant","default_class"]):
+            # Historical file names for the shared arm; other fallback arms are suffixed.
+            arm = algorithm if default == "SHARED_MAJORITY" else algorithm + "-" + default
+            group[list(FULL19)].to_csv(output/f"FULL19_{arm}_{mode}_{variant}.csv", index=False)
     if comparisons:
         pd.DataFrame(comparisons).to_csv(output/"PAIRED_EFFECTS.csv", index=False)
     (output/"RUN_INDEX.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
