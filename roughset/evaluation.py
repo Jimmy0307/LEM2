@@ -10,17 +10,26 @@ from .core import Rule, induce_lem2
 from .research_evidence import target_candidate_coverage_by_class
 
 
+def _deterministic_majority_class(counts: Mapping[Any, int]) -> Any:
+    if not counts:
+        raise ValueError("No class labels available for default class.")
+    highest = max(int(count) for count in counts.values())
+    winners = [label for label, count in counts.items() if int(count) == highest]
+    return min(winners, key=lambda label: (type(label).__name__, repr(label)))
+
+
 def majority_class(df: pd.DataFrame, target_col: str):
-    return str(df[target_col].value_counts().idxmax())
+    counts = df[target_col].value_counts().to_dict()
+    return _deterministic_majority_class(counts)
 
 
 def majority_class_from_clients(clients: Mapping[str, pd.DataFrame], target_col: str):
     counts: Counter = Counter()
     for df in clients.values():
-        counts.update(df[target_col].astype(str).value_counts().to_dict())
+        counts.update(df[target_col].value_counts().to_dict())
     if not counts:
         raise ValueError("No client labels available for default class.")
-    return counts.most_common(1)[0][0]
+    return _deterministic_majority_class(counts)
 
 
 def _rule_matches(row: pd.Series, rule: Rule) -> bool:
