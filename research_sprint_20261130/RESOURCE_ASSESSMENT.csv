@@ -1,0 +1,2 @@
+Captured_At_UTC,WSL_Memory_Total_GiB,WSL_Memory_Used_GiB,WSL_Memory_Free_MiB,WSL_Memory_Available_GiB,WSL_Swap_Used_MiB,WSL_Load_1m,WSL_Load_5m,WSL_Load_15m,WSL_Logical_CPUs,Drive_D_Free_GiB,Active_Workload_1,Active_Workload_2,Decision,Status
+2026-11-30 13:38:28,9.7,5.7,177,4.0,193,11.83,11.02,11.41,32,579,"#4 protocol comparison orchestrator PID 1839","60/20/20 orchestrator PID 80190",DEFER_ADDITIONAL_FEATURE_RUNS_UNTIL_ACTIVE_PIPELINES_FINISH,READ_ONLY_SNAPSHOT_NO_RUNS_STOPPED

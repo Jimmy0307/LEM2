@@ -77,7 +77,7 @@ At seed 38, Wine Fed IID ALL_FEATURES conflict fell from 47.22% at F6 to 22.22% 
 
 ## Running work and resources
 
-Read-only process checks confirmed #4 and the 60/20/20 pipeline remained active while this sprint work proceeded. No process was stopped; no checkpoint was overwritten; no training was launched by this sprint. Higher-dimensional or full feature-ladder work is deferred until the active workloads finish and a new resource estimate is made.
+Read-only process and resource checks at 2026-11-30 13:38 UTC confirmed #4 and the 60/20/20 pipeline were still active. WSL reported 9.7 GiB total memory, 4.0 GiB available, 177 MiB free, 193 MiB swap used, and load averages 11.83/11.02/11.41 across 32 logical CPUs; drive D: had 579 GiB free. The snapshot is in RESOURCE_ASSESSMENT.csv. No process was stopped, no checkpoint was overwritten, and this sprint launched no training. Additional feature budgets are deferred until the active workloads finish; existing high-feature and 10-seed pilots were reused.
 
 ## Deliverables
 
@@ -93,9 +93,10 @@ Read-only process checks confirmed #4 and the 60/20/20 pipeline remained active 
 - FEATURE_BUDGET_STATUS.csv
 - CONFLICT_DECOMPOSITION.csv
 - CONFLICT_DECOMPOSITION_SUMMARY.csv
+- RESOURCE_ASSESSMENT.csv
 - LITERATURE_EVIDENCE_MATRIX.md
 - RESEARCH_HYPOTHESES.md
 - EVIDENCE_MANIFEST.csv
 - This report and a linked teacher-dashboard page draft.
 
-The full weekly sprint is not complete: R1, full-scale client membership audits, alternate feature orderings, F2/F8/F16, 80/20 and feature-scaled 60/20/20 remain pending.
+The full weekly sprint is not complete. Pending work includes R1 shared-global-reduct controls; broader paired R0/R2 cases; historical full-scale client row membership (IDs were not exported in the reused checkpoints); selecting representative datasets from the 188-dataset pool; alternate feature orderings; F2/F8/F16; and feature scaling under 80/20 and 60/20/20. No pending item is labeled PASS. New runs are deferred while #4 and 60/20/20 remain active; they are not marked TIMEOUT or RESOURCE_BLOCKED because those cases have not been attempted.
