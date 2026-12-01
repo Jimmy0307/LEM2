@@ -269,6 +269,18 @@ def snapshot(main, snap_dir, keep=3):
     return str(name) + '.zip'
 
 
+EXCLUSION_REGISTRY = Path(__file__).resolve().parent / 'DATASET_EXCLUSION_REGISTRY.json'
+
+
+def load_exclusions(path=EXCLUSION_REGISTRY):
+    """Dataset ids permanently excluded (EXCLUDED_RESOURCE_LIMIT). A missing/corrupt registry is an error."""
+    reg = json.loads(Path(path).read_text(encoding='utf-8'))
+    ids = {e['dataset'] for e in reg['excluded'] if e.get('status') == 'EXCLUDED_RESOURCE_LIMIT'}
+    if len(ids) != reg['scope']['excluded_datasets']:
+        raise ValueError('exclusion registry scope count does not match its entries')
+    return frozenset(ids)
+
+
 def main_loop():
     p = argparse.ArgumentParser()
     p.add_argument('--repo', required=True)
@@ -299,6 +311,16 @@ def main_loop():
     work.mkdir(parents=True, exist_ok=True)
     _, chosen = selected_registry()
     registry = chosen.to_dict('records')
+    # 2026-12-02: permanent EXCLUDED_RESOURCE_LIMIT datasets are never scheduled, retried or counted as missing.
+    excluded = load_exclusions()
+    asked = {d for d in a.datasets.split(',') if d} & excluded
+    if asked:
+        raise SystemExit(f'refusing excluded datasets {sorted(asked)} (DATASET_EXCLUSION_REGISTRY.json); '
+                         'un-excluding needs explicit researcher authorization in the registry')
+    if excluded & {r['dataset'] for r in registry}:
+        log(Path(a.main), {'kind': 'excluded', 'datasets': sorted(excluded & {r['dataset'] for r in registry}),
+                           'status': 'EXCLUDED_RESOURCE_LIMIT'})
+    registry = [r for r in registry if r['dataset'] not in excluded]
     profile = json.loads(Path(a.profile).read_text())
     by_dir = {ds_dir(r['dataset']): r['dataset'] for r in registry}
     for shard in sorted(work.glob('*/s??-??')):  # recover results left by an interrupted run
