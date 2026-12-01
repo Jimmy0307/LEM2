@@ -150,3 +150,11 @@ def test_csv_cache_reproduces_pickle_source(tmp_path):
     ra = run_one(a, 1, "FED_A05", "60_20_20", "lem2")["rows"]
     rb = run_one(b, 1, "FED_A05", "60_20_20", "lem2")["rows"]
     assert [(r["accuracy_pct"], r["rule_count"]) for r in ra] == [(r["accuracy_pct"], r["rule_count"]) for r in rb]
+
+
+def test_excluded_datasets_are_refused():
+    from harness.components import DatasetExcluded, load_exclusions
+    assert load_exclusions() == {"OML51:openml_1169", "OML51:openml_42732"}
+    for ds in ("OML51:openml_1169", "OML51:openml_42732"):
+        with pytest.raises(DatasetExcluded):
+            DatasetRegistry().load(ds)

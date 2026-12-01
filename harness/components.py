@@ -18,6 +18,21 @@ from roughset.splitting import stratified_train_test_split
 
 from .contracts import PROTOCOLS, DatasetHandle, LocalRules, SplitResult
 
+EXCLUSION_REGISTRY = Path(__file__).resolve().parents[1] / "config" / "DATASET_EXCLUSION_REGISTRY.json"
+
+
+class DatasetExcluded(RuntimeError):
+    """Dataset is permanently EXCLUDED_RESOURCE_LIMIT; never run, retried or counted as missing."""
+
+
+def load_exclusions(path: Path = EXCLUSION_REGISTRY) -> frozenset:
+    reg = json.loads(Path(path).read_text(encoding="utf-8"))
+    ids = frozenset(e["dataset"] for e in reg["excluded"] if e.get("status") == "EXCLUDED_RESOURCE_LIMIT")
+    if len(ids) != reg["scope"]["excluded_datasets"]:
+        raise ValueError("exclusion registry scope count does not match its entries")
+    return ids
+
+
 DEFAULT_SOURCE_DIRS = (Path("/home/user/lem2_runs/expanded_188_42seeds/checkpoints"),
                        Path("/home/user/lem2_runs/protocol_compare_20261128/checkpoints"))
 
@@ -33,6 +48,7 @@ class DatasetRegistry:
     def __init__(self, source_dirs: Iterable[Path] = DEFAULT_SOURCE_DIRS, csv_cache: Path | None = None):
         self.source_dirs = tuple(Path(p) for p in source_dirs)
         self.csv_cache = Path(csv_cache) if csv_cache else None
+        self.excluded = load_exclusions()
 
     def _load_csv(self, dataset_id: str) -> DatasetHandle:
         base = self.csv_cache / dataset_id.replace(":", "__", 1)
@@ -67,6 +83,8 @@ class DatasetRegistry:
         raise KeyError(f"no cached source for {dataset_id}")
 
     def load(self, dataset_id: str) -> DatasetHandle:
+        if dataset_id in self.excluded:
+            raise DatasetExcluded(f"{dataset_id}: EXCLUDED_RESOURCE_LIMIT (config/DATASET_EXCLUSION_REGISTRY.json)")
         if self.csv_cache is not None:
             return self._load_csv(dataset_id)
         d = self._dir(dataset_id)

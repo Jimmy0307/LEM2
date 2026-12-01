@@ -1,0 +1,44 @@
+{
+  "registry_version": 1,
+  "decided": "2026-12-02",
+  "decided_by": "researcher (explicit instruction: permanent exclusion for resource limits)",
+  "scope": {
+    "registered_datasets": 188,
+    "eligible_datasets": 186,
+    "excluded_datasets": 2
+  },
+  "status_code": "EXCLUDED_RESOURCE_LIMIT",
+  "policy": {
+    "auto_schedule": false,
+    "retry_after_timeout": false,
+    "retry_with_other_protocol": false,
+    "retry_with_other_algorithm": false,
+    "count_as_missing_jobs": false,
+    "expand_resources_to_reach_188": false,
+    "unexclude_requires": "explicit researcher authorization recorded in this file (new registry_version)"
+  },
+  "excluded": [
+    {
+      "dataset": "OML51:openml_1169",
+      "common_name": "airlines",
+      "status": "EXCLUDED_RESOURCE_LIMIT",
+      "historical_record": "main 188x42 (56e293c): 167/168 models TIMEOUT at 2,700 s; not scheduled in #4 or 60/20/20",
+      "evidence": [
+        "research/expanded-42seeds-20261120:docs/research/expanded_188_42seeds/status_20261128/STATUS_AND_LIMITATIONS_20261128.md",
+        "D:/Desk/LEM2_expanded_resume/audit_20261130/03_PROTOCOL_VERIFICATION.md section 4",
+        "D:/Desk/LEM2_expanded_resume/audit_20261130/raw/main_failures_by_dataset.csv"
+      ]
+    },
+    {
+      "dataset": "OML51:openml_42732",
+      "common_name": "sf-police-incidents",
+      "status": "EXCLUDED_RESOURCE_LIMIT",
+      "historical_record": "main 188x42 (56e293c): 167/168 models TIMEOUT at 2,700 s; not scheduled in #4 or 60/20/20",
+      "evidence": [
+        "research/expanded-42seeds-20261120:docs/research/expanded_188_42seeds/status_20261128/STATUS_AND_LIMITATIONS_20261128.md",
+        "D:/Desk/LEM2_expanded_resume/audit_20261130/03_PROTOCOL_VERIFICATION.md section 4",
+        "D:/Desk/LEM2_expanded_resume/audit_20261130/raw/main_failures_by_dataset.csv"
+      ]
+    }
+  ]
+}
