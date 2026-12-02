@@ -45,6 +45,8 @@ def task_id(t):
 
 
 def _done(run, t):
+    if (Path(run) / "STOP" / (t["dataset"].replace(":", "__", 1) + ".json")).exists():
+        return True                     # dataset line stopped by a parity failure: never resubmitted
     p = Path(run) / "task_logs" / f"{task_id(t)}.json"
     return p.exists() and all(r["status"] == "COMPLETE" for r in json.loads(p.read_text()))
 
@@ -89,8 +91,12 @@ def main(argv=None):
     stage = contract["stages"][a.stage]
     if a.stage in ("pilot", "full"):
         acc = Path(contract["acceptance_record"])
-        if not acc.exists() or json.loads(acc.read_text()).get("status") != "ACCEPTANCE_PASS":
-            raise SystemExit("formal compute refused: remote acceptance has not passed")
+        rec = json.loads(acc.read_text()) if acc.exists() else {}
+        want = {"status": "ACCEPTANCE_PASS", "params_sha256": params_sha256(), "commit": os.environ.get("LEM2_COMMIT", ""),
+                "contract_sha256": hashlib.sha256(Path(a.contract).read_bytes()).hexdigest()}
+        bad = {k: rec.get(k) for k, v in want.items() if rec.get(k) != v or not v}
+        if bad:
+            raise SystemExit(f"formal compute refused: acceptance record does not match this commit/params/contract: {bad}")
     tasks = task_list(a.manifest, stage["seeds"], stage["protocols"], a.order, a.shuffle_seed)
     todo = [t for t in tasks if not _done(a.run, t)]
     if a.stop_after:

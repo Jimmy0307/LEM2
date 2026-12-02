@@ -54,9 +54,13 @@ case "$STAGE" in
     run none 21600 "stats_$R" python -m phase3.stats results "/out/results_$R" "/out/results_$R/statistics" ;;
   package)     # results bundle (aggregates only) + SHA256SUMS; per-row evidence stays in the archive
     R=${3:-pilot}
-    ( cd "$OUT" && tar --sort=name --mtime='2026-12-03 00:00Z' --owner=0 --group=0 -czf "evidence_${R}.tar.gz" "$R" && \
-      sha256sum "evidence_${R}.tar.gz" > "evidence_${R}.tar.gz.sha256" && \
-      cd "results_$R" && cp ../FEATURE_BUDGET_REGISTRY.csv ../IMAGE_ID.txt ../evidence_${R}.tar.gz.sha256 . 2>/dev/null; \
-      find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS ) ;;
+    ( set -eo pipefail
+      cd "$OUT"
+      tar --sort=name --mtime='2026-12-03 00:00Z' --owner=0 --group=0 -czf "evidence_${R}.tar.gz" "$R"
+      sha256sum "evidence_${R}.tar.gz" > "evidence_${R}.tar.gz.sha256"
+      cd "results_$R"
+      cp ../FEATURE_BUDGET_REGISTRY.csv ../IMAGE_ID.txt "../evidence_${R}.tar.gz.sha256" .
+      if [ -d "../$R/STOP" ]; then rm -rf STOP_MARKERS; cp -r "../$R/STOP" STOP_MARKERS; fi
+      find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS ) || exit 1 ;;
   *) echo "unknown stage $STAGE" >&2; exit 2 ;;
 esac

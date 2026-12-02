@@ -1,0 +1,19 @@
+[
+ {
+  "rule": "R8 (amendment A1)",
+  "replaced": "PMLB:horse_colic_lesion_type",
+  "reason": "PHASE3_FULL_V1 fixed cohort infeasible: FEWER_THAN_2_CLASSES_IN_FIXED_COHORT (numeric missing values across the full feature set); found by the local F6 check on 2026-12-03 before any formal run",
+  "replacement": "EXT7:zoo",
+  "same_cell": true,
+  "candidates_tried": [
+   {
+    "candidate": "PMLB:horse_colic_outcome",
+    "result": "INFEASIBLE Excluded: FEWER_THAN_2_CLASSES_IN_FIXED_COHORT"
+   },
+   {
+    "candidate": "EXT7:zoo",
+    "result": "FEASIBLE rows=84 features=16"
+   }
+  ]
+ }
+]

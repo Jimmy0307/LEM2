@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import pickle
 from pathlib import Path
@@ -41,7 +42,9 @@ def main(argv=None):
         with open(prep / f"{stem}.pkl", "wb") as fh:
             pickle.dump(full, fh, protocol=5)
         (prep / f"{stem}.json").write_text(json.dumps({"full_prepared_sha256": full.full_prepared_sha256,
-                                                       "raw_sha256": full.raw_sha256, **full.notes}))
+                                                       "raw_sha256": full.raw_sha256,
+                                                       "pickle_sha256": hashlib.sha256((prep / f"{stem}.pkl").read_bytes()).hexdigest(),
+                                                       **full.notes}))
         rows.append({"dataset": d, "fetch_status": "OK", "full_features": len(full.features), "rows": len(full.frame)})
     if a.registry_out:
         reg = [registry_row(r["dataset"], use_registry=False) for r in rows if r["fetch_status"] in ("OK", "CACHED")]

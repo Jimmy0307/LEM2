@@ -133,3 +133,55 @@ def test_permanent_exclusions_cannot_load():
     for ds in C.PERMANENTLY_EXCLUDED:
         with pytest.raises(Excluded):
             load_full(ds)
+
+
+def test_parity_failure_is_fail_closed_on_resume(tmp_path):
+    import json
+    from phase3.runner import ParityStop, check_stop, resume_skip, stop_marker, write_stop
+    meta = {"params_sha256": C.params_sha256(), "evidence_mode": "core", "prereg_version": C.PREREG_VERSION}
+    ok = tmp_path / "ok.json"
+    ok.write_text(json.dumps({"complete": True, **meta}))
+    assert resume_skip(ok, meta, tmp_path, "PMLB:ecoli") is True
+    assert resume_skip(tmp_path / "missing.json", meta, tmp_path, "PMLB:ecoli") is False
+    stale = tmp_path / "stale.json"
+    stale.write_text(json.dumps({"complete": True, **meta, "params_sha256": "0" * 64}))
+    with pytest.raises(RuntimeError, match="resume refused"):
+        resume_skip(stale, meta, tmp_path, "PMLB:ecoli")
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({"complete": True, **meta, "parity_failed": True}))
+    with pytest.raises(ParityStop):
+        resume_skip(bad, meta, tmp_path, "PMLB:ecoli")
+    assert stop_marker(tmp_path, "PMLB:ecoli").exists()
+    with pytest.raises(ParityStop):                       # every later task/budget of the dataset is refused
+        check_stop(tmp_path, "PMLB:ecoli")
+    check_stop(tmp_path, "PMLB:saheart")                  # other datasets continue
+    write_stop(tmp_path, "PMLB:ecoli", "second reason")   # first reason is kept
+    assert "parity failure" in json.loads(stop_marker(tmp_path, "PMLB:ecoli").read_text())["reason"]
+
+
+def test_cache_pickle_is_hashed_before_unpickling(tmp_path):
+    import json
+    from phase3.loader import SourceMismatch, load_cached
+    prep = tmp_path / "prepared"
+    prep.mkdir()
+    (prep / "PMLB__ecoli.pkl").write_bytes(b"not a pickle")
+    (prep / "PMLB__ecoli.json").write_text(json.dumps({"pickle_sha256": "0" * 64, "full_prepared_sha256": "x"}))
+    with pytest.raises(SourceMismatch, match="not unpickled"):
+        load_cached("PMLB:ecoli", str(tmp_path))
+
+
+def test_assemble_excludes_stopped_datasets_and_reports_ba_selection(tmp_path):
+    import json
+    from phase3 import assemble
+    run = tmp_path / "run"
+    (run / "STOP").mkdir(parents=True)
+    (run / "STOP" / "PMLB__ecoli.json").write_text(json.dumps({"dataset": "PMLB:ecoli", "reason": "test"}))
+    (run / "checkpoints" / "PMLB__ecoli").mkdir(parents=True)
+    (run / "checkpoints" / "PMLB__ecoli" / "x.json").write_text(json.dumps({"complete": True, "dataset": "PMLB:ecoli"}))
+    assemble.main(str(run), str(tmp_path / "out"))
+    st = pd.read_csv(tmp_path / "out" / "STOPPED_DATASETS.csv")
+    assert list(st.dataset) == ["PMLB:ecoli"]
+    rows = [{"split": "val", "rule_variant": "A", "selection_policy": "STANDARD_VOTING", "accuracy_pct": 80, "balanced_accuracy_pct": 50},
+            {"split": "val", "rule_variant": "A", "selection_policy": "FIRST_MATCH", "accuracy_pct": 70, "balanced_accuracy_pct": 60}]
+    assert assemble.select_policy(rows, "A") == "STANDARD_VOTING"
+    assert assemble.select_policy(rows, "A", "balanced_accuracy_pct") == "FIRST_MATCH"

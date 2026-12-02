@@ -164,4 +164,43 @@ What this round does not do:
 
 - C1/F2 vs historical V1: exact match on 36 of 36 run1 model comparisons.
 - F3/F4 vs C1: all checks passed.
-- 32 unit and parity tests pass.
+- 35 unit and parity tests pass (after amendment A2).
+
+## 10. Amendments (all before any formal run; params_sha256 unchanged)
+
+**A1 — dataset replacement under rule R8 (2026-12-03).**
+- `PMLB:horse_colic_lesion_type` is replaced by `EXT7:zoo`, in the same feature-bin cell.
+- Reason: the PHASE3_FULL_V1 fixed cohort is infeasible. Once rows with numeric missing values across the full
+  feature set are dropped, fewer than 2 classes remain.
+- This was found by the local F6 check, which reads no outcome.
+- The first reserve candidate, `PMLB:horse_colic_outcome`, failed for the same reason.
+- Record: `DATASET50_REPLACEMENT_LOG.json`. Tool: `python -m phase3.replace_r8`.
+- `phase3/data/HISTORICAL_REFERENCE_PILOT.csv.gz` was rebuilt for the new member.
+
+**A2 — fail-closed execution semantics (code review, 2026-12-03). These change no analysis parameter.**
+- **Exact-parity failure stops the dataset line.** When the F3/F4 == C1 check fails, the runner writes
+  `STOP/<dataset>.json`. After that:
+  - every later task and budget of that dataset is refused;
+  - the Spark driver never resubmits it;
+  - on resume, a checkpoint that records a parity failure re-raises the stop instead of being skipped.
+- **Assembly excludes stopped datasets.** They are left out of every table and listed in `STOPPED_DATASETS.csv`.
+- **Asymmetric blocks count as parity failures.** If one arm of a parity pair runs and the other is
+  RESOURCE_BLOCKED, the result is `ASYMMETRIC_BLOCK`, a failure. The pair is NOT_EVALUATED only when both arms
+  are blocked.
+- **The F1 global exact reduct runs under the same per-arm timeout.**
+- **RESOURCE_BLOCKED is permanent within a run directory.** It is never retried automatically.
+- **Resume refuses mismatched checkpoints.** A checkpoint whose `params_sha256`, `evidence_mode` or
+  `prereg_version` differs from the current run is refused.
+- **The cache pickle is hashed before it is unpickled.** Its SHA-256 is recorded at FETCH time.
+- **Formal compute is bound to the acceptance record.** Formal compute needs `ACCEPTANCE_RECORD.json`, with
+  `status`, `params_sha256`, `commit` and `contract_sha256` all equal to the current values.
+
+**A3 — validation-selection metric (provenance, 2026-12-03).**
+- The selection metric stays validation **accuracy**, as already written in §5. This follows the 2026-11-30
+  closure contract (`experiments/closure_20261130/selection.py`): accuracy is primary, balanced accuracy is
+  the sensitivity, and the tie order is SV > GS > STV > FM > PS > PG.
+- The earlier frozen G4 `VALIDATION_BEST` selected by validation balanced accuracy. For that reason,
+  `POLICY_SELECTION_COMPARISON.csv` also reports the policy selected by validation BA, and its test
+  accuracy/BA, as a sensitivity column.
+- The closure contract itself is marked PROVISIONAL pending professor confirmation. If the professor chooses
+  BA, the BA columns become primary. No rerun is needed, because both are computed from the same models.

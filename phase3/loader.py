@@ -262,8 +262,10 @@ def load_cached(dataset: str, cache_dir: str) -> FullSource:
         raise Excluded(f"{dataset}: EXCLUDED_RESOURCE_LIMIT")
     stem = Path(cache_dir) / "prepared" / dataset.replace(":", "__", 1)
     rec = json.loads(stem.with_suffix(".json").read_text())
-    with open(stem.with_suffix(".pkl"), "rb") as fh:
-        full = pickle.load(fh)
+    blob = stem.with_suffix(".pkl").read_bytes()
+    if hashlib.sha256(blob).hexdigest() != rec.get("pickle_sha256"):
+        raise SourceMismatch(f"{dataset}: cache pickle bytes do not match the FETCH record (not unpickled)")
+    full = pickle.loads(blob)
     if full.dataset != dataset or _sha(full.frame) != rec["full_prepared_sha256"] or full.raw_sha256 != frozen_meta(dataset)["raw_sha256"]:
         raise SourceMismatch(f"{dataset}: cached frame does not reproduce its recorded SHA")
     return full

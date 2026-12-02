@@ -9,6 +9,7 @@ usage: python -m phase3.stats historical AUDIT_CSV PROFILE_CSV OUT_DIR
 """
 from __future__ import annotations
 
+import hashlib
 import math
 import sys
 from pathlib import Path
@@ -72,6 +73,8 @@ def ols_hc3(X, y):
     beta = XtX_inv @ X.T @ y
     e = y - X @ beta
     h = np.einsum("ij,jk,ik->i", X, XtX_inv, X)
+    if np.any(h > 1 - 1e-8):          # a point with leverage ~1: HC3 undefined -> report no SE rather than inf/garbage
+        return beta[1:], np.full(len(beta) - 1, np.nan), 1 - (e @ e) / ((y - y.mean()) @ (y - y.mean()))
     meat = (X * (e / (1 - h))[:, None] ** 2).T @ X
     se = np.sqrt(np.diag(XtX_inv @ meat @ XtX_inv))
     return beta[1:], se[1:], 1 - (e @ e) / ((y - y.mean()) @ (y - y.mean()))
@@ -102,6 +105,7 @@ def historical(audit_csv, profile_csv, out):
                                  "interpretation": "association only (not causal)"})
             covs = [c for c in COVARIATES.values() if c not in ("relevance_mean_mi", "pooled_local_pos_iid")]
             ok = d[["gap_accuracy_central_minus_iid", *covs]].dropna()
+            covs = [c for c in covs if ok[c].nunique() > 1]          # a constant covariate cannot be standardised
             X = np.column_stack([stats.rankdata(ok[c]) for c in covs])
             X = (X - X.mean(0)) / X.std(0)
             beta, se, r2 = ols_hc3(X, ok["gap_accuracy_central_minus_iid"].to_numpy())
@@ -130,7 +134,8 @@ def results(assembled, out):
     for k, g in per_ds.groupby(keys):
         m, lo, hi = t_ci(g.gap_pp)
         w, t, l = wtl(g.gap_pp)
-        rec = dict(zip(keys, k), n_datasets=len(g), mean_gap_pp=m, ci95_lo=lo, ci95_hi=hi, a_wins=w, ties=t, b_wins=l)
+        rec = dict(zip(keys, k), n_datasets=len(g), mean_gap_pp=m, ci95_lo=lo, ci95_hi=hi, a_wins=w, ties=t, b_wins=l,
+                   dataset_set_sha=hashlib.sha256("|".join(sorted(g.dataset)).encode()).hexdigest()[:16])
         rec.update({f"mean_{c}": float(g[c].mean()) for c in contrib})
         rows.append(rec)
     pd.DataFrame(rows).to_csv(out / "DATASET_LEVEL_SUMMARY.csv", index=False)
@@ -140,6 +145,9 @@ def results(assembled, out):
     lvl = fs.groupby(["protocol", "ordering", "budget", "control", "rule_variant", "selection_policy", "dataset"])[metrics].mean()
     lvl = lvl.groupby(level=[0, 1, 2, 3, 4, 5]).agg(["mean", "count"])
     lvl.columns = ["_".join(c) for c in lvl.columns]
+    dsets = fs.groupby(["protocol", "ordering", "budget", "control", "rule_variant", "selection_policy"]).dataset.agg(
+        lambda x: hashlib.sha256("|".join(sorted(set(x))).encode()).hexdigest()[:16]).rename("dataset_set_sha")
+    lvl = lvl.join(dsets)    # rows with different dataset_set_sha are not directly comparable
     lvl.reset_index().to_csv(out / "FEATURE_SCALING_DATASET_LEVEL.csv", index=False)
     print(len(rows), "summary rows")
 

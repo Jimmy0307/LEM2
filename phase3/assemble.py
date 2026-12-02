@@ -47,26 +47,38 @@ def load_ev(path, ctl, split):
     return {c: df[c].to_numpy() for c in df.columns}
 
 
-def select_policy(rows, variant):
-    val = {r["selection_policy"]: r["accuracy_pct"] for r in rows if r["split"] == "val" and r["rule_variant"] == variant}
+def select_policy(rows, variant, metric="accuracy_pct"):
+    """Validation-best policy; accuracy is primary (closure contract), balanced accuracy is the sensitivity metric."""
+    val = {r["selection_policy"]: r[metric] for r in rows if r["split"] == "val" and r["rule_variant"] == variant}
     if not val:
         return None
     best = max(val.values())
     return next(p for p in POLICY_ORDER if p in val and val[p] == best)
 
 
+def stopped(run):
+    """Datasets whose line was stopped by an exact-parity failure (runner STOP markers): excluded from every table."""
+    return {json.loads(p.read_text())["dataset"]: json.loads(p.read_text())["reason"]
+            for p in sorted(Path(run).glob("STOP/*.json"))}
+
+
 def main(run, out, hist=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    stop = stopped(run)
+    write(out / "STOPPED_DATASETS.csv", [{"dataset": d, "reason": r} for d, r in stop.items()] or
+          [{"dataset": "", "reason": "NONE (no dataset line stopped)"}])
     res, red, trans, dec, rq, par, sel = [], [], [], [], [], [], []
     val_sel = {}                     # (dataset, seed, ordering, budget, control, variant) -> policy chosen on 64_16_20 val
-    recs = list(checkpoints(run))
+    recs = [(p, r) for p, r in checkpoints(run) if r["dataset"] not in stop]
     for path, rec in recs:
         if rec["protocol"] == "64_16_20":
             for c, ctl in rec.get("controls", {}).items():
                 for v in ("A_ALL_RULES", "B2_TRUE_AS_FALLBACK"):
                     if ctl.get("rows"):
-                        val_sel[(rec["dataset"], rec["seed"], rec["ordering"], rec["budget"], c, v)] = select_policy(ctl["rows"], v)
+                        for m in ("accuracy_pct", "balanced_accuracy_pct"):
+                            val_sel[(rec["dataset"], rec["seed"], rec["ordering"], rec["budget"], c, v, m)] = \
+                                select_policy(ctl["rows"], v, m)
     for path, rec in recs:
         k = key(rec)
         if rec["budget_status"] != "APPLICABLE":
@@ -106,13 +118,19 @@ def main(run, out, hist=None):
                     rq[-1].update({f"{v}__{a}": b for a, b in candidate_recall(ev, v).items()})
             for v in ("A_ALL_RULES", "B2_TRUE_AS_FALLBACK"):
                 test = {r["selection_policy"]: r for r in ctl["rows"] if r["split"] == "test" and r["rule_variant"] == v}
-                own = select_policy(ctl["rows"], v)
-                chosen = own if rec["protocol"] != "80_20" else val_sel.get(
-                    (rec["dataset"], rec["seed"], rec["ordering"], rec["budget"], c, v))
+                pick = {}
+                for m in ("accuracy_pct", "balanced_accuracy_pct"):
+                    pick[m] = select_policy(ctl["rows"], v, m) if rec["protocol"] != "80_20" else val_sel.get(
+                        (rec["dataset"], rec["seed"], rec["ordering"], rec["budget"], c, v, m))
+                chosen, chosen_ba = pick["accuracy_pct"], pick["balanced_accuracy_pct"]
                 sel.append({**k, "control": c, "rule_variant": v, "selected_policy": chosen,
+                            "selection_metric": "validation accuracy (primary)",
                             "selection_source": "own validation" if rec["protocol"] != "80_20" else "64_16_20 validation",
                             "test_acc_selected": test[chosen]["accuracy_pct"] if chosen else None,
                             "test_ba_selected": test[chosen]["balanced_accuracy_pct"] if chosen else None,
+                            "selected_policy_by_val_ba": chosen_ba,
+                            "test_acc_selected_by_val_ba": test[chosen_ba]["accuracy_pct"] if chosen_ba else None,
+                            "test_ba_selected_by_val_ba": test[chosen_ba]["balanced_accuracy_pct"] if chosen_ba else None,
                             "test_acc_stv": test["STANDARD_VOTING"]["accuracy_pct"],
                             "test_ba_stv": test["STANDARD_VOTING"]["balanced_accuracy_pct"],
                             "test_acc_policy_spread": max(t["accuracy_pct"] for t in test.values()) - min(t["accuracy_pct"] for t in test.values())})

@@ -45,11 +45,12 @@ def _alarm(signum, frame):
     raise _Timeout()
 
 
-def run_arm(control, layout, feats, cont, cat, target, timeout, global_reduct=None):
+def guarded(fn, timeout):
+    """Run fn() under the frozen per-arm resource contract -> (status, result_or_None)."""
     signal.signal(signal.SIGALRM, _alarm)
     signal.alarm(int(timeout))
     try:
-        return "OK", fit_control(control, layout, feats, cont, cat, target, global_reduct)
+        return "OK", fn()
     except ResourceBlocked as exc:
         return f"RESOURCE_BLOCKED: {exc}", None
     except _Timeout:
@@ -58,6 +59,47 @@ def run_arm(control, layout, feats, cont, cat, target, timeout, global_reduct=No
         return "RESOURCE_BLOCKED: MEMORY", None
     finally:
         signal.alarm(0)
+
+
+def run_arm(control, layout, feats, cont, cat, target, timeout, global_reduct=None):
+    return guarded(lambda: fit_control(control, layout, feats, cont, cat, target, global_reduct), timeout)
+
+
+def stop_marker(out: Path, dataset: str) -> Path:
+    return Path(out) / "STOP" / (dataset.replace(":", "__", 1) + ".json")
+
+
+def check_stop(out: Path, dataset: str):
+    m = stop_marker(out, dataset)
+    if m.exists():
+        raise ParityStop(f"{dataset}: dataset line already stopped ({json.loads(m.read_text())['reason'][:200]})")
+
+
+def write_stop(out: Path, dataset: str, reason: str):
+    m = stop_marker(out, dataset)
+    m.parent.mkdir(parents=True, exist_ok=True)
+    if not m.exists():
+        tmp = m.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({"dataset": dataset, "reason": reason}))
+        tmp.replace(m)
+
+
+def resume_skip(path: Path, run_meta: dict, out: Path, dataset: str) -> bool:
+    """True if a complete, compatible checkpoint exists. Fail-closed: a checkpoint from other frozen parameters is
+    refused, and a recorded parity failure stops the whole dataset line again (never skipped past on resume).
+    RESOURCE_BLOCKED arms inside a complete checkpoint stay blocked by design (no automatic retry)."""
+    if not path.exists():
+        return False
+    old = json.loads(path.read_text())
+    if not old.get("complete"):
+        return False
+    for key in ("params_sha256", "evidence_mode", "prereg_version"):
+        if old.get(key) != run_meta.get(key):
+            raise RuntimeError(f"resume refused: checkpoint {path.name} has {key}={old.get(key)!r}")
+    if old.get("parity_failed"):
+        write_stop(out, dataset, f"parity failure recorded in {path.name}")
+        raise ParityStop(f"{dataset}: parity failure recorded in {path.name}")
+    return True
 
 
 def exact_parity(a, b) -> dict:
@@ -90,12 +132,14 @@ def run_task(full: FullSource, seed: int, protocol: str, orderings, out: Path, t
     target = full.target
     base = make_layout(frame, target, seed, protocol)
     records = []
+    check_stop(out, full.dataset)
     for ordering in orderings:
         cont0, cat0 = types_for(full, base.train, full.features)
         ordered, mi = order_features(ordering, full.features, seed, base.train, cont0, cat0, target)
         for label, k, status in budgets_for(len(full.features)):
             path = out / "checkpoints" / full.dataset.replace(":", "__", 1) / f"seed{seed:02d}__{protocol}__{ordering}__{label}.json"
-            if path.exists() and json.loads(path.read_text()).get("complete"):
+            check_stop(out, full.dataset)
+            if resume_skip(path, run_meta, out, full.dataset):
                 continue
             rec = {"dataset": full.dataset, "seed": seed, "protocol": protocol, "ordering": ordering, "budget": label,
                    "k": k, "budget_status": status, **run_meta, "layout": base.hashes, "row_order": base.row_order,
@@ -107,6 +151,7 @@ def run_task(full: FullSource, seed: int, protocol: str, orderings, out: Path, t
             _atomic(path, rec)
             records.append(path)
             if rec.get("parity_failed"):
+                write_stop(out, full.dataset, f"{seed} {protocol} {ordering} {label}: {rec['parity']}")
                 raise ParityStop(f"{full.dataset} seed={seed} {protocol} {ordering} {label}: {rec['parity']}")
     return records
 
@@ -128,13 +173,14 @@ def run_budget(full, base, ordering, ordered, k, seed, timeout, path):
     for control in C.CONTROLS_BY_ORDERING[ordering]:
         g = None
         if control == "F1":
-            try:
+            def _global():
                 cond = dz.condition_columns(feats, cont)
                 cut = dz.fit_method(C.DISCRETIZER, raw_clients_for(layout, "FED_IID"), cont, full.target, cat)
                 disc = {c: dz.apply_cuts(v, cut, full.target, cat) for c, v in layout.iid_clients.items()}
-                g, n_cand = exact_global_reduct(disc, cond, full.target)
-            except ResourceBlocked as exc:
-                out["controls"][control] = {"status": f"RESOURCE_BLOCKED: {exc}"}
+                return exact_global_reduct(disc, cond, full.target)[0]
+            gstat, g = guarded(_global, timeout)
+            if g is None:
+                out["controls"][control] = {"status": f"{gstat} (global exact reduct)"}
                 continue
         t0 = perf_counter()
         status, res = run_arm(control, layout, feats, cont, cat, full.target, timeout, g)
@@ -157,8 +203,12 @@ def run_budget(full, base, ordering, ordered, k, seed, timeout, path):
     for a, b in C.EXACT_PARITY_PAIRS:
         if a in results and b in results:
             out["parity"][f"{a}=={b}"] = exact_parity(results[a], results[b])
+        elif a in results or b in results:
+            # one side ran, the other was blocked: the two paths did not behave identically -> stop the line
+            out["parity"][f"{a}=={b}"] = {"pass": False, "reason": "ASYMMETRIC_BLOCK: " + ", ".join(
+                f"{x}={out['controls'].get(x, {}).get('status', 'NOT_RUN')}" for x in (a, b))}
         elif a in C.CONTROLS_BY_ORDERING[ordering]:
-            out["parity"][f"{a}=={b}"] = {"pass": None, "reason": "NOT_EVALUATED (an arm was RESOURCE_BLOCKED)"}
+            out["parity"][f"{a}=={b}"] = {"pass": None, "reason": "NOT_EVALUATED (both arms RESOURCE_BLOCKED)"}
     out["parity_failed"] = any(v.get("pass") is False for v in out["parity"].values())
     return out
 

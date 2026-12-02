@@ -14,11 +14,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
 
 from . import assemble, compare_runs, spark_driver
+from .config import params_sha256
 
 REF = Path(__file__).resolve().parent / "data" / "HISTORICAL_REFERENCE_PILOT.csv.gz"
 
@@ -51,6 +53,8 @@ def main(argv=None):
           and steps["H_historical_rows"] > 0)
     rec = {"status": "ACCEPTANCE_PASS" if ok else "ACCEPTANCE_FAIL", "steps": steps,
            "contract_sha256": hashlib.sha256(Path(a.contract).read_bytes()).hexdigest(),
+           "params_sha256": params_sha256(), "commit": os.environ.get("LEM2_COMMIT", ""),
+           "image": os.environ.get("LEM2_PHASE3_IMAGE", ""),
            "reference_sha256": hashlib.sha256(REF.read_bytes()).hexdigest()}
     (out / "ACCEPTANCE_RECORD.json").write_text(json.dumps(rec, indent=1))
     print(json.dumps(rec, indent=1))
