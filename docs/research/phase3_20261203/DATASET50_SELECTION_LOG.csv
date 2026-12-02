@@ -1,0 +1,15 @@
+bin,dataset,event,detail
+B1_F2_6,PMLB:analcatdata_germangss,SKIP_FAMILY_CAP,analcatdata
+B1_F2_6,PMLB:monk1,SKIP_FAMILY_CAP,monk
+B3_F13_24,OML51:openml_1068,SKIP_FAMILY_CAP,nasa_mdp
+B3_F13_24,OML51:openml_1063,SKIP_FAMILY_CAP,nasa_mdp
+B4_F25P,OML51:openml_41158,SKIP_FAMILY_CAP,automl_challenge
+B4_F25P,PMLB:analcatdata_authorship,SKIP_FAMILY_CAP,analcatdata
+B4_F25P,OML51:openml_41142,SKIP_FAMILY_CAP,automl_challenge
+B4_F25P,OML51:openml_41168,SKIP_FAMILY_CAP,automl_challenge
+B4_F25P,OML51:openml_41145,SKIP_FAMILY_CAP,automl_challenge
+B4_F25P,OML51:openml_1050,SKIP_FAMILY_CAP,nasa_mdp
+B4_F25P,OML51:openml_41143,SKIP_FAMILY_CAP,automl_challenge
+B4_F25P,OML51:openml_1049,SKIP_FAMILY_CAP,nasa_mdp
+B4_F25P,OML51:openml_41164,SKIP_FAMILY_CAP,automl_challenge
+B4_F25P,OML51:openml_41166,SKIP_FAMILY_CAP,automl_challenge

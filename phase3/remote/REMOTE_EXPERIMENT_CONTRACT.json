@@ -1,0 +1,170 @@
+{
+ "contract_version": "phase3-remote-v1-20261203",
+ "status": "DRAFT_AWAITING_REMOTE_RESOURCE_PERMISSION",
+ "prereg_version": "phase3-feature-iid-v1-20261203",
+ "params_sha256": "4b0449ebf6e9bbf3a2f77a744c7e770607598fcfcecba0dcc87967538a2c0eaa",
+ "scope": {
+  "datasets": "docs/research/phase3_20261203/DATASET50_MANIFEST.csv (frozen; 50 datasets)",
+  "never_included": [
+   "OML51:openml_1169",
+   "OML51:openml_42732"
+  ],
+  "excluded_note": "openml_1169 / openml_42732 keep EXCLUDED_RESOURCE_LIMIT; any future remote run needs its own contract and resource permission and is never added to DATASET50"
+ },
+ "image": {
+  "base_tag": "lem2-spark:4.0.5-20261202",
+  "tag": "lem2-phase3:v1-20261203",
+  "dockerfiles": [
+   "docker/spark/Dockerfile",
+   "docker/phase3/Dockerfile"
+  ],
+  "locks": [
+   "docker/spark/requirements-spark.lock",
+   "docker/phase3/requirements-phase3.lock"
+  ],
+  "python": "3.12.3",
+  "java": "OpenJDK 17.0.21.1 (inside image only)",
+  "pyspark": "4.0.5",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.18.1",
+  "pyarrow": "26.0.1",
+  "ucimlrepo": "0.0.7"
+ },
+ "spark": {
+  "master": "local[16]",
+  "parallelism": "INTER_MODEL (one Spark task = one dataset x seed x protocol runner call)",
+  "intra_model_distribution": "NOT_USED",
+  "rule_merging_across_partitions": "FORBIDDEN",
+  "cluster_mode": "allowed only with a shared POSIX /out volume and the same image on every executor; contract must be re-issued"
+ },
+ "gpu": "NOT_USED (Phase A: no measured benefit for these workloads; no compatible evidence)",
+ "limits": {
+  "container_cpus": 16,
+  "container_memory": "64g",
+  "task_timeout_seconds": 172800,
+  "task_memory_gib": 16,
+  "arm_timeout_seconds": 3600,
+  "max_exact_reduct_attributes": 16,
+  "max_failed_task_fraction": 0.05
+ },
+ "stages": {
+  "acceptance": {
+   "manifest": "phase3/remote/ACCEPTANCE_MANIFEST.csv",
+   "seeds": [
+    1,
+    2
+   ],
+   "protocols": [
+    "80_20",
+    "60_20_20",
+    "64_16_20"
+   ],
+   "orderings": [
+    "SOURCE",
+    "MI_TRAIN",
+    "RANDOM",
+    "NOISE"
+   ],
+   "evidence": "all"
+  },
+  "pilot": {
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "protocols": [
+    "80_20",
+    "60_20_20",
+    "64_16_20"
+   ],
+   "orderings": [
+    "SOURCE",
+    "MI_TRAIN",
+    "RANDOM",
+    "NOISE"
+   ],
+   "evidence": "all"
+  },
+  "full": {
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ],
+   "protocols": [
+    "80_20",
+    "60_20_20",
+    "64_16_20"
+   ],
+   "orderings": [
+    "SOURCE",
+    "MI_TRAIN",
+    "RANDOM",
+    "NOISE"
+   ],
+   "evidence": "core",
+   "requires": "pilot ACCEPTANCE_PASS + pilot results reviewed + explicit human approval of remote resources"
+  }
+ },
+ "acceptance_record": "/out/acceptance/ACCEPTANCE_RECORD.json",
+ "stop_rules": [
+  "F3==C1 or F4==C1 exact parity failure: the dataset line stops (PARITY_STOP), evidence kept, no retry",
+  "historical parity mismatch in acceptance: formal compute refused",
+  "SOURCE_MISMATCH (raw SHA differs from frozen): dataset not cached; replacement only by selection rule R8 (reserve list), never by results",
+  "exact reduct over 16 attributes or arm timeout/memory: RESOURCE_BLOCKED for that arm, recorded; never replaced by greedy or sampling (greedy arms are separately labelled C1G/F2G)",
+  "more than 5% failed tasks in a stage: stage stops (exit 3); no infinite retry (spark.task.maxFailures=1)"
+ ],
+ "result_return": {
+  "github": "aggregate CSVs + statistics + manifests + SHA256SUMS committed to a NEW branch results/phase3-<stage>-<date> (never main, never force-push)",
+  "evidence": "per-row evidence + checkpoints archived as evidence_<stage>.tar.gz on the remote/archival store; only its SHA-256 is committed (contains per-row labels)",
+  "verification": "sha256sum -c SHA256SUMS on the returned bundle; evidence archive SHA must match evidence_<stage>.tar.gz.sha256"
+ }
+}

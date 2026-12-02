@@ -1,0 +1,26 @@
+variable,level,eligible_n,eligible_pct,selected_n,selected_pct
+cohort,COMMERCE2,2,1.075268817204301,0,0.0
+cohort,EXT7,7,3.763440860215054,1,2.0
+cohort,NEXT12,12,6.451612903225806,2,4.0
+cohort,O3,3,1.6129032258064515,1,2.0
+cohort,OML51,49,26.344086021505376,13,26.0
+cohort,PMLB,93,50.0,24,48.0
+cohort,UCI20,20,10.75268817204301,9,18.0
+feature_type_group,混合,62,33.333333333333336,14,28.0
+feature_type_group,連續,79,42.473118279569896,23,46.0
+feature_type_group,類別/離散,45,24.193548387096776,13,26.0
+size_group,"5,000–49,999",43,23.118279569892472,11,22.0
+size_group,"500–4,999",84,45.16129032258065,23,46.0
+size_group,<500,43,23.118279569892472,12,24.0
+size_group,">=50,000",16,8.602150537634408,4,8.0
+class_group,2,108,58.064516129032256,29,58.0
+class_group,3–5,44,23.655913978494624,13,26.0
+class_group,6+,34,18.27956989247312,8,16.0
+binary_imbalance_group,binary minority 20–<40%,35,18.817204301075268,12,24.0
+binary_imbalance_group,binary minority 5–<20%,22,11.827956989247312,6,12.0
+binary_imbalance_group,binary minority <5%,4,2.150537634408602,0,0.0
+binary_imbalance_group,binary minority >=40%,47,25.268817204301076,11,22.0
+binary_imbalance_group,multiclass (not binary comparable),78,41.935483870967744,21,42.0
+minority_share,median,186,0.20190562613430124,50,0.23049657732915646
+original_rows,median,186,1834.5,50,2673.5
+nf,median,186,20.0,50,19.5

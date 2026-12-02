@@ -1,0 +1,10 @@
+# Phase 3 additions on top of docker/spark/requirements-spark.lock (PyPI sha256, 2026-12-03).
+pyarrow==26.0.1 \
+    --hash=sha256:c718bf97a92a6dea97fd1062c3b9f9e2e83cb9cc926e752289fa4ffff41738f9 \
+    --hash=sha256:93affcbd8a343e98dc19e9ec8fe17271ebf8fe98102d8b7454175074409f8b72
+ucimlrepo==0.0.7 \
+    --hash=sha256:0a5ce7e21d7ec850a0da4427c47f9dd96fcc6532f1c7e95dcec63eeb40f08026 \
+    --hash=sha256:4cff3f9e814367dd60956da999ace473197237b9fce4c07e9a689e77b4ffb59a
+certifi==2026.11.20 \
+    --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f \
+    --hash=sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e
