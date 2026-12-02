@@ -29,7 +29,9 @@ def class_lower_mask(xp, codes, concept):
     inv = group_ids(xp, codes)
     ng = int(inv.max()) + 1 if inv.shape[0] else 0
     tot = xp.bincount(inv, minlength=ng)
-    inside = xp.bincount(inv[concept], minlength=ng)
+    sel = inv[concept]
+    # cupy.bincount rejects empty input (numpy returns zeros): handle the empty concept explicitly
+    inside = xp.bincount(sel, minlength=ng) if int(sel.shape[0]) else xp.zeros(ng, dtype=tot.dtype)
     return (tot == inside)[inv]
 
 
@@ -43,29 +45,13 @@ def positive_region_size(xp, codes, y) -> int:
         return n if int(xp.unique(y).shape[0]) == 1 else 0
     inv = group_ids(xp, codes)
     n_groups = int(inv.max()) + 1
-    yi = y.astype(xp.int64)
-    lo = xp.full(n_groups, np.iinfo(np.int64).max, dtype=xp.int64)
-    hi = xp.full(n_groups, -1, dtype=xp.int64)
-    _scatter_min(xp, lo, inv, yi)
-    _scatter_max(xp, hi, inv, yi)
+    _, yi = xp.unique(y, return_inverse=True)
+    k = int(yi.max()) + 1
+    # distinct (group, decision) pairs per group, no atomics: pure group <=> exactly one distinct decision
+    pairs = xp.unique(inv * k + yi.reshape(-1).astype(xp.int64))
+    distinct = xp.bincount(pairs // k, minlength=n_groups)
     size = xp.bincount(inv, minlength=n_groups)
-    return int(size[lo == hi].sum())
-
-
-def _scatter_min(xp, out, idx, val):
-    if xp is np:
-        np.minimum.at(out, idx, val)
-    else:  # cupy: integer atomics, order-independent
-        import cupyx
-        cupyx.scatter_min(out, idx, val)
-
-
-def _scatter_max(xp, out, idx, val):
-    if xp is np:
-        np.maximum.at(out, idx, val)
-    else:
-        import cupyx
-        cupyx.scatter_max(out, idx, val)
+    return int(size[distinct == 1].sum())
 
 
 def threshold_counts(xp, values, thresholds, op, cover, target):
