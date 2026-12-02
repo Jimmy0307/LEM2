@@ -1,0 +1,703 @@
+{
+ "drsa_paper_baseline_sha256": "ea8fbdc3716cc5b81d051c22a73659c8de7c1b4fcb9c763b569bc4fa7d6da669",
+ "fixture_data_sha256": {
+  "PMLB__bupa.csv": "ba8998442be91fba9dc35c47b89c89b1b6de736ad8554cbdac1b887c67864b99",
+  "PMLB__bupa.json": "135be25fa16325e3405908b23724c795f167b4f42487b3d63b9ad898fd434db8",
+  "SOURCES.md": "7450e07823a70351651f5c150770fbd2c35615b7b16f5fb92c10b658a91a4bbd",
+  "UCI20__haberman.csv": "424990d2c928faba30dade49efe3f5e8944f983227ae4866630a26e871cb26ec",
+  "UCI20__haberman.json": "0f341464cee88a9976d777494352efe42495e774fc2c0b915ebee59a99cc16e8",
+  "UCI20__iris.csv": "e1412f8c8c69c78fea91c42d8732f7edeb182234e9a67261b29617cc6097cc7b",
+  "UCI20__iris.json": "e9f6c27c96ec7c2a43eee2f36b976536782ec0a07b98fc476e1664b750797e4f"
+ },
+ "fixtures": {
+  "drsa_domlem/GRECO2001_TABLE1.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "4e807a8ccd21118a8d0a4123d143d4247118a55da332ecc1b38c9f52a8bd3ccc",
+   "payload_sha256": "b36c9448ff21e81217d1826f03352f62c17af0187aa227810dce84ff024bcafb"
+  },
+  "drsa_domlem/SYNTHETIC_ORDINAL_1.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "294e8f1c7c9e5c61504630c00d11d142f91ec32dd9e7e13b53c80ef2e054cb5a",
+   "payload_sha256": "d41a8b52f42bc83556bafe418e05134e181b2b1a231b021b2becab938ec4eaf7"
+  },
+  "drsa_domlem/SYNTHETIC_ORDINAL_2.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "46a53b6f774169a82962f3f5e56ee2b5cbe69aa56dd9211e0efac21d96ab1a03",
+   "payload_sha256": "a7b99762e21973de637135adad9a03449d4f134f447988720b182fdf39cb3db9"
+  },
+  "drsa_domlem/SYNTHETIC_ORDINAL_3.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "cafa07f432b4297a23d7b536f65adf888c1f084be736b2f252ca28ee34fb8418",
+   "payload_sha256": "94728cebf724f457e40b5f42b3e2b35a9c3c73e50126c88cfaeef2de5387218b"
+  },
+  "lem2/PMLB__bupa__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "de7201a526a45369ade88f052336717a62acc145f3e20f1cbf8e76da038e0183",
+   "payload_sha256": "a117370e0ceec035ee741359c8c32f4c75a3795d2eb13f5f1bded5b1994cdc76"
+  },
+  "lem2/PMLB__bupa__seed01__FED_A01.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "d741d110cea158c96e876daf92b6b9fba4094a8287a165a686ba6346aef6c255",
+   "payload_sha256": "675c630d88927d644aefed8e3f960d9a804ce370249371ddec242b1116cad666"
+  },
+  "lem2/PMLB__bupa__seed01__FED_A05.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "2affb7c90e3c914c0cc86fe6a0fb93173398a62f99030187af9ae5ba9ea51626",
+   "payload_sha256": "4866e014d1a49023456a46412a94212ff223122216cd07c8eb42833072f82af4"
+  },
+  "lem2/PMLB__bupa__seed01__FED_IID.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "e90524b34d84b36a1ab7709f460a7ac2dbe57be03dec313e5ce4ba8d93b41757",
+   "payload_sha256": "e4cc7637a833ef4ddb032b7a28897ef8ffbf7d1edd84e3a1eb1ec19f2029f0fa"
+  },
+  "lem2/UCI20__haberman__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "7fbf2c45153c910e8233dddbcf93b0338cad4f025a62add75740b172889bf89c",
+   "payload_sha256": "4e07dab49f8634e6884b0ce93bee52c4921c6f3d3a185f15146b1c3b77384b70"
+  },
+  "lem2/UCI20__haberman__seed01__FED_A01.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "02195b7cb62c02738d81be7d9c061f3b352631dd5c8db0de2a6a84e50db7aac0",
+   "payload_sha256": "fec8f6ce16d18bd00250adf47285e14b3838f732d5ffd2a81ac22f3ecd4f8d6b"
+  },
+  "lem2/UCI20__haberman__seed01__FED_A05.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "19d6917c66035fd89363193b448f1ac51b3740b15a14d89c8d062c528ceb8bd5",
+   "payload_sha256": "1e0a4bffe8cdb8e64213dff4b17ba48a506241f9e062928b60df07d1f06870fe"
+  },
+  "lem2/UCI20__haberman__seed01__FED_IID.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "2e9bae818ae002459ce65e0f08e80d2c3bb401158e26a9b10c5ed329907dc7c2",
+   "payload_sha256": "00d49b2fde492564d0633f6d418605d9db12104f401cd4f3239890514569f396"
+  },
+  "lem2/UCI20__iris__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "2116cffd210b6e8d479462f66e6d1e99ff2d8cd16e72e76f89c4b17fa4335328",
+   "payload_sha256": "7d7ecd77120828aa72bf42dd8ec694b1f4d7571b9b3605ab719c9efd3838fb7b"
+  },
+  "lem2/UCI20__iris__seed01__FED_A01.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "de600a043451680e68812b126d35cafe3eb0aa5342daf2b0aa5129ba2773ee9f",
+   "payload_sha256": "e397203a8050fc6a6311efeb1277b7a1a3f6b0daf5e006b4049d2be777b4d7e6"
+  },
+  "lem2/UCI20__iris__seed01__FED_A05.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "7b55fe5bf3ee2abd290a18e2ae93d55b6e0c705719805df048f8a25c6a1495cb",
+   "payload_sha256": "696ab4f2904ae06f27462420df060aab6e4c9c36cd02168257e8efc3af1de7a9"
+  },
+  "lem2/UCI20__iris__seed01__FED_IID.json": {
+   "environment": {
+    "executable": "/home/user/lem2_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "pyarrow": "26.0.1",
+     "scipy": "1.18.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "46314736805f72f53c640cf02369ac73b526ebc5b74a25b7da1ed2ab3bda89b8",
+   "payload_sha256": "845273fdc931335ce779e512061bb40a832a46b0f10f9e5aee752d7d832805a5"
+  },
+  "prism/PMLB__bupa__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "2a5e222fd4130c7d47ba3f056c5cfae1b6783bbb7c6c1380294f5f5e29e0cf45",
+   "payload_sha256": "95341449b5f5783c9f76becf4658fc482b4076124b2abdcfed66d262e2d1b981"
+  },
+  "prism/PMLB__bupa__seed01__FED_A01.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "37e3abaa3c7dd214fc582b73f1b2b3c7fd224ad48d764620c3bf36c25c4259fd",
+   "payload_sha256": "5f6252f0d87f24f12f235b24a57483b89df5360865a2627b634e7ded36d55b18"
+  },
+  "prism/PMLB__bupa__seed01__FED_A05.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "3f7d80a478f9c5ffa7c259833b01f9c0515b21a85b7301b6db8c52b70cf337d5",
+   "payload_sha256": "4888148713ca4990a06491895abd58e6516ad21a109d55d8b9979453894ef531"
+  },
+  "prism/PMLB__bupa__seed01__FED_IID.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "77d8ad2edd67e0922de969debcf798229c1103c5a356071c8e6429c690a2f47e",
+   "payload_sha256": "7a6526d649046bbee090255ad96ec3be8f3e24947be8f962b80bdc9b91bb62a9"
+  },
+  "prism/UCI20__haberman__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "2639a30f8190c1ad9342a462fd45cdd199e139f820ec803ebc47e82d3cc3f776",
+   "payload_sha256": "693d5dd25160b14c8a6691ec83dd0555c6d7e12dd5c3eafc80d009a787ff3873"
+  },
+  "prism/UCI20__haberman__seed01__FED_A01.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "d79a011147280fe60d30c6193ce80a47c75afd5d343d28b1fe40453681bbc0ec",
+   "payload_sha256": "c4351799b5af7e98e7a8b9b9f8c4d6b1625eaa23481512deb975fd3901e3c889"
+  },
+  "prism/UCI20__haberman__seed01__FED_A05.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "36bfab7179d45776e4338e41edc67b782e56ace3bfb8c57e0f6dd6e757f86399",
+   "payload_sha256": "798d38352353ed3becefc0cd5671a0f2bf8acf2a9377a97b9e5f9f6077767193"
+  },
+  "prism/UCI20__haberman__seed01__FED_IID.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "abfc0f7cba644d2231248931e1d4a72fce16a50733e66c16075e58f2ca192f4f",
+   "payload_sha256": "956dad76d083478518f3dcca24ac0f4ffd1042605e4db967c2b73fcd7d19e0c5"
+  },
+  "prism/UCI20__iris__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "2b893c92af051d667f2231222e63696398f5a8232cabdae7bc2862e6ef1335c4",
+   "payload_sha256": "f3bad142ff751e204fc03a9e9e43bc2161d6c77a205f7290b7cccf461a75fc54"
+  },
+  "prism/UCI20__iris__seed01__FED_A01.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "07758a0983273d329c86a7f53668f03157c8daeb3cd47ee8decbce0eb646e02e",
+   "payload_sha256": "6d701b6fd13cb5187924e3dc41292922c491c8c97dbbf675ab23547a672a93f6"
+  },
+  "prism/UCI20__iris__seed01__FED_A05.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "0d9f6f5e9eac7ce28e0fcf854a3ddeb437c6ac76164c60620151ed2009843f2b",
+   "payload_sha256": "9a8622d7f91f274b913d7af9c8b2d5066cb69c2f3932b643e9fe49a8a5c619ee"
+  },
+  "prism/UCI20__iris__seed01__FED_IID.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "cb2264cf93702b0d69f44769d716a2499433897ab5c0fd75080166bf0f61ccd9",
+   "payload_sha256": "84ccdb58c26f96de66b56f6555618d37d18417b5cf2a07ee0ad2a3a67ef0de42"
+  },
+  "ripper_style/PMLB__bupa__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "a4ae9b6d4660a05561772ef7b34d383644b375fe6a0d0b709293ad5ef782c870",
+   "payload_sha256": "f7da2b3c113c50379df7a40308c397af90bedf9a8962b865813d04e8f424ee0b"
+  },
+  "ripper_style/PMLB__bupa__seed01__FED_A01.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "a1713bd9abbe2185d76bd5ca0a89cba272014fcf061993fdb9317fb4c74dc504",
+   "payload_sha256": "ce3c92867f4fe978cc7e2d872ff968b85f151ae474b96f7661cad80bd1ebe94a"
+  },
+  "ripper_style/PMLB__bupa__seed01__FED_A05.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "410757f830bedefa9332d3502fbe4f72809c3b9e041795d953c96a53c898dbce",
+   "payload_sha256": "ab4338206bd26c9b25b6e23c1a91a62b04e4f25fb139067f41614b31c3fcb913"
+  },
+  "ripper_style/PMLB__bupa__seed01__FED_IID.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "ed35c5607207d13c7aa5869e561d3f0bbcfe325de21747fcf3507b626799e4b5",
+   "payload_sha256": "94aff934bf83b4063a0f8494d7265d05a0f4a4d478de1baadce3dc2f45146ad9"
+  },
+  "ripper_style/UCI20__haberman__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "d6ab4da40938004407fe3afe3e238380064a326fe1308daaf656015d955810d3",
+   "payload_sha256": "a94f2720d01facd382274471eb97e49395b397afd8e7450a64ffaa53574017b0"
+  },
+  "ripper_style/UCI20__haberman__seed01__FED_A01.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "5c6f1bc81a7f8002ffbbfaa935ae38a77b657e7559b1450e753703f66dd70cb8",
+   "payload_sha256": "2fa09f03a1da4bd428069d1e43e5b4826bfdfa2218d039cc181472b445f8ea25"
+  },
+  "ripper_style/UCI20__haberman__seed01__FED_A05.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "de7616873457832c5f318b9d4ffde65c7879271143c294005170940788f5a656",
+   "payload_sha256": "b7854f25010b772a186a3354d0946b9f2ff496f5032dc4d26776108c87a54461"
+  },
+  "ripper_style/UCI20__haberman__seed01__FED_IID.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "52e70bc22a368717025434a0a1f6d64937787e92e401f5edb135d84e992e6354",
+   "payload_sha256": "121ba2abb44b5dfb11fd2554e1fd7d7214331cae521293805374649fc96bb211"
+  },
+  "ripper_style/UCI20__iris__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "0f0b4f0e34f07d22e026eaad7346d8f7d35ff3a2c3234204fe3499a6868686bf",
+   "payload_sha256": "5b210b86e2b85559ed7505c68ce18af6631aac4a68003b643be4e0630a1edece"
+  },
+  "ripper_style/UCI20__iris__seed01__FED_A01.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "29c1d58d79c26cdd4df98a616e711f03ebfa52e532873236d6cd5123bf42b595",
+   "payload_sha256": "d7953325e6969ce75bdae9516ac62db38e8b6b5551bb5ca48e805e8e3cbf59a2"
+  },
+  "ripper_style/UCI20__iris__seed01__FED_A05.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "19455b19c35bafecec1aa8c638812f3828fbb86383f4657c6dbbb20d547f1040",
+   "payload_sha256": "dd0307fbb75cdac3b02142473b52ced94568658baa3a225b6b1c96215afd1643"
+  },
+  "ripper_style/UCI20__iris__seed01__FED_IID.json": {
+   "environment": {
+    "executable": "/home/user/lem2_layer2/.venv",
+    "packages": {
+     "federated-prism": "0.1.0",
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": null
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "3dee904f54cda14d788754679d8499b32d884cbf4cf96b2b1471b2afeabcd228",
+   "payload_sha256": "eb97d23f621682bb6597acbf7613f8d9f590659750e071738b920c4e52d2bb10"
+  },
+  "ripperk_wittgenstein/PMLB__bupa__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/ripper_ref_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": "0.3.4"
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "54af6fbf78bd4a34ee22abf6b70faf2ba0c31f59484844644f054c641f309e20",
+   "payload_sha256": "8648599b9bd43c659f35cce7461833af1ec9300b93e31edd940efb80f29fc1c0"
+  },
+  "ripperk_wittgenstein/UCI20__haberman__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/ripper_ref_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": "0.3.4"
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "d479616e468326d989315b6ca11aeb734273c14dfa4f86bbc76083c5e7d105a1",
+   "payload_sha256": "6da414d1f491a1ad312eb0d724e14fc58ef38b3a3c1ea9ed3b609a361c1b2d1a"
+  },
+  "ripperk_wittgenstein/UCI20__iris__seed01__CENTRALIZED.json": {
+   "environment": {
+    "executable": "/home/user/ripper_ref_venv",
+    "packages": {
+     "federated-prism": null,
+     "numpy": "1.26.4",
+     "pandas": "2.2.3",
+     "pyarrow": null,
+     "scipy": "1.17.1",
+     "wittgenstein": "0.3.4"
+    },
+    "python": "3.12.3"
+   },
+   "file_sha256": "7344c8f0c2795af4a998db82d2c88f2e3b6dc15791b57a3b2bbd93a44b281f3c",
+   "payload_sha256": "0084c98db3daab967db3dfeac9e6dac49de96fb53b0ef2444de5ace22426efc3"
+  }
+ },
+ "golden_version": "cpu-reference-golden-v1-20261202"
+}

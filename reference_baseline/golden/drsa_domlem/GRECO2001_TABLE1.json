@@ -1,0 +1,495 @@
+{
+ "environment": {
+  "executable": "/home/user/lem2_venv",
+  "packages": {
+   "federated-prism": null,
+   "numpy": "2.3.5",
+   "pandas": "2.2.3",
+   "pyarrow": "26.0.1",
+   "scipy": "1.18.1",
+   "wittgenstein": null
+  },
+  "python": "3.12.3"
+ },
+ "golden_version": "cpu-reference-golden-v1-20261202",
+ "payload": {
+  "approximations": {
+   "downward<=1": {
+    "boundary": [
+     6,
+     9,
+     14
+    ],
+    "lower": [
+     3,
+     4,
+     7
+    ],
+    "union": [
+     3,
+     4,
+     7,
+     9,
+     14
+    ],
+    "upper": [
+     3,
+     4,
+     6,
+     7,
+     9,
+     14
+    ]
+   },
+   "downward<=2": {
+    "boundary": [
+     8,
+     11
+    ],
+    "lower": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15
+    ],
+    "union": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "upper": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "upward>=2": {
+    "boundary": [
+     6,
+     9,
+     14
+    ],
+    "lower": [
+     1,
+     2,
+     5,
+     8,
+     10,
+     11,
+     12,
+     13,
+     15,
+     16,
+     17
+    ],
+    "union": [
+     1,
+     2,
+     5,
+     6,
+     8,
+     10,
+     11,
+     12,
+     13,
+     15,
+     16,
+     17
+    ],
+    "upper": [
+     1,
+     2,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "upward>=3": {
+    "boundary": [
+     8,
+     11
+    ],
+    "lower": [
+     5,
+     16,
+     17
+    ],
+    "union": [
+     5,
+     8,
+     16,
+     17
+    ],
+    "upper": [
+     5,
+     8,
+     11,
+     16,
+     17
+    ]
+   }
+  },
+  "dominance_inconsistent": [
+   6,
+   8,
+   9,
+   11,
+   14
+  ],
+  "identity": {
+   "algorithm": "drsa_domlem",
+   "fixture": "GRECO2001_TABLE1",
+   "label": "DRSA / DOMLEM (paper-faithful set-based reference, Greco et al. 2001; certain rules only; no VC-DRSA)",
+   "representation": "DOMINANCE_RULES",
+   "semantics": "CERTAIN_AT_LEAST_AT_MOST_RULES_INTERVAL_PREDICTION"
+  },
+  "metrics": {
+   "conflict_rate_pct": 0.0,
+   "exact_correct_pct_of_all": 70.588235294118,
+   "exact_rate_pct": 70.588235294118,
+   "interval_hit_rate_pct": 100.0,
+   "mean_interval_width_classes": 0.294117647059,
+   "no_rule_rate_pct": 0.0,
+   "point_accuracy_policy": "NOT_APPLIED (no point mapping is part of the reference)",
+   "rows": 17
+  },
+  "predictions": {
+   "lower": [
+    2,
+    2,
+    1,
+    1,
+    3,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    3,
+    3
+   ],
+   "status": [
+    "EXACT",
+    "EXACT",
+    "EXACT",
+    "EXACT",
+    "EXACT",
+    "INTERVAL",
+    "EXACT",
+    "INTERVAL",
+    "INTERVAL",
+    "EXACT",
+    "INTERVAL",
+    "EXACT",
+    "EXACT",
+    "INTERVAL",
+    "EXACT",
+    "EXACT",
+    "EXACT"
+   ],
+   "upper": [
+    2,
+    2,
+    1,
+    1,
+    3,
+    2,
+    1,
+    3,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3
+   ]
+  },
+  "rules": [
+   {
+    "class_threshold": 3,
+    "conditions": [
+     [
+      "q1",
+      ">=",
+      2.7
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     5,
+     17
+    ]
+   },
+   {
+    "class_threshold": 3,
+    "conditions": [
+     [
+      "q3",
+      ">=",
+      13.0
+     ],
+     [
+      "q1",
+      ">=",
+      2.3
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     16,
+     17
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "q1",
+      ">=",
+      1.2
+     ],
+     [
+      "q2",
+      ">=",
+      2.8
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     1,
+     2,
+     5,
+     8,
+     10,
+     11,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "q3",
+      ">=",
+      6.0
+     ],
+     [
+      "q2",
+      ">=",
+      2.8
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     1,
+     2,
+     5,
+     8,
+     11,
+     12,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "q3",
+      ">=",
+      7.0
+     ],
+     [
+      "q1",
+      ">=",
+      1.2
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     1,
+     2,
+     5,
+     8,
+     11,
+     13,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "class_threshold": 1,
+    "conditions": [
+     [
+      "q3",
+      "<=",
+      2.5
+     ]
+    ],
+    "sense": "downward",
+    "train_cover": [
+     3,
+     4
+    ]
+   },
+   {
+    "class_threshold": 1,
+    "conditions": [
+     [
+      "q2",
+      "<=",
+      1.2
+     ],
+     [
+      "q1",
+      "<=",
+      1.0
+     ]
+    ],
+    "sense": "downward",
+    "train_cover": [
+     4,
+     7
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "q1",
+      "<=",
+      2.0
+     ]
+    ],
+    "sense": "downward",
+    "train_cover": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  ],
+  "spec": {
+   "class_order": [
+    "Cl1",
+    "Cl2",
+    "Cl3"
+   ],
+   "criteria": [
+    [
+     "q1",
+     "gain"
+    ],
+    [
+     "q2",
+     "gain"
+    ],
+    [
+     "q3",
+     "gain"
+    ]
+   ],
+   "decision": "decision",
+   "source": "Greco, Matarazzo, Slowinski & Stefanowski (2001), Table 1"
+  },
+  "test": "RESUBSTITUTION (paper example has no test set)",
+  "test_index": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "train_index": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ]
+ },
+ "payload_sha256": "b36c9448ff21e81217d1826f03352f62c17af0187aa227810dce84ff024bcafb"
+}

@@ -1,0 +1,903 @@
+{
+ "environment": {
+  "executable": "/home/user/lem2_venv",
+  "packages": {
+   "federated-prism": null,
+   "numpy": "2.3.5",
+   "pandas": "2.2.3",
+   "pyarrow": "26.0.1",
+   "scipy": "1.18.1",
+   "wittgenstein": null
+  },
+  "python": "3.12.3"
+ },
+ "golden_version": "cpu-reference-golden-v1-20261202",
+ "payload": {
+  "approximations": {
+   "downward<=1": {
+    "boundary": [],
+    "lower": [
+     2,
+     6,
+     16,
+     20,
+     22,
+     23,
+     31,
+     34,
+     40,
+     41,
+     47,
+     48,
+     49,
+     54,
+     57
+    ],
+    "union": [
+     2,
+     6,
+     16,
+     20,
+     22,
+     23,
+     31,
+     34,
+     40,
+     41,
+     47,
+     48,
+     49,
+     54,
+     57
+    ],
+    "upper": [
+     2,
+     6,
+     16,
+     20,
+     22,
+     23,
+     31,
+     34,
+     40,
+     41,
+     47,
+     48,
+     49,
+     54,
+     57
+    ]
+   },
+   "downward<=2": {
+    "boundary": [
+     15,
+     51
+    ],
+    "lower": [
+     2,
+     5,
+     6,
+     8,
+     10,
+     14,
+     16,
+     17,
+     20,
+     22,
+     23,
+     28,
+     31,
+     32,
+     33,
+     34,
+     40,
+     41,
+     44,
+     46,
+     47,
+     48,
+     49,
+     52,
+     54,
+     57,
+     58,
+     59
+    ],
+    "union": [
+     2,
+     5,
+     6,
+     8,
+     10,
+     14,
+     16,
+     17,
+     20,
+     22,
+     23,
+     28,
+     31,
+     32,
+     33,
+     34,
+     40,
+     41,
+     44,
+     46,
+     47,
+     48,
+     49,
+     51,
+     52,
+     54,
+     57,
+     58,
+     59
+    ],
+    "upper": [
+     2,
+     5,
+     6,
+     8,
+     10,
+     14,
+     15,
+     16,
+     17,
+     20,
+     22,
+     23,
+     28,
+     31,
+     32,
+     33,
+     34,
+     40,
+     41,
+     44,
+     46,
+     47,
+     48,
+     49,
+     51,
+     52,
+     54,
+     57,
+     58,
+     59
+    ]
+   },
+   "upward>=2": {
+    "boundary": [],
+    "lower": [
+     3,
+     4,
+     5,
+     8,
+     10,
+     11,
+     14,
+     15,
+     17,
+     19,
+     24,
+     25,
+     26,
+     28,
+     30,
+     32,
+     33,
+     36,
+     38,
+     44,
+     46,
+     51,
+     52,
+     55,
+     56,
+     58,
+     59
+    ],
+    "union": [
+     3,
+     4,
+     5,
+     8,
+     10,
+     11,
+     14,
+     15,
+     17,
+     19,
+     24,
+     25,
+     26,
+     28,
+     30,
+     32,
+     33,
+     36,
+     38,
+     44,
+     46,
+     51,
+     52,
+     55,
+     56,
+     58,
+     59
+    ],
+    "upper": [
+     3,
+     4,
+     5,
+     8,
+     10,
+     11,
+     14,
+     15,
+     17,
+     19,
+     24,
+     25,
+     26,
+     28,
+     30,
+     32,
+     33,
+     36,
+     38,
+     44,
+     46,
+     51,
+     52,
+     55,
+     56,
+     58,
+     59
+    ]
+   },
+   "upward>=3": {
+    "boundary": [
+     15,
+     51
+    ],
+    "lower": [
+     3,
+     4,
+     11,
+     19,
+     24,
+     25,
+     26,
+     30,
+     36,
+     38,
+     55,
+     56
+    ],
+    "union": [
+     3,
+     4,
+     11,
+     15,
+     19,
+     24,
+     25,
+     26,
+     30,
+     36,
+     38,
+     55,
+     56
+    ],
+    "upper": [
+     3,
+     4,
+     11,
+     15,
+     19,
+     24,
+     25,
+     26,
+     30,
+     36,
+     38,
+     51,
+     55,
+     56
+    ]
+   }
+  },
+  "dominance_inconsistent": [
+   15,
+   51
+  ],
+  "identity": {
+   "algorithm": "drsa_domlem",
+   "fixture": "SYNTHETIC_ORDINAL_2",
+   "label": "DRSA / DOMLEM (paper-faithful set-based reference, Greco et al. 2001; certain rules only; no VC-DRSA)",
+   "representation": "DOMINANCE_RULES",
+   "semantics": "CERTAIN_AT_LEAST_AT_MOST_RULES_INTERVAL_PREDICTION"
+  },
+  "metrics": {
+   "conflict_rate_pct": 27.777777777778,
+   "exact_correct_pct_of_all": 50.0,
+   "exact_rate_pct": 66.666666666667,
+   "interval_hit_rate_pct": 55.555555555556,
+   "mean_interval_width_classes": 0.076923076923,
+   "no_rule_rate_pct": 0.0,
+   "point_accuracy_policy": "NOT_APPLIED (no point mapping is part of the reference)",
+   "rows": 18
+  },
+  "predictions": {
+   "lower": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    1,
+    2,
+    3,
+    3,
+    1,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3
+   ],
+   "status": [
+    "EXACT",
+    "CONFLICT",
+    "EXACT",
+    "CONFLICT",
+    "EXACT",
+    "EXACT",
+    "EXACT",
+    "EXACT",
+    "EXACT",
+    "CONFLICT",
+    "CONFLICT",
+    "EXACT",
+    "CONFLICT",
+    "EXACT",
+    "EXACT",
+    "EXACT",
+    "INTERVAL",
+    "EXACT"
+   ],
+   "upper": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3
+   ]
+  },
+  "rules": [
+   {
+    "class_threshold": 3,
+    "conditions": [
+     [
+      "c3",
+      "<=",
+      2.1
+     ],
+     [
+      "c1",
+      ">=",
+      2.8
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     3,
+     11,
+     19,
+     26,
+     30,
+     36,
+     56
+    ]
+   },
+   {
+    "class_threshold": 3,
+    "conditions": [
+     [
+      "c1",
+      ">=",
+      3.3
+     ],
+     [
+      "c2",
+      ">=",
+      2.8
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     3,
+     11,
+     24,
+     26,
+     38,
+     55
+    ]
+   },
+   {
+    "class_threshold": 3,
+    "conditions": [
+     [
+      "c2",
+      ">=",
+      2.0
+     ],
+     [
+      "c3",
+      "<=",
+      2.1
+     ],
+     [
+      "c1",
+      ">=",
+      2.2
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     3,
+     4,
+     11,
+     19,
+     25,
+     26,
+     30,
+     36
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "c3",
+      "<=",
+      1.3
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     3,
+     15,
+     19,
+     25,
+     26,
+     28,
+     32,
+     36,
+     46,
+     51,
+     56
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "c1",
+      ">=",
+      4.2
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     11,
+     30,
+     38,
+     44,
+     55,
+     56,
+     58
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "c2",
+      ">=",
+      0.8
+     ],
+     [
+      "c1",
+      ">=",
+      3.2
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     3,
+     5,
+     11,
+     14,
+     19,
+     24,
+     26,
+     30,
+     38,
+     55,
+     56,
+     58,
+     59
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "c2",
+      ">=",
+      2.6
+     ],
+     [
+      "c1",
+      ">=",
+      0.1
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     3,
+     4,
+     5,
+     8,
+     10,
+     11,
+     15,
+     17,
+     24,
+     25,
+     26,
+     36,
+     38,
+     51,
+     52,
+     55
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "c3",
+      "<=",
+      2.1
+     ],
+     [
+      "c2",
+      ">=",
+      2.0
+     ]
+    ],
+    "sense": "upward",
+    "train_cover": [
+     3,
+     4,
+     11,
+     15,
+     19,
+     25,
+     26,
+     30,
+     33,
+     36,
+     51
+    ]
+   },
+   {
+    "class_threshold": 1,
+    "conditions": [
+     [
+      "c3",
+      ">=",
+      4.7
+     ]
+    ],
+    "sense": "downward",
+    "train_cover": [
+     23,
+     49
+    ]
+   },
+   {
+    "class_threshold": 1,
+    "conditions": [
+     [
+      "c1",
+      "<=",
+      0.9
+     ],
+     [
+      "c3",
+      ">=",
+      1.4
+     ]
+    ],
+    "sense": "downward",
+    "train_cover": [
+     2,
+     16,
+     20,
+     22,
+     31,
+     40,
+     47,
+     54
+    ]
+   },
+   {
+    "class_threshold": 1,
+    "conditions": [
+     [
+      "c2",
+      "<=",
+      2.5
+     ],
+     [
+      "c3",
+      ">=",
+      1.7
+     ],
+     [
+      "c1",
+      "<=",
+      3.1
+     ]
+    ],
+    "sense": "downward",
+    "train_cover": [
+     6,
+     16,
+     20,
+     22,
+     23,
+     31,
+     34,
+     40,
+     41,
+     48,
+     54,
+     57
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "c2",
+      "<=",
+      0.9
+     ]
+    ],
+    "sense": "downward",
+    "train_cover": [
+     2,
+     6,
+     16,
+     20,
+     32,
+     44,
+     49,
+     58
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "c3",
+      ">=",
+      2.3
+     ],
+     [
+      "c1",
+      "<=",
+      3.4
+     ]
+    ],
+    "sense": "downward",
+    "train_cover": [
+     5,
+     8,
+     10,
+     16,
+     17,
+     20,
+     22,
+     23,
+     34,
+     40,
+     41,
+     47,
+     48,
+     52,
+     54,
+     57,
+     59
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "c3",
+      ">=",
+      3.3
+     ],
+     [
+      "c1",
+      "<=",
+      4.1
+     ]
+    ],
+    "sense": "downward",
+    "train_cover": [
+     5,
+     10,
+     14,
+     16,
+     17,
+     23,
+     34,
+     41,
+     47,
+     49,
+     57,
+     59
+    ]
+   },
+   {
+    "class_threshold": 2,
+    "conditions": [
+     [
+      "c2",
+      "<=",
+      2.5
+     ],
+     [
+      "c1",
+      "<=",
+      3.4
+     ]
+    ],
+    "sense": "downward",
+    "train_cover": [
+     2,
+     6,
+     16,
+     20,
+     22,
+     23,
+     28,
+     31,
+     32,
+     33,
+     34,
+     40,
+     41,
+     46,
+     48,
+     54,
+     57,
+     59
+    ]
+   }
+  ],
+  "spec": {
+   "class_order": [
+    "Low",
+    "Mid",
+    "High"
+   ],
+   "criteria": [
+    [
+     "c1",
+     "gain"
+    ],
+    [
+     "c2",
+     "gain"
+    ],
+    [
+     "c3",
+     "cost"
+    ]
+   ],
+   "decision": "decision",
+   "source": "synthetic fixture seed 2: directions and class order defined by construction"
+  },
+  "test": "HOLDOUT 30% (fixture RNG)",
+  "test_index": [
+   0,
+   1,
+   7,
+   9,
+   12,
+   13,
+   18,
+   21,
+   27,
+   29,
+   35,
+   37,
+   39,
+   42,
+   43,
+   45,
+   50,
+   53
+  ],
+  "train_index": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   11,
+   14,
+   15,
+   16,
+   17,
+   19,
+   20,
+   22,
+   23,
+   24,
+   25,
+   26,
+   28,
+   30,
+   31,
+   32,
+   33,
+   34,
+   36,
+   38,
+   40,
+   41,
+   44,
+   46,
+   47,
+   48,
+   49,
+   51,
+   52,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59
+  ]
+ },
+ "payload_sha256": "a7b99762e21973de637135adad9a03449d4f134f447988720b182fdf39cb3db9"
+}

@@ -1,0 +1,24 @@
+{
+ "dataset_id": "UCI20:haberman",
+ "prepared_sha256": "424990d2c928faba30dade49efe3f5e8944f983227ae4866630a26e871cb26ec",
+ "features": [
+  "age",
+  "operation_year",
+  "positive_auxillary_nodes"
+ ],
+ "target": "class",
+ "dynamic_types": false,
+ "continuous": [
+  "age",
+  "operation_year",
+  "positive_auxillary_nodes"
+ ],
+ "categorical": [],
+ "missing_treatments": {},
+ "dtypes": {
+  "age": "int64",
+  "operation_year": "int64",
+  "positive_auxillary_nodes": "int64",
+  "class": "str"
+ }
+}

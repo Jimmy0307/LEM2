@@ -1,0 +1,53 @@
+{
+ "file": "domlem_paper_baseline.py",
+ "copied_verbatim_from": "researcher's own local working copy 'rough set demo/ORIGINAL_VERIFIED_DOMLEM_DRSA_BASELINE_20260820.py' (no git history)",
+ "source_mtime": "2026-09-03T19:50:55+08:00",
+ "size_bytes": 37276,
+ "sha256": "ea8fbdc3716cc5b81d051c22a73659c8de7c1b4fcb9c763b569bc4fa7d6da669",
+ "copied_on": "2026-12-02",
+ "modification": "PUBLIC RELEASE ONLY: run_housing_demo() no longer has a machine-specific default CSV path (csv_path=None -> DRSA_HOUSING_CSV env var) and one module comment naming that path was generalized. Every other top-level definition is byte-identical to the original; checked by tests via original_definition_sha256. The unmodified original is kept in local commit f67d3e40.",
+ "reference": "Greco S., Matarazzo B., Slowinski R., Stefanowski J. (2001) An algorithm for induction of decision rules consistent with the dominance principle. RSCTC 2000, LNAI 2005, pp. 304-313.",
+ "scope": "classical DRSA (dominance cones, upward/downward unions, lower/upper/boundary approximations) + DOMLEM certain rules; NO variable consistency, NO possible/approximate rules, NO missing-value handling",
+ "known_notes": [
+  "tie order: the first candidate in (criterion declaration order, ascending threshold) wins on exactly equal (precision, support)",
+  "rule conditions keep the order in which DOMLEM selected them; canonical comparison should sort conditions",
+  "run_housing_demo() is never called by the reference adapter or tests"
+ ],
+ "original_sha256": "b6ce7d663e836ab8becd46437e8a44d1a2fe3fa28c4b52420192944360d505a6",
+ "original_size_bytes": 36980,
+ "original_definition_sha256": {
+  "Expr@0:\"\"\"": "b4a3a150da24e3c04b4da1cbd15d8f171275a354b281b83ca5ed2ef9db73a547",
+  "ImportFrom@1:from __future__ import annotations": "a6284e6d3d43bdfbf0da732945adb2b4f31147c92bea47aee100d7f556c22d00",
+  "ImportFrom@2:from dataclasses import dataclass": "9e63ee62217c139d62ff0aa136c668cdcd631edd06b7f3dcadfdf769e2eb1faa",
+  "ImportFrom@3:from typing import Dict, Iterable, List, Literal, Sequence, ": "9c29f87dd8cf19f796f7edd339df3bd797876938b509d94294acad6bde0297e9",
+  "Import@4:import pandas as pd": "8c0859a9b1186849097c8caac42ee23a30f03c1f6ec858d897ac838e28b45b52",
+  "Assign@5:Direction = Literal[\"gain\", \"cost\"]": "4b0593a6682df4cedd4fd77a04d376da9e7f7759a80353895dbfaa94a3222567",
+  "Assign@6:RuleSense = Literal[\"upward\", \"downward\"]": "0f286f82d5eef4c4c35435ae172236a23a9de041117ecf59650ac3f82a4fa140",
+  "Condition": "fa27932a88d14e1942edf2159f8a0ad4803738b51f85a585025d7018da56ed60",
+  "Rule": "f163bf082d3cb490cce10c1ac882e0abf6125e9ad259ef4d7a8a127ab6eeb992",
+  "at_least_as_good": "4181c850ff524dc888769f00f47d9d99634a0d8622bfc4987388582415add5d9",
+  "dominates": "8a30b517a4824bf39406f5ea7b418550d417c465942eae8924c289a1820b3a55",
+  "dominating_set": "1174df5a8c6f248c074fbf87b0d345ff11720b6008a22ba4074b3546ddec53d5",
+  "dominated_set": "2fed3d5db0ffb787c56504122ca326b45a8cf86a25a76b94e91266b78f1a32a3",
+  "upward_union": "1b46782e1ee5a9f0939ad16811018c631c133ac33d74ab289b4635f2d81961c5",
+  "downward_union": "91f50edaf61bbdd37f37731915137add59765678101c4f210578210492d698c6",
+  "upward_approximations": "f7ef10549645d060baf9a37fd2c6aa72372edc9c0972015e263a0f16692a3858",
+  "downward_approximations": "afe32cbc06001f9cf6d9fa6ecee46f019e6af606343c3efcc7187f18d8e25dbe",
+  "covers_condition": "46ae5c46c09f36f6b57ec4919a11f25219600147b9e59fbec58460cc4e555ab1",
+  "covers_complex": "f7be60b009bf43724f1238a2f0bb1eac640e97e048cda40f5d41bb91fb1b035f",
+  "rule_operator": "0b9e373e6a55d677442b64c7724bd8dd8014d2488f8ab17a414f23eea7bbfafc",
+  "candidate_conditions": "8571789997087606542f9a7c8b33914b9f2260727c6532674666ed269870f0bb",
+  "evaluate_complex": "520bc1c5e5b7f162b2a594b03c04c4fa69c8130d7b258327b034a22ecebc2159",
+  "_is_better": "b57a66e5396fb3cac8a1aae274365ed7f480f0e2e316c2612d12040b2b605ae8",
+  "minimize_conditions": "5f30a47cee4c73331dad1ee6e67388c31b367c1dfaab84581518a17822825e00",
+  "find_rules": "f57a1183213ecac28f892f6d5cb2a8797695f873eb5a341de979834eee19f501",
+  "induce_certain_rules": "3cb9fb4ac116b308d3229629c35f507243059bfc95ff67da9f9e75d01ccf5619",
+  "dominance_violating_objects": "f50b61ddbdb785f7f88dd8ef4f7b16d237ce8ea47fe289f51a0181caaab991db",
+  "paper_table_1": "e8fba469f6d6a9faeb54eb01112cfbedef0b12ad510d0d29f1a5d1ddba9f3fbb",
+  "run_paper_demo": "20f97fff75cb01bb2407c326fc09c99e8459fb11d3adf38d025017aa7e865ee4",
+  "__main_guard__": "ac9969506a217fd9220fd8cb73247bbe33115ba0ac18e7f244796eee3217cbde"
+ },
+ "changed_definitions": [
+  "run_housing_demo"
+ ]
+}

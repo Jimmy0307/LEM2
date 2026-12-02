@@ -1,0 +1,134 @@
+{
+ "environment": {
+  "executable": "/home/user/ripper_ref_venv",
+  "packages": {
+   "federated-prism": null,
+   "numpy": "1.26.4",
+   "pandas": "2.2.3",
+   "pyarrow": null,
+   "scipy": "1.17.1",
+   "wittgenstein": "0.3.4"
+  },
+  "python": "3.12.3"
+ },
+ "golden_version": "cpu-reference-golden-v1-20261202",
+ "payload": {
+  "accuracy_pct": 100.0,
+  "balanced_accuracy_pct": 100.0,
+  "class_order": [
+   "Iris-setosa",
+   "Iris-versicolor",
+   "Iris-virginica"
+  ],
+  "default_class": "Iris-virginica",
+  "default_rows": 10,
+  "events": [
+   [
+    "Iris-setosa",
+    "1_RULES"
+   ],
+   [
+    "Iris-versicolor",
+    "1_RULES"
+   ]
+  ],
+  "identity": {
+   "algorithm": "ripperk_wittgenstein",
+   "dataset": "UCI20:iris",
+   "label": "wittgenstein 0.3.4 RIPPERk (k=2), Cohen-style ordered one-vs-rest; third-party reference, NOT Weka JRip",
+   "prepared_sha256": "e1412f8c8c69c78fea91c42d8732f7edeb182234e9a67261b29617cc6097cc7b",
+   "protocol": "64_16_20",
+   "scenario": "CENTRALIZED",
+   "seed": 1
+  },
+  "ordered_rules": [
+   [
+    [
+     [
+      "petal_length_bin",
+      "Low"
+     ]
+    ],
+    "Iris-setosa"
+   ],
+   [
+    [
+     [
+      "petal_length_bin",
+      "Medium"
+     ],
+     [
+      "petal_width_bin",
+      "Medium"
+     ]
+    ],
+    "Iris-versicolor"
+   ]
+  ],
+  "predictions": [
+   "Iris-setosa",
+   "Iris-setosa",
+   "Iris-setosa",
+   "Iris-setosa",
+   "Iris-setosa",
+   "Iris-setosa",
+   "Iris-setosa",
+   "Iris-setosa",
+   "Iris-setosa",
+   "Iris-setosa",
+   "Iris-versicolor",
+   "Iris-versicolor",
+   "Iris-versicolor",
+   "Iris-versicolor",
+   "Iris-versicolor",
+   "Iris-versicolor",
+   "Iris-versicolor",
+   "Iris-versicolor",
+   "Iris-versicolor",
+   "Iris-versicolor",
+   "Iris-virginica",
+   "Iris-virginica",
+   "Iris-virginica",
+   "Iris-virginica",
+   "Iris-virginica",
+   "Iris-virginica",
+   "Iris-virginica",
+   "Iris-virginica",
+   "Iris-virginica",
+   "Iris-virginica"
+  ],
+  "test_row_ids": [
+   3,
+   6,
+   15,
+   23,
+   25,
+   27,
+   28,
+   30,
+   37,
+   49,
+   55,
+   58,
+   67,
+   74,
+   79,
+   82,
+   86,
+   87,
+   95,
+   97,
+   103,
+   113,
+   114,
+   115,
+   121,
+   124,
+   140,
+   142,
+   143,
+   149
+  ]
+ },
+ "payload_sha256": "0084c98db3daab967db3dfeac9e6dac49de96fb53b0ef2444de5ace22426efc3"
+}

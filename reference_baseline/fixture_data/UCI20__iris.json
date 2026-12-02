@@ -1,0 +1,27 @@
+{
+ "dataset_id": "UCI20:iris",
+ "prepared_sha256": "e1412f8c8c69c78fea91c42d8732f7edeb182234e9a67261b29617cc6097cc7b",
+ "features": [
+  "sepal_length",
+  "sepal_width",
+  "petal_length",
+  "petal_width"
+ ],
+ "target": "class",
+ "dynamic_types": false,
+ "continuous": [
+  "sepal_length",
+  "sepal_width",
+  "petal_length",
+  "petal_width"
+ ],
+ "categorical": [],
+ "missing_treatments": {},
+ "dtypes": {
+  "sepal_length": "float64",
+  "sepal_width": "float64",
+  "petal_length": "float64",
+  "petal_width": "float64",
+  "class": "str"
+ }
+}
