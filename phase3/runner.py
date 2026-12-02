@@ -102,6 +102,24 @@ def resume_skip(path: Path, run_meta: dict, out: Path, dataset: str) -> bool:
     return True
 
 
+def parity_record(results: dict, controls: dict, scheduled) -> dict:
+    """Exact-parity verdicts for the frozen pairs. A pair is checked only when both arms are scheduled under this
+    ordering (F3/F4 are not scheduled under RANDOM/NOISE). Scheduled on both sides but only one ran -> the two
+    paths behaved differently (ASYMMETRIC_BLOCK = failure); both blocked -> NOT_EVALUATED."""
+    rec = {}
+    for a, b in C.EXACT_PARITY_PAIRS:
+        if a not in scheduled or b not in scheduled:
+            continue
+        if a in results and b in results:
+            rec[f"{a}=={b}"] = exact_parity(results[a], results[b])
+        elif a in results or b in results:
+            rec[f"{a}=={b}"] = {"pass": False, "reason": "ASYMMETRIC_BLOCK: " + ", ".join(
+                f"{x}={controls.get(x, {}).get('status', 'NOT_RUN')}" for x in (a, b))}
+        else:
+            rec[f"{a}=={b}"] = {"pass": None, "reason": "NOT_EVALUATED (both arms RESOURCE_BLOCKED)"}
+    return rec
+
+
 def exact_parity(a, b) -> dict:
     """F3/F4 vs C1: identical rules (order+keys), default class, aggregate rows and every per-row prediction."""
     checks = {"rules": [(r["conditions"], r["decision"]) for r in a.rules] == [(r["conditions"], r["decision"]) for r in b.rules],
@@ -200,15 +218,7 @@ def run_budget(full, base, ordering, ordered, k, seed, timeout, path):
                 entry.setdefault("evidence_files", {})[split] = {"file": ep.name,
                                                                  "sha256": hashlib.sha256(ep.read_bytes()).hexdigest()}
         out["controls"][control] = entry
-    for a, b in C.EXACT_PARITY_PAIRS:
-        if a in results and b in results:
-            out["parity"][f"{a}=={b}"] = exact_parity(results[a], results[b])
-        elif a in results or b in results:
-            # one side ran, the other was blocked: the two paths did not behave identically -> stop the line
-            out["parity"][f"{a}=={b}"] = {"pass": False, "reason": "ASYMMETRIC_BLOCK: " + ", ".join(
-                f"{x}={out['controls'].get(x, {}).get('status', 'NOT_RUN')}" for x in (a, b))}
-        elif a in C.CONTROLS_BY_ORDERING[ordering]:
-            out["parity"][f"{a}=={b}"] = {"pass": None, "reason": "NOT_EVALUATED (both arms RESOURCE_BLOCKED)"}
+    out["parity"] = parity_record(results, out["controls"], C.CONTROLS_BY_ORDERING[ordering])
     out["parity_failed"] = any(v.get("pass") is False for v in out["parity"].values())
     return out
 

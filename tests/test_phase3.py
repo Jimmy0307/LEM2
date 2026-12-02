@@ -185,3 +185,18 @@ def test_assemble_excludes_stopped_datasets_and_reports_ba_selection(tmp_path):
             {"split": "val", "rule_variant": "A", "selection_policy": "FIRST_MATCH", "accuracy_pct": 70, "balanced_accuracy_pct": 60}]
     assert assemble.select_policy(rows, "A") == "STANDARD_VOTING"
     assert assemble.select_policy(rows, "A", "balanced_accuracy_pct") == "FIRST_MATCH"
+
+
+def test_parity_record_skips_unscheduled_and_fails_asymmetric_blocks():
+    from phase3.runner import parity_record
+    ok = {"status": "OK"}
+    blocked = {"status": "RESOURCE_BLOCKED: exact reduct > 16"}
+    # F3/F4 are not scheduled under RANDOM/NOISE: nothing to check, never a failure
+    assert parity_record({"C1": object()}, {"C1": ok}, C.CONTROLS_BY_ORDERING["RANDOM"]) == {}
+    assert parity_record({"C1": object()}, {"C1": ok}, C.CONTROLS_BY_ORDERING["NOISE"]) == {}
+    # scheduled on both sides, one ran and one was blocked -> failure
+    r = parity_record({"C1": object()}, {"C1": ok, "F3": blocked, "F4": blocked}, C.CONTROLS_BY_ORDERING["SOURCE"])
+    assert r["F3==C1"]["pass"] is False and r["F3==C1"]["reason"].startswith("ASYMMETRIC_BLOCK")
+    # both blocked -> not evaluated (not a failure)
+    r = parity_record({}, {"C1": blocked, "F3": blocked, "F4": blocked}, C.CONTROLS_BY_ORDERING["MI_TRAIN"])
+    assert all(v["pass"] is None for v in r.values()) and len(r) == 2

@@ -164,7 +164,7 @@ What this round does not do:
 
 - C1/F2 vs historical V1: exact match on 36 of 36 run1 model comparisons.
 - F3/F4 vs C1: all checks passed.
-- 35 unit and parity tests pass (after amendment A2).
+- 36 unit and parity tests pass (after amendment A2).
 
 ## 10. Amendments (all before any formal run; params_sha256 unchanged)
 
@@ -184,7 +184,8 @@ What this round does not do:
   - the Spark driver never resubmits it;
   - on resume, a checkpoint that records a parity failure re-raises the stop instead of being skipped.
 - **Assembly excludes stopped datasets.** They are left out of every table and listed in `STOPPED_DATASETS.csv`.
-- **Asymmetric blocks count as parity failures.** If one arm of a parity pair runs and the other is
+- **Asymmetric blocks count as parity failures.** Pairs are checked only under orderings that schedule both
+  arms (F3/F4 are not scheduled under RANDOM/NOISE). If one arm of a scheduled pair runs and the other is
   RESOURCE_BLOCKED, the result is `ASYMMETRIC_BLOCK`, a failure. The pair is NOT_EVALUATED only when both arms
   are blocked.
 - **The F1 global exact reduct runs under the same per-arm timeout.**
