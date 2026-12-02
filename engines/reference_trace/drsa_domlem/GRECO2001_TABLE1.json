@@ -1,0 +1,444 @@
+{
+ "environment": {
+  "executable": "/home/user/lem2_venv",
+  "packages": {
+   "federated-prism": null,
+   "numpy": "2.3.5",
+   "pandas": "2.2.3",
+   "pyarrow": "26.0.1",
+   "scipy": "1.18.1",
+   "wittgenstein": null
+  },
+  "python": "3.12.3"
+ },
+ "golden_payload_sha256": "b36c9448ff21e81217d1826f03352f62c17af0187aa227810dce84ff024bcafb",
+ "trace": {
+  "approximation": {
+   "downward<=1": {
+    "lower": [
+     3,
+     4,
+     7
+    ],
+    "upper": [
+     3,
+     4,
+     6,
+     7,
+     9,
+     14
+    ]
+   },
+   "downward<=2": {
+    "lower": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15
+    ],
+    "upper": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "upward>=2": {
+    "lower": [
+     1,
+     2,
+     5,
+     8,
+     10,
+     11,
+     12,
+     13,
+     15,
+     16,
+     17
+    ],
+    "upper": [
+     1,
+     2,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   "upward>=3": {
+    "lower": [
+     5,
+     16,
+     17
+    ],
+    "upper": [
+     5,
+     8,
+     11,
+     16,
+     17
+    ]
+   }
+  },
+  "boundary": {
+   "downward<=1": [
+    6,
+    9,
+    14
+   ],
+   "downward<=2": [
+    8,
+    11
+   ],
+   "upward>=2": [
+    6,
+    9,
+    14
+   ],
+   "upward>=3": [
+    8,
+    11
+   ]
+  },
+  "candidate_evaluations": null,
+  "dominance_inconsistent": [
+   6,
+   8,
+   9,
+   11,
+   14
+  ],
+  "identity": {
+   "algorithm": "drsa_domlem",
+   "fixture": "GRECO2001_TABLE1"
+  },
+  "ids": {
+   "test": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "train": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  "metrics": {
+   "conflict_rate_pct": 0.0,
+   "exact_correct_pct_of_all": 70.588235294118,
+   "exact_rate_pct": 70.588235294118,
+   "interval_hit_rate_pct": 100.0,
+   "mean_interval_width_classes": 0.294117647059,
+   "no_rule_rate_pct": 0.0,
+   "point_accuracy_policy": "NOT_APPLIED (no point mapping is part of the reference)",
+   "rows": 17
+  },
+  "ordered_rules": [
+   [
+    "upward",
+    3,
+    [
+     [
+      "q1",
+      ">=",
+      2.7
+     ]
+    ]
+   ],
+   [
+    "upward",
+    3,
+    [
+     [
+      "q3",
+      ">=",
+      13.0
+     ],
+     [
+      "q1",
+      ">=",
+      2.3
+     ]
+    ]
+   ],
+   [
+    "upward",
+    2,
+    [
+     [
+      "q1",
+      ">=",
+      1.2
+     ],
+     [
+      "q2",
+      ">=",
+      2.8
+     ]
+    ]
+   ],
+   [
+    "upward",
+    2,
+    [
+     [
+      "q3",
+      ">=",
+      6.0
+     ],
+     [
+      "q2",
+      ">=",
+      2.8
+     ]
+    ]
+   ],
+   [
+    "upward",
+    2,
+    [
+     [
+      "q3",
+      ">=",
+      7.0
+     ],
+     [
+      "q1",
+      ">=",
+      1.2
+     ]
+    ]
+   ],
+   [
+    "downward",
+    1,
+    [
+     [
+      "q3",
+      "<=",
+      2.5
+     ]
+    ]
+   ],
+   [
+    "downward",
+    1,
+    [
+     [
+      "q2",
+      "<=",
+      1.2
+     ],
+     [
+      "q1",
+      "<=",
+      1.0
+     ]
+    ]
+   ],
+   [
+    "downward",
+    2,
+    [
+     [
+      "q1",
+      "<=",
+      2.0
+     ]
+    ]
+   ]
+  ],
+  "predictions": {
+   "lower": [
+    2,
+    2,
+    1,
+    1,
+    3,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    3,
+    3
+   ],
+   "status": [
+    "EXACT",
+    "EXACT",
+    "EXACT",
+    "EXACT",
+    "EXACT",
+    "INTERVAL",
+    "EXACT",
+    "INTERVAL",
+    "INTERVAL",
+    "EXACT",
+    "INTERVAL",
+    "EXACT",
+    "EXACT",
+    "INTERVAL",
+    "EXACT",
+    "EXACT",
+    "EXACT"
+   ],
+   "upper": [
+    2,
+    2,
+    1,
+    1,
+    3,
+    2,
+    1,
+    3,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3
+   ]
+  },
+  "rule_covers": [
+   [
+    5,
+    17
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    1,
+    2,
+    5,
+    8,
+    10,
+    11,
+    15,
+    16,
+    17
+   ],
+   [
+    1,
+    2,
+    5,
+    8,
+    11,
+    12,
+    15,
+    16,
+    17
+   ],
+   [
+    1,
+    2,
+    5,
+    8,
+    11,
+    13,
+    15,
+    16,
+    17
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15
+   ]
+  ],
+  "support_counts": [
+   2,
+   2,
+   9,
+   9,
+   9,
+   2,
+   2,
+   12
+  ]
+ },
+ "trace_sha256": "33869246014fafde36f92de0aafeccb983d931877ae8e6d9deee528535c939ce",
+ "trace_version": "engine-trace-v1-20261202"
+}

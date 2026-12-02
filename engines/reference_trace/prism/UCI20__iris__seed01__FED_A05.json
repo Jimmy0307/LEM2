@@ -1,0 +1,936 @@
+{
+ "environment": {
+  "executable": "/home/user/lem2_layer2/.venv",
+  "packages": {
+   "federated-prism": "0.1.0",
+   "numpy": "1.26.4",
+   "pandas": "2.2.3",
+   "pyarrow": null,
+   "scipy": "1.17.1",
+   "wittgenstein": null
+  },
+  "python": "3.12.3"
+ },
+ "golden_payload_sha256": "9a8622d7f91f274b913d7af9c8b2d5066cb69c2f3932b643e9fe49a8a5c619ee",
+ "trace": {
+  "class_sizes": {
+   "Iris-setosa": 32,
+   "Iris-versicolor": 32,
+   "Iris-virginica": 32
+  },
+  "client_allocation": {
+   "Client_1": [
+    1,
+    11,
+    41,
+    44,
+    106,
+    107,
+    110,
+    111,
+    116,
+    125,
+    131,
+    132,
+    144,
+    145
+   ],
+   "Client_2": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    13,
+    14,
+    17,
+    18,
+    19,
+    22,
+    24,
+    26,
+    33,
+    34,
+    36,
+    38,
+    39,
+    45,
+    47,
+    50,
+    51,
+    54,
+    57,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    69,
+    70,
+    71,
+    72,
+    75,
+    76,
+    78,
+    80,
+    81,
+    84,
+    85,
+    88,
+    90,
+    91,
+    92,
+    93,
+    94,
+    96,
+    98,
+    99,
+    102,
+    104,
+    105,
+    112,
+    117,
+    118,
+    120,
+    123,
+    126,
+    127,
+    130,
+    133,
+    137,
+    141,
+    146,
+    147,
+    148
+   ],
+   "Client_3": [
+    8,
+    20,
+    21,
+    29,
+    32,
+    35,
+    43,
+    48,
+    101,
+    122,
+    129,
+    134,
+    139
+   ]
+  },
+  "client_rules_in_order": {
+   "Client_1": [
+    [
+     [
+      [
+       "petal_length_bin",
+       "Low"
+      ]
+     ],
+     "Iris-setosa"
+    ],
+    [
+     [
+      [
+       "petal_length_bin",
+       "High"
+      ]
+     ],
+     "Iris-virginica"
+    ],
+    [
+     [
+      [
+       "petal_length_bin",
+       "Medium"
+      ]
+     ],
+     "Iris-virginica"
+    ]
+   ],
+   "Client_2": [
+    [
+     [
+      [
+       "petal_length_bin",
+       "Low"
+      ]
+     ],
+     "Iris-setosa"
+    ],
+    [
+     [
+      [
+       "petal_width_bin",
+       "Medium"
+      ],
+      [
+       "petal_length_bin",
+       "Medium"
+      ]
+     ],
+     "Iris-versicolor"
+    ],
+    [
+     [
+      [
+       "petal_length_bin",
+       "High"
+      ]
+     ],
+     "Iris-virginica"
+    ],
+    [
+     [
+      [
+       "petal_width_bin",
+       "High"
+      ],
+      [
+       "sepal_width_bin",
+       "Low"
+      ]
+     ],
+     "Iris-virginica"
+    ]
+   ],
+   "Client_3": [
+    [
+     [
+      [
+       "sepal_length_bin",
+       "Low"
+      ]
+     ],
+     "Iris-setosa"
+    ],
+    [
+     [
+      [
+       "petal_length_bin",
+       "High"
+      ]
+     ],
+     "Iris-virginica"
+    ]
+   ]
+  },
+  "default_class": "Iris-virginica",
+  "identity": {
+   "algorithm": "prism",
+   "dataset": "UCI20:iris",
+   "prepared_sha256": "e1412f8c8c69c78fea91c42d8732f7edeb182234e9a67261b29617cc6097cc7b",
+   "protocol": "64_16_20",
+   "scenario": "FED_A05",
+   "seed": 1
+  },
+  "ids": {
+   "test": [
+    3,
+    6,
+    15,
+    23,
+    25,
+    27,
+    28,
+    30,
+    37,
+    49,
+    55,
+    58,
+    67,
+    74,
+    79,
+    82,
+    86,
+    87,
+    95,
+    97,
+    103,
+    113,
+    114,
+    115,
+    121,
+    124,
+    140,
+    142,
+    143,
+    149
+   ],
+   "train": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    11,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    26,
+    29,
+    32,
+    33,
+    34,
+    35,
+    36,
+    38,
+    39,
+    41,
+    43,
+    44,
+    45,
+    47,
+    48,
+    50,
+    51,
+    54,
+    57,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    69,
+    70,
+    71,
+    72,
+    75,
+    76,
+    78,
+    80,
+    81,
+    84,
+    85,
+    88,
+    90,
+    91,
+    92,
+    93,
+    94,
+    96,
+    98,
+    99,
+    101,
+    102,
+    104,
+    105,
+    106,
+    107,
+    110,
+    111,
+    112,
+    116,
+    117,
+    118,
+    120,
+    122,
+    123,
+    125,
+    126,
+    127,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    137,
+    139,
+    141,
+    144,
+    145,
+    146,
+    147,
+    148
+   ],
+   "validation": [
+    9,
+    10,
+    12,
+    16,
+    31,
+    40,
+    42,
+    46,
+    52,
+    53,
+    56,
+    68,
+    73,
+    77,
+    83,
+    89,
+    100,
+    108,
+    109,
+    119,
+    128,
+    135,
+    136,
+    138
+   ]
+  },
+  "metrics": {
+   "A_ALL_RULES": {
+    "candidate_coverage_pct": 100.0,
+    "conflict_rate_pct": 33.333333333333,
+    "coverage_pct": 100.0
+   },
+   "A_ALL_RULES|FIRST_MATCH": {
+    "accuracy_pct": 66.666666666667,
+    "balanced_accuracy_pct": 66.666666666667
+   },
+   "A_ALL_RULES|GLOBAL_STRENGTH": {
+    "accuracy_pct": 100.0,
+    "balanced_accuracy_pct": 100.0
+   },
+   "A_ALL_RULES|POPULATION_GLOBAL": {
+    "accuracy_pct": 100.0,
+    "balanced_accuracy_pct": 100.0
+   },
+   "A_ALL_RULES|POPULATION_STANDARD": {
+    "accuracy_pct": 100.0,
+    "balanced_accuracy_pct": 100.0
+   },
+   "A_ALL_RULES|SIMPLE_VOTING": {
+    "accuracy_pct": 66.666666666667,
+    "balanced_accuracy_pct": 66.666666666667
+   },
+   "A_ALL_RULES|STANDARD_VOTING": {
+    "accuracy_pct": 100.0,
+    "balanced_accuracy_pct": 100.0
+   },
+   "B2_TRUE_AS_FALLBACK": {
+    "candidate_coverage_pct": 100.0,
+    "conflict_rate_pct": 33.333333333333,
+    "coverage_pct": 100.0
+   },
+   "B2_TRUE_AS_FALLBACK|FIRST_MATCH": {
+    "accuracy_pct": 66.666666666667,
+    "balanced_accuracy_pct": 66.666666666667
+   },
+   "B2_TRUE_AS_FALLBACK|GLOBAL_STRENGTH": {
+    "accuracy_pct": 100.0,
+    "balanced_accuracy_pct": 100.0
+   },
+   "B2_TRUE_AS_FALLBACK|POPULATION_GLOBAL": {
+    "accuracy_pct": 100.0,
+    "balanced_accuracy_pct": 100.0
+   },
+   "B2_TRUE_AS_FALLBACK|POPULATION_STANDARD": {
+    "accuracy_pct": 100.0,
+    "balanced_accuracy_pct": 100.0
+   },
+   "B2_TRUE_AS_FALLBACK|SIMPLE_VOTING": {
+    "accuracy_pct": 66.666666666667,
+    "balanced_accuracy_pct": 66.666666666667
+   },
+   "B2_TRUE_AS_FALLBACK|STANDARD_VOTING": {
+    "accuracy_pct": 100.0,
+    "balanced_accuracy_pct": 100.0
+   }
+  },
+  "native": {},
+  "predictions": {
+   "A_ALL_RULES|FIRST_MATCH": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ],
+   "A_ALL_RULES|GLOBAL_STRENGTH": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ],
+   "A_ALL_RULES|POPULATION_GLOBAL": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ],
+   "A_ALL_RULES|POPULATION_STANDARD": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ],
+   "A_ALL_RULES|SIMPLE_VOTING": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ],
+   "A_ALL_RULES|STANDARD_VOTING": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ],
+   "B2_TRUE_AS_FALLBACK|FIRST_MATCH": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ],
+   "B2_TRUE_AS_FALLBACK|GLOBAL_STRENGTH": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ],
+   "B2_TRUE_AS_FALLBACK|POPULATION_GLOBAL": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ],
+   "B2_TRUE_AS_FALLBACK|POPULATION_STANDARD": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ],
+   "B2_TRUE_AS_FALLBACK|SIMPLE_VOTING": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ],
+   "B2_TRUE_AS_FALLBACK|STANDARD_VOTING": [
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-versicolor",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica",
+    "Iris-virginica"
+   ]
+  },
+  "reducts": {},
+  "support_counts": [
+   32,
+   28,
+   4,
+   31,
+   5,
+   30
+  ],
+  "test_match_counts": [
+   10,
+   9,
+   11,
+   10,
+   2,
+   9
+  ],
+  "union_rules_in_order": [
+   [
+    [
+     [
+      "petal_length_bin",
+      "Low"
+     ]
+    ],
+    "Iris-setosa"
+   ],
+   [
+    [
+     [
+      "petal_length_bin",
+      "High"
+     ]
+    ],
+    "Iris-virginica"
+   ],
+   [
+    [
+     [
+      "petal_length_bin",
+      "Medium"
+     ]
+    ],
+    "Iris-virginica"
+   ],
+   [
+    [
+     [
+      "petal_width_bin",
+      "Medium"
+     ],
+     [
+      "petal_length_bin",
+      "Medium"
+     ]
+    ],
+    "Iris-versicolor"
+   ],
+   [
+    [
+     [
+      "petal_width_bin",
+      "High"
+     ],
+     [
+      "sepal_width_bin",
+      "Low"
+     ]
+    ],
+    "Iris-virginica"
+   ],
+   [
+    [
+     [
+      "sepal_length_bin",
+      "Low"
+     ]
+    ],
+    "Iris-setosa"
+   ]
+  ],
+  "variants": {
+   "A_ALL_RULES": {
+    "candidate_coverage_pct": 100.0,
+    "conflict_rate_pct": 33.333333333333,
+    "coverage_pct": 100.0,
+    "multi_rows": 10,
+    "no_hit_rows": 0
+   },
+   "B2_TRUE_AS_FALLBACK": {
+    "candidate_coverage_pct": 100.0,
+    "conflict_rate_pct": 33.333333333333,
+    "coverage_pct": 100.0,
+    "multi_rows": 10,
+    "no_hit_rows": 0
+   }
+  }
+ },
+ "trace_sha256": "88377888f1db1cce96dc66bc852fb2910c6de24e830e51cfa27b75a1c21b8eaf",
+ "trace_version": "engine-trace-v1-20261202"
+}
