@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+# LEM2 container entry point, v2 (2026-12-02). Outputs go to $LEM2_WORK (/work, mount a host directory there).
+# Scope: registered 188 / eligible 186 / excluded 2 (docker/DATASET_EXCLUSION_REGISTRY.json). V1 frozen code.
+set -euo pipefail
+REPO="${LEM2_REPO_DIR:-/opt/lem2}"
+WORK="${LEM2_WORK:-/work}"
+PY="${LEM2_PYTHON:-python}"
+REG="$REPO/docker/DATASET_EXCLUSION_REGISTRY.json"
+mkdir -p "$WORK" "${HOME:-$WORK/.home}"
+cd "$REPO"
+
+module_of() {
+  case "${1:-}" in
+    expanded) echo experiments.expanded_42seeds_20261120.run ;;      # 64/16/20 model, six fixed policies (main run)
+    protocol) echo experiments.protocol_compare_20261128.run ;;      # 80/20 holdout + 80(64/16)/20 nested
+    p602020)  echo experiments.protocol_602020_20261130.run ;;       # 80(60/20)/20 nested
+    *) echo "unknown experiment '${1:-}' (use: expanded | protocol | p602020)" >&2; exit 2 ;;
+  esac
+}
+
+excluded_ids() {
+  "$PY" -c "import json,sys; r=json.load(open(sys.argv[1],encoding='utf-8')); ids=[e['dataset'] for e in r['excluded'] if e.get('status')=='EXCLUDED_RESOURCE_LIMIT']; assert len(ids)==r['scope']['excluded_datasets']; print(' '.join(ids))" "$REG"
+}
+
+refuse_if_excluded() {   # $1 = comma list or single dataset id
+  local ex; ex="$(excluded_ids)"
+  IFS=',' read -ra ids <<< "${1:-}"
+  for d in "${ids[@]}"; do
+    for e in $ex; do
+      if [ "$d" = "$e" ]; then
+        echo "REFUSED: $d is EXCLUDED_RESOURCE_LIMIT (docker/DATASET_EXCLUSION_REGISTRY.json); un-excluding needs explicit researcher authorization" >&2
+        exit 3
+      fi
+    done
+  done
+}
+
+cgroup_limit_gb() {      # container memory limit (cgroup v2, then v1); prints nothing if unlimited
+  local v=""
+  if [ -r /sys/fs/cgroup/memory.max ]; then v="$(cat /sys/fs/cgroup/memory.max)"; fi
+  if [ -z "$v" ] && [ -r /sys/fs/cgroup/memory/memory.limit_in_bytes ]; then v="$(cat /sys/fs/cgroup/memory/memory.limit_in_bytes)"; fi
+  case "$v" in ""|max) return 0 ;; esac
+  # v1 reports a huge number when unlimited
+  if [ "$v" -ge 4611686018427387904 ] 2>/dev/null; then return 0; fi
+  "$PY" -c "import sys; print(f'{int(sys.argv[1])/2**30:.2f}')" "$v"
+}
+
+usage() {
+  cat <<'EOF'
+LEM2 reproduction container v2   (code commit: see `lem2 version`)
+
+  lem2 version                         code commit, Python/package versions, scope and exclusions
+  lem2 selftest                        offline tests (no network): equivalence, container contract, exclusions
+  lem2 smoke [EXPERIMENTS]             UCI20:iris seed 1 in each experiment (default: expanded,protocol,p602020),
+                                       verified bit-for-bit against bundled reference results (needs network)
+  lem2 list                            the 188 registered datasets with ELIGIBLE / EXCLUDED_RESOURCE_LIMIT status
+  lem2 run <expanded|protocol|p602020> <DATASET> <SEEDS> [TIMEOUT_S]
+                                       one dataset, e.g.  lem2 run p602020 UCI20:iris 1,2,3
+  lem2 run-all <expanded|protocol|p602020> [orchestrator options]
+                                       memory-aware parallel run of the 186 eligible (or --datasets A,B) datasets;
+                                       --mem-budget-gb is capped to the container cgroup limit minus the reserve
+  lem2 audit <expanded|protocol|p602020>   completeness / failure summary of /work/<experiment>
+  lem2 verify <NEW_DIR> <REFERENCE_DIR>    compare checkpoint JSONs (results must be identical; timing ignored)
+
+Experiments (all on the same outer 20 % test rows per dataset/seed)
+  expanded : 80(64/16)/20 model, six policies x two rule variants (the published main run)
+  protocol : 80/20 holdout vs nested 80(64/16)/20
+  p602020  : nested 80(60/20)/20 (60 % train / 20 % validation / 20 % test)
+Excluded (never scheduled, never retried): OML51:openml_1169, OML51:openml_42732.
+Default per-model deadline 2,700 s (published main-run contract). A larger TIMEOUT_S writes a separate contract.
+Checkpoints are resumable: re-running skips verified finished models.
+EOF
+}
+
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  help|-h|--help) usage ;;
+  version)
+    echo "code commit: $(cat /opt/LEM2_COMMIT 2>/dev/null || git rev-parse HEAD)"
+    "$PY" -c "import sys, numpy, pandas, scipy, pyarrow; print('python', sys.version.split()[0], '| numpy', numpy.__version__, '| pandas', pandas.__version__, '| scipy', scipy.__version__, '| pyarrow', pyarrow.__version__)"
+    "$PY" -c "import json; r=json.load(open('$REG',encoding='utf-8')); print('scope', r['scope']); print('excluded', [e['dataset'] for e in r['excluded']])"
+    lim="$(cgroup_limit_gb)"; echo "cgroup memory limit: ${lim:-unlimited} GB" ;;
+  selftest)
+    "$PY" -m pytest -q -p no:cacheprovider tests/test_bitset_union_equivalence.py docker/test_container_contract.py "$@" ;;
+  list)
+    "$PY" - "$REG" <<'PYEOF'
+import json, sys
+from experiments.expanded_42seeds_20261120.run import selected_registry
+reg = json.load(open(sys.argv[1], encoding="utf-8"))
+excl = {e["dataset"] for e in reg["excluded"]}
+_, c = selected_registry()
+for r in c.sort_values(["original_rows", "dataset"]).itertuples():
+    st = "EXCLUDED_RESOURCE_LIMIT" if r.dataset in excl else "ELIGIBLE"
+    print(f"{r.dataset:45s} {int(r.original_rows):>10,d}  {st}")
+print(f"registered {len(c)} / eligible {len(c) - len(excl & set(c.dataset))} / excluded {len(excl & set(c.dataset))}")
+PYEOF
+    ;;
+  run)
+    exp="${1:?experiment}"; ds="${2:?dataset}"; seeds="${3:?seeds e.g. 1,2,3}"; timeout="${4:-2700}"
+    refuse_if_excluded "$ds"
+    "$PY" -m "$(module_of "$exp")" --output "$WORK/$exp" --dataset "$ds" --seeds "$seeds" --workers 1 --timeout "$timeout" ;;
+  run-all)
+    exp="${1:?experiment}"; shift
+    timeout=2700; prev=""; budget=""
+    for a in "$@"; do
+      [ "$prev" = "--timeout" ] && timeout="$a"
+      [ "$prev" = "--datasets" ] && refuse_if_excluded "$a"
+      [ "$prev" = "--mem-budget-gb" ] && budget="$a"
+      prev="$a"
+    done
+    extra=()
+    lim="$(cgroup_limit_gb)"
+    if [ -n "$lim" ]; then
+      cap="$("$PY" -c "import sys; print(max(0.5, round(float(sys.argv[1]) - 1.0, 2)))" "$lim")"   # 1 GB headroom
+      if [ -z "$budget" ] || "$PY" -c "import sys; sys.exit(0 if float(sys.argv[1]) > float(sys.argv[2]) else 1)" "$budget" "$cap"; then
+        echo "cgroup limit ${lim} GB -> --mem-budget-gb ${cap}" >&2
+        extra=(--mem-budget-gb "$cap")
+      fi
+    fi
+    if [ ! -f "$WORK/$exp/RUN_MANIFEST.json" ]; then
+      "$PY" -m "$(module_of "$exp")" --output "$WORK/$exp" --dataset UCI20:iris --seeds 1 --workers 1 --timeout "$timeout"
+    fi
+    "$PY" -I docker/orchestrate.py --repo "$REPO" --python "$(command -v "$PY")" --module "$(module_of "$exp")" \
+      --main "$WORK/$exp" --work "$WORK/shards-$exp" --profile docker/schedule_profile.json "$@" "${extra[@]}" ;;
+  audit)
+    exp="${1:?experiment}"
+    "$PY" -m "$(module_of "$exp")" --audit --output "$WORK/$exp" ;;
+  verify)
+    "$PY" docker/verify_results.py "${1:?new dir}" "${2:?reference dir}" ;;
+  smoke)
+    rc=0
+    IFS=',' read -ra exps <<< "${1:-expanded,protocol,p602020}"
+    for exp in "${exps[@]}"; do
+      out="$WORK/smoke-$exp"; rm -rf "$out"
+      "$PY" -m "$(module_of "$exp")" --output "$out" --dataset UCI20:iris --seeds 1 --workers 1 --timeout 2700 >/dev/null
+      echo "== $exp"
+      "$PY" docker/verify_results.py "$out" "docker/reference/$exp" || rc=1
+    done
+    [ "$rc" = 0 ] && echo "SMOKE PASS" || echo "SMOKE FAIL"
+    exit "$rc" ;;
+  *) echo "unknown command: $cmd" >&2; usage; exit 2 ;;
+esac

@@ -1,0 +1,38 @@
+# syntax=docker/dockerfile:1
+# LEM2 reproduction image v2, built from a LOCAL source snapshot (no GitHub access or push needed).
+# The snapshot is `git archive` of one commit (docker/build_local.sh writes lem2_src.tar.gz + LEM2_COMMIT into the
+# build context), so the image still records exactly one code commit. Same pinned runtime as Dockerfile.
+#
+#   bash docker/build_local.sh [TAG]        # default tag lem2:v2-<short commit>
+FROM python:3.12.3-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+    LEM2_REPO_DIR=/opt/lem2 LEM2_WORK=/work HOME=/work/.home
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY lem2_src.tar.gz LEM2_COMMIT /tmp/ctx/
+RUN mkdir -p /opt/lem2 && tar -xzf /tmp/ctx/lem2_src.tar.gz -C /opt/lem2 \
+ && cp /tmp/ctx/LEM2_COMMIT /opt/LEM2_COMMIT && rm -rf /tmp/ctx \
+ && cd /opt/lem2 && git init -q && git config --system --add safe.directory /opt/lem2 \
+ && git -c user.name=build -c user.email=build@localhost add -A >/dev/null \
+ && git -c user.name=build -c user.email=build@localhost commit -q -m "snapshot of $(cat /opt/LEM2_COMMIT)" \
+ && echo "source commit $(cat /opt/LEM2_COMMIT)"
+# run.py records `git rev-parse HEAD` in RUN_MANIFEST.json; the snapshot repo's HEAD is a local wrapper commit,
+# so the true source commit is /opt/LEM2_COMMIT (printed by `lem2 version`).
+
+RUN pip install --no-cache-dir -r /opt/lem2/docker/requirements-docker.txt \
+ && python -c "import numpy, pandas, scipy, pyarrow; print('numpy', numpy.__version__, 'pandas', pandas.__version__)"
+
+RUN install -m 0755 /opt/lem2/docker/lem2 /usr/local/bin/lem2 \
+ && useradd -m -u 1000 lem2 \
+ && mkdir -p /work && chown lem2:lem2 /work
+
+USER lem2
+WORKDIR /opt/lem2
+VOLUME ["/work"]
+ENTRYPOINT ["lem2"]
+CMD ["help"]
