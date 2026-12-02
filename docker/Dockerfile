@@ -3,14 +3,14 @@
 # accelerated no-limit supplementary, 80/20 vs nested protocol comparison).
 # Raw third-party data is NOT included; sources are downloaded at run time (network needed).
 #
-#   docker build -t lem2:20261128 \
-#     --build-arg LEM2_REF=research/lem2-docker-20261128 \
+#   docker build -t lem2:v2 \
+#     --build-arg LEM2_REF=research/lem2-docker-v2-20261202 \
 #     --build-arg LEM2_EXPECT=<commit sha to assert, optional> \
 #     -f docker/Dockerfile docker/
 FROM python:3.12.3-slim-bookworm
 
 ARG LEM2_REPO=https://github.com/Jimmy0307/LEM2.git
-ARG LEM2_REF=research/lem2-docker-20261128
+ARG LEM2_REF=research/lem2-docker-v2-20261202
 ARG LEM2_EXPECT=""
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \

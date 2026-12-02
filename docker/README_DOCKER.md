@@ -97,4 +97,16 @@ exit code 3）或 `docker/orchestrate.py` 排程，也不會被重試。
 - **Resume**：重跑同一個 `/work/<experiment>` 會跳過已驗證完成的模型。
 - **本機建置（不需 push）**：`bash docker/build_local.sh [TAG]` 以 `git archive` 打包目前 commit（工作目錄必須乾淨），
   使用 `docker/Dockerfile.local` 建置；映像檔內 `/opt/LEM2_COMMIT` 記錄來源 commit（`lem2 version` 會顯示）。
+- **從 GitHub 建置 v2**（不需本機原始碼）：`docker build -t lem2:v2 --build-arg LEM2_REF=research/lem2-docker-v2-20261202
+  --build-arg LEM2_EXPECT=<commit> -f docker/Dockerfile docker/`。本分支 `docker/Dockerfile` 的預設 `LEM2_REF` 已指向 v2；
+  `LEM2_EXPECT` 會斷言 clone 到的 commit。
 - **驗收**：`lem2 selftest`（離線，含排除與 CLI 測試）、`lem2 smoke`（UCI20:iris seed 1 三種實驗，與內附參考結果逐位比對，需網路下載 iris）。
+
+### 正式執行規則與已知繞過風險（必讀）
+- **正式執行一律透過受控 Runner**：`lem2 run`、`lem2 run-all` 或 `docker/orchestrate.py`。這些路徑會讀取
+  `DATASET_EXCLUSION_REGISTRY.json`，拒絕永久排除的資料集（exit code 3），不會重試，也不會重新排程。
+- **已知繞過風險（保留，不修改凍結程式）**：凍結的實驗模組本身**沒有**檢查排除 registry。若繞過 `lem2`，
+  手動執行 `python -m <實驗模組> --dataset OML51:openml_1169 ...`，仍會啟動運算。這種執行不屬於正式執行，
+  結果不得併入正式結果。
+- 凍結模組的 `--audit`（`lem2 audit`）仍以註冊的 188 份為分母；可執行 186 份的完成度以 `lem2 list` 與 orchestrator 為準。
+- 解除排除需要研究者明確授權，並在 registry 中更新證據；不得以加大資源或切換協定的方式自行重試。
