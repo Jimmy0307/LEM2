@@ -32,16 +32,33 @@
 | # | 輸出檔 | 對照設計 |
 |---|---|---|
 | Q1 | `CONFLICT_ACCURACY_DECOMPOSITION.csv`、`RULE_QUALITY_DIAGNOSTICS.csv`、`REDUCT_ABLATION_RESULTS.csv` | 精確分解：gap = Single + Conflict + NoRule。C1 vs F1 vs F2 分離 local reduct 的影響；C0/F0 分離 reduct 本身的影響 |
-| Q2 | `PAIRED_PREDICTION_TRANSITIONS.csv`、`CONFLICT_ACCURACY_DECOMPOSITION.csv` | 逐列 transition（只有 A 對、只有 B 對、都對、都錯）；candidate recall（overall / covered / conflict） |
+| Q2 | `CONFLICT_ACCURACY_DECOMPOSITION.csv`、`RULE_QUALITY_DIAGNOSTICS.csv` | 精確分解（各 state 的比例與正確率）；candidate recall（overall / covered / conflict）。**逐列 transition 在正式結果中不提供**（見下方限制） |
 | Q3 | `FEATURE_SCALING_RESULTS.csv`、`statistics/FEATURE_SCALING_DATASET_LEVEL.csv` | 固定資料列、split 與 client allocation，只改變 budget（F2–F16、FULL）。用 4 種 ordering 分開「feature 數量」與「feature 品質」：SOURCE、MI_TRAIN、RANDOM、NOISE |
 | Q4 | `CLASS_SEPARABILITY_ANALYSIS.csv`（H）＋ R 的 ordering／reduct 對照 | MI_TRAIN vs RANDOM vs NOISE；global vs local precision |
 | Q5 | `POLICY_SELECTION_COMPARISON.csv` | 在每個 budget × ordering × arm 下記錄選出的 policy；accuracy 為主、BA 為 sensitivity；另記 policy spread |
+
+### 已知限制（Amendment A4，執行前已宣告）
+
+為了避免約 0.7 TB 的磁碟需求，遠端 pilot／full **不存逐列資料**，只輸出每個模型的彙總結果。
+
+**仍然完整的：**
+- 所有彙總指標；
+- **gap 精確分解**（Single / Conflict / NoRule 各貢獻多少 pp）：由每個模型額外輸出的分 state 計數算出，數學上和逐列算法完全相同；
+- candidate recall；
+- global vs local 規則 precision；
+- F3/F4 exact parity。
+
+**無法提供的：**
+- **逐列配對 transition**，也就是同一列「Centralized 對、IID 錯」與「IID 對、Centralized 錯」各幾筆；
+- 3×3 聯合 state 表。
+
+原因是這兩項需要兩個模型在同一列上的預測配對，彙總計數無法還原。它們只存在於 acceptance 的 3 個小資料集和本機 smoke，不作為正式估計。Q1／Q2 的機制改以精確分解回答。
 
 ### 本輪 Phase 3 的待決事項
 
 | 項目 | 狀態 |
 |---|---|
-| 遠端資源與執行 | 交接給遠端負責同學，見 `REMOTE_HANDOFF.md`。42-seed 全量要等 pilot 審查後另外核准 |
+| 遠端資源與執行 | 交接給遠端負責同學，見 `REMOTE_HANDOFF.md`。執行版本是 tag `phase3-remote-v2-20261204`，約需 100 GB 磁碟。42-seed 全量要等 pilot 審查後另外核准 |
 | Validation 選擇指標 | 目前以 accuracy 為主（依 11/30 closure contract，仍是 PROVISIONAL）。BA 結果已一起計算，改用 BA 不需要重跑（即 12/02 的 Q5） |
 | openml_1169、openml_42732 | 永久排除；要在遠端執行需要另立 contract |
 | 鎮遠 Missing Data、DRSA Real-data Criteria、Federated DRSA Aggregation | **仍在等教授確認**，本輪沒有實作 |
