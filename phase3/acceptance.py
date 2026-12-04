@@ -48,9 +48,14 @@ def main(argv=None):
     steps["P_exact_parity_fail_count"] = int((par["pass"].astype(str) != "True").sum()) if "pass" in par else 1
     steps["H_historical_mismatch_count"] = int((hist["status"] != "EXACT_MATCH").sum()) if "status" in hist else 1
     steps["H_historical_rows"] = int(len(hist))
+    dec = pd.read_csv(out / "assembled" / "CONFLICT_ACCURACY_DECOMPOSITION.csv")
+    d = dec.get("row_level_max_abs_diff")
+    steps["D_aggregate_vs_row_decomposition_mismatch"] = (int(d.isna().sum() + (d > 1e-9).sum()) if d is not None else 1)
+    steps["D_rows_checked"] = int(len(dec))
     ok = (all(steps[k] == 0 for k in ("A_run", "B_run", "C_resume", "A_vs_B_invariance", "A_vs_C_resume",
-                                       "P_exact_parity_fail_count", "H_historical_mismatch_count"))
-          and steps["H_historical_rows"] > 0)
+                                       "P_exact_parity_fail_count", "H_historical_mismatch_count",
+                                       "D_aggregate_vs_row_decomposition_mismatch"))
+          and steps["H_historical_rows"] > 0 and steps["D_rows_checked"] > 0)
     rec = {"status": "ACCEPTANCE_PASS" if ok else "ACCEPTANCE_FAIL", "steps": steps,
            "contract_sha256": hashlib.sha256(Path(a.contract).read_bytes()).hexdigest(),
            "params_sha256": params_sha256(), "commit": os.environ.get("LEM2_COMMIT", ""),

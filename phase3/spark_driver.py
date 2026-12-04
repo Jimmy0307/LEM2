@@ -107,6 +107,9 @@ def main(argv=None):
              .config("spark.driver.maxResultSize", "64m").config("spark.ui.enabled", "false")
              .config("spark.executorEnv.PYTHONHASHSEED", "0").getOrCreate())
     sc = spark.sparkContext
+    from .config import ROW_EVIDENCE_BY_STAGE
+    if stage["evidence"] != ROW_EVIDENCE_BY_STAGE[a.stage]:
+        raise SystemExit(f"refused: contract evidence={stage['evidence']!r} for {a.stage}, frozen {ROW_EVIDENCE_BY_STAGE[a.stage]!r}")
     args = (a.run, a.cache, a.contract, stage["evidence"], contract["limits"]["task_timeout_seconds"],
             contract["limits"]["task_memory_gib"], ",".join(stage["orderings"]))
     t0 = time.time()

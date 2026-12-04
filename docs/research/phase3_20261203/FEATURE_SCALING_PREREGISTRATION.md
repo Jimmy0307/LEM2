@@ -1,8 +1,9 @@
 # Phase 3 Preregistration — Feature Scaling and Centralized vs Federated IID
 
-Version `phase3-feature-iid-v1-20261203`. Frozen on 2026-12-03, before any formal (remote) run.
-The machine-readable copy of every value below is `phase3/config.py`. Its SHA-256 over the parameter set is
-`params_sha256 = 4b0449ebf6e9bbf3a2f77a744c7e770607598fcfcecba0dcc87967538a2c0eaa`. The runner writes it into
+Version `phase3-feature-iid-v2-20261204` (supersedes v1 `phase3-feature-iid-v1-20261203`, params
+`4b0449eb…`, before any formal run; the only change is Amendment A4 in §10). Frozen on 2026-12-04, before any
+formal (remote) run. The machine-readable copy of every value below is `phase3/config.py`. Its SHA-256 over the
+parameter set is `params_sha256 = a55bfdfb58914525ddaa530af28f16009111c4ade69e82df8b02b711d363157c`. The runner writes it into
 every checkpoint and refuses to resume a directory frozen with another value. Changing any parameter requires a
 new preregistration version. Local runs before this freeze were smoke tests only, on 6 small datasets (listed in
 §9); they are not used for any formal estimate.
@@ -112,7 +113,8 @@ What this round does not do:
   - Ordered rules, with provenance, global and local support and precision.
   - Per test and validation row: candidate decisions, default class, truth, per-policy predictions, state
     (SINGLE / CONFLICT / NO_RULE) and truth-in-candidates.
-  - Evidence mode: "all" in the pilot; in the 42-seed expansion, "core" (C0/C1/F0/F1/F2 under SOURCE and MI_TRAIN).
+  - Evidence mode (Amendment A4): per-row evidence is written only in the remote acceptance stage (3 small
+    datasets). Pilot and 42-seed stages write none; every aggregate row carries per-state counts instead (§10, A4).
 - No dataset or arm is kept or dropped on test performance.
 
 ## 6. Analysis (dataset = unit; seeds = repeated measures)
@@ -205,3 +207,33 @@ What this round does not do:
   accuracy/BA, as a sensitivity column.
 - The closure contract itself is marked PROVISIONAL pending professor confirmation. If the professor chooses
   BA, the BA columns become primary. No rerun is needed, because both are computed from the same models.
+
+**A4 — no per-row evidence in formal stages (storage; 2026-12-04, before any formal run). New prereg version v2.**
+- **Why:** writing per-row evidence for every model of the pilot was estimated at about 0.7 TB. Most of that comes
+  from two large datasets: openml_42769, about 375 GB, and covertype, about 218 GB. That much storage is not
+  available.
+- **What changes:**
+  - Pilot and full stages write no per-row evidence (`ROW_EVIDENCE_BY_STAGE`).
+  - Every aggregate row (model × split × variant × policy) now also stores per-state counts:
+    - `n_single`, `n_conflict`, `n_no_rule`;
+    - `correct_single`, `correct_conflict`, `correct_no_rule`;
+    - `cand_hit_covered`, `cand_hit_conflict`.
+  - Checkpoints keep only these aggregate rows and the rule tables. Estimated pilot size is 10–30 GB.
+- **What stays exact:**
+  - **Accuracy-gap decomposition** (§6.2: SINGLE / CONFLICT / NO_RULE contributions, state shares and
+    per-state accuracy). It is computed from the counts. Both arms of a pair are scored on the same test rows, so
+    gap = Σ_s (correct_s,A − correct_s,B) / n is exactly the row-level formula.
+  - **Candidate recall** (overall / covered / conflict).
+  - **Global vs local rule precision**, which comes from the rule tables.
+  - **The F3/F4 == C1 exact-parity gate.** It still compares every per-row prediction, in memory, on every model.
+- **Proof obligation (acceptance step D).** The remote acceptance stage keeps per-row evidence on its 3 small
+  datasets. There, the aggregate decomposition must equal the row-level decomposition on every pair, variant and
+  policy, within 1e-9. Formal compute is refused otherwise.
+- **LIMITATION (declared before running).** The following are **not available** for pilot or full results:
+  - **paired row transitions**: per-row counts of "A correct, B wrong", "B correct, A wrong", both correct and
+    both wrong;
+  - **the joint 3×3 state table** (A state × B state).
+  These need the two models' predictions paired on the same row, and aggregate counts cannot recover the pairing.
+  `PAIRED_PREDICTION_TRANSITIONS.csv` is therefore written as NOT_AVAILABLE in formal stages. These quantities
+  exist only for the acceptance datasets and the local smoke runs, and are not formal estimates. Q1 and Q2 are
+  answered with the exact decomposition, not with transitions.

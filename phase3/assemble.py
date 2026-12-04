@@ -18,7 +18,7 @@ import pandas as pd
 
 from fedrs.predict import POLICIES
 
-from .evidence import candidate_recall, decomposition, rule_quality, transitions
+from .evidence import aggregate_candidate_recall, aggregate_decomposition, candidate_recall, decomposition, rule_quality, transitions
 from .loader import frozen_meta
 
 PAIRS = (("C1", "F2"), ("C0", "F0"), ("C1", "F1"), ("F1", "F2"), ("C0", "C1"), ("F0", "F2"), ("C1G", "F2G"))
@@ -114,8 +114,10 @@ def main(run, out, hist=None):
             ev = load_ev(path, ctl, "test")
             if ev is not None:
                 evs[c] = ev
-                for v in ("A_ALL_RULES", "B2_TRUE_AS_FALLBACK"):
-                    rq[-1].update({f"{v}__{a}": b for a, b in candidate_recall(ev, v).items()})
+            for v in ("A_ALL_RULES", "B2_TRUE_AS_FALLBACK"):
+                r0 = next(r for r in ctl["rows"] if r["split"] == "test" and r["rule_variant"] == v)
+                rq[-1].update({f"{v}__{a}": b for a, b in (candidate_recall(ev, v) if ev is not None
+                                                           else aggregate_candidate_recall(r0)).items()})
             for v in ("A_ALL_RULES", "B2_TRUE_AS_FALLBACK"):
                 test = {r["selection_policy"]: r for r in ctl["rows"] if r["split"] == "test" and r["rule_variant"] == v}
                 pick = {}
@@ -135,12 +137,26 @@ def main(run, out, hist=None):
                             "test_ba_stv": test["STANDARD_VOTING"]["balanced_accuracy_pct"],
                             "test_acc_policy_spread": max(t["accuracy_pct"] for t in test.values()) - min(t["accuracy_pct"] for t in test.values())})
         for a, b in PAIRS:
-            if a in evs and b in evs:
-                for v in ("A_ALL_RULES", "B2_TRUE_AS_FALLBACK"):
-                    for p in POLICIES:
-                        base = {**k, "arm_a": a, "arm_b": b, "rule_variant": v, "policy": p}
+            ca, cb = rec["controls"].get(a, {}), rec["controls"].get(b, {})
+            if not (ca.get("rows") and cb.get("rows")):
+                continue
+            ta = {(r["rule_variant"], r["selection_policy"]): r for r in ca["rows"] if r["split"] == "test"}
+            tb = {(r["rule_variant"], r["selection_policy"]): r for r in cb["rows"] if r["split"] == "test"}
+            for v in ("A_ALL_RULES", "B2_TRUE_AS_FALLBACK"):
+                for p in POLICIES:
+                    base = {**k, "arm_a": a, "arm_b": b, "rule_variant": v, "policy": p}
+                    agg = aggregate_decomposition(ta[(v, p)], tb[(v, p)])
+                    row = {**base, "source": "AGGREGATE_COUNTS", **agg}
+                    if a in evs and b in evs:      # acceptance / smoke: prove aggregate == row-level, add joint table
+                        rl = decomposition(evs[a], evs[b], v, p)
+                        row["row_level_max_abs_diff"] = max(abs(rl[c] - agg[c]) for c in agg if c != "n"
+                                                            and not (rl[c] != rl[c] and agg[c] != agg[c]))
+                        row.update({c: x for c, x in rl.items() if c.startswith("joint_")})
                         trans.append({**base, **transitions(evs[a], evs[b], v, p)})
-                        dec.append({**base, **decomposition(evs[a], evs[b], v, p)})
+                    dec.append(row)
+    if not trans:
+        trans = [{"status": "NOT_AVAILABLE: no per-row evidence in this stage (Amendment A4). Paired row "
+                            "transitions (A-only / B-only correct) cannot be derived from aggregate counts."}]
     for name, rows in (("FEATURE_SCALING_RESULTS", res), ("REDUCT_ABLATION_RESULTS", red),
                        ("PAIRED_PREDICTION_TRANSITIONS", trans), ("CONFLICT_ACCURACY_DECOMPOSITION", dec),
                        ("RULE_QUALITY_DIAGNOSTICS", rq), ("POLICY_SELECTION_COMPARISON", sel),

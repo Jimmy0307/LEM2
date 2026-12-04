@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 
-PREREG_VERSION = "phase3-feature-iid-v1-20261203"
+PREREG_VERSION = "phase3-feature-iid-v2-20261204"
 SELECTION_SEED = 20261203                 # DATASET50 selection (select_dataset50.py)
 ORDERING_SEED = 20261203                  # RANDOM ordering / NOISE values: default_rng([ORDERING_SEED, seed, stream])
 SEEDS_PILOT = tuple(range(1, 11))         # 10-seed pilot
@@ -51,6 +51,10 @@ CONTROLS_BY_ORDERING = {"SOURCE": tuple(CONTROLS), "MI_TRAIN": tuple(CONTROLS),
                         "RANDOM": ("C1", "F2", "C1G", "F2G"), "NOISE": ("C1", "F2", "C1G", "F2G")}
 # Row-level evidence: "all" = every arm (10-seed pilot); "core" = C0/C1/F0/F1/F2 under SOURCE and MI_TRAIN only
 EVIDENCE_CORE = {"controls": ("C0", "C1", "F0", "F1", "F2"), "orderings": ("SOURCE", "MI_TRAIN")}
+# Amendment A4 (2026-12-04): formal stages write NO per-row evidence (storage ~0.7 TB otherwise). The exact
+# gap decomposition is computed from per-state counts in every aggregate row; acceptance keeps per-row evidence
+# on its 3 small datasets to prove aggregate == row-level. Paired row transitions are NOT available formally.
+ROW_EVIDENCE_BY_STAGE = {"acceptance": "all", "pilot": "none", "full": "none"}
 EXACT_PARITY_PAIRS = (("F3", "C1"), ("F4", "C1"))     # must be identical; failure stops the line
 
 

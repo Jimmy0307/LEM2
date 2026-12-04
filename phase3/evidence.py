@@ -13,6 +13,50 @@ import pandas as pd
 STATES = ("SINGLE", "CONFLICT", "NO_RULE")
 
 
+def state_counts(state, hit, covered_mask=None) -> dict:
+    """Per-variant counts stored in every aggregate row (Amendment A4)."""
+    st = np.asarray(state)
+    hit = np.asarray(hit, dtype=bool)
+    return {"n_single": int((st == "SINGLE").sum()), "n_conflict": int((st == "CONFLICT").sum()),
+            "n_no_rule": int((st == "NO_RULE").sum()),
+            "cand_hit_covered": int(hit[st != "NO_RULE"].sum()), "cand_hit_conflict": int(hit[st == "CONFLICT"].sum())}
+
+
+def correct_by_state(state, correct) -> dict:
+    st, c = np.asarray(state), np.asarray(correct, dtype=bool)
+    return {f"correct_{s.lower()}": int(c[st == s].sum()) for s in STATES}
+
+
+def aggregate_decomposition(ra: dict, rb: dict) -> dict:
+    """Exact gap decomposition from two aggregate rows scored on the same test rows (same n).
+    Identical to decomposition() on per-row evidence except that the joint 3x3 table needs row pairing."""
+    n = int(ra["eval_rows"])
+    if int(rb["eval_rows"]) != n:
+        raise AssertionError("paired models were scored on different row counts")
+    ca = sum(int(ra[f"correct_{s.lower()}"]) for s in STATES)
+    cb = sum(int(rb[f"correct_{s.lower()}"]) for s in STATES)
+    out = {"n": n, "gap_pp": 100.0 * (ca - cb) / n}
+    for s in STATES:
+        k = s.lower()
+        na, nb = int(ra[f"n_{k}"]), int(rb[f"n_{k}"])
+        out[f"contrib_{k}_pp"] = 100.0 * (int(ra[f"correct_{k}"]) - int(rb[f"correct_{k}"])) / n
+        out[f"share_a_{k}_pct"] = 100.0 * na / n
+        out[f"share_b_{k}_pct"] = 100.0 * nb / n
+        out[f"acc_a_given_{k}_pct"] = 100.0 * int(ra[f"correct_{k}"]) / na if na else float("nan")
+        out[f"acc_b_given_{k}_pct"] = 100.0 * int(rb[f"correct_{k}"]) / nb if nb else float("nan")
+    if abs(sum(out[f"contrib_{s.lower()}_pp"] for s in STATES) - out["gap_pp"]) > 1e-9:
+        raise AssertionError("aggregate decomposition does not sum to the gap")
+    return out
+
+
+def aggregate_candidate_recall(row: dict) -> dict:
+    n, cov, conf = int(row["eval_rows"]), int(row["eval_rows"]) - int(row["n_no_rule"]), int(row["n_conflict"])
+    return {"overall_candidate_recall_pct": float(row["candidate_coverage_pct"]),
+            "covered_candidate_recall_pct": 100.0 * int(row["cand_hit_covered"]) / cov if cov else float("nan"),
+            "conflict_candidate_recall_pct": 100.0 * int(row["cand_hit_conflict"]) / conf if conf else float("nan"),
+            "covered_rows": cov, "conflict_rows": conf}
+
+
 def align(ev_a: dict, ev_b: dict):
     if not np.array_equal(ev_a["row_id"], ev_b["row_id"]):
         raise AssertionError("paired models were scored on different rows")

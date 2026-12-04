@@ -1,8 +1,8 @@
 {
- "contract_version": "phase3-remote-v1-20261203",
+ "contract_version": "phase3-remote-v2-20261204",
  "status": "DRAFT_AWAITING_REMOTE_RESOURCE_PERMISSION",
- "prereg_version": "phase3-feature-iid-v1-20261203",
- "params_sha256": "4b0449ebf6e9bbf3a2f77a744c7e770607598fcfcecba0dcc87967538a2c0eaa",
+ "prereg_version": "phase3-feature-iid-v2-20261204",
+ "params_sha256": "a55bfdfb58914525ddaa530af28f16009111c4ade69e82df8b02b711d363157c",
  "scope": {
   "datasets": "docs/research/phase3_20261203/DATASET50_MANIFEST.csv (frozen; 50 datasets)",
   "never_included": [
@@ -92,7 +92,7 @@
     "RANDOM",
     "NOISE"
    ],
-   "evidence": "all"
+   "evidence": "none"
   },
   "full": {
    "seeds": [
@@ -150,13 +150,13 @@
     "RANDOM",
     "NOISE"
    ],
-   "evidence": "core",
+   "evidence": "none",
    "requires": "pilot ACCEPTANCE_PASS + pilot results reviewed + explicit human approval of remote resources"
   }
  },
  "acceptance_record": "/out/acceptance/ACCEPTANCE_RECORD.json",
  "stop_rules": [
-  "F3==C1 or F4==C1 exact parity failure: the dataset line stops (PARITY_STOP), evidence kept, no retry",
+  "F3==C1 or F4==C1 exact parity failure (checked in memory on every model): the dataset line stops (PARITY_STOP), no retry",
   "historical parity mismatch in acceptance: formal compute refused",
   "SOURCE_MISMATCH (raw SHA differs from frozen): dataset not cached; replacement only by selection rule R8 (reserve list), never by results",
   "exact reduct over 16 attributes or arm timeout/memory: RESOURCE_BLOCKED for that arm, recorded; never replaced by greedy or sampling (greedy arms are separately labelled C1G/F2G)",
@@ -164,7 +164,9 @@
  ],
  "result_return": {
   "github": "aggregate CSVs + statistics + manifests + SHA256SUMS committed to a NEW branch results/phase3-<stage>-<date> (never main, never force-push)",
-  "evidence": "per-row evidence + checkpoints archived as evidence_<stage>.tar.gz on the remote/archival store; only its SHA-256 is committed (contains per-row labels)",
+  "evidence": "no per-row evidence in pilot/full; checkpoints (aggregate rows + rule tables, est. 10-30 GB) are archived as evidence_<stage>.tar.gz on the remote store and may be deleted after the results bundle is verified; only its SHA-256 is committed",
   "verification": "sha256sum -c SHA256SUMS on the returned bundle; evidence archive SHA must match evidence_<stage>.tar.gz.sha256"
- }
+ },
+ "row_evidence_policy": "Amendment A4: pilot/full write NO per-row evidence (estimated ~0.7 TB for the pilot otherwise). Exact accuracy-gap decomposition (SINGLE/CONFLICT/NO_RULE) and candidate recall are computed from per-state counts stored in every aggregate row; acceptance keeps per-row evidence on 3 small datasets and must show aggregate == row-level (step D). LIMITATION: paired row transitions (rows where A is correct and B wrong, and vice versa) are NOT available for pilot/full.",
+ "disk_estimate": "pilot: ~10-30 GB checkpoints + a few GB dataset cache (cache can be deleted after the run); 100 GB free is ample"
 }

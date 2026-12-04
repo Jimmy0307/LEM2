@@ -26,6 +26,7 @@ from roughset.pipeline import induce_lem2_on_reduct
 from roughset.reduct import select_minimum_reduct
 from roughset.reduct_fast import greedy_pos
 
+from .evidence import correct_by_state, state_counts
 from .config import CONTROLS, DISCRETIZER, MAX_EXACT_FEATURES, VARIANTS
 
 
@@ -169,6 +170,7 @@ def score_split(frame, rules, ctx, target, split):
                 "candidate_coverage_pct": 100.0 * float(prof["truth_in_candidates"].mean()),
                 "conflict_rate_pct": 100.0 * float(prof["multi"].mean()), "rule_count": len(rules)}
         state = np.where(prof["no_hit"], "NO_RULE", np.where(prof["multi"], "CONFLICT", "SINGLE"))
+        base.update(state_counts(state, prof["truth_in_candidates"]))
         ev[f"{variant}__state"] = state
         ev[f"{variant}__truth_in_candidates"] = prof["truth_in_candidates"]
         ev[f"{variant}__n_matched"] = prof["n_matched_rules"]
@@ -177,7 +179,8 @@ def score_split(frame, rules, ctx, target, split):
             pred = resolve_scalable(mv, ctx, policy)
             s = scores(truth, pred)
             ev[f"{variant}__{policy}"] = np.asarray(pred, dtype=object)
-            rows.append({**base, "selection_policy": policy, "accuracy_pct": 100.0 * s["accuracy"],
+            rows.append({**base, **correct_by_state(state, np.asarray(pred, dtype=object) == truth),
+                         "selection_policy": policy, "accuracy_pct": 100.0 * s["accuracy"],
                          "balanced_accuracy_pct": 100.0 * s["ba"], "macro_f1_pct": 100.0 * s["macro_f1"]})
     return rows, ev
 

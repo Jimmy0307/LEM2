@@ -210,8 +210,8 @@ def run_budget(full, base, ordering, ordered, k, seed, timeout, path):
             if control == "F1":
                 entry["global_reduct"] = list(g)
             path.parent.mkdir(parents=True, exist_ok=True)
-            keep_ev = (EVIDENCE_MODE[0] == "all" or (control in C.EVIDENCE_CORE["controls"]
-                                                      and ordering in C.EVIDENCE_CORE["orderings"]))
+            keep_ev = EVIDENCE_MODE[0] != "none" and (
+                EVIDENCE_MODE[0] == "all" or (control in C.EVIDENCE_CORE["controls"] and ordering in C.EVIDENCE_CORE["orderings"]))
             for split, ev in (res.evidence.items() if keep_ev else ()):
                 ep = path.with_name(path.stem + f"__{control}__{split}.parquet")
                 evidence_frame(ev).to_parquet(ep, index=False)
@@ -264,7 +264,7 @@ def main(argv=None):
     ap.add_argument("--orderings", default=",".join(C.ORDERINGS))
     ap.add_argument("--contract", default="")
     ap.add_argument("--cache", default="data_cache/phase3")
-    ap.add_argument("--evidence", default="all", choices=("all", "core"))
+    ap.add_argument("--evidence", default="all", choices=("all", "core", "none"))
     ap.add_argument("--task-log", default="", help="per-task log path (Spark executors); default RUN_LOG.json")
     a = ap.parse_args(argv)
     datasets, seeds, protos = a.datasets.split(","), [int(s) for s in a.seeds.split(",")], a.protocols.split(",")

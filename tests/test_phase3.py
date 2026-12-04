@@ -200,3 +200,37 @@ def test_parity_record_skips_unscheduled_and_fails_asymmetric_blocks():
     # both blocked -> not evaluated (not a failure)
     r = parity_record({}, {"C1": blocked, "F3": blocked, "F4": blocked}, C.CONTROLS_BY_ORDERING["MI_TRAIN"])
     assert all(v["pass"] is None for v in r.values()) and len(r) == 2
+
+
+def test_aggregate_decomposition_equals_row_level():
+    """Amendment A4: per-state counts in aggregate rows reproduce the row-level decomposition exactly."""
+    from phase3.evidence import aggregate_candidate_recall, aggregate_decomposition, correct_by_state, state_counts
+    t = ["a", "b", "a", "b", "a", "b"]
+    ea = _ev(["a", "b", "b", "b", "a", "a"], ["SINGLE", "CONFLICT", "CONFLICT", "SINGLE", "NO_RULE", "CONFLICT"], t)
+    eb = _ev(["a", "a", "a", "a", "b", "b"], ["SINGLE", "SINGLE", "CONFLICT", "NO_RULE", "NO_RULE", "SINGLE"], t)
+
+    def agg(ev):
+        st, pred = ev["A_ALL_RULES__state"], ev["A_ALL_RULES__STANDARD_VOTING"]
+        hit = ev["A_ALL_RULES__truth_in_candidates"]
+        return {"eval_rows": len(t), "candidate_coverage_pct": 100.0 * hit.mean(),
+                **state_counts(st, hit), **correct_by_state(st, pred == ev["truth"])}
+    row = decomposition(ea, eb, "A_ALL_RULES", "STANDARD_VOTING")
+    ag = aggregate_decomposition(agg(ea), agg(eb))
+    for c in ag:
+        assert ag[c] == pytest.approx(row[c], nan_ok=True), c
+    cr, ar = candidate_recall(ea, "A_ALL_RULES"), aggregate_candidate_recall(agg(ea))
+    for c in ar:
+        assert ar[c] == pytest.approx(cr[c], nan_ok=True), c
+
+
+@needs_cache
+def test_formal_stages_write_no_row_evidence_but_keep_counts(tmp_path):
+    from phase3.config import ROW_EVIDENCE_BY_STAGE
+    assert ROW_EVIDENCE_BY_STAGE == {"acceptance": "all", "pilot": "none", "full": "none"}
+    h = _handle("PMLB:ecoli")
+    lay = make_layout(h.frame[list(h.features) + [h.target]], h.target, 1, "80_20")
+    cont, cat = _types(h, lay.train)
+    res = fit_control("C1", lay, list(h.features), cont, cat, h.target)
+    r = next(x for x in res.rows if x["split"] == "test")
+    assert r["n_single"] + r["n_conflict"] + r["n_no_rule"] == r["eval_rows"]
+    assert 100.0 * (r["correct_single"] + r["correct_conflict"] + r["correct_no_rule"]) / r["eval_rows"] ==         pytest.approx(r["accuracy_pct"])
