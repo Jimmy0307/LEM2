@@ -1,0 +1,13 @@
+{
+ "run_v2": "/home/user/lem2_backend_runs/v3_dev/none_v2",
+ "run_v3": "/home/user/lem2_backend_runs/v3_dev/none_v3",
+ "only_v2": 0,
+ "only_v3": 0,
+ "common": 252,
+ "arms_compared": 858,
+ "arms_ok_both": 858,
+ "fields_compared": 25764,
+ "field_differences": 0,
+ "mismatch_rows": 0,
+ "status": "IDENTICAL_ON_COMMON_SUCCESS_SET"
+}
