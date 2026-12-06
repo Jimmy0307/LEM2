@@ -237,6 +237,9 @@ def test_second_kill_is_resource_blocked_and_counts_as_task_failure(tmp_path):
     assert [a["failure_class"] for a in _attempts(run, 0)] == ["KILLED_UNATTRIBUTED", "KILLED_UNATTRIBUTED"]
     pr = _progress(run)
     assert pr["tasks_failed"] == 1 and pr["tasks_total"] == 30
+    assert pr["tasks_complete"] == 29                        # a failed task is never also counted complete
+    log = json.loads((run / "task_logs" / f"{_jid(0)}.json").read_text())
+    assert log[0]["status"].startswith("FAILED")
 
 
 def test_memory_guard_kills_overrun_and_retries_with_bigger_tier(tmp_path):
@@ -326,3 +329,90 @@ def test_excluded_dataset_refused(tmp_path):
     man.write_text("dataset\n" + C.PERMANENTLY_EXCLUDED[0] + "\n")
     rc, out = _sched(cp, man, run, cache, "--plan-only")
     assert rc != 0 and "permanently excluded" in out
+
+
+@pytest.mark.skipif(os.environ.get("LEM2_OOM_DRILL") != "1", reason="kernel OOM drill: only inside a memory-limited "
+                    "container (docker/phase3/remote_run_v3.sh oom_drill)")
+def test_real_cgroup_oom_kill_opens_breaker(tmp_path):
+    from phase3.resources import oom_kill_count
+    assert oom_kill_count() is not None, "cgroup memory.events not readable"
+    big = [{"name": n, "max_cells": m, "reservation_gib": 64} for n, m in (("S", 10**6), ("M", 10**7), ("L", 4 * 10**7),
+                                                                          ("XL", None))]
+    cp, man, run, cache = _setup(tmp_path, n_ds=30, plan={_jid(0): ["hog:4000", "ok"]},
+                                 sched={"memory_tiers": big, "memory_budget_gib": 64})       # guard never fires
+    rc, out = _sched(cp, man, run, cache)
+    assert rc == 4, out
+    br = json.loads((run / "scheduler" / "CIRCUIT_BREAKER.json").read_text())
+    assert br["class"] == "OOM_KILLED" and br["cgroup"].get("events", {}).get("oom_kill", 0) >= 1
+    assert [a["failure_class"] for a in _attempts(run, 0)] == ["OOM_KILLED"]
+    (tmp_path / "ack.json").write_text(json.dumps({"breaker_id": br["breaker_id"], "diagnosis": "drill: 4 GB hog in "
+                                                   "a 1 GB container", "action": "retry once"}))
+    rc, out = _sched(cp, man, run, cache, "--diagnosis-ack", str(tmp_path / "ack.json"))
+    assert rc == 0, out
+    assert [a["failure_class"] for a in _attempts(run, 0)] == ["OOM_KILLED", None]
+
+
+def test_final_failure_in_skipped_budget_still_counts(tmp_path):
+    # multi-budget job: F2 becomes RESOURCE_BLOCKED after its retry, then the job dies at F4; on the next launch F2
+    # is skipped (checkpoint exists) and must still be reported as a task failure
+    cp, man, run, cache = _setup(tmp_path, n_ds=30, plan={_jid(0): ["sigkill", "sigkill", "sigkill@F4", "ok"]})
+    rc, out = _sched(cp, man, run, cache)
+    for n in range(3):
+        assert rc == 4, out
+        br = json.loads((run / "scheduler" / "CIRCUIT_BREAKER.json").read_text())
+        (tmp_path / "ack.json").write_text(json.dumps({"breaker_id": br["breaker_id"], "diagnosis": "test"}))
+        rc, out = _sched(cp, man, run, cache, "--diagnosis-ack", str(tmp_path / "ack.json"))
+    assert rc == 1, out
+    led = _ledger(run)[_jid(0)]
+    assert led["state"] == "COMPLETE"
+    assert any(f["arm_file"].startswith("seed01__80_20__SOURCE__F2__C1") for f in led["attempts"][-1]["final_failed_arms"])
+    f4 = json.loads((run / "checkpoints" / "FAKE__d00" / "arms" / "seed01__80_20__SOURCE__F4__C1.attempts.json").read_text())
+    assert [x["failure_class"] for x in f4] == ["KILLED_UNATTRIBUTED", None]
+    pr = _progress(run)
+    assert pr["tasks_failed"] == 1 and pr["tasks_complete"] == 29
+
+
+def test_restart_stops_live_orphan_before_relaunch(tmp_path):
+    cp, man, run, cache = _setup(tmp_path, n_ds=1, plan={_jid(0): ["sleep:120", "ok"]})
+    p = subprocess.Popen(_args(cp, man, run, cache), cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         text=True)
+    deadline, pid = time.time() + 60, None
+    while time.time() < deadline and pid is None:
+        led = _ledger(run) if (run / "scheduler" / "jobs").exists() else {}
+        r = led.get(_jid(0))
+        if r and r["state"] == "RUNNING" and _attempts_exist(run):
+            pid = r["attempts"][-1]["pid"]
+        time.sleep(0.1)
+    assert pid
+    p.kill()                                                 # scheduler dies, the job group survives (own session)
+    p.communicate(timeout=30)
+    from phase3.scheduler import orphan_alive
+    assert orphan_alive(pid, _jid(0))
+    rc, out = _sched(cp, man, run, cache)
+    assert rc == 0, out
+    assert not orphan_alive(pid, _jid(0))
+    at = _ledger(run)[_jid(0)]["attempts"]
+    assert at[0]["failure_class"] == "OPERATOR_INTERRUPT" and at[0]["orphan_was_alive"] is True
+    assert [a["failure_class"] for a in _attempts(run, 0)] == ["OPERATOR_INTERRUPT", None]   # no retry consumed
+
+
+def _attempts_exist(run):
+    return (run / "checkpoints" / "FAKE__d00" / "arms" / "seed01__80_20__SOURCE__F2__C1.attempts.json").exists()
+
+
+def test_asymmetric_execution_failure_is_not_a_parity_failure():
+    from phase3.runner import parity_record
+    ok = {"status": "OK"}
+    blocked = {"status": "RESOURCE_BLOCKED: OOM_KILLED_AFTER_RETRY (attempts=2)", "failure_class": "OOM_KILLED"}
+    timeout = {"status": "RESOURCE_BLOCKED: TIMEOUT>3600s", "failure_class": "ARM_TIMEOUT"}
+    rec = parity_record({}, {"C1": ok, "F3": blocked, "F4": timeout}, ["C1", "F3", "F4"], {})
+    assert rec["F3==C1"]["pass"] is None and rec["F3==C1"]["reason"].startswith("NOT_EVALUATED_EXECUTION_FAILURE")
+    assert rec["F4==C1"]["pass"] is False and rec["F4==C1"]["reason"].startswith("ASYMMETRIC_BLOCK")  # V2 rule kept
+
+
+def test_audit_refuses_out_containing_run(tmp_path):
+    run = tmp_path / "a" / "run"
+    run.mkdir(parents=True)
+    p = subprocess.run([sys.executable, "-m", "phase3.checkpoint_audit", str(run), str(tmp_path / "a")], cwd=ROOT,
+                       capture_output=True, text=True)
+    assert p.returncode != 0 and "disjoint" in (p.stdout + p.stderr)

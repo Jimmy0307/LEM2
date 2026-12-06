@@ -46,7 +46,7 @@ from .armstore import atomic_json, close_open_attempts
 from .exec_config import EXECUTION_VERSION, param_hashes
 from .loader import frozen_meta
 from .orderings import budgets_for
-from .resources import cgroup_memory, group_rss_bytes, oom_kill_count
+from .resources import cgroup_memory, group_pids, group_rss_bytes, oom_kill_count
 
 GIB = 1 << 30
 EXIT_STOP_RULE, EXIT_BREAKER, EXIT_OPERATOR = 3, 4, 75
@@ -195,6 +195,49 @@ def checkpoint_done(run, job: Job, run_ident: dict) -> bool:
     return True
 
 
+def checkpoint_failed_arms(run, job: Job) -> list:
+    """Arms recorded as task failures (RESOURCE_BLOCKED after the retry limit) in this job's budget checkpoints.
+    Read from disk so the stop rule sees them whether the budget ran in this attempt or was skipped on resume."""
+    base = Path(run) / "checkpoints" / job.dataset.replace(":", "__", 1)
+    out = []
+    for o in job.orderings:
+        for b in job.budgets:
+            p = base / f"seed{job.seed:02d}__{job.protocol}__{o}__{b}.json"
+            if not p.exists():
+                continue
+            try:
+                rec = json.loads(p.read_text())
+            except ValueError:
+                continue
+            for arm, e in sorted(rec.get("controls", {}).items()):
+                if e.get("counts_as_task_failure"):
+                    out.append({"arm_file": f"{p.stem}__{arm}.json", "status": e.get("status")})
+    return out
+
+
+def _merge_failed(*lists):
+    seen, out = set(), []
+    for lst in lists:
+        for x in lst or []:
+            if x.get("arm_file") not in seen:
+                seen.add(x.get("arm_file"))
+                out.append(x)
+    return out
+
+
+def orphan_alive(pgid, job_id) -> bool:
+    """True if process group pgid still has a member whose command line carries this job id (guards pid reuse)."""
+    if not pgid:
+        return False
+    for pid in group_pids(int(pgid)):
+        try:
+            if job_id.encode() in Path(f"/proc/{pid}/cmdline").read_bytes():
+                return True
+        except OSError:
+            continue
+    return False
+
+
 class Scheduler:
     def __init__(self, a, contract, stage_name):
         self.a = a
@@ -209,6 +252,7 @@ class Scheduler:
         self.workers = int(a.workers or self.sched["workers"])
         self.running = {}                       # pid -> dict(job, proc, start, res, peak, killed_by)
         self.stop_requested = None
+        self.stop_sent_at = None
         self.events = []
         self.oom0 = oom_kill_count()
 
@@ -268,6 +312,7 @@ class Scheduler:
                    MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
         (sd / "stdio").mkdir(parents=True, exist_ok=True)
         (sd / "job_logs").mkdir(parents=True, exist_ok=True)
+        (sd / "job_logs" / f"{self._fn(job)}.json").unlink(missing_ok=True)     # never read a previous attempt's log
         out = open(sd / "stdio" / f"{self._fn(job)}.out", "ab")
         proc = subprocess.Popen(cmd, env=env, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
         job.state = "RUNNING"
@@ -331,14 +376,15 @@ class Scheduler:
         oom_now = oom_kill_count()
         at.update(ended_utc=_now(), returncode=rc, wall_seconds=round(time.time() - r["start"], 2),
                   peak_group_rss_gib=round(r["peak"] / GIB, 4), oom_kill_after=oom_now,
-                  job_log_status=rec.get("status"), final_failed_arms=rec.get("final_failed_arms", []))
+                  job_log_status=rec.get("status"),
+                  final_failed_arms=_merge_failed(rec.get("final_failed_arms"), checkpoint_failed_arms(self.run, job)))
         cls = None
         if rc == 0:
             job.state = "COMPLETE"
-        elif rc == EXIT_OPERATOR or r["killed_by"] == "OPERATOR_INTERRUPT":
+        elif rc == EXIT_OPERATOR or (rc < 0 and r["killed_by"] == "OPERATOR_INTERRUPT"):
             job.state, cls = "PENDING", "OPERATOR_INTERRUPT"
-        elif rc < 0 or r["killed_by"]:
-            if r["killed_by"]:
+        elif rc < 0:
+            if r["killed_by"] in ("MEMORY_GUARD_KILLED", "JOB_TIMEOUT"):
                 cls = r["killed_by"]
             elif rc == -signal.SIGKILL and at.get("oom_kill_before") is not None and oom_now is not None \
                     and oom_now > at["oom_kill_before"]:
@@ -388,7 +434,7 @@ class Scheduler:
         by_task = {}
         for j in jobs:
             by_task.setdefault(j.task_id, []).append(j.state)
-        complete = sum(1 for v in by_task.values() if all(s == "COMPLETE" for s in v))
+        complete = sum(1 for t, v in by_task.items() if t not in bad and all(s == "COMPLETE" for s in v))
         rec = {"utc": _now(), "stage": self.stage_name, "execution_version": EXECUTION_VERSION,
                "tasks_total": len(tasks), "tasks_complete": complete, "tasks_failed": len(bad),
                "task_failure_fraction": len(bad) / max(1, len(tasks)),
@@ -411,11 +457,14 @@ class Scheduler:
             by_task.setdefault(j.task_id, []).append(j)
         d = self.run / "task_logs"
         d.mkdir(parents=True, exist_ok=True)
+        bad = self.failed_tasks(jobs)
         for tid, js in by_task.items():
             if any(j.state in ("PENDING", "RUNNING") for j in js):
                 continue
             states = [j.state for j in js]
             st = "COMPLETE" if all(s == "COMPLETE" for s in states) else next(s for s in states if s != "COMPLETE")
+            if tid in bad and st == "COMPLETE":
+                st = "FAILED: RESOURCE_BLOCKED_AFTER_RETRY"     # every job ran, but an arm is a final task failure
             j0 = js[0]
             atomic_json(d / f"{tid}.json", [{"dataset": j0.dataset, "seed": j0.seed, "protocol": j0.protocol,
                                             "status": st, "jobs": {j.job_id: j.state for j in js}}])
@@ -433,15 +482,12 @@ class Scheduler:
                      "evidence_mode": self.stage["evidence"]}
         for j in jobs:
             self.ledger.load(j)
-            if j.state == "RUNNING":                  # scheduler itself died: the job's attempt is unclassified
-                j.attempts[-1].update(failure_class="KILLED_UNATTRIBUTED", ended_utc=_now(), scheduler_restart=True)
-                close_open_attempts(self.run, j.dataset, [f"seed{j.seed:02d}__{j.protocol}__{o}__{b}"
-                                                          for o in j.orderings for b in j.budgets],
-                                    j.job_id, "KILLED_UNATTRIBUTED", {"scheduler_restart": True})
-                j.state = "PENDING"
-                self.ledger.save(j)
+            if j.state == "RUNNING":                  # the scheduler itself died while this job ran
+                self._recover_running(j)
             if j.state == "PENDING" and checkpoint_done(self.run, j, run_ident):
                 j.state = "COMPLETE"
+                j.attempts.append({"n": len(j.attempts) + 1, "source": "CHECKPOINT_SCAN", "utc": _now(),
+                                   "final_failed_arms": checkpoint_failed_arms(self.run, j)})
                 self.ledger.save(j)
         stopped = {p.stem for p in (self.run / "STOP").glob("*.json")} if (self.run / "STOP").exists() else set()
         if self.breaker_path().exists():
@@ -470,8 +516,12 @@ class Scheduler:
         last_sample = last_prog = last_arms = 0.0
         breaker = False
         stop_hit = False
+        operator_pending = False
         while order or self.running:
+            self._operator_stop_step()
             for job, cls in self.reap(jobs, len(tasks)):
+                if cls == "OPERATOR_INTERRUPT":
+                    operator_pending = True           # stays PENDING for the next scheduler invocation
                 if cls in ("OOM_KILLED", "KILLED_UNATTRIBUTED") and not breaker:
                     breaker = True
                     self.open_breaker(job, cls)
@@ -519,11 +569,12 @@ class Scheduler:
         prog = self.progress(jobs, tasks, final=True)
         summary = {**prog, "events": len(self.events), "contract_sha256": hashlib.sha256(Path(a.contract).read_bytes()).hexdigest(),
                    **hashes, "commit": os.environ.get("LEM2_COMMIT", ""), "image": os.environ.get("LEM2_PHASE3_IMAGE", ""),
-                   "order": a.order, "workers": self.workers, "runner_module": a.runner_module}
+                   "order": a.order, "workers": self.workers, "runner_module": a.runner_module,
+                   "job_unit_override": a.job_unit}
         atomic_json(self.run / "scheduler" / f"SCHEDULER_SUMMARY_{int(time.time())}.json", summary)
         print(json.dumps({k: summary[k] for k in ("tasks_total", "tasks_complete", "tasks_failed", "jobs_by_state",
                                                   "breaker_open")}))
-        if self.stop_requested:
+        if self.stop_requested or operator_pending:
             return EXIT_OPERATOR
         if breaker:
             return EXIT_BREAKER
@@ -532,18 +583,46 @@ class Scheduler:
         return int(prog["tasks_failed"] > 0)
 
     def _on_signal(self, signum, frame):
-        self.stop_requested = signal.Signals(signum).name
-        self.log_event("OPERATOR_STOP", signal=self.stop_requested)
-        for pid, r in self.running.items():
-            r["killed_by"] = r["killed_by"] or "OPERATOR_INTERRUPT"
-            self._kill(pid, signal.SIGTERM)
+        """Only records the request; the main loop fans out SIGTERM, keeps reaping and escalates after the grace."""
+        self.stop_requested = self.stop_requested or signal.Signals(signum).name
+
+    def _operator_stop_step(self):
+        if not self.stop_requested:
+            return
         grace = float(self.sched.get("operator_grace_seconds", 120))
-        deadline = time.time() + grace
-        while time.time() < deadline and any(r["proc"].poll() is None for r in self.running.values()):
-            time.sleep(0.5)
-        for pid, r in self.running.items():
-            if r["proc"].poll() is None:
+        if self.stop_sent_at is None:
+            self.stop_sent_at = time.time()
+            self.log_event("OPERATOR_STOP", signal=self.stop_requested)
+        for pid, r in self.running.items():         # also reaches jobs launched while the signal was pending
+            if r.get("term_sent") is None:
+                r["killed_by"] = r["killed_by"] or "OPERATOR_INTERRUPT"
+                r["term_sent"] = time.time()
+                self._kill(pid, signal.SIGTERM)
+            elif time.time() - r["term_sent"] > grace and r["proc"].poll() is None:
                 self._kill(pid, signal.SIGKILL)
+
+    def _recover_running(self, j: Job):
+        """Ledger says RUNNING: the scheduler died. A still-alive orphan group of this job is stopped first (SIGTERM,
+        grace, SIGKILL) so the job is never run twice concurrently; it is an orchestrator interruption
+        (OPERATOR_INTERRUPT, no retry consumed). A dead group is an unclassified kill (KILLED_UNATTRIBUTED)."""
+        pgid = j.attempts[-1].get("pid") if j.attempts else None
+        alive = orphan_alive(pgid, j.job_id)
+        if alive:
+            self._kill(int(pgid), signal.SIGTERM)
+            deadline = time.time() + float(self.sched.get("operator_grace_seconds", 120))
+            while time.time() < deadline and orphan_alive(pgid, j.job_id):
+                time.sleep(0.2)
+            while orphan_alive(pgid, j.job_id):
+                self._kill(int(pgid), signal.SIGKILL)
+                time.sleep(0.2)
+        cls = "OPERATOR_INTERRUPT" if alive else "KILLED_UNATTRIBUTED"
+        j.attempts[-1].update(failure_class=cls, ended_utc=_now(), scheduler_restart=True, orphan_was_alive=alive)
+        close_open_attempts(self.run, j.dataset, [f"seed{j.seed:02d}__{j.protocol}__{o}__{b}"
+                                                  for o in j.orderings for b in j.budgets],
+                            j.job_id, cls, {"scheduler_restart": True, "orphan_was_alive": alive})
+        j.state = "PENDING"
+        self.ledger.save(j)
+        self.log_event("RECOVER_RUNNING", job=j.job_id, orphan_was_alive=alive, failure_class=cls)
 
 
 def arm_metrics(run) -> dict:
@@ -578,6 +657,8 @@ def main(argv=None):
     ap.add_argument("--stop-after-jobs", type=int, default=0, help="acceptance resume test: launch only N jobs")
     ap.add_argument("--diagnosis-ack", default="")
     ap.add_argument("--plan-only", action="store_true")
+    ap.add_argument("--job-unit", default="", choices=("", "budget", "ordering", "task"),
+                    help="override the contract's job granularity for every tier (execution only; recorded)")
     ap.add_argument("--runner-module", default="phase3.runner", help="tests only (fault injection); refused for pilot/full")
     a = ap.parse_args(argv)
     if a.runner_module != "phase3.runner" and a.stage in ("pilot", "full"):
@@ -602,6 +683,8 @@ def main(argv=None):
     if stage["evidence"] != C.ROW_EVIDENCE_BY_STAGE[a.stage]:
         raise SystemExit(f"refused: contract evidence={stage['evidence']!r} for {a.stage}")
     a.order = a.order or contract["scheduler"].get("order", "light_first")
+    if a.job_unit:
+        contract["scheduler"] = {**contract["scheduler"], "job_unit": a.job_unit, "job_unit_by_tier": {}}
     Path(a.run).mkdir(parents=True, exist_ok=True)
     (Path(a.run) / "scheduler").mkdir(parents=True, exist_ok=True)
     return Scheduler(a, contract, a.stage).execute()

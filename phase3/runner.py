@@ -29,7 +29,7 @@ from harness.components import feature_types
 from harness.contracts import DatasetHandle
 
 from . import config as C
-from .armstore import ArmStore, InterruptedTwice, ResumeRefused, failure_class
+from .armstore import RESOURCE_FINAL, ArmStore, InterruptedTwice, ResumeRefused, failure_class
 from .controls import (BudgetDisc, ResourceBlocked, exact_cap_message, exact_global_reduct, fit_control,
                        global_input_key, make_layout, raw_clients_for)
 from .evidence import evidence_frame
@@ -155,6 +155,11 @@ def parity_record(results: dict, controls: dict, scheduled, digests: dict | None
                 rec[f"{a}=={b}"] = chk
             else:
                 rec[f"{a}=={b}"] = exact_parity(results[a], results[b])
+        elif (ok_a or ok_b) and any(controls.get(x, {}).get("failure_class") in RESOURCE_FINAL for x in (a, b)):
+            # V3-only process-level kill after the retry limit: an execution failure already counted as a task
+            # failure, not evidence that the two computation paths differ (reported as a success-set change)
+            rec[f"{a}=={b}"] = {"pass": None, "reason": "NOT_EVALUATED_EXECUTION_FAILURE: " + ", ".join(
+                f"{x}={controls.get(x, {}).get('status', 'NOT_RUN')}" for x in (a, b))}
         elif ok_a or ok_b:
             rec[f"{a}=={b}"] = {"pass": False, "reason": "ASYMMETRIC_BLOCK: " + ", ".join(
                 f"{x}={controls.get(x, {}).get('status', 'NOT_RUN')}" for x in (a, b))}
@@ -204,6 +209,7 @@ def run_task(full: FullSource, seed: int, protocol: str, orderings, out: Path, t
             path = out / "checkpoints" / full.dataset.replace(":", "__", 1) / f"seed{seed:02d}__{protocol}__{ordering}__{label}.json"
             check_stop(out, full.dataset)
             if resume_skip(path, run_meta, out, full.dataset):
+                _note_final_failures(path)            # a skipped budget still reports its final arm failures
                 continue
             rec = {"dataset": full.dataset, "seed": seed, "protocol": protocol, "ordering": ordering, "budget": label,
                    "k": k, "budget_status": status, **run_meta, "layout": base.hashes, "row_order": base.row_order,
@@ -218,6 +224,12 @@ def run_task(full: FullSource, seed: int, protocol: str, orderings, out: Path, t
                 write_stop(out, full.dataset, f"{seed} {protocol} {ordering} {label}: {rec['parity']}")
                 raise ParityStop(f"{full.dataset} seed={seed} {protocol} {ordering} {label}: {rec['parity']}")
     return records
+
+
+def _note_final_failures(path: Path):
+    for arm, e in sorted(json.loads(path.read_text()).get("controls", {}).items()):
+        if e.get("counts_as_task_failure"):
+            FINAL_FAILED_ARMS.append({"arm_file": f"{path.stem}__{arm}.json", "status": e.get("status")})
 
 
 def _budget_layout(full, base, ordering, feats, seed):
@@ -438,6 +450,10 @@ def main(argv=None):
     mf = out / "RUN_MANIFEST.json"
     if mf.exists() and json.loads(mf.read_text())["params_sha256"] != run_meta["params_sha256"]:
         raise SystemExit("frozen parameters changed; use a new output directory")
+    if mf.exists() and json.loads(mf.read_text()).get("execution_version") != EXECUTION_VERSION and not a.accept_v2_checkpoints:
+        raise SystemExit(f"resume refused: {out} was written by execution version "
+                         f"{json.loads(mf.read_text()).get('execution_version', 'V2')!r}; V3 results are a separate run "
+                         f"(decision Q9). Use a new output directory (or --accept-v2-checkpoints for the audit only).")
     if not mf.exists():
         tmp = mf.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_text(json.dumps({**run_meta, "params": C.params(), "param_hashes": hashes,

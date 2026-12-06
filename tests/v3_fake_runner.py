@@ -51,42 +51,48 @@ def main():
     labels = [lab for lab, _k, _st in budgets_for(int(meta["full_features"]))]
     budgets = [x for x in a.budgets.split(",") if x] or labels
     final_failed, status, interrupted = [], "COMPLETE", False
-    first = True                                   # the injected behaviour applies to the first budget label only
+    target = None                                  # "beh@LABEL": behaviour at that budget label; else first label run
+    if "@" in b:
+        b, target = b.split("@", 1)
+    first = True
     try:
         for o in a.orderings.split(","):
             for lab in budgets:
                 path = out / "checkpoints" / ds.replace(":", "__", 1) / f"seed{seed:02d}__{proto}__{o}__{lab}.json"
-                if path.exists():
+                if path.exists():                  # skipped on resume: still report its final arm failures
+                    c1 = json.loads(path.read_text())["controls"]["C1"]
+                    if c1.get("counts_as_task_failure"):
+                        final_failed.append({"arm_file": f"{path.stem}__C1.json", "status": c1["status"]})
                     continue
                 store = ArmStore(path, ident, a.job_id, int(a.retry_limit or 1))
                 final, _cls = store.decide("C1")
+                act = b if ((target is None and first) or target == lab) else "ok"
+                first = False
                 arm_status = "OK"
                 if final:
-                    first = False
                     final_failed.append({"arm_file": store.path("C1").name, "status": final})
                     arm_status = final
                 else:
                     store.start("C1")
-                    if not first:
-                        b = "ok"
-                    if b == "sigkill":
+                    if act == "sigkill":
                         os.kill(os.getpid(), signal.SIGKILL)
-                    if b.startswith("hog:"):
-                        blob = bytearray(int(b[4:]) << 20)
+                    if act.startswith("hog:"):
+                        blob = bytearray(int(act[4:]) << 20)
                         for i in range(0, len(blob), 4096):
                             blob[i] = 1
                         time.sleep(60)
-                    if b.startswith("sleep:"):
-                        time.sleep(float(b[6:]))
-                    if b == "fail":
+                    if act.startswith("sleep:"):
+                        time.sleep(float(act[6:]))
+                    if act == "fail":
                         raise RuntimeError("injected program error")
                     store.end("C1", "OK", None)
                     store.save("C1", {"status": "OK", "failure_class": None})
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(json.dumps({**ident, "dataset": ds, "seed": seed, "protocol": proto, "ordering": o,
-                                            "budget": lab, "complete": True, "controls": {"C1": {"status": arm_status}}}))
-                first = False
-                if b == "parity":
+                                            "budget": lab, "complete": True,
+                                            "controls": {"C1": {"status": arm_status,
+                                                                "counts_as_task_failure": bool(final)}}}))
+                if act == "parity":
                     stop = out / "STOP" / (ds.replace(":", "__", 1) + ".json")
                     stop.parent.mkdir(parents=True, exist_ok=True)
                     stop.write_text("{}")

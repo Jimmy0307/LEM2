@@ -1,0 +1,75 @@
+#!/bin/bash
+# Phase 3 V3 launcher (Amendment A5). Same image as V2 (no new dependency); V3 commit mounted read-only at /work.
+# The V2 launcher docker/phase3/remote_run.sh is kept unchanged for V2 reproduction.
+#
+#   docker/phase3/remote_run_v3.sh <stage> <out_dir> [arg]
+#   stages:  acceptance [V2_RUN_DIR] | oom_drill | audit_v2 V2_RUN_DIR | pilot | full | assemble [run] | package [run]
+#
+# Formal stages (pilot / full) are refused by phase3.scheduler unless $OUT/acceptance_v3/ACCEPTANCE_RECORD.json is an
+# ACCEPTANCE_PASS for exactly this commit, params SHA, execution version and contract.
+# A V2 run directory is only ever mounted READ-ONLY (/v2ro); the audit writes to $OUT/v2_audit.
+# Exit codes: 0 ok, 1 step failed, 2 usage / refused, 3 stop rule (>5% failed tasks), 4 circuit breaker open
+# (diagnose, then rerun with LEM2_DIAGNOSIS_ACK=/out/<ack.json>), 75 operator stop.
+set -u
+STAGE=${1:?stage}; OUT=$(realpath -m "${2:?out_dir}")
+REPO=$(cd "$(dirname "$0")/../.." && pwd)
+case "$OUT/" in "$REPO"/*) echo "output dir must be outside the repo" >&2; exit 2;; esac
+TAG=${LEM2_PHASE3_IMAGE_TAG:-lem2-phase3:v1-20261203}
+CPUS=${P3_CPUS:-16}; MEM=${P3_MEMORY:-64g}
+CONTRACT=/work/phase3/remote/REMOTE_EXPERIMENT_CONTRACT_V3.json
+MANIFEST=/work/docs/research/phase3_20261203/DATASET50_MANIFEST.csv
+ACC_MANIFEST=/work/phase3/remote/ACCEPTANCE_MANIFEST.csv
+COMMIT=$(git -C "$REPO" rev-parse HEAD)
+[ -z "$(git -C "$REPO" status --porcelain)" ] || { echo "refusing: repo tree is not clean" >&2; exit 2; }
+mkdir -p "$OUT/logs"
+EXTRA_MOUNT=()
+
+run() {  # run <timeout_s> <label> <cmd...>   (always --network none)
+  local TO=$1 LABEL=$2; shift 2
+  docker run --rm --init --name "lem2p3v3-${LABEL}-$$" --cpus "$CPUS" --memory "$MEM" --memory-swap "$MEM" \
+    --pids-limit 4096 --network none -v "$REPO":/work:ro -v "$OUT":/out:rw "${EXTRA_MOUNT[@]}" \
+    -e LEM2_COMMIT="$COMMIT" -e LEM2_PHASE3_IMAGE="$TAG" -e PYTHONHASHSEED=0 -e PYTHONDONTWRITEBYTECODE=1 \
+    -e LEM2_V3_TEST_CACHE=/out/cache -e LEM2_OOM_DRILL="${LEM2_OOM_DRILL:-0}" \
+    -w /work "$TAG" timeout -s TERM -k 300 "$TO" "$@" 2>&1 | tee "$OUT/logs/${LABEL}.log"
+  return "${PIPESTATUS[0]}"
+}
+
+ACK=()
+[ -n "${LEM2_DIAGNOSIS_ACK:-}" ] && ACK=(--diagnosis-ack "$LEM2_DIAGNOSIS_ACK")
+
+case "$STAGE" in
+  acceptance)
+    V2ARG=()
+    if [ -n "${3:-}" ]; then EXTRA_MOUNT=(-v "$(realpath "$3")":/v2ro:ro); V2ARG=(--v2-run /v2ro); fi
+    run 7200 v3_tests python -m pytest -p no:cacheprovider -q tests/test_phase3.py tests/test_phase3_v3_exact.py \
+      tests/test_phase3_v3_scheduler.py tests/test_phase3_v3_integration.py && \
+    run 21600 v3_acceptance python -m phase3.acceptance_v3 --contract "$CONTRACT" --manifest "$ACC_MANIFEST" \
+      --cache /out/cache --out /out/acceptance_v3 "${V2ARG[@]}" ;;
+  oom_drill)   # real kernel OOM kill inside a 1 GB container -> OOM_KILLED -> breaker -> ack -> retry
+    MEM=1g CPUS=2 LEM2_OOM_DRILL=1 run 1800 v3_oom_drill python -m pytest -p no:cacheprovider -q \
+      tests/test_phase3_v3_scheduler.py -k real_cgroup_oom ;;
+  audit_v2)    # read-only compatibility audit of the archived V2 checkpoints (decisions Q2 / Q9)
+    EXTRA_MOUNT=(-v "$(realpath "${3:?V2 run dir}")":/v2ro:ro)
+    run 86400 v3_audit_v2 python -m phase3.checkpoint_audit /v2ro /out/v2_audit --cache /out/cache --sample 32 \
+      --resume-test ;;
+  pilot|full)
+    run 2419200 "v3_$STAGE" python -m phase3.scheduler --contract "$CONTRACT" --stage "$STAGE" \
+      --manifest "$MANIFEST" --run "/out/v3_$STAGE" --cache /out/cache "${ACK[@]}" ;;
+  assemble)
+    R=${3:-pilot}
+    run 21600 "v3_assemble_$R" python -m phase3.assemble "/out/v3_$R" "/out/v3_results_$R" \
+      --hist /work/phase3/data/HISTORICAL_REFERENCE_PILOT.csv.gz && \
+    run 21600 "v3_stats_$R" python -m phase3.stats results "/out/v3_results_$R" "/out/v3_results_$R/statistics" ;;
+  package)
+    R=${3:-pilot}
+    ( set -eo pipefail
+      cd "$OUT"
+      tar --sort=name --mtime='2026-12-07 00:00Z' --owner=0 --group=0 -czf "v3_evidence_${R}.tar.gz" "v3_$R"
+      sha256sum "v3_evidence_${R}.tar.gz" > "v3_evidence_${R}.tar.gz.sha256"
+      cd "v3_results_$R"
+      cp "../v3_$R/scheduler/PROGRESS.json" ../v3_$R/scheduler/SCHEDULER_SUMMARY_*.json "../v3_evidence_${R}.tar.gz.sha256" .
+      [ -f ../IMAGE_ID.txt ] && cp ../IMAGE_ID.txt .
+      if [ -d "../v3_$R/STOP" ]; then rm -rf STOP_MARKERS; cp -r "../v3_$R/STOP" STOP_MARKERS; fi
+      find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS ) || exit 1 ;;
+  *) echo "unknown stage $STAGE" >&2; exit 2 ;;
+esac
