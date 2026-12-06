@@ -1,0 +1,296 @@
+{
+ "contract_version": "phase3-remote-v3-20261207",
+ "status": "DRAFT_LOCAL_V3_NOT_RELEASED",
+ "status_note": "Not releasable until remote commit dc2a706, its acceptance record and the extra launcher are retrieved and integrated (decision Q1). Memory tiers are provisional until calibrated with the per-arm RSS measured remotely.",
+ "amendment": "A5 (docs/research/phase3_v3/AMENDMENT_A5.md)",
+ "supersedes_execution_of": "phase3-remote-v2-20261204",
+ "prereg_version": "phase3-feature-iid-v2-20261204",
+ "execution_version": "phase3-v3-exec-20261207",
+ "params_sha256": "a55bfdfb58914525ddaa530af28f16009111c4ade69e82df8b02b711d363157c",
+ "scientific_params_sha256": "205b8f94f5c14eddd72deb01f51e93210ce5cf4cb676bf7d7f85b7762dd70ef8",
+ "resource_limits_sha256": "72409453846d006346881a5f58f11031c0ad19ae546eaf019d90781a18411a93",
+ "local_execution_guards_sha256": "687704660b09d1f04a4bb358c7c2ed7cd5c4091b2c0427a263c394930e744681",
+ "param_classes": {
+  "scientific": [
+   "BUDGETS",
+   "CONTROLS",
+   "CONTROLS_BY_ORDERING",
+   "DISCRETIZER",
+   "EVIDENCE_CORE",
+   "EXACT_PARITY_PAIRS",
+   "MAX_EXACT_FEATURES",
+   "NOISE_LEVELS",
+   "NOISE_SHARE",
+   "N_CLIENTS",
+   "ORDERINGS",
+   "ORDERING_SEED",
+   "PERMANENTLY_EXCLUDED",
+   "PREREG_VERSION",
+   "PRIMARY_POLICY",
+   "PROTOCOLS_MAIN",
+   "PROTOCOLS_SENSITIVITY",
+   "ROW_EVIDENCE_BY_STAGE",
+   "SEEDS_FULL",
+   "SEEDS_PILOT",
+   "SELECTION_SEED",
+   "VARIANTS"
+  ],
+  "resource_limits": [
+   "MODEL_MEMORY_GIB_LOCAL",
+   "MODEL_TIMEOUT_SECONDS_LOCAL",
+   "MODEL_TIMEOUT_SECONDS_REMOTE"
+  ],
+  "local_execution_guards": [
+   "LOCAL_SMOKE_MAX_FEATURES",
+   "LOCAL_SMOKE_MAX_MODELS",
+   "LOCAL_SMOKE_MAX_ROWS"
+  ]
+ },
+ "scope": {
+  "datasets": "docs/research/phase3_20261203/DATASET50_MANIFEST.csv (frozen; 50 datasets)",
+  "never_included": [
+   "OML51:openml_1169",
+   "OML51:openml_42732"
+  ],
+  "excluded_note": "openml_1169 / openml_42732 keep EXCLUDED_RESOURCE_LIMIT; any future remote run needs its own contract and resource permission and is never added to DATASET50"
+ },
+ "image": {
+  "base_tag": "lem2-spark:4.0.5-20261202",
+  "tag": "lem2-phase3:v1-20261203",
+  "dockerfiles": [
+   "docker/spark/Dockerfile",
+   "docker/phase3/Dockerfile"
+  ],
+  "locks": [
+   "docker/spark/requirements-spark.lock",
+   "docker/phase3/requirements-phase3.lock"
+  ],
+  "python": "3.12.3",
+  "java": "OpenJDK 17.0.21.1 (inside image only)",
+  "pyspark": "4.0.5",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.18.1",
+  "pyarrow": "26.0.1",
+  "ucimlrepo": "0.0.7",
+  "note": "V3 adds no dependency: same image, V3 commit mounted read-only at /work"
+ },
+ "dispatch": {
+  "driver": "phase3.scheduler (pure Python, subprocess per job, own session/process group per job)",
+  "spark": "NOT_USED for dispatch in V3 (phase3.spark_driver kept unchanged for V2 reproduction)",
+  "task_definition": "unchanged: TASK = (dataset, seed, protocol); task ids and the stage task count are the V2 ones",
+  "job_definition": "JOB = one runner process for a task restricted to an ordering / budget subset; science per budget unchanged"
+ },
+ "scheduler": {
+  "workers": 16,
+  "memory_budget_gib": 56,
+  "memory_tiers": [
+   {
+    "name": "S",
+    "max_cells": 1000000,
+    "reservation_gib": 1
+   },
+   {
+    "name": "M",
+    "max_cells": 10000000,
+    "reservation_gib": 3
+   },
+   {
+    "name": "L",
+    "max_cells": 40000000,
+    "reservation_gib": 8
+   },
+   {
+    "name": "XL",
+    "max_cells": null,
+    "reservation_gib": 16
+   }
+  ],
+  "tier_cells": "fixed_cohort_rows x (budget width k + 2)",
+  "row_floors": [
+   {
+    "min_rows": 300000,
+    "tier": "L"
+   }
+  ],
+  "tier_overrides": {},
+  "max_concurrent": {
+   "L": 4,
+   "XL": 2
+  },
+  "job_unit": "budget",
+  "job_unit_by_tier": {
+   "S": "task",
+   "M": "ordering"
+  },
+  "order": "light_first",
+  "oom_retry_limit": 1,
+  "rss_sample_seconds": 2,
+  "poll_seconds": 1,
+  "progress_seconds": 30,
+  "arm_metrics_seconds": 600,
+  "operator_grace_seconds": 120,
+  "thread_env": {
+   "OMP_NUM_THREADS": 1,
+   "OPENBLAS_NUM_THREADS": 1,
+   "MKL_NUM_THREADS": 1,
+   "NUMEXPR_NUM_THREADS": 1,
+   "PYTHONHASHSEED": 0
+  },
+  "tiers_status": "PROVISIONAL"
+ },
+ "limits": {
+  "container_cpus": 16,
+  "container_memory": "64g",
+  "task_timeout_seconds": 172800,
+  "task_memory_gib": 16,
+  "arm_timeout_seconds": 3600,
+  "max_exact_reduct_attributes": 16,
+  "max_failed_task_fraction": 0.05,
+  "job_timeout_seconds": 172800
+ },
+ "stages": {
+  "acceptance": {
+   "manifest": "phase3/remote/ACCEPTANCE_MANIFEST.csv",
+   "seeds": [
+    1,
+    2
+   ],
+   "protocols": [
+    "80_20",
+    "60_20_20",
+    "64_16_20"
+   ],
+   "orderings": [
+    "SOURCE",
+    "MI_TRAIN",
+    "RANDOM",
+    "NOISE"
+   ],
+   "evidence": "all"
+  },
+  "pilot": {
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "protocols": [
+    "80_20",
+    "60_20_20",
+    "64_16_20"
+   ],
+   "orderings": [
+    "SOURCE",
+    "MI_TRAIN",
+    "RANDOM",
+    "NOISE"
+   ],
+   "evidence": "none",
+   "manifest": "docs/research/phase3_20261203/DATASET50_MANIFEST.csv"
+  },
+  "full": {
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ],
+   "protocols": [
+    "80_20",
+    "60_20_20",
+    "64_16_20"
+   ],
+   "orderings": [
+    "SOURCE",
+    "MI_TRAIN",
+    "RANDOM",
+    "NOISE"
+   ],
+   "evidence": "none",
+   "requires": "pilot ACCEPTANCE_PASS + pilot results reviewed + explicit human approval of remote resources",
+   "manifest": "docs/research/phase3_20261203/DATASET50_MANIFEST.csv"
+  }
+ },
+ "acceptance_record": "/out/acceptance_v3/ACCEPTANCE_RECORD.json",
+ "failure_taxonomy": {
+  "arm": {
+   "SCIENTIFIC_CAP": "exact reduct over MAX_EXACT_FEATURES (design limit; NOT a failure)",
+   "ARM_TIMEOUT": "arm exceeded MODEL_TIMEOUT_SECONDS_REMOTE (RESOURCE_BLOCKED, recorded as V2)",
+   "MEMORY_ERROR": "MemoryError inside the arm (RESOURCE_BLOCKED, recorded as V2)",
+   "OOM_KILLED / MEMORY_GUARD_KILLED / JOB_TIMEOUT / KILLED_UNATTRIBUTED": "process-level interruption; one retry; afterwards RESOURCE_BLOCKED: <CLASS>_AFTER_RETRY and the task counts as failed",
+   "INTERRUPTED_UNCLASSIFIED": "attempt found open by a runner without a scheduler classification; one retry; afterwards PROGRAM_ERROR"
+  },
+  "job": {
+   "PROGRAM_ERROR": "runner exception (task counts as failed)",
+   "PARITY_STOP": "F3/F4 != C1 (dataset line stops; task counts as failed)",
+   "OPERATOR_INTERRUPT": "SIGTERM/SIGINT by the operator; never a failure, never consumes a retry"
+  }
+ },
+ "stop_rules": [
+  "F3==C1 or F4==C1 exact parity failure (checked in memory on every model): the dataset line stops (PARITY_STOP), no retry",
+  "historical parity mismatch in acceptance: formal compute refused",
+  "SOURCE_MISMATCH (raw SHA differs from frozen): dataset not cached; replacement only by selection rule R8 (reserve list), never by results",
+  "exact reduct over 16 attributes or arm timeout/memory: RESOURCE_BLOCKED for that arm, recorded; never replaced by greedy or sampling (greedy arms are separately labelled C1G/F2G)",
+  "more than 5% of the stage's TASKS (denominator = stage task count, e.g. 1,500 for the pilot) failed: stage stops (exit 3). A task is failed if any of its jobs is FAILED or PARITY_STOP or has an arm that is RESOURCE_BLOCKED after its retry. Evaluated after every job from the persisted ledger (same decision in one run and after a resume).",
+  "OOM kill or unattributed SIGKILL: circuit breaker opens, no new job is admitted, running jobs drain, exit 4; continue only with --diagnosis-ack naming the breaker id; at most one retry per arm (decision Q4)"
+ ],
+ "reporting": [
+  "task failure fraction (stop-rule numerator / stage task count)",
+  "budget-job failure rate",
+  "arm failure rate by class",
+  "scientific completeness (OK arms / arms not under the design cap)"
+ ],
+ "result_return": {
+  "github": "aggregate CSVs + statistics + manifests + SHA256SUMS committed to a NEW branch results/phase3-<stage>-<date> (never main, never force-push)",
+  "evidence": "no per-row evidence in pilot/full; checkpoints (aggregate rows + rule tables, est. 10-30 GB) are archived as evidence_<stage>.tar.gz on the remote store and may be deleted after the results bundle is verified; only its SHA-256 is committed",
+  "verification": "sha256sum -c SHA256SUMS on the returned bundle; evidence archive SHA must match evidence_<stage>.tar.gz.sha256"
+ },
+ "row_evidence_policy": "Amendment A4: pilot/full write NO per-row evidence (estimated ~0.7 TB for the pilot otherwise). Exact accuracy-gap decomposition (SINGLE/CONFLICT/NO_RULE) and candidate recall are computed from per-state counts stored in every aggregate row; acceptance keeps per-row evidence on 3 small datasets and must show aggregate == row-level (step D). LIMITATION: paired row transitions (rows where A is correct and B wrong, and vice versa) are NOT available for pilot/full.",
+ "disk_estimate": "pilot: ~10-30 GB checkpoints + a few GB dataset cache (cache can be deleted after the run); 100 GB free is ample"
+}

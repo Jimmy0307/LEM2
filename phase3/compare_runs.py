@@ -15,7 +15,10 @@ from pathlib import Path
 import pandas as pd
 
 VOLATILE = {"seconds", "wall_seconds", "peak_rss_mb", "reduct_seconds", "lem2_seconds", "evidence_files",
-            "contract_sha256", "execution"}
+            "contract_sha256", "execution",
+            # V3 (A5): machine / history dependent records; the scientific content and the deterministic
+            # work counters (perf) and reuse keys stay compared
+            "resources", "attempts", "elementwise_check"}
 
 
 def strip(o):
