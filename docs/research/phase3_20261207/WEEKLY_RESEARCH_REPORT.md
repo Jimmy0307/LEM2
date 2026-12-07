@@ -36,12 +36,26 @@ V3 的本機程式與 x86_64 container acceptance 已完成 14 gates；V2 與 V3
 
 | 問題 | 目前回答 | 證據等級／限制 |
 |---|---|---|
-| Q1：為什麼 Centralized 可能優於 Fed IID？ | 歷史 186-source evidence 顯示部分資料集的 Fed IID UNION 造成更多跨 client rule conflict；這是觀察到的機制線索，不是因果證明。V3 acceptance 只驗證實作正確與可恢復，不回答 full-scale effect size。 | B/Historical observation；機制全量仍需正式 pilot |
-| Q2：為什麼部分資料集 IID 反而較好？ | 既有資料的主要解釋是 coverage 上升、NoRule 減少，可能抵銷 conflict；必須保留 dataset-level paired denominator。不能用 V3 小資料結果取代歷史 paired analysis。 | B；研究答案沿用原 QA，V3 不是新估計 |
-| Q3：feature 數是否影響 Conflict、Coverage、Accuracy？ | V1 歷史資料最多 6 features，不能回答高維 effect。V3 本機 micro benchmark 顯示 exact path 可在指定合成規模完成，但不是 covertype／OpenML 42769 的時間或記憶體證據。 | B + A；大型 calibration 尚未做 |
-| Q4：Feature relevance、class separability、global/local reduct 能否解釋？ | 目前只能作相關與受控 pilot 解釋；不可把 Global POS／Local POS 的數學關係直接推成 Test Conflict 或 Accuracy 單調性。 | B；不能升格為因果結論 |
+| Q1：為什麼 Centralized 可能優於 Fed IID？ | 原始 186×42 QA 報告 Centralized 只在約 44–49 個資料集勝出；Fed IID local reduct/rule UNION 增加不同 decision 的候選衝突，是可能機制之一。新檢視的 Wine F6 seed 38 pilot 中 Centralized 83.33%、Fed IID 75.00%，但這是單一小 split、且 Accuracy 為 tie-fix 前結果。 | 原始 QA 為 H-level historical result；新案例是低外推性的 pilot。沒有把局部相關升格成因果解釋。 |
+| Q2：為什麼部分資料集 IID 反而較好？ | 83-dataset × 3-seed 的舊 replay 重分析中，Fed IID 平均 +2.25 pp；249 個 dataset-seed 配對 Fed 高 127、Central 高 66、平手 56。Fed IID coverage +24.85 pp、NoRule −24.85 pp，同時 conditional conflict +25.09 pp、rule-covered accuracy −5.17 pp；coverage/fallback 可能抵銷更多 conflict，但無 row-level prediction，不能精確分解貢獻。 | B：reused replay；Protocol、model SHA、split hash 缺失。不能取代 186×42 的正式歷史估計。 |
+| Q3：feature 數是否影響 Conflict、Coverage、Accuracy？ | 新核對的同 split seed-38 pilot 有相反方向：Wine Fed IID F6→F13 conflict 47.22%→22.22%；Breast Cancer F6→F12→F30 為 4.42%→17.70%→18.58%。Breast Cancer F6 的 4.42% 同時伴隨 coverage 75.22%，conditional conflict 5.88%。 | 兩資料集、prefix ordering、較大 feature arm 僅 seed 38；conflict/coverage 可查，Accuracy 可能受 tie fix 影響。不是 feature-count 一般效應。 |
+| Q4：Feature relevance、class separability、global/local reduct 能否解釋？ | 程式確認 pooled induction 與 per-client reduct/rules + UNION 是不同路徑；rough-set attribute partitions、跨 decision-table rule conflicts 及有限樣本 feature peaking 提供可檢驗理由。POS、coverage、conflict 與 Accuracy 仍須分開測量。 | 文獻是理論/研究設計依據；本週結果仍是關聯描述，不能升格為因果結論。 |
 | Q5：feature scaling 是否改變六種 conflict method 的選擇？ | 需要固定 split、client allocation、ordering 與 validation selection 的正式對照。V3 acceptance 的 ordering invariance 是工程 gate，不是 policy-selection scientific result。 | B；正式 remote pilot 尚未完成 |
 | 12/02 Q1–Q13 | 方法定義、JRip/Weka、DRSA criteria、missing-data source 等仍有待教授決定的項目，不能因 V3 完成而視為解決。 | B；保留原 QA 的 blocked decisions |
+
+## Centralized vs Fed IID：補上上週 code review 與文獻依據
+
+![Centralized vs Fed IID 配對差異、coverage/conflict 分母與 feature-count pilot](../teacher_dashboard/figures/centralized_fed_iid_review.png)
+
+[獨立審查報告（含程式路徑、完整指標、feature pilot、限制與文獻）](CENTRALIZED_FED_IID_REVIEW.md) · [圖表 SVG](../teacher_dashboard/figures/centralized_fed_iid_review.svg) · [圖表說明頁](../teacher_dashboard/figures/centralized_fed_iid_review.html)
+
+程式 review 顯示 Centralized 在 pooled training table 上誘導一次；Fed IID 先對每個 client 各自計算 reduct/rules，再 UNION。這能讓 Fed 增加 test coverage，也會讓不同 client 的規則在同一列產生互相矛盾的候選 decision。現有 83×3 replay 中 Fed IID 平均 Accuracy 較高，但 covered-row accuracy 較低且 conditional conflict 較高；NoRule 減少是可能的抵銷來源，尚無逐列證據可算各機制的因果貢獻。
+
+**回答「低 conflict 是不是 feature 少」：**有可能，但 overall conflict 用全體 test rows 當分母。Breast Cancer F6 Fed IID 的 overall conflict 4.42%、coverage 75.22%、conditional conflict 5.88%；到 F12 coverage 為 100%、conflict 為 17.70%。另一個 Wine pilot 則由 F6 到 F13 conflict 下降。因此數據支持 feature budget 和 coverage/conflict 結構有關，並不支持 conflict 隨 feature 數普遍單調增加。
+
+**文獻支持範圍：** Pawlak 的 rough-set framework 說明條件屬性會改變 indiscernibility classes/positive region；Inuiguchi 與 Miyajima 研究多 decision tables 的 rule support/conflict；Sima 與 Dougherty 說明固定樣本下分類 error 可能隨 feature 數非單調；2026 rule-based federated healthcare study 報告其特定設計的 federated LEM2 優於 centralized（p=.011）。這些文獻提供研究理由，不代表本專案的結果或程式正確性已由論文驗證。來源與直接 DOI/出版者連結見獨立審查報告。
+
+**關鍵限制：**83×3 replay 缺 Protocol/model Commit_SHA/split hash，因此無法確認是否已包含 tie/default 修正；seed-38 feature pilot 的 Accuracy 確認來自修正前的 <code>aa8be93</code>，在 <code>272c94a</code> 後沒有重算。conflict/coverage 不受該 tie fix 改變，但 Accuracy 勝負仍需修正後重現。完整審查、source hashes 與下一步 gates 請見連結報告。
 
 ## V2 scalability / code review：問題是什麼
 

@@ -1,0 +1,14 @@
+Record_Type,Scenario,Observations,Overall_Accuracy_pct,Coverage_pct,Overall_Conflict_Rate_pct,Conditional_Conflict_Rate_pct,NoRule_Rate_pct,Conflict_Only_Accuracy_pct,NoRule_Default_Accuracy_pct,Rule_Covered_Accuracy_pct,Mean_Accuracy_Delta_pp,Fed_Higher_Pairs,Central_Higher_Pairs,Tied_Pairs,Dataset,Feature_Budget,Test_Rows,Accuracy_pct,Rule_Count
+83_dataset_replay_mean,CENTRALIZED,249.000000,65.264554,44.923846,2.344864,4.287376,55.076154,60.698678,51.450144,78.150342,,,,,,,,,
+83_dataset_replay_mean,FED_IID,249.000000,67.509972,69.777102,21.405312,29.381454,30.222898,60.626182,51.661997,72.976810,,,,,,,,,
+paired_accuracy_direction,FED_IID_MINUS_CENTRALIZED,249.000000,,,,,,,,,2.245418,127.000000,66.000000,56.000000,,,,,
+seed38_feature_pilot,FED_IID,,,97.222222,47.222222,48.571429,2.777778,,,,,,,,sklearn_wine_first6,6.000000,36.000000,75.000000,28.000000
+seed38_feature_pilot,CENTRALIZED,,,86.111111,5.555556,6.451613,13.888889,,,,,,,,sklearn_wine_first6,6.000000,36.000000,83.333333,22.000000
+seed38_feature_pilot,CENTRALIZED,,,91.666667,11.111111,12.121212,8.333333,,,,,,,,sklearn_wine,13.000000,36.000000,88.888889,19.000000
+seed38_feature_pilot,FED_IID,,,100.000000,22.222222,22.222222,0.000000,,,,,,,,sklearn_wine,13.000000,36.000000,88.888889,24.000000
+seed38_feature_pilot,CENTRALIZED,,,61.061947,0.000000,0.000000,38.938053,,,,,,,,sklearn_breast_cancer_first6,6.000000,113.000000,90.265487,15.000000
+seed38_feature_pilot,FED_IID,,,75.221239,4.424779,5.882353,24.778761,,,,,,,,sklearn_breast_cancer_first6,6.000000,113.000000,90.265487,23.000000
+seed38_feature_pilot,CENTRALIZED,,,81.415929,2.654867,3.260870,18.584071,,,,,,,,sklearn_breast_cancer_first12,12.000000,113.000000,87.610619,33.000000
+seed38_feature_pilot,FED_IID,,,100.000000,17.699115,17.699115,0.000000,,,,,,,,sklearn_breast_cancer_first12,12.000000,113.000000,92.920354,42.000000
+seed38_feature_pilot,CENTRALIZED,,,94.690265,2.654867,2.803738,5.309735,,,,,,,,sklearn_breast_cancer_all30,30.000000,113.000000,91.150442,31.000000
+seed38_feature_pilot,FED_IID,,,100.000000,18.584071,18.584071,0.000000,,,,,,,,sklearn_breast_cancer_all30,30.000000,113.000000,92.035398,36.000000

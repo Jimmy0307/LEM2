@@ -1,0 +1,802 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="996.84125pt" height="640.8pt" viewBox="0 0 996.84125 640.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T20:03:04.967964</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 640.8 
+L 996.84125 640.8 
+L 996.84125 0 
+L 0 0 
+z
+" style="fill: #f8f7f2"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 46.065625 268.62 
+L 409.978668 268.62 
+L 409.978668 79.2 
+L 46.065625 79.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m293b43785c" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m293b43785c" x="125.91411" y="268.62" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="125.91411" y="283.61375" transform="rotate(-0 125.91411 283.61375)">集中式</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m293b43785c" x="330.130184" y="268.62" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="330.130184" y="283.61375" transform="rotate(-0 330.130184 283.61375)">Fed IID</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_3">
+      <path d="M 46.065625 268.62 
+L 409.978668 268.62 
+" clip-path="url(#p561057cc98)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <defs>
+       <path id="me0d6469399" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#me0d6469399" x="46.065625" y="268.62" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: end" x="39.065625" y="272.616875" transform="rotate(-0 39.065625 272.616875)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5">
+      <path d="M 46.065625 230.736 
+L 409.978668 230.736 
+" clip-path="url(#p561057cc98)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#me0d6469399" x="46.065625" y="230.736" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: end" x="39.065625" y="234.732875" transform="rotate(-0 39.065625 234.732875)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <path d="M 46.065625 192.852 
+L 409.978668 192.852 
+" clip-path="url(#p561057cc98)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#me0d6469399" x="46.065625" y="192.852" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: end" x="39.065625" y="196.848875" transform="rotate(-0 39.065625 196.848875)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9">
+      <path d="M 46.065625 154.968 
+L 409.978668 154.968 
+" clip-path="url(#p561057cc98)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#me0d6469399" x="46.065625" y="154.968" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: end" x="39.065625" y="158.964875" transform="rotate(-0 39.065625 158.964875)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11">
+      <path d="M 46.065625 117.084 
+L 409.978668 117.084 
+" clip-path="url(#p561057cc98)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#me0d6469399" x="46.065625" y="117.084" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: end" x="39.065625" y="121.080875" transform="rotate(-0 39.065625 121.080875)">80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_13">
+      <path d="M 46.065625 79.2 
+L 409.978668 79.2 
+" clip-path="url(#p561057cc98)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#me0d6469399" x="46.065625" y="79.2" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: end" x="39.065625" y="83.196875" transform="rotate(-0 39.065625 83.196875)">100</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="15.135937" y="173.91" transform="rotate(-90 15.135937 173.91)">Mean test accuracy (%)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 46.065625 268.62 
+L 46.065625 79.2 
+" style="fill: none; stroke: #d8e0e5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 409.978668 268.62 
+L 409.978668 79.2 
+" style="fill: none; stroke: #d8e0e5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 46.065625 268.62 
+L 409.978668 268.62 
+" style="fill: none; stroke: #d8e0e5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 46.065625 79.2 
+L 409.978668 79.2 
+" style="fill: none; stroke: #d8e0e5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 62.607127 268.62 
+L 189.221093 268.62 
+L 189.221093 144.995882 
+L 62.607127 144.995882 
+z
+" clip-path="url(#p561057cc98)" style="fill: #315a7d"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 266.823201 268.62 
+L 393.437167 268.62 
+L 393.437167 140.742611 
+L 266.823201 140.742611 
+z
+" clip-path="url(#p561057cc98)" style="fill: #d46a4c"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="125.91411" y="141.207482" transform="rotate(-0 125.91411 141.207482)">65.26%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="330.130184" y="136.954211" transform="rotate(-0 330.130184 136.954211)">67.51%</text>
+   </g>
+   <g id="text_12">
+    <g id="patch_9">
+     <path d="M 126.823709 262.831944 
+L 329.220584 262.831944 
+Q 334.720584 262.831944 334.720584 257.331944 
+L 334.720584 234.447256 
+Q 334.720584 228.947256 329.220584 228.947256 
+L 126.823709 228.947256 
+Q 121.323709 228.947256 121.323709 234.447256 
+L 121.323709 257.331944 
+Q 121.323709 262.831944 126.823709 262.831944 
+z
+" style="fill: #ffffff; stroke: #cfd8de; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'" transform="translate(163.833084 242.767569)">Fed IID − 集中式 = +2.25 pp</text>
+    <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'" transform="translate(126.823709 254.846006)">配對方向：Fed 高 127 · 集中式高 66 · 平手 56</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="46.065625" y="73.2" transform="rotate(-0 46.065625 73.2)">A  83 資料集 × 3 seeds：249 組描述性配對</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_10">
+    <path d="M 519.152582 268.62 
+L 883.065625 268.62 
+L 883.065625 79.2 
+L 519.152582 79.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_3">
+     <g id="line2d_15">
+      <path d="M 519.152582 268.62 
+L 519.152582 79.2 
+" clip-path="url(#pf3c1d3a82a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m293b43785c" x="519.152582" y="268.62" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="519.152582" y="283.61375" transform="rotate(-0 519.152582 283.61375)">0</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_17">
+      <path d="M 591.93519 268.62 
+L 591.93519 79.2 
+" clip-path="url(#pf3c1d3a82a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m293b43785c" x="591.93519" y="268.62" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="591.93519" y="283.61375" transform="rotate(-0 591.93519 283.61375)">20</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_19">
+      <path d="M 664.717799 268.62 
+L 664.717799 79.2 
+" clip-path="url(#pf3c1d3a82a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m293b43785c" x="664.717799" y="268.62" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="664.717799" y="283.61375" transform="rotate(-0 664.717799 283.61375)">40</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_21">
+      <path d="M 737.500408 268.62 
+L 737.500408 79.2 
+" clip-path="url(#pf3c1d3a82a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m293b43785c" x="737.500408" y="268.62" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="737.500408" y="283.61375" transform="rotate(-0 737.500408 283.61375)">60</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_23">
+      <path d="M 810.283016 268.62 
+L 810.283016 79.2 
+" clip-path="url(#pf3c1d3a82a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m293b43785c" x="810.283016" y="268.62" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="810.283016" y="283.61375" transform="rotate(-0 810.283016 283.61375)">80</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_25">
+      <path d="M 883.065625 268.62 
+L 883.065625 79.2 
+" clip-path="url(#pf3c1d3a82a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m293b43785c" x="883.065625" y="268.62" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="883.065625" y="283.61375" transform="rotate(-0 883.065625 283.61375)">100</text>
+     </g>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="701.109103" y="298.093437" transform="rotate(-0 701.109103 298.093437)">Mean of dataset × seed rates (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_7">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#me0d6469399" x="519.152582" y="102.948462" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: end" x="512.152582" y="106.91643" transform="rotate(-0 512.152582 106.91643)">Coverage</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#me0d6469399" x="519.152582" y="150.256154" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: end" x="512.152582" y="154.253029" transform="rotate(-0 512.152582 154.253029)">Overall conflict</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#me0d6469399" x="519.152582" y="197.563846" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: end" x="512.152582" y="201.619315" transform="rotate(-0 512.152582 201.619315)">Conflict among covered</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#me0d6469399" x="519.152582" y="244.871538" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: end" x="512.152582" y="248.868413" transform="rotate(-0 512.152582 248.868413)">NoRule / default</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_11">
+    <path d="M 519.152582 268.62 
+L 519.152582 79.2 
+" style="fill: none; stroke: #d8e0e5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 883.065625 268.62 
+L 883.065625 79.2 
+" style="fill: none; stroke: #d8e0e5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 519.152582 268.62 
+L 883.065625 268.62 
+" style="fill: none; stroke: #d8e0e5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 519.152582 79.2 
+L 883.065625 79.2 
+" style="fill: none; stroke: #d8e0e5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 519.152582 87.81 
+L 682.636316 87.81 
+L 682.636316 102.948462 
+L 519.152582 102.948462 
+z
+" clip-path="url(#pf3c1d3a82a)" style="fill: #315a7d"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 519.152582 135.117692 
+L 527.685846 135.117692 
+L 527.685846 150.256154 
+L 519.152582 150.256154 
+z
+" clip-path="url(#pf3c1d3a82a)" style="fill: #315a7d"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 519.152582 182.425385 
+L 534.754903 182.425385 
+L 534.754903 197.563846 
+L 519.152582 197.563846 
+z
+" clip-path="url(#pf3c1d3a82a)" style="fill: #315a7d"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 519.152582 229.733077 
+L 719.581891 229.733077 
+L 719.581891 244.871538 
+L 519.152582 244.871538 
+z
+" clip-path="url(#pf3c1d3a82a)" style="fill: #315a7d"/>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="686.275446" y="97.857746" transform="rotate(-0 686.275446 97.857746)">44.9</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="531.324977" y="145.165439" transform="rotate(-0 531.324977 145.165439)">2.3</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="538.394034" y="192.473131" transform="rotate(-0 538.394034 192.473131)">4.3</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="723.221021" y="239.780823" transform="rotate(-0 723.221021 239.780823)">55.1</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 519.152582 102.948462 
+L 773.080556 102.948462 
+L 773.080556 118.086923 
+L 519.152582 118.086923 
+z
+" clip-path="url(#pf3c1d3a82a)" style="fill: #d46a4c"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 519.152582 150.256154 
+L 597.049304 150.256154 
+L 597.049304 165.394615 
+L 519.152582 165.394615 
+z
+" clip-path="url(#pf3c1d3a82a)" style="fill: #d46a4c"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 519.152582 197.563846 
+L 626.075525 197.563846 
+L 626.075525 212.702308 
+L 519.152582 212.702308 
+z
+" clip-path="url(#pf3c1d3a82a)" style="fill: #d46a4c"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 519.152582 244.871538 
+L 629.13765 244.871538 
+L 629.13765 260.01 
+L 519.152582 260.01 
+z
+" clip-path="url(#pf3c1d3a82a)" style="fill: #d46a4c"/>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="776.719687" y="112.996208" transform="rotate(-0 776.719687 112.996208)">69.8</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="600.688435" y="160.3039" transform="rotate(-0 600.688435 160.3039)">21.4</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="629.714656" y="207.611593" transform="rotate(-0 629.714656 207.611593)">29.4</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="632.77678" y="254.919285" transform="rotate(-0 632.77678 254.919285)">30.2</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="519.152582" y="73.2" transform="rotate(-0 519.152582 73.2)">B  為什麼平均 Accuracy 方向可能不同？</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_23">
+     <path d="M 792.825 241.654375 
+L 812.825 241.654375 
+L 812.825 234.654375 
+L 792.825 234.654375 
+z
+" style="fill: #315a7d"/>
+    </g>
+    <g id="text_34">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="820.825" y="241.654375" transform="rotate(-0 820.825 241.654375)">Centralized</text>
+    </g>
+    <g id="patch_24">
+     <path d="M 792.825 257.134062 
+L 812.825 257.134062 
+L 812.825 250.134062 
+L 792.825 250.134062 
+z
+" style="fill: #d46a4c"/>
+    </g>
+    <g id="text_35">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="820.825" y="257.134062" transform="rotate(-0 820.825 257.134062)">Fed IID</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="table_1">
+    <g id="patch_25">
+     <path d="M 62.805625 415.536 
+L 223.509625 415.536 
+L 223.509625 385.5522 
+L 62.805625 385.5522 
+z
+" style="fill: #173247; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_36">
+     <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="143.157625" y="403.298006" transform="rotate(-0 143.157625 403.298006)">Dataset</text>
+    </g>
+    <g id="patch_26">
+     <path d="M 223.509625 415.536 
+L 319.932025 415.536 
+L 319.932025 385.5522 
+L 223.509625 385.5522 
+z
+" style="fill: #173247; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_37">
+     <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="271.720825" y="403.298006" transform="rotate(-0 271.720825 403.298006)">Features</text>
+    </g>
+    <g id="patch_27">
+     <path d="M 319.932025 415.536 
+L 593.128825 415.536 
+L 593.128825 385.5522 
+L 319.932025 385.5522 
+z
+" style="fill: #173247; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_38">
+     <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="456.530425" y="403.332381" transform="rotate(-0 456.530425 403.332381)">Centralized  Acc / conflict / coverage</text>
+    </g>
+    <g id="patch_28">
+     <path d="M 593.128825 415.536 
+L 866.325625 415.536 
+L 866.325625 385.5522 
+L 593.128825 385.5522 
+z
+" style="fill: #173247; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_39">
+     <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="729.727225" y="403.332381" transform="rotate(-0 729.727225 403.332381)">Fed IID  Acc / conflict / coverage</text>
+    </g>
+    <g id="patch_29">
+     <path d="M 62.805625 445.5198 
+L 223.509625 445.5198 
+L 223.509625 415.536 
+L 62.805625 415.536 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_40">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="143.157625" y="433.281806" transform="rotate(-0 143.157625 433.281806)">Wine</text>
+    </g>
+    <g id="patch_30">
+     <path d="M 223.509625 445.5198 
+L 319.932025 445.5198 
+L 319.932025 415.536 
+L 223.509625 415.536 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_41">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="271.720825" y="433.281806" transform="rotate(-0 271.720825 433.281806)">F6</text>
+    </g>
+    <g id="patch_31">
+     <path d="M 319.932025 445.5198 
+L 593.128825 445.5198 
+L 593.128825 415.536 
+L 319.932025 415.536 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_42">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="456.530425" y="433.281806" transform="rotate(-0 456.530425 433.281806)">83.3%  /  5.6%  /  86.1%</text>
+    </g>
+    <g id="patch_32">
+     <path d="M 593.128825 445.5198 
+L 866.325625 445.5198 
+L 866.325625 415.536 
+L 593.128825 415.536 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_43">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="729.727225" y="433.281806" transform="rotate(-0 729.727225 433.281806)">75.0%  /  47.2%  /  97.2%</text>
+    </g>
+    <g id="patch_33">
+     <path d="M 62.805625 475.5036 
+L 223.509625 475.5036 
+L 223.509625 445.5198 
+L 62.805625 445.5198 
+z
+" style="fill: #eef2f2; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_44">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="143.157625" y="463.265606" transform="rotate(-0 143.157625 463.265606)">Wine</text>
+    </g>
+    <g id="patch_34">
+     <path d="M 223.509625 475.5036 
+L 319.932025 475.5036 
+L 319.932025 445.5198 
+L 223.509625 445.5198 
+z
+" style="fill: #eef2f2; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_45">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="271.720825" y="463.265606" transform="rotate(-0 271.720825 463.265606)">F13</text>
+    </g>
+    <g id="patch_35">
+     <path d="M 319.932025 475.5036 
+L 593.128825 475.5036 
+L 593.128825 445.5198 
+L 319.932025 445.5198 
+z
+" style="fill: #eef2f2; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_46">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="456.530425" y="463.265606" transform="rotate(-0 456.530425 463.265606)">88.9%  /  11.1%  /  91.7%</text>
+    </g>
+    <g id="patch_36">
+     <path d="M 593.128825 475.5036 
+L 866.325625 475.5036 
+L 866.325625 445.5198 
+L 593.128825 445.5198 
+z
+" style="fill: #eef2f2; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_47">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="729.727225" y="463.265606" transform="rotate(-0 729.727225 463.265606)">88.9%  /  22.2%  /  100.0%</text>
+    </g>
+    <g id="patch_37">
+     <path d="M 62.805625 505.4874 
+L 223.509625 505.4874 
+L 223.509625 475.5036 
+L 62.805625 475.5036 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_48">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="143.157625" y="493.249406" transform="rotate(-0 143.157625 493.249406)">Breast cancer</text>
+    </g>
+    <g id="patch_38">
+     <path d="M 223.509625 505.4874 
+L 319.932025 505.4874 
+L 319.932025 475.5036 
+L 223.509625 475.5036 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_49">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="271.720825" y="493.249406" transform="rotate(-0 271.720825 493.249406)">F6</text>
+    </g>
+    <g id="patch_39">
+     <path d="M 319.932025 505.4874 
+L 593.128825 505.4874 
+L 593.128825 475.5036 
+L 319.932025 475.5036 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_50">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="456.530425" y="493.249406" transform="rotate(-0 456.530425 493.249406)">90.3%  /  0.0%  /  61.1%</text>
+    </g>
+    <g id="patch_40">
+     <path d="M 593.128825 505.4874 
+L 866.325625 505.4874 
+L 866.325625 475.5036 
+L 593.128825 475.5036 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_51">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="729.727225" y="493.249406" transform="rotate(-0 729.727225 493.249406)">90.3%  /  4.4%  /  75.2%</text>
+    </g>
+    <g id="patch_41">
+     <path d="M 62.805625 535.4712 
+L 223.509625 535.4712 
+L 223.509625 505.4874 
+L 62.805625 505.4874 
+z
+" style="fill: #eef2f2; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_52">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="143.157625" y="523.233206" transform="rotate(-0 143.157625 523.233206)">Breast cancer</text>
+    </g>
+    <g id="patch_42">
+     <path d="M 223.509625 535.4712 
+L 319.932025 535.4712 
+L 319.932025 505.4874 
+L 223.509625 505.4874 
+z
+" style="fill: #eef2f2; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_53">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="271.720825" y="523.233206" transform="rotate(-0 271.720825 523.233206)">F12</text>
+    </g>
+    <g id="patch_43">
+     <path d="M 319.932025 535.4712 
+L 593.128825 535.4712 
+L 593.128825 505.4874 
+L 319.932025 505.4874 
+z
+" style="fill: #eef2f2; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_54">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="456.530425" y="523.233206" transform="rotate(-0 456.530425 523.233206)">87.6%  /  2.7%  /  81.4%</text>
+    </g>
+    <g id="patch_44">
+     <path d="M 593.128825 535.4712 
+L 866.325625 535.4712 
+L 866.325625 505.4874 
+L 593.128825 505.4874 
+z
+" style="fill: #eef2f2; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_55">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="729.727225" y="523.233206" transform="rotate(-0 729.727225 523.233206)">92.9%  /  17.7%  /  100.0%</text>
+    </g>
+    <g id="patch_45">
+     <path d="M 62.805625 565.455 
+L 223.509625 565.455 
+L 223.509625 535.4712 
+L 62.805625 535.4712 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_56">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="143.157625" y="553.217006" transform="rotate(-0 143.157625 553.217006)">Breast cancer</text>
+    </g>
+    <g id="patch_46">
+     <path d="M 223.509625 565.455 
+L 319.932025 565.455 
+L 319.932025 535.4712 
+L 223.509625 535.4712 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_57">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="271.720825" y="553.217006" transform="rotate(-0 271.720825 553.217006)">F30</text>
+    </g>
+    <g id="patch_47">
+     <path d="M 319.932025 565.455 
+L 593.128825 565.455 
+L 593.128825 535.4712 
+L 319.932025 535.4712 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_58">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="456.530425" y="553.217006" transform="rotate(-0 456.530425 553.217006)">91.2%  /  2.7%  /  94.7%</text>
+    </g>
+    <g id="patch_48">
+     <path d="M 593.128825 565.455 
+L 866.325625 565.455 
+L 866.325625 535.4712 
+L 593.128825 535.4712 
+z
+" style="fill: #ffffff; stroke: #d8e0e5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_59">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle" x="729.727225" y="553.217006" transform="rotate(-0 729.727225 553.217006)">92.0%  /  18.6%  /  100.0%</text>
+    </g>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; fill: #283d4a" transform="translate(71.175625 597.730087)">讀法：Breast cancer F6 的 Fed IID overall conflict 低（4.42%），但 coverage 也只有 75.22%；只看 covered rows，conditional conflict 為 5.88%。增加到 F12 後 coverage = 100%，overall / conditional</text>
+    <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; fill: #283d4a" transform="translate(71.175625 609.866337)">conflict 都是 17.70%。</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #657681" x="71.175625" y="630.626916" transform="rotate(-0 71.175625 630.626916)">Pilot 僅兩個資料集、每個較大 feature arm 只有 seed 38；feature 為原始欄位前綴。不能外推為普遍趨勢或因果結論。</text>
+   </g>
+   <g id="text_62">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: start" x="46.065625" y="347.02" transform="rotate(-0 46.065625 347.02)">C  Feature count pilot：固定 seed 38、同一 split 與 client partition；小樣本描述性結果</text>
+   </g>
+  </g>
+  <g id="text_63">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'Microsoft JhengHei', 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #173247" x="451.065625" y="23.1875" transform="rotate(-0 451.065625 23.1875)">集中式 vs Fed IID：勝負、覆蓋與 Feature Pilot</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p561057cc98">
+   <rect x="46.065625" y="79.2" width="363.913043" height="189.42"/>
+  </clipPath>
+  <clipPath id="pf3c1d3a82a">
+   <rect x="519.152582" y="79.2" width="363.913043" height="189.42"/>
+  </clipPath>
+ </defs>
+</svg>

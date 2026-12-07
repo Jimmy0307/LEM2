@@ -166,11 +166,12 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 #phase3-visuals .phase3-visual-frame img{display:block;width:100%;min-width:900px;height:auto}
 @media(max-width:720px){#phase3-visuals{padding-top:16px}#phase3-visuals .phase3-visual-frame img{min-width:840px}}
 #phase3-visuals .phase3-rationale-frame img{min-width:1200px}
+#phase3-visuals .phase3-iid-review-frame img{min-width:1320px}
 </style></head>
 <body>
 <header class="top"><div class="in">
 <div class="brand">Federated LEM2 研究報告</div>
-<nav aria-label="主要導覽"><a href="./final_20261202/" style="font-weight:800">12/2 最終結果</a><a href="#phase3-visuals" style="font-weight:800;color:var(--link)">Phase 3 視覺總覽</a><a href="#meeting-closure-20261201" style="font-weight:800">12/1 會議進度</a><a href="#algorithm-comparison-20261130" style="font-weight:800;color:var(--link)">其他演算法實測</a><a href="#audit-20261130" style="font-weight:800;color:var(--link)">11/30 最新成果</a><a href="#q1">1 19 欄</a><a href="#q2">2 誰比較好</a><a href="#q3">3 聯邦 vs 集中</a><a href="#q4">4 資料不均</a><a href="#q5">5 Coverage</a><a href="#q6">6 更多資料集</a><a href="./expanded42/" style="font-weight:800;color:var(--link)">最新：188 資料集 × 42 Seeds</a><a href="./results/">逐筆結果表</a></nav>
+<nav aria-label="主要導覽"><a href="./final_20261202/" style="font-weight:800">12/2 最終結果</a><a href="#phase3-visuals" style="font-weight:800;color:var(--link)">Phase 3 視覺總覽</a><a href="#centralized-fed-iid-review" style="font-weight:800;color:var(--link)">Centralized vs Fed IID</a><a href="#meeting-closure-20261201" style="font-weight:800">12/1 會議進度</a><a href="#algorithm-comparison-20261130" style="font-weight:800;color:var(--link)">其他演算法實測</a><a href="#audit-20261130" style="font-weight:800;color:var(--link)">11/30 最新成果</a><a href="#q1">1 19 欄</a><a href="#q2">2 誰比較好</a><a href="#q3">3 聯邦 vs 集中</a><a href="#q4">4 資料不均</a><a href="#q5">5 Coverage</a><a href="#q6">6 更多資料集</a><a href="./expanded42/" style="font-weight:800;color:var(--link)">最新：188 資料集 × 42 Seeds</a><a href="./results/">逐筆結果表</a></nav>
 </div></header>
 <main>
 <section id="phase3-20261207" aria-labelledby="phase3-title">
@@ -188,6 +189,18 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 <div id="phase3-design-rationale" class="phase3-visual-head" style="margin-top:24px"><div><span class="eyebrow">WHY THESE FIXES · SOURCES → CODE → EVIDENCE</span><h2>老師問「根據什麼」：文獻原則如何連到 V3 改動</h2></div><a class="btn alt" href="./figures/phase3_design_rationale.html">開啟依據圖與完整摘要</a></div>
 <p class="cap">這張追溯圖把 V2 風險、文獻或本機 code review、V3 控制和本機驗收放在同一列。論文支持改法原則；V3 的正確性仍以自己的 oracle、parity 和恢復測試驗收。</p>
 <div class="phase3-visual-frame phase3-rationale-frame"><img src="./figures/phase3_design_rationale.svg" alt="V3 改法依據追溯圖：exact reduct、OOM scheduler、arm checkpoint、greedy/cache/dense memory 四列，包含文獻或本機 code review、V3 控制、本機驗收與未完成界線"></div>
+<div id="centralized-fed-iid-review" class="phase3-visual-head" style="margin-top:28px"><div><span class="eyebrow">PROFESSOR Q1–Q4 · CODE REVIEW + EXISTING DATA + LITERATURE</span><h2>為什麼 Centralized 與 Fed IID 會各自勝出？低 conflict 是 feature 少嗎？</h2></div><a class="btn alt" href="./figures/centralized_fed_iid_review.html">開啟完整解讀與文獻</a></div>
+<p class="cap">先看圖中的配對平均、coverage/conflict 分母和同 split feature pilot。83 資料集 × 3 seeds 的舊 replay 有 249 個 dataset-seed pairs：Fed IID 平均 Accuracy +2.25 pp；Fed 高 127 組、Centralized 高 66 組、平手 56 組。這是 metadata 不完整的描述性重分析，不能取代正式 186×42 結果。</p>
+<div class="phase3-visual-frame phase3-iid-review-frame"><img src="./figures/centralized_fed_iid_review.svg" alt="Centralized 對 Fed IID：83 dataset × 3 seeds 的配對平均與勝出次數、coverage/no-rule/overall 與 conditional conflict，以及 Wine 和 Breast Cancer 在固定 seed 38 下的 feature pilot"></div>
+<p class="cap"><b>程式路徑：</b>Centralized 在 pooled table 上誘導一次；Fed IID 各 client 分別算 reduct/rules 後 UNION。Fed IID 在舊 replay 中 coverage 較高、NoRule 較低，也同時有更多 conflict 與較低的 rule-covered accuracy；coverage/fallback 可能抵銷衝突，但沒有逐列配對可做精確因果分解。</p>
+<p class="cap"><b>Feature 答案：</b>Breast Cancer F6 Fed IID overall conflict 4.42%、coverage 75.22%、conditional conflict 5.88%；F12 coverage 到 100%、conflict 17.70%。Wine F6→F13 conflict 反而下降，所以不能說 conflict 隨 feature 數普遍單調增加。Feature pilot Accuracy 來自 tie/default 修正前輸出；83×3 replay 也缺 model commit，不能確認修正版本。舊 Accuracy 都要以修正後配對重現確認，conflict/coverage 不受該修正影響。</p>
+<ul class="links">
+<li><a href="https://doi.org/10.1007/BF01001956">Pawlak (1982), Rough sets</a><span>屬性會改變 rough-set partition/positive region；不證明 test conflict 單調。</span></li>
+<li><a href="https://doi.org/10.1016/j.ejor.2005.11.054">Inuiguchi &amp; Miyajima (2007), Two decision tables</a><span>多資料表規則支持和衝突定義。</span></li>
+<li><a href="https://doi.org/10.1016/j.patrec.2008.04.010">Sima &amp; Dougherty (2008), Feature peaking</a><span>有限樣本分類 error 可隨 features 非單調；不是 LEM2 conflict 直接證據。</span></li>
+<li><a href="https://badap.agh.edu.pl/publikacja/168879">Woźniak et al. (2026), Federated LEM2 healthcare</a><span>不同醫療設定報告 federated LEM2 優於 centralized（p=.011）；不是本專案驗證。</span></li>
+</ul>
+<p class="phase3-chart-links"><a class="btn" href="../phase3_20261207/CENTRALIZED_FED_IID_REVIEW.md">完整程式與資料審查</a><a class="btn alt" href="../phase3_20261207/centralized_fed_iid_summary.csv">查看可重建數據</a><a class="btn alt" href="https://github.com/Jimmy0307/LEM2/tree/research/centralized-iid-feature-conflict-20261130/research_sprint_20261130">查看原始 review 與 CSV</a></p>
 <h3>引用來源與支持範圍</h3>
 <ul class="links">
 <li><a href="https://doi.org/10.1527/tjsai.19.166">[1] Bao et al. (2004), An Efficient Method for Computing All Reducts</a><span>J-STAGE；說明 reduct 計算的組合 NP-hard 性質，不提供本專案的實際 benchmark。</span></li>

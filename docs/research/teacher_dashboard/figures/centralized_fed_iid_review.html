@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centralized vs Fed IID｜Code、Conflict、Feature Count</title>
+<style>
+:root{color-scheme:light;--ink:#173247;--muted:#5f707c;--line:#d8e0e5;--paper:#f8f7f2;--blue:#315a7d;--coral:#d46a4c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#253a48;font:16px/1.65 "Microsoft JhengHei",Arial,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 22px 48px}h1,h2{color:var(--ink);line-height:1.25}h1{font-size:clamp(28px,4vw,44px);margin:8px 0}h2{font-size:22px;margin:28px 0 8px}
+.eyebrow{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.08em}.lead{font-size:18px;max-width:900px}
+.figure{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:auto;margin:22px 0}.figure img{display:block;width:100%;min-width:900px;height:auto}
+.note{border-left:5px solid var(--coral);background:#fff5ef;padding:14px 18px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}.card h3{margin:0 0 6px;color:var(--ink);font-size:17px}
+a{color:#245d82;text-underline-offset:3px}.links{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 24px}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--ink);color:#fff}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">LEM2 RESEARCH REVIEW · 2026-12-07</div>
+<h1>為什麼 Centralized 有時輸給 Fed IID？低 conflict 是 feature 少嗎？</h1>
+<p class="lead">先看配對 Accuracy、coverage/conflict 的分母，再看同一 split 的 feature pilot。Fed IID 和 Centralized 的規則形成方式不同，因此兩邊可能各自在不同資料集勝出。</p>
+<div class="figure"><img src="./centralized_fed_iid_review.svg" alt="83資料集乘3 seeds的配對平均與方向、coverage和conflict平均，以及seed 38固定split的Wine和Breast Cancer feature pilot"></div>
+<p><b>配對 replay：</b>83 個資料集 × 3 seeds 共 249 個 dataset-seed pairs，Fed IID 平均 Accuracy 高 2.25 pp；Fed IID 高 127 組、Centralized 高 66 組、平手 56 組。樣本是舊輸出重分析，不能當正式 186×42 full estimate。</p>
+<p class="note"><b>讀低 conflict 時看三個數：</b>overall conflict、conditional conflict（只算有規則命中的 row）和 coverage/NoRule。Breast Cancer F6 的 Fed IID overall conflict 4.42%，coverage 75.22%；covered rows 的 conflict 是 5.88%。F12 coverage 升到 100%，conflict 為 17.70%。</p>
+<h2>程式 review 核心</h2>
+<div class="grid">
+<article class="card"><h3>Centralized</h3><p>在 pooled training table 上計算 reduct 並誘導規則一次。</p></article>
+<article class="card"><h3>Fed IID</h3><p>各 client 獨立計算 local reduct/rules，再 UNION；同 antecedent、不同 decision 的規則仍可能衝突。</p></article>
+<article class="card"><h3>為何 Fed IID 平均仍可能較高</h3><p>這份 replay 中 Fed IID coverage 較高、NoRule 較少；covered-row Accuracy 較低且 conditional conflict 較高。Coverage/fallback 可能抵銷更多 conflict，但目前沒有逐列配對來做精確因果分解。</p></article>
+</div>
+<h2>Feature count 的答案</h2>
+<p>不是普遍單調。Wine Fed IID 的 overall conflict 從 F6 的 47.22% 降至 F13 的 22.22%；Breast Cancer Fed IID 則從 F6 的 4.42% 升至 F12 的 17.70%、F30 的 18.58%。Feature arms 使用來源欄位 prefix；較大 budget 每組僅 seed 38，不能外推成一般定律。</p>
+<h2>文獻依據</h2>
+<ul>
+<li><a href="https://doi.org/10.1007/BF01001956">Pawlak (1982), Rough sets</a>：粗糙集近似與不可分辨關係的理論背景；不代表 test conflict/Accuracy 單調。</li>
+<li><a href="https://doi.org/10.1016/j.ejor.2005.11.054">Inuiguchi &amp; Miyajima (2007), Rule induction from two decision tables</a>：多資料表規則支持與衝突定義。</li>
+<li><a href="https://doi.org/10.1016/j.patrec.2008.04.010">Sima &amp; Dougherty (2008), Feature-selection peaking</a>：有限樣本的分類 error 可隨 feature 數非單調；非 LEM2 conflict 證據。</li>
+<li><a href="https://badap.agh.edu.pl/publikacja/168879">Woźniak et al. (2026), Rule-based federated learning for healthcare</a>：不同醫療設計下 federated LEM2 高於 centralized（摘要報告 p=.011）；不能驗證本專案結果。</li>
+</ul>
+<p class="note"><b>重要限制：</b>83×3 replay 缺 Protocol/model Commit_SHA/split hash，無法確認 Accuracy 是否已包含 default tie 修正。Feature-pilot Accuracy 確認來自修正前程式 aa8be93，沒有重算；conflict/coverage 不受該 tie fix 影響。這些是描述性證據，不是因果結論。</p>
+<nav class="links">
+<a href="https://github.com/Jimmy0307/LEM2/blob/research/diagram-redesign-20261207/docs/research/phase3_20261207/CENTRALIZED_FED_IID_REVIEW.md">完整審查報告</a>
+<a href="https://github.com/Jimmy0307/LEM2/blob/research/diagram-redesign-20261207/docs/research/phase3_20261207/WEEKLY_RESEARCH_REPORT.md">Phase 3 週報</a>
+<a href="https://github.com/Jimmy0307/LEM2/tree/research/centralized-iid-feature-conflict-20261130/research_sprint_20261130">原始 code review 與 CSV 證據</a>
+</nav>
+<footer>圖表由既有 CSV 唯讀重建；本次未執行訓練或新 benchmark。完整數值、hash、程式審查細節與待完成事項見週報和審查報告。</footer>
+</main>
+</body>
+</html>
