@@ -1,0 +1,338 @@
+check,sample,k,arm,result,detail
+WITHIN_V2_F3==C1,BENCH:covertype_n1000,6,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:covertype_n1000,6,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:covertype_n1000,6,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,6,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,6,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,6,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,6,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,6,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,6,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,6,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,6,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,6,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,6,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,6,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,6,categorical,IDENTICAL,
+WITHIN_V2_F3==C1,BENCH:covertype_n1000,12,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:covertype_n1000,12,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:covertype_n1000,12,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,12,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,12,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,12,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,12,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,12,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,12,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,12,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,12,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,12,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,12,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,12,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,12,categorical,IDENTICAL,
+WITHIN_V2_F3==C1,BENCH:covertype_n1000,16,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:covertype_n1000,16,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:covertype_n1000,16,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,16,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,16,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,16,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,16,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n1000,16,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,16,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,16,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,16,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,16,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,16,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,16,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n1000,16,categorical,IDENTICAL,
+WITHIN_V2_F3==C1,BENCH:covertype_n10000,6,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:covertype_n10000,6,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:covertype_n10000,6,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n10000,6,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n10000,6,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n10000,6,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n10000,6,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n10000,6,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,6,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,6,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,6,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,6,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,6,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,6,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,6,categorical,IDENTICAL,
+WITHIN_V2_F3==C1,BENCH:covertype_n10000,12,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:covertype_n10000,12,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:covertype_n10000,12,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n10000,12,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n10000,12,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n10000,12,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n10000,12,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n10000,12,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,12,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,12,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,12,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,12,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,12,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,12,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n10000,12,categorical,IDENTICAL,
+WITHIN_V3_F3==C1,BENCH:covertype_n10000,16,F3==C1,PASS,
+WITHIN_V2_F3==C1,BENCH:covertype_n50000,6,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:covertype_n50000,6,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:covertype_n50000,6,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n50000,6,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n50000,6,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n50000,6,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n50000,6,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n50000,6,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,6,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,6,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,6,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,6,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,6,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,6,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,6,categorical,IDENTICAL,
+WITHIN_V2_F3==C1,BENCH:covertype_n50000,12,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:covertype_n50000,12,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:covertype_n50000,12,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n50000,12,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n50000,12,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n50000,12,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n50000,12,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n50000,12,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,12,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,12,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,12,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,12,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,12,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,12,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n50000,12,categorical,IDENTICAL,
+WITHIN_V3_F3==C1,BENCH:covertype_n50000,16,F3==C1,PASS,
+WITHIN_V2_F3==C1,BENCH:covertype_n100000,6,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:covertype_n100000,6,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:covertype_n100000,6,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n100000,6,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n100000,6,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n100000,6,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n100000,6,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n100000,6,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,6,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,6,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,6,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,6,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,6,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,6,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,6,categorical,IDENTICAL,
+WITHIN_V2_F3==C1,BENCH:covertype_n100000,12,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:covertype_n100000,12,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:covertype_n100000,12,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n100000,12,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n100000,12,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n100000,12,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n100000,12,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n100000,12,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,12,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,12,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,12,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,12,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,12,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,12,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n100000,12,categorical,IDENTICAL,
+WITHIN_V3_F3==C1,BENCH:covertype_n100000,16,F3==C1,PASS,
+WITHIN_V2_F3==C1,BENCH:covertype_n581012,6,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:covertype_n581012,6,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:covertype_n581012,6,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n581012,6,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n581012,6,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n581012,6,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n581012,6,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:covertype_n581012,6,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n581012,6,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n581012,6,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n581012,6,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n581012,6,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n581012,6,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n581012,6,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:covertype_n581012,6,categorical,IDENTICAL,
+WITHIN_V3_F3==C1,BENCH:covertype_n581012,12,F3==C1,PASS,
+WITHIN_V2_F3==C1,BENCH:openml_42769_n1000,6,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:openml_42769_n1000,6,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,6,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,6,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,6,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,6,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,6,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,6,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,6,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,6,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,6,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,6,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,6,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,6,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,6,categorical,IDENTICAL,
+WITHIN_V2_F3==C1,BENCH:openml_42769_n1000,12,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:openml_42769_n1000,12,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,12,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,12,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,12,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,12,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,12,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,12,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,12,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,12,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,12,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,12,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,12,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,12,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,12,categorical,IDENTICAL,
+WITHIN_V2_F3==C1,BENCH:openml_42769_n1000,16,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:openml_42769_n1000,16,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,16,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,16,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,16,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,16,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,16,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000,16,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,16,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,16,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,16,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,16,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,16,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,16,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000,16,categorical,IDENTICAL,
+WITHIN_V2_F3==C1,BENCH:openml_42769_n10000,6,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:openml_42769_n10000,6,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,6,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,6,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,6,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,6,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,6,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,6,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,6,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,6,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,6,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,6,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,6,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,6,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,6,categorical,IDENTICAL,
+WITHIN_V2_F3==C1,BENCH:openml_42769_n10000,12,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:openml_42769_n10000,12,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,12,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,12,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,12,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,12,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,12,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n10000,12,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,12,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,12,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,12,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,12,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,12,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,12,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n10000,12,categorical,IDENTICAL,
+WITHIN_V3_F3==C1,BENCH:openml_42769_n10000,16,F3==C1,PASS,
+WITHIN_V2_F3==C1,BENCH:openml_42769_n50000,6,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:openml_42769_n50000,6,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:openml_42769_n50000,6,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n50000,6,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n50000,6,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n50000,6,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n50000,6,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n50000,6,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n50000,6,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n50000,6,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n50000,6,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n50000,6,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n50000,6,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n50000,6,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n50000,6,categorical,IDENTICAL,
+WITHIN_V3_F3==C1,BENCH:openml_42769_n50000,12,F3==C1,PASS,
+WITHIN_V2_F3==C1,BENCH:openml_42769_n100000,6,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:openml_42769_n100000,6,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:openml_42769_n100000,6,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n100000,6,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n100000,6,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n100000,6,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n100000,6,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n100000,6,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n100000,6,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n100000,6,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n100000,6,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n100000,6,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n100000,6,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n100000,6,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n100000,6,categorical,IDENTICAL,
+WITHIN_V3_F3==C1,BENCH:openml_42769_n100000,12,F3==C1,PASS,
+WITHIN_V2_F3==C1,BENCH:openml_42769_n1000000,6,F3==C1,PASS,
+WITHIN_V3_F3==C1,BENCH:openml_42769_n1000000,6,F3==C1,PASS,
+V2_VS_V3_ARM,BENCH:openml_42769_n1000000,6,C0,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000000,6,C1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000000,6,C1G,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000000,6,F1,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000000,6,F2,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_ARM,BENCH:openml_42769_n1000000,6,F3,IDENTICAL,"rows,reducts,meta,rules,global_reduct"
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000000,6,layout,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000000,6,row_order,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000000,6,full_prepared_sha256,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000000,6,ordered_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000000,6,budget_features,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000000,6,continuous,IDENTICAL,
+V2_VS_V3_BUDGET_FIELD,BENCH:openml_42769_n1000000,6,categorical,IDENTICAL,
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n1000,12,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n1000,12,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n1000,16,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n1000,16,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n1000,6,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n1000,6,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n10000,12,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n10000,12,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n10000,16,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n10000,16,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n10000,6,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n10000,6,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n100000,12,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n100000,12,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n100000,16,central_train,FROZEN_CENSORED,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n100000,16,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n100000,6,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n100000,6,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n50000,12,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n50000,12,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n50000,16,central_train,FROZEN_CENSORED,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n50000,16,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n50000,6,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n50000,6,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n581012,12,central_train,FROZEN_CENSORED,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n581012,12,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n581012,16,central_train,FROZEN_CENSORED,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n581012,16,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:covertype_n581012,6,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:covertype_n581012,6,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n1000,12,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n1000,12,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n1000,16,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n1000,16,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n1000,6,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n1000,6,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n10000,12,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n10000,12,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n10000,16,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n10000,16,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n10000,6,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n10000,6,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n100000,12,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n100000,12,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n100000,16,central_train,FROZEN_CENSORED,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n100000,16,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n100000,6,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n100000,6,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n1000000,12,central_train,FROZEN_CENSORED,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n1000000,12,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n1000000,16,central_train,FROZEN_CENSORED,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n1000000,16,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n1000000,6,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n1000000,6,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n50000,12,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n50000,12,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n50000,16,central_train,FROZEN_CENSORED,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n50000,16,central_train,IDENTICAL,selected + POS queries
+PRIMITIVE_EXACT_VS_FROZEN,BENCH:openml_42769_n50000,6,central_train,IDENTICAL,selected + candidate_reducts sha
+PRIMITIVE_GREEDY_VS_FROZEN,BENCH:openml_42769_n50000,6,central_train,IDENTICAL,selected + POS queries
