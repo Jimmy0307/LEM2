@@ -36,11 +36,12 @@ V3 的本機程式與 x86_64 container acceptance 已完成 14 gates；V2 與 V3
 
 | 問題 | 目前回答 | 證據等級／限制 |
 |---|---|---|
-| Q1：為什麼 Centralized 可能優於 Fed IID？ | 原始 186×42 QA 報告 Centralized 只在約 44–49 個資料集勝出；Fed IID local reduct/rule UNION 增加不同 decision 的候選衝突，是可能機制之一。新檢視的 Wine F6 seed 38 pilot 中 Centralized 83.33%、Fed IID 75.00%，但這是單一小 split、且 Accuracy 為 tie-fix 前結果。 | 原始 QA 為 H-level historical result；新案例是低外推性的 pilot。沒有把局部相關升格成因果解釋。 |
+| Q1：為什麼 Centralized 可能優於 Fed IID？ | Reviewed code path 中 local reduct/rule UNION 可改變候選衝突；但本報告 feature-conflict table 選用 ALL_FEATURES，83×3 replay 的 reduct mode 未記錄，不能把這些歷史差異歸因於 reduct。Wine F6 seed 38 pilot 的 Centralized 83.33%、Fed IID 75.00% 也是 ALL_FEATURES、tie-fix 前的小 split。 | code review 是機制線索；歷史 replay mode / lineage 不完整，不是 reduct 的因果證據。 |
 | Q2：為什麼部分資料集 IID 反而較好？ | 83-dataset × 3-seed 的舊 replay 重分析中，Fed IID 平均 +2.25 pp；249 個 dataset-seed 配對 Fed 高 127、Central 高 66、平手 56。Fed IID coverage +24.85 pp、NoRule −24.85 pp，同時 conditional conflict +25.09 pp、rule-covered accuracy −5.17 pp；coverage/fallback 可能抵銷更多 conflict，但無 row-level prediction，不能精確分解貢獻。 | B：reused replay；Protocol、model SHA、split hash 缺失。不能取代 186×42 的正式歷史估計。 |
 | Q3：feature 數是否影響 Conflict、Coverage、Accuracy？ | 新核對的同 split seed-38 pilot 有相反方向：Wine Fed IID F6→F13 conflict 47.22%→22.22%；Breast Cancer F6→F12→F30 為 4.42%→17.70%→18.58%。Breast Cancer F6 的 4.42% 同時伴隨 coverage 75.22%，conditional conflict 5.88%。 | 兩資料集、prefix ordering、較大 feature arm 僅 seed 38；conflict/coverage 可查，Accuracy 可能受 tie fix 影響。不是 feature-count 一般效應。 |
 | Q4：Feature relevance、class separability、global/local reduct 能否解釋？ | 程式確認 pooled induction 與 per-client reduct/rules + UNION 是不同路徑；rough-set attribute partitions、跨 decision-table rule conflicts 及有限樣本 feature peaking 提供可檢驗理由。POS、coverage、conflict 與 Accuracy 仍須分開測量。 | 文獻是理論/研究設計依據；本週結果仍是關聯描述，不能升格為因果結論。 |
 | Q5：feature scaling 是否改變六種 conflict method 的選擇？ | 需要固定 split、client allocation、ordering 與 validation selection 的正式對照。V3 acceptance 的 ordering invariance 是工程 gate，不是 policy-selection scientific result。 | B；正式 remote pilot 尚未完成 |
+| Q6：Reduct 有沒有實際用到？能否降低電腦消耗？ | Strict pipeline 預設使用；seed-38 CSV 同時有 EXACT_REDUCT 與 ALL_FEATURES arms，但本報告的 Conflict table 選用 ALL_FEATURES。83×3 replay 的 mode 未記錄，舊 186×42/full-scale 也沒有完整 per-run reduct。V3 fast-search 消融為 30.54s vs 681.95s，peak RSS 193.51 vs 194.67 MB。 | A：code path、arm-level pilot 與 V3 ablation；報告中的 feature-conflict 數字未用 reduct，歷史 aggregate mode 不明。消融只證明搜尋加速，不是 reduct on/off 成本比較；不證明 RAM 下降。 |
 | 12/02 Q1–Q13 | 方法定義、JRip/Weka、DRSA criteria、missing-data source 等仍有待教授決定的項目，不能因 V3 完成而視為解決。 | B；保留原 QA 的 blocked decisions |
 
 ## Centralized vs Fed IID：補上上週 code review 與文獻依據
@@ -64,6 +65,18 @@ V3 的本機程式與 x86_64 container acceptance 已完成 14 gates；V2 與 V3
 **文獻支持範圍：** Pawlak 的 rough-set framework 說明條件屬性會改變 indiscernibility classes/positive region；Inuiguchi 與 Miyajima 研究多 decision tables 的 rule support/conflict；Sima 與 Dougherty 說明固定樣本下分類 error 可能隨 feature 數非單調；2026 rule-based federated healthcare study 報告其特定設計的 federated LEM2 優於 centralized（p=.011）。這些文獻提供研究理由，不代表本專案的結果或程式正確性已由論文驗證。來源與直接 DOI/出版者連結見獨立審查報告。
 
 **關鍵限制：**83×3 replay 缺 Protocol/model Commit_SHA/split hash，因此無法確認是否已包含 tie/default 修正；seed-38 feature pilot 的 Accuracy 確認來自修正前的 <code>aa8be93</code>，在 <code>272c94a</code> 後沒有重算。conflict/coverage 不受該 tie fix 改變，但 Accuracy 勝負仍需修正後重現。完整審查、source hashes 與下一步 gates 請見連結報告。
+
+### 教授追問：Reduct 的實際用途與資源效果
+
+Phase 3 strict pipeline 預設開啟 reduct。Centralized 以 pooled Train 選一個 global reduct；Fed IID 以每個 client 的 Train 分別選 local reduct。兩者都將選出的 attribute list 傳入 LEM2 induction，因此在這條 code path 中 reduct 確實控制模型後續可用的條件欄位。seed-38 feature-scaling per-run CSV 同時記錄 `EXACT_REDUCT`、`ALL_FEATURES`、`GREEDY_POS` arms；例如 Breast Cancer F12 / Fed IID 的 exact arm 明記 `EXACT_REDUCT` / `EXACT_CACHE`。訓練以外的 Test rows 不參與這一步。
+
+歷史輸出要另作判斷：83×3 replay 的 `Reduct_Mode` 明確標為 `NOT_RECORDED_IN_REPLAY_EXPORT`；舊 186×42/full-scale checkpoints 沒有保存完整 per-run reduct。因此不能把這兩份歷史 Accuracy/Conflict 結果直接說成「reduct 已確認啟用」或據此估 reduct effect。
+
+少量欄位可縮小後段規則生成與匹配的工作量；但 exact reduct 搜尋要在候選子集上比較 positive region，搜尋本身可能很重，Fed IID 還會重複執行多個 local searches。本報告的 F6/F12/F30 conflict table 明確選用 `ALL_FEATURES`，因此那些數字沒有經過 reduct。對照檔雖含 exact-reduct arms（例如 Breast Cancer F12 / Fed IID：92.04% Accuracy、16.81% overall conflict；all-features arm：92.92%、17.70%），這只是單一 seed 的品質比較，並未記錄 runtime/RSS。故應分別回答「程式／特定 arms 有用 reduct」與「歷史結果或總資源必定因 reduct 改善」；後者尚無成本證據。
+
+V3 本機的同 workload ablation 中，快速 exact reduct 全開為 30.54 秒；其餘設定相同、只關閉 `fast_reduct` 時為 681.95 秒（wall time 約 22.3 倍，CPU time 24.82 vs 678.41 秒）。峰值 RSS 約 193.51 vs 194.67 MB，沒有顯示 RAM 下降。兩組 454 個成功 arms 的 14,116 個比較欄位一致。這是快速搜尋實作相對凍結搜尋路徑的效能證據，**不是使用 reduct 相對於不使用 reduct 的效益，也不是大型資料保證**。V3 source/evidence branch 現在可讀，但 remote V2 freeze、ARM64 acceptance 與大型 benchmark calibration 仍未完成。
+
+文獻方面，Bao et al. 說明 all-reduct 計算具有組合 NP-hard 性質，支持 exact search 可能昂貴的理由；Qian et al. 的 positive-approximation 加速對象是 heuristic reduction，不能替代 V3 exact implementation 的本機 benchmark。最終要回答「Reduct 本身省多少總資源」，仍須在同一資料、split、seed、client allocation 與預測策略下比較 reduct on/off，記錄總 CPU time、wall time、peak RSS、每 client 的 reduct size、規則數及預測品質；大型 arms 尚未通過這項 gate。
 
 ## V2 scalability / code review：問題是什麼
 

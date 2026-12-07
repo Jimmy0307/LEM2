@@ -41,6 +41,24 @@
 4. **Support 與預測：** reviewed path 以 pooled training rows 建 global support context；測試列若沒有規則命中會使用 default class。Standard Voting 的 candidate conflict 是同一列命中至少兩種不同 decision；命中多條但 decision 相同不算 conflict。
 5. **指標分母：** overall conflict = conflict rows / all test rows；conditional conflict = conflict rows / covered rows；coverage = covered / all test rows；NoRule = no-hit / all test rows。低 overall conflict 可能反映衝突少，也可能反映未覆蓋列多；必須連同 conditional conflict、coverage、NoRule 一起讀。
 
+### 教授追問：Reduct 有沒有實際用到？能不能降低電腦消耗？
+
+**目前 Phase 3 strict pipeline 有實際用到。**預設設定是 `reduct.enabled=true`；`build_rule_system()` 會先在 training rows 上選 reduct，再把選出的欄位清單傳給 `induce_lem2_on_reduct()`。Centralized 在 pooled Train 上計算一次 global reduct；Fed IID 會對每個 client 的 Train 各算一次 local reduct，之後才誘導規則並 UNION。seed-38 feature-scaling CSV 同時包含 `EXACT_REDUCT`、`ALL_FEATURES`、`GREEDY_POS` arms；例如 Breast Cancer F12 / Fed IID 的 exact arm 明記 `EXACT_REDUCT` / `EXACT_CACHE`。這不是只把 reduct 寫進報表：該 arm 中它實際限制 LEM2 後續可用的條件欄位；Test rows 不參與 reduct 選擇。
+
+**但不能把「目前程式會用」推成「每一份歷史彙總都用過」。**本報告 feature-conflict 表格明確選用 `ALL_FEATURES` arms，所以表中 F6/F12/F30 的 Accuracy/Conflict 數字不是 reduct arms 的結果。相同逐 run CSV 有 exact-reduct arms；例如 Breast Cancer F12 / Fed IID 的單一 seed-38 exact arm Accuracy 92.04%、overall conflict 16.81%，all-features arm 為 92.92%、17.70%，但這只是探索性單 seed 結果，且沒有 runtime/RSS 欄位。83×3 replay CSV 對 `Reduct_Mode` 明寫 `NOT_RECORDED_IN_REPLAY_EXPORT`；舊 186×42/full-scale checkpoints 也沒有保存完整 per-run reduct。因此不能把這些歷史 Accuracy/Conflict aggregate 一概標成 reduct-enabled，也不能拿來估 reduct 的成本效果。
+
+Reduct 的目標是找出最小欄位子集，讓訓練表的 positive-region 大小仍等於完整條件欄位集合。若原本有 `p` 個候選欄位而選出的 reduct 只有 `r<p`，後續 LEM2 induction、規則條件比對與推論可能少處理欄位；但程式仍須先讀取候選欄位並計算 reduct，因此**不能由 reduct 定義本身推論整體 CPU 時間或 RAM 一定下降**。Exact minimum-cardinality search 有組合成本；Fed IID 又會在多個 client 重複做 local search。現有評估路徑是在同一執行程序中逐一處理 client tables，沒有量到真實多台 client 分散執行的總電力或跨機資源節省。
+
+| 問題 | 已有證據 | 可以說到哪裡 |
+|---|---|---|
+| Reduct 是否進模型？ | Strict pipeline 預設 `reduct.enabled=true`；Centralized 與 per-client 分支都將 `selected_reduct` 傳入 LEM2。feature-scaling CSV 同時有 exact-reduct 與 all-features arms；本報告的 conflict 表選的是 `ALL_FEATURES`。 | Pilot 中確有 exact-reduct arms，但報告表格數字來自 all-features arm；83×3 mode 未記錄，舊 186×42/full-scale 沒有完整 per-run reduct。 |
+| 使用 reduct 能否少做後續工作？ | 入選欄位取代完整 feature list，控制 LEM2 的條件欄位搜尋。 | 若 `r<p`，下游 induction／規則比對有機會較省；目前沒有同協定「reduct 開／關」的完整端到端成本對照，所以總收益尚未量定。 |
+| V3 快速 exact reduct 是否有省時間證據？ | 本機 V3 的同 workload 消融：all-on 30.54 秒；只關閉 `fast_reduct` 為 681.95 秒，wall time 約 22.3 倍。CPU time 為 24.82 vs 678.41 秒；峰值 RSS 為 193.51 vs 194.67 MB。454 個成功 arms、14,116 個比較欄位仍是 0 差異。 | 這證明該 workload 中「快速 exact-search 實作」顯著縮短時間；峰值 RAM 沒有可量測改善。它不是 reduct 開／關比較，也不能外推到大型資料。V3 證據來源為 `research/phase3-v3-optimized-20261207` 的公開 branch。 |
+
+**建議對教授的回答：**「目前 strict pipeline 確實會在 Train 上選 reduct，再用入選欄位跑 LEM2；seed-38 feature-scaling pilot 也有 exact-reduct arms。不過這份報告展示的 feature-conflict 數字選的是 ALL_FEATURES，並沒有用 reduct；83×3 舊 replay 沒記 mode，186×42/full-scale 也沒保存完整 per-run reduct，所以不能把那些結果都說成 reduct 結果。Reduct 可能降低後段規則生成與比對成本，但 exact search 本身可能很貴。V3 同一 workload 的消融顯示快速 exact-search 把時間從約 682 秒降到約 31 秒，峰值記憶體幾乎沒變；這證明搜尋實作較快，不證明開啟 reduct 比不用 reduct 一定省總資源。大型資料仍待量測。」
+
+文獻可支持風險背景，不代替本專案測量：[Bao et al. (2004)](https://doi.org/10.1527/tjsai.19.166) 指出計算 all reducts 有組合 NP-hard 性質；[Qian et al. (2010)](https://doi.org/10.1016/j.artint.2010.04.018) 的加速框架針對 heuristic attribute-reduction algorithms，不能當成我們 exact minimum-cardinality 實作的 benchmark 或正確性證明。V3 的本機效能比較與剩餘的大型資料限制見 [V3 ablation evidence](https://github.com/Jimmy0307/LEM2/blob/research/phase3-v3-optimized-20261207/docs/research/phase3_v3/OPTIMIZATION_ABLATION.csv) 及 [V3 implementation summary](https://github.com/Jimmy0307/LEM2/blob/research/phase3-v3-optimized-20261207/docs/research/phase3_v3/FINAL_IMPLEMENTATION_SUMMARY.md)。
+
 ### 正確性檢查與程式修正
 
 既有 correctness report 記錄 B01–B07 小型等價/不變性檢查通過；追加相容性命令共 15 passed。這些是隔離分支上的既有紀錄，本次沒有重跑測試，也不是大型資料驗證。測試包括 one-client parity、IID partition 後依 row ID recombine、discretization parity、predictor parity、client-order sensitivity 和 local/global POS 小型例子。

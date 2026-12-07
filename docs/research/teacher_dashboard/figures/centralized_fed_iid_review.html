@@ -39,6 +39,14 @@ footer{margin-top:28px;color:var(--muted);font-size:14px}
 <article class="card"><h3>Fed IID</h3><p>各 client 獨立計算 local reduct/rules，再 UNION；同 antecedent、不同 decision 的規則仍可能衝突。</p></article>
 <article class="card"><h3>為何 Fed IID 平均仍可能較高</h3><p>這份 replay 中 Fed IID coverage 較高、NoRule 較少；covered-row Accuracy 較低且 conditional conflict 較高。Coverage/fallback 可能抵銷更多 conflict，但目前沒有逐列配對來做精確因果分解。</p></article>
 </div>
+<h2>Reduct：確實有用到，資源效益要分開看</h2>
+<p><b>程式確認：</b>strict pipeline 預設開啟 reduct。Centralized 在 pooled Train 選一次 global reduct；Fed IID 每個 client 各選一次 local reduct；選出的欄位清單會傳給 LEM2，控制後續條件欄位搜尋。seed-38 feature-scaling pilot 同時有 <code>EXACT_REDUCT</code> 與 <code>ALL_FEATURES</code> arms；本頁前面的 feature-conflict 數字選的是 <code>ALL_FEATURES</code>，沒有使用 reduct。</p>
+<div class="grid">
+<article class="card"><h3>可能省下的工作</h3><p>若 reduct 欄位數小於原始候選數，後段 LEM2 induction、規則條件比對可能變小。</p></article>
+<article class="card"><h3>也要計入搜尋成本</h3><p>Exact reduct 要比較候選欄位子集；Fed IID 還會逐 client 計算。Reduct 不保證整體 CPU/RAM 一定下降。</p></article>
+<article class="card"><h3>V3 本機消融</h3><p>同一 workload：fast exact-search 開啟 30.54 秒，關閉 fast_reduct 681.95 秒（約 22.3×）；peak RSS 193.51 vs 194.67 MB，幾乎相同。</p></article>
+</div>
+<p class="note"><b>歷史結果與效能界線：</b>83×3 replay 的 <code>Reduct_Mode</code> 明記 <code>NOT_RECORDED_IN_REPLAY_EXPORT</code>，舊 186×42/full-scale 也缺完整 per-run reduct；不能假稱所有歷史比較都啟用了 reduct。V3 消融比較的是快速 exact-search 實作相對凍結搜尋路徑，不是「使用 reduct vs 不使用 reduct」；454 個成功 arms 的 14,116 欄位一致，只證明該 workload 的 parity 與省時。總 CPU/RAM 淨效益及大型資料尚未量測。參見 <a href="https://github.com/Jimmy0307/LEM2/blob/research/centralized-iid-feature-conflict-20261130/research_sprint_20261130/FEATURE_SCALING_RESULTS_PER_SEED.csv">seed-38 arms 的 mode 與引擎</a>、<a href="https://github.com/Jimmy0307/LEM2/blob/research/centralized-iid-feature-conflict-20261130/research_sprint_20261130/CONFLICT_DECOMPOSITION.csv">83×3 replay mode 欄位</a>、<a href="https://github.com/Jimmy0307/LEM2/blob/research/phase3-v3-optimized-20261207/docs/research/phase3_v3/OPTIMIZATION_ABLATION.csv">V3 ablation evidence</a>、<a href="https://doi.org/10.1527/tjsai.19.166">Bao et al. (2004)</a>。</p>
 <h2>Feature count 的答案</h2>
 <p>不是普遍單調。Wine Fed IID 的 overall conflict 從 F6 的 47.22% 降至 F13 的 22.22%；Breast Cancer Fed IID 則從 F6 的 4.42% 升至 F12 的 17.70%、F30 的 18.58%。Feature arms 使用來源欄位 prefix；較大 budget 每組僅 seed 38，不能外推成一般定律。</p>
 <h2>文獻依據</h2>
