@@ -15,7 +15,7 @@
 | E09 | C | 本機 `D:\Desk\LEM2_expanded_resume\phase3_review_20261207\00_ARCHIVE\REMOTE_REPORTS.md` | 12/05 remote report、12/07 DGX Spark 轉述；raw cgroup/checkpoint/task log 未回收 |
 | E10 | C | 對話內 2026-12-07 11:46 SSH snapshot | 只作時間點 provenance；本機工作區沒有 snapshot 原檔，因此不填未可核對的模型級數字 |
 | E11 | A | [.github/workflows/teacher-dashboard-pages.yml](https://github.com/Jimmy0307/LEM2/blob/research/report-ready-dashboard-20261109/.github/workflows/teacher-dashboard-pages.yml) | Pages 手動觸發、baseline／19-column／results release gates、`docs/` artifact path |
-| E12 | A/B | [Pages workflow history](https://github.com/Jimmy0307/LEM2/actions/workflows/teacher-dashboard-pages.yml) | `47766568630`（weekly branch）被 environment protection 拒絕；既有 dashboard branch 的 `47766711438` 與 visual atlas 更新後的 `47794227768` 均成功部署，公開 root／teacher dashboard／visual atlas smoke check 均 200 |
+| E12 | A/B | [Pages workflow history](https://github.com/Jimmy0307/LEM2/actions/workflows/teacher-dashboard-pages.yml) | `47766568630`（weekly branch）被 environment protection 拒絕；既有 dashboard branch 的 `47766711438`、`47794227768` 與 key charts 更新後的 `47797066413` 均成功部署，公開 root／teacher dashboard／key charts smoke check 均 200 |
 
 ## 未取得的關鍵證據
 
