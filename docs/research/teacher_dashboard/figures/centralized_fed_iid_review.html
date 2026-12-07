@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:#253a48;font:16px/1.65 "Microsoft JhengHei",Arial,sans-serif}
 main{max-width:1240px;margin:0 auto;padding:28px 22px 48px}h1,h2{color:var(--ink);line-height:1.25}h1{font-size:clamp(28px,4vw,44px);margin:8px 0}h2{font-size:22px;margin:28px 0 8px}
 .eyebrow{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.08em}.lead{font-size:18px;max-width:900px}
-.figure{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:auto;margin:22px 0}.figure img{display:block;width:100%;min-width:900px;height:auto}
+.figure{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:auto;margin:22px 0}.figure img{display:block;width:100%;min-width:900px;height:auto}.figure img.diagram{min-width:1280px}
 .note{border-left:5px solid var(--coral);background:#fff5ef;padding:14px 18px;border-radius:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}.card h3{margin:0 0 6px;color:var(--ink);font-size:17px}
 a{color:#245d82;text-underline-offset:3px}.links{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 24px}
@@ -25,6 +25,14 @@ footer{margin-top:28px;color:var(--muted);font-size:14px}
 <div class="figure"><img src="./centralized_fed_iid_review.svg" alt="83資料集乘3 seeds的配對平均與方向、coverage和conflict平均，以及seed 38固定split的Wine和Breast Cancer feature pilot"></div>
 <p><b>配對 replay：</b>83 個資料集 × 3 seeds 共 249 個 dataset-seed pairs，Fed IID 平均 Accuracy 高 2.25 pp；Fed IID 高 127 組、Centralized 高 66 組、平手 56 組。樣本是舊輸出重分析，不能當正式 186×42 full estimate。</p>
 <p class="note"><b>讀低 conflict 時看三個數：</b>overall conflict、conditional conflict（只算有規則命中的 row）和 coverage/NoRule。Breast Cancer F6 的 Fed IID overall conflict 4.42%，coverage 75.22%；covered rows 的 conflict 是 5.88%。F12 coverage 升到 100%，conflict 為 17.70%。</p>
+<h2>流程圖｜兩種規則如何形成</h2>
+<p>兩條路徑共用同一 split、training-only cuts 和 held-out Test IDs。集中式在 pooled Train 上做一次 global induction；Fed IID 先分 client 個別誘導，再以 exact-key UNION 合併。</p>
+<div class="figure"><img class="diagram" src="./centralized_fed_iid_flowchart.png" alt="Centralized 與 Fed IID 流程圖：共用資料準備、pooled induction 與 client-local UNION 路徑、相同 held-out Test 評估及舊 replay 平均差異"></div>
+<p class="links"><a href="./centralized_fed_iid_flowchart.html">流程圖 HTML</a><a href="./centralized_fed_iid_flowchart.svg">流程圖 SVG</a></p>
+<h2>資料流圖｜Test rows 如何形成指標</h2>
+<p>圖中把原始 row IDs、Train-only cuts、兩條 rule-table 路徑、共同 Test 評估、逐列狀態與 aggregate CSV 串起來，並標明 overall/conditional conflict 分母。</p>
+<div class="figure"><img class="diagram" src="./centralized_fed_iid_dataflow.png" alt="Centralized 與 Fed IID 資料流圖：共同 split、training-only discretization、兩條 rules 資料路徑、same Test 和指標分母"></div>
+<p class="links"><a href="./centralized_fed_iid_dataflow.html">資料流圖 HTML</a><a href="./centralized_fed_iid_dataflow.svg">資料流圖 SVG</a></p>
 <h2>程式 review 核心</h2>
 <div class="grid">
 <article class="card"><h3>Centralized</h3><p>在 pooled training table 上計算 reduct 並誘導規則一次。</p></article>

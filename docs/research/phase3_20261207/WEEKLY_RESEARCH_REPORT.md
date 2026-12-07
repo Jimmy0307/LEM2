@@ -49,6 +49,14 @@ V3 的本機程式與 x86_64 container acceptance 已完成 14 gates；V2 與 V3
 
 [獨立審查報告（含程式路徑、完整指標、feature pilot、限制與文獻）](CENTRALIZED_FED_IID_REVIEW.md) · [圖表 SVG](../teacher_dashboard/figures/centralized_fed_iid_review.svg) · [圖表說明頁](../teacher_dashboard/figures/centralized_fed_iid_review.html)
 
+![Centralized 與 Fed IID 流程圖：共用 split/Train-only cuts，分別做 pooled global induction 與 client-local induction/UNION，再對同一 held-out Test 評估](../teacher_dashboard/figures/centralized_fed_iid_flowchart.png)
+
+[流程圖 HTML](../teacher_dashboard/figures/centralized_fed_iid_flowchart.html) · [流程圖 SVG](../teacher_dashboard/figures/centralized_fed_iid_flowchart.svg)
+
+![Centralized 與 Fed IID 資料流圖：train/test row IDs、兩條 rule-table 路徑、逐列 candidate state 與 Accuracy、coverage、NoRule、overall/conditional conflict 的分母](../teacher_dashboard/figures/centralized_fed_iid_dataflow.png)
+
+[資料流圖 HTML](../teacher_dashboard/figures/centralized_fed_iid_dataflow.html) · [資料流圖 SVG](../teacher_dashboard/figures/centralized_fed_iid_dataflow.svg)
+
 程式 review 顯示 Centralized 在 pooled training table 上誘導一次；Fed IID 先對每個 client 各自計算 reduct/rules，再 UNION。這能讓 Fed 增加 test coverage，也會讓不同 client 的規則在同一列產生互相矛盾的候選 decision。現有 83×3 replay 中 Fed IID 平均 Accuracy 較高，但 covered-row accuracy 較低且 conditional conflict 較高；NoRule 減少是可能的抵銷來源，尚無逐列證據可算各機制的因果貢獻。
 
 **回答「低 conflict 是不是 feature 少」：**有可能，但 overall conflict 用全體 test rows 當分母。Breast Cancer F6 Fed IID 的 overall conflict 4.42%、coverage 75.22%、conditional conflict 5.88%；到 F12 coverage 為 100%、conflict 為 17.70%。另一個 Wine pilot 則由 F6 到 F13 conflict 下降。因此數據支持 feature budget 和 coverage/conflict 結構有關，並不支持 conflict 隨 feature 數普遍單調增加。

@@ -8,6 +8,18 @@
 
 [開啟 SVG 圖](../teacher_dashboard/figures/centralized_fed_iid_review.svg) · [開啟圖表說明頁](../teacher_dashboard/figures/centralized_fed_iid_review.html) · [重建分析圖的唯讀腳本](analyze_centralized_fed_iid.py)
 
+## 一眼看懂兩條模型路徑與資料怎麼流
+
+![Centralized 與 Fed IID 程式流程圖：同一 split 與 Train-only cuts，對照 pooled induction 和 client-local induction/UNION，再用同一 held-out Test 評估](../teacher_dashboard/figures/centralized_fed_iid_flowchart.png)
+
+[流程圖 HTML](../teacher_dashboard/figures/centralized_fed_iid_flowchart.html) · [流程圖 SVG](../teacher_dashboard/figures/centralized_fed_iid_flowchart.svg)
+
+![Centralized 與 Fed IID 資料流圖：從 raw row IDs、shared split、transformed Train/Test，到兩份 rule table、逐列 candidate state 及各項指標分母](../teacher_dashboard/figures/centralized_fed_iid_dataflow.png)
+
+[資料流圖 HTML](../teacher_dashboard/figures/centralized_fed_iid_dataflow.html) · [資料流圖 SVG](../teacher_dashboard/figures/centralized_fed_iid_dataflow.svg)
+
+流程圖中 Centralized 是 pooled training rows 上一次 global reduct/LEM2 induction；Fed IID 是 class-wise round-robin 分 client、各自 local reduct/LEM2 後再 exact-key UNION。兩者共用 held-out Test IDs。資料流圖另外標出 conflict 的兩種分母：overall conflict 除以全部 Test rows；conditional conflict 只除以有 rule coverage 的 Test rows。兩圖範圍是 11/30 code review 與既有 replay，不代表 V3 遠端執行追蹤。
+
 ## 給教授的直接回答
 
 | 原始問題 | 目前可回答的內容 | 證據等級與限制 |

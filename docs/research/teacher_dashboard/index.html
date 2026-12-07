@@ -167,6 +167,7 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 @media(max-width:720px){#phase3-visuals{padding-top:16px}#phase3-visuals .phase3-visual-frame img{min-width:840px}}
 #phase3-visuals .phase3-rationale-frame img{min-width:1200px}
 #phase3-visuals .phase3-iid-review-frame img{min-width:1320px}
+#phase3-visuals .phase3-diagram-frame img{min-width:1280px}
 </style></head>
 <body>
 <header class="top"><div class="in">
@@ -192,6 +193,14 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 <div id="centralized-fed-iid-review" class="phase3-visual-head" style="margin-top:28px"><div><span class="eyebrow">PROFESSOR Q1–Q4 · CODE REVIEW + EXISTING DATA + LITERATURE</span><h2>為什麼 Centralized 與 Fed IID 會各自勝出？低 conflict 是 feature 少嗎？</h2></div><a class="btn alt" href="./figures/centralized_fed_iid_review.html">開啟完整解讀與文獻</a></div>
 <p class="cap">先看圖中的配對平均、coverage/conflict 分母和同 split feature pilot。83 資料集 × 3 seeds 的舊 replay 有 249 個 dataset-seed pairs：Fed IID 平均 Accuracy +2.25 pp；Fed 高 127 組、Centralized 高 66 組、平手 56 組。這是 metadata 不完整的描述性重分析，不能取代正式 186×42 結果。</p>
 <div class="phase3-visual-frame phase3-iid-review-frame"><img src="./figures/centralized_fed_iid_review.svg" alt="Centralized 對 Fed IID：83 dataset × 3 seeds 的配對平均與勝出次數、coverage/no-rule/overall 與 conditional conflict，以及 Wine 和 Breast Cancer 在固定 seed 38 下的 feature pilot"></div>
+<h3>流程圖｜兩種規則如何形成</h3>
+<p class="cap">兩條路徑使用相同的 split 和 held-out Test IDs。Centralized 對 pooled Train 做一次 global induction；Fed IID 對 client-local rules 做 exact-key UNION。圖中呈現可能的 coverage/conflict trade-off，不把觀察寫成因果結論。</p>
+<div class="phase3-visual-frame phase3-diagram-frame"><img src="./figures/centralized_fed_iid_flowchart.png" alt="Centralized 與 Fed IID 程式流程圖：相同資料準備後分別做 pooled global induction 與 client-local induction/UNION，再用相同 held-out Test 和 Standard Voting 評估；附 83×3 replay 的描述性平均差異"></div>
+<p class="phase3-chart-links"><a class="btn alt" href="./figures/centralized_fed_iid_flowchart.html">開啟流程圖單頁</a><a class="btn alt" href="./figures/centralized_fed_iid_flowchart.svg">下載流程圖 SVG</a></p>
+<h3>資料流圖｜Test rows 如何變成評估數字</h3>
+<p class="cap">從 row IDs 和 training-only discretization 開始，追蹤兩條 rule-table 路徑如何共用同一份 held-out Test，再把 NoRule、單一 decision 或 conflict 轉成指標；overall 與 conditional conflict 分母分開標示。</p>
+<div class="phase3-visual-frame phase3-diagram-frame"><img src="./figures/centralized_fed_iid_dataflow.png" alt="Centralized 與 Fed IID 資料流圖：raw rows、shared split、transformed Train/Test、central/federated rule tables、same Test matching、candidate states、aggregate CSV 和指標分母"></div>
+<p class="phase3-chart-links"><a class="btn alt" href="./figures/centralized_fed_iid_dataflow.html">開啟資料流圖單頁</a><a class="btn alt" href="./figures/centralized_fed_iid_dataflow.svg">下載資料流圖 SVG</a></p>
 <p class="cap"><b>程式路徑：</b>Centralized 在 pooled table 上誘導一次；Fed IID 各 client 分別算 reduct/rules 後 UNION。Fed IID 在舊 replay 中 coverage 較高、NoRule 較低，也同時有更多 conflict 與較低的 rule-covered accuracy；coverage/fallback 可能抵銷衝突，但沒有逐列配對可做精確因果分解。</p>
 <p class="cap"><b>Feature 答案：</b>Breast Cancer F6 Fed IID overall conflict 4.42%、coverage 75.22%、conditional conflict 5.88%；F12 coverage 到 100%、conflict 17.70%。Wine F6→F13 conflict 反而下降，所以不能說 conflict 隨 feature 數普遍單調增加。Feature pilot Accuracy 來自 tie/default 修正前輸出；83×3 replay 也缺 model commit，不能確認修正版本。舊 Accuracy 都要以修正後配對重現確認，conflict/coverage 不受該修正影響。</p>
 <ul class="links">

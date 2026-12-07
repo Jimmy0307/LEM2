@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="centralized-fed-iid-flowchart-root" viewBox="0 0 1280 1008" role="img" aria-labelledby="centralized-fed-iid-flowchart-title centralized-fed-iid-flowchart-desc">
+<title id="centralized-fed-iid-flowchart-title">Centralized 與 Fed IID 程式流程</title>
+<desc id="centralized-fed-iid-flowchart-desc">共同資料切分與 training-only discretization 後，Centralized 在 pooled table 誘導一次；Fed IID 依類別 round-robin 分 client，local induction 後 UNION。兩者用相同 held-out rows 評估，並比較 NoRule、single-decision、conflict 與 accuracy。</desc>
+<defs>
+  <marker id="centralized-fed-iid-flowchart-arrow-muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#5d6c76"/></marker>
+  <marker id="centralized-fed-iid-flowchart-arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#17607a"/></marker>
+  <marker id="centralized-fed-iid-flowchart-arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d63"/></marker>
+  <marker id="centralized-fed-iid-flowchart-arrow-coral" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#b4473a"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1008" fill="#f4f6f7"/>
+
+<text x="48" y="36" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="11px" font-weight="700" fill="#2f6f8f" opacity="1.0" letter-spacing="1.3px">PHASE 3 · CODE PATH REVIEW</text><text x="48" y="73" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="28px" font-weight="700" fill="#17252e" opacity="1.0">Centralized 與 Fed IID：程式流程</text><text x="48" y="101" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="14px" font-weight="400" fill="#5d6c76" opacity="1.0">共用同一份 split 與 held-out rows；差別在規則如何形成、合併，再進入相同評估。</text>
+<rect x="32" y="116" width="1216" height="135" rx="16" fill="#f8fafb" stroke="#d7dfe4" stroke-width="1.5"/>
+<text x="52" y="141" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="11px" font-weight="700" fill="#5d6c76" opacity="1.0" letter-spacing="1.0px">共同資料準備</text>
+<rect x="40" y="310" width="580" height="185" rx="16" fill="#eaf2f6" stroke="#c5d8e1" stroke-width="1.5"/>
+<rect x="660" y="310" width="580" height="185" rx="16" fill="#eaf4ef" stroke="#c5dfd2" stroke-width="1.5"/>
+<path d="M 240 189 L 286 189" fill="none" stroke="#5d6c76" stroke-width="2" stroke-linecap="round" marker-end="url(#centralized-fed-iid-flowchart-arrow-muted)"/>
+<path d="M 596 189 L 680 189" fill="none" stroke="#5d6c76" stroke-width="2" stroke-linecap="round" marker-end="url(#centralized-fed-iid-flowchart-arrow-muted)"/>
+<path d="M 798 223 L 798 262 Q 798 270 790 270 L 318 270 Q 310 270 310 278 L 310 326" fill="none" stroke="#17607a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#centralized-fed-iid-flowchart-arrow-blue)"/>
+<path d="M 1115 223 L 1115 282 Q 1115 290 1107 290 L 978 290 Q 970 290 970 298 L 970 326" fill="none" stroke="#2f7d63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#centralized-fed-iid-flowchart-arrow-green)"/>
+<path d="M 1200 189 L 1224 189 Q 1232 189 1232 197 L 1232 585 Q 1232 593 1224 593 L 925 593" fill="none" stroke="#2f6f8f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#centralized-fed-iid-flowchart-arrow-muted)"/>
+<path d="M 310 480 L 310 514 Q 310 522 318 522 L 497 522 Q 505 522 505 530 L 505 548" fill="none" stroke="#17607a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#centralized-fed-iid-flowchart-arrow-blue)"/>
+<path d="M 970 480 L 970 514 Q 970 522 962 522 L 783 522 Q 775 522 775 530 L 775 548" fill="none" stroke="#2f7d63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#centralized-fed-iid-flowchart-arrow-green)"/>
+<path d="M 640 638 L 640 671" fill="none" stroke="#5d6c76" stroke-width="2" stroke-linecap="round" marker-end="url(#centralized-fed-iid-flowchart-arrow-muted)"/>
+<path d="M 640 749 L 640 775" fill="none" stroke="#5d6c76" stroke-width="2" stroke-linecap="round" marker-end="url(#centralized-fed-iid-flowchart-arrow-muted)"/>
+<path d="M 640 847 L 640 865" fill="none" stroke="#5d6c76" stroke-width="2" stroke-linecap="round" marker-end="url(#centralized-fed-iid-flowchart-arrow-muted)"/>
+<ellipse cx="152.0" cy="189.0" rx="88.0" ry="32.0" fill="#ffffff" stroke="#17607a" stroke-width="2"/>
+<text x="152" y="183" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="15px" font-weight="600" fill="#17252e"><tspan x="152" dy="0">START</tspan><tspan x="152" dy="20">dataset × seed</tspan></text>
+<rect x="286" y="151" width="310" height="76" rx="12" fill="#ffffff" stroke="#5d6c76" stroke-width="2"/>
+<text x="304" y="173" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="10px" font-weight="700" fill="#5d6c76" opacity="1.0" letter-spacing="1.0px">SHARED SPLIT</text>
+<text x="441.0" y="200" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="16px" font-weight="600" fill="#17252e"><tspan x="441.0" dy="0">固定 split + row IDs</tspan><tspan x="441.0" dy="22">cuts 只用 Train 擬合</tspan></text>
+<polygon points="696,151 1200,151 1184,227 680,227" fill="#eaf2f6" stroke="#2f6f8f" stroke-width="2" stroke-linejoin="round"/>
+<text x="698" y="173" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="10px" font-weight="700" fill="#2f6f8f" opacity="1.0" letter-spacing="1.0px">SHARED TRANSFORMED DATA</text>
+<text x="940.0" y="200" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="16px" font-weight="600" fill="#17252e"><tspan x="940.0" dy="0">Freeze cuts → transformed Train + held-out Test</tspan><tspan x="940.0" dy="22">兩條路徑使用相同 row IDs</tspan></text>
+<rect x="80" y="326" width="500" height="154" rx="12" fill="#ffffff" stroke="#17607a" stroke-width="2"/>
+<text x="98" y="348" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="10px" font-weight="700" fill="#17607a" opacity="1.0" letter-spacing="1.0px">CENTRALIZED · POOLED TRAINING</text>
+<text x="330.0" y="369" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="14px" font-weight="600" fill="#17252e"><tspan x="330.0" dy="0">Pool all Train rows → global reduct + LEM2</tspan><tspan x="330.0" dy="20">One induced rule set + default class</tspan><tspan x="330.0" dy="20">No client-rule UNION stage</tspan></text>
+<rect x="700" y="326" width="500" height="154" rx="12" fill="#ffffff" stroke="#2f7d63" stroke-width="2"/>
+<text x="718" y="348" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="10px" font-weight="700" fill="#2f7d63" opacity="1.0" letter-spacing="1.0px">FED IID · CLIENT-LOCAL INDUCTION</text>
+<text x="950.0" y="369" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="14px" font-weight="600" fill="#17252e"><tspan x="950.0" dy="0">Class-wise round-robin → client rows</tspan><tspan x="950.0" dy="20">Local reduct + LEM2 → exact-key UNION</tspan><tspan x="950.0" dy="20">Coverage may rise; different decisions can conflict</tspan></text>
+<rect x="355" y="548" width="570" height="90" rx="12" fill="#eaf2f6" stroke="#2f6f8f" stroke-width="2"/>
+<text x="373" y="570" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="10px" font-weight="700" fill="#2f6f8f" opacity="1.0" letter-spacing="1.0px">SAME EVALUATION</text>
+<text x="640.0" y="597" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="17px" font-weight="600" fill="#17252e"><tspan x="640.0" dy="0">Same held-out Test IDs matched to both rule sets</tspan><tspan x="640.0" dy="22">Collect candidate decisions for each Test row</tspan></text>
+<polygon points="371,671 925,671 909,749 355,749" fill="#f8e9e6" stroke="#b4473a" stroke-width="2" stroke-linejoin="round"/>
+<text x="373" y="693" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="10px" font-weight="700" fill="#b4473a" opacity="1.0" letter-spacing="1.0px">PER-ROW CANDIDATE STATE</text>
+<text x="640.0" y="720" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="16px" font-weight="600" fill="#17252e"><tspan x="640.0" dy="0">NoRule  ·  one decision  ·  conflict (≥2 distinct decisions)</tspan></text>
+<circle cx="907" cy="689" r="5" fill="#b4473a"/>
+<rect x="355" y="775" width="570" height="72" rx="12" fill="#eaf2f6" stroke="#2f6f8f" stroke-width="2"/>
+<text x="373" y="797" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="10px" font-weight="700" fill="#2f6f8f" opacity="1.0" letter-spacing="1.0px">PREDICTION</text>
+<text x="640.0" y="824" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="15px" font-weight="600" fill="#17252e"><tspan x="640.0" dy="0">Standard Voting + default class → one prediction per row</tspan></text>
+<rect x="48" y="865" width="1184" height="78" rx="12" fill="#ffffff" stroke="#d7dfe4" stroke-width="1.5"/>
+<text x="68" y="888" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="10px" font-weight="700" fill="#5d6c76" opacity="1.0" letter-spacing="0.7px">83 DATASETS × 3 SEEDS · ARCHIVED REPLAY · DESCRIPTIVE ONLY</text>
+<text x="92" y="915" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="12px" font-weight="500" fill="#5d6c76" opacity="1.0">Fed IID mean Accuracy</text>
+<text x="92" y="936" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="17px" font-weight="700" fill="#17607a" opacity="1.0">+2.25 pp</text>
+<text x="390" y="915" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="12px" font-weight="500" fill="#5d6c76" opacity="1.0">Coverage</text>
+<text x="390" y="936" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="17px" font-weight="700" fill="#2f7d63" opacity="1.0">+24.85 pp</text>
+<text x="665" y="915" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="12px" font-weight="500" fill="#5d6c76" opacity="1.0">NoRule</text>
+<text x="665" y="936" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="17px" font-weight="700" fill="#2f6f8f" opacity="1.0">−24.85 pp</text>
+<text x="900" y="915" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="12px" font-weight="500" fill="#5d6c76" opacity="1.0">Overall conflict</text>
+<text x="900" y="936" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="17px" font-weight="700" fill="#b4473a" opacity="1.0">+19.06 pp</text>
+<line x1="48" y1="949" x2="1232" y2="949" stroke="#d7dfe4" stroke-width="1"/>
+<polygon points="80,957 92,957 76,975 64,975" fill="#ffffff" stroke="#17607a" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="102" y="971" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="11px" font-weight="500" fill="#5d6c76" opacity="1.0">資料</text>
+<rect x="229" y="957" width="28" height="18" rx="4" fill="#ffffff" stroke="#5d6c76" stroke-width="1.5"/>
+<text x="267" y="971" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="11px" font-weight="500" fill="#5d6c76" opacity="1.0">處理步驟</text>
+<ellipse cx="403.0" cy="966.0" rx="14.0" ry="9.0" fill="#ffffff" stroke="#2f6f8f" stroke-width="1.5"/>
+<text x="427" y="971" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="11px" font-weight="500" fill="#5d6c76" opacity="1.0">開始</text>
+<text x="48" y="997" text-anchor="start" font-family="Microsoft JhengHei, Noto Sans TC, Arial, sans-serif" font-size="11px" font-weight="400" fill="#5d6c76" opacity="1.0">Coverage 增加與 conflict 增加同時發生；舊 replay 缺逐列 paired predictions，不能把 +2.25 pp 拆成因果貢獻。</text>
+</svg>
