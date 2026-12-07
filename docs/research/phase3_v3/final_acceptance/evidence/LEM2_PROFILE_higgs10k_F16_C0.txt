@@ -1,0 +1,70 @@
+{"sample": "BENCH:openml_42769_n10000", "k": 16, "arm": "C0", "wall_seconds": 77.1235544379997, "rule_count": 1930, "perf": {"dedup_calls": 2, "eval_rows": 4000, "unique_match_patterns": 2735, "b2_reused": 2, "bitset_memo_hits": 8345, "bitset_memo_misses": 2485, "bitset_packed_bytes": 664592, "str_column_conversions": 33, "str_column_hits": 27083}}
+=== cumulative
+         4387020 function calls (4356741 primitive calls) in 77.123 seconds
+
+   Ordered by: cumulative time
+   List reduced from 575 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001   77.123   77.123 /home/user/lem2_v3/phase3/controls.py:207(fit_control)
+        1    0.000    0.000   72.622   72.622 /home/user/lem2_v3/phase3/controls.py:113(induce_arm)
+        1    0.000    0.000   72.622   72.622 /home/user/lem2_v3/phase3/controls.py:95(_local)
+        1    0.002    0.002   72.600   72.600 /home/user/lem2_v3/roughset/pipeline.py:39(induce_lem2_on_reduct)
+        1    0.211    0.211   72.597   72.597 /home/user/lem2_v3/roughset/core.py:139(induce_lem2)
+     2028    0.997    0.000   55.191    0.027 /home/user/lem2_v3/roughset/core.py:94(build_one_complex)
+    65973   37.729    0.001   37.729    0.001 /home/user/lem2_v3/roughset/core.py:49(complex_block)
+        2   16.920    8.460   16.920    8.460 /home/user/lem2_v3/roughset/core.py:120(remove_redundant_complexes)
+    28124   15.367    0.001   16.353    0.001 /home/user/lem2_v3/roughset/core.py:59(choose_best_pair)
+     2028    0.103    0.000   14.622    0.007 /home/user/lem2_v3/roughset/core.py:77(minimize_complex)
+        1    0.143    0.143    2.332    2.332 /home/user/lem2_v3/phase3/controls.py:306(rule_table)
+     3860    2.017    0.001    2.080    0.001 /home/user/lem2_v3/phase3/controls.py:355(_antecedent)
+        1    1.095    1.095    1.103    1.103 /home/user/lem2_v3/fedrs/predict.py:65(build_context)
+        2    0.001    0.000    1.044    0.522 /home/user/lem2_v3/phase3/controls.py:250(score_split)
+        2    0.777    0.388    0.782    0.391 /home/user/lem2_v3/fedrs/predict.py:35(match_matrix)
+    28124    0.225    0.000    0.679    0.000 {method 'sort' of 'list' objects}
+   773472    0.453    0.000    0.453    0.000 /home/user/lem2_v3/roughset/core.py:73(<lambda>)
+        2    0.002    0.001    0.240    0.120 /home/user/lem2_v3/phase3/fast/predict.py:131(resolve_policies)
+        2    0.004    0.002    0.235    0.118 /home/user/lem2_v3/roughset/core.py:30(lower_approximation)
+        2    0.004    0.002    0.231    0.115 /home/user/lem2_v3/roughset/core.py:25(equivalence_classes)
+        2    0.000    0.000    0.215    0.107 /home/user/lem2_venv/lib/python3.12/site-packages/pandas/core/groupby/groupby.py:805(groups)
+        2    0.000    0.000    0.215    0.107 /home/user/lem2_venv/lib/python3.12/site-packages/pandas/core/groupby/ops.py:713(groups)
+2030324/2000332    0.204    0.000    0.213    0.000 {built-in method builtins.len}
+        2    0.007    0.003    0.200    0.100 /home/user/lem2_venv/lib/python3.12/site-packages/pandas/core/indexes/base.py:6427(groupby)
+    10928    0.037    0.000    0.161    0.000 /home/user/lem2_venv/lib/python3.12/site-packages/pandas/core/indexes/range.py:1148(take)
+   810351    0.121    0.000    0.121    0.000 {method 'append' of 'list' objects}
+    40843    0.118    0.000    0.118    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       12    0.000    0.000    0.115    0.010 /home/user/lem2_v3/phase3/fast/predict.py:126(<lambda>)
+       12    0.042    0.003    0.115    0.010 /home/user/lem2_v3/phase3/fast/predict.py:84(resolve_support_bitset)
+    16132    0.009    0.000    0.092    0.000 {method 'sum' of 'numpy.ndarray' objects}
+
+
+
+=== tottime
+         4387020 function calls (4356741 primitive calls) in 77.123 seconds
+
+   Ordered by: internal time
+   List reduced from 575 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    65973   37.729    0.001   37.729    0.001 /home/user/lem2_v3/roughset/core.py:49(complex_block)
+        2   16.920    8.460   16.920    8.460 /home/user/lem2_v3/roughset/core.py:120(remove_redundant_complexes)
+    28124   15.367    0.001   16.353    0.001 /home/user/lem2_v3/roughset/core.py:59(choose_best_pair)
+     3860    2.017    0.001    2.080    0.001 /home/user/lem2_v3/phase3/controls.py:355(_antecedent)
+        1    1.095    1.095    1.103    1.103 /home/user/lem2_v3/fedrs/predict.py:65(build_context)
+     2028    0.997    0.000   55.191    0.027 /home/user/lem2_v3/roughset/core.py:94(build_one_complex)
+        2    0.777    0.388    0.782    0.391 /home/user/lem2_v3/fedrs/predict.py:35(match_matrix)
+   773472    0.453    0.000    0.453    0.000 /home/user/lem2_v3/roughset/core.py:73(<lambda>)
+    28124    0.225    0.000    0.679    0.000 {method 'sort' of 'list' objects}
+        1    0.211    0.211   72.597   72.597 /home/user/lem2_v3/roughset/core.py:139(induce_lem2)
+2030324/2000332    0.204    0.000    0.213    0.000 {built-in method builtins.len}
+        1    0.143    0.143    2.332    2.332 /home/user/lem2_v3/phase3/controls.py:306(rule_table)
+   810351    0.121    0.000    0.121    0.000 {method 'append' of 'list' objects}
+    40843    0.118    0.000    0.118    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     2028    0.103    0.000   14.622    0.007 /home/user/lem2_v3/roughset/core.py:77(minimize_complex)
+       74    0.080    0.001    0.080    0.001 {method 'argsort' of 'numpy.ndarray' objects}
+       12    0.042    0.003    0.115    0.010 /home/user/lem2_v3/phase3/fast/predict.py:84(resolve_support_bitset)
+    10928    0.037    0.000    0.161    0.000 /home/user/lem2_venv/lib/python3.12/site-packages/pandas/core/indexes/range.py:1148(take)
+    10983    0.033    0.000    0.050    0.000 /home/user/lem2_venv/lib/python3.12/site-packages/numpy/_core/_methods.py:41(_amax)
+     9650    0.029    0.000    0.036    0.000 /home/user/lem2_v3/roughset/core.py:20(key)
+
+

@@ -1,0 +1,9 @@
+{
+ "run_a": "/home/user/lem2_backend_runs/v3_final/sched_val/run_w1",
+ "run_b": "/home/user/lem2_backend_runs/v3_final/sched_val/run_w4",
+ "files_a": 5212,
+ "files_b": 5212,
+ "differences": [],
+ "n_differences": 0,
+ "status": "IDENTICAL"
+}

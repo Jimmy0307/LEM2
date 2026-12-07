@@ -1,0 +1,5 @@
+V3 local suite: 2 failed, 844 passed, 16 skipped in 398.36s (0:06:38)
+V2 local suite: 2 failed, 398 passed, 15 skipped in 125.74s (0:02:05)
+container acceptance pytest: 457 passed, 28 skipped in 450.23s (0:07:30)
+container oom_drill: 1 passed, 19 deselected in 51.26s
+sklearn overlay (scikit-learn==1.5.2): V3 and V2 tests/test_layer2_controlled.py 20 passed, 10 skipped

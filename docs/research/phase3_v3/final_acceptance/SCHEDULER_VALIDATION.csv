@@ -1,0 +1,4 @@
+workers,exit_status,wall_seconds,cpu_core_hours,cpu_seconds,parallel_efficiency_cpu_over_wall,peak_summed_rss_mb,min_host_available_mb,scheduler_max_rss_mb,tasks_total,tasks_complete,tasks_failed,jobs,budget_checkpoints,models_ok,models_total,throughput_models_per_hour,memory_budget_gib,breaker_open,output_vs_w1,speedup_vs_w1,efficiency_per_worker
+1,0,1444.62,0.1725,620.9,0.43,165.1,7986,194.0,24,24,0,"{""COMPLETE"": 432}",672,2724,2808,6788.2,6.0,False,REFERENCE,1.0,1.0
+2,0,723.91,0.1784,642.2,0.89,165.0,8175,193.8,24,24,0,"{""COMPLETE"": 432}",672,2724,2808,13546.4,6.0,False,IDENTICAL,2.0,1.0
+4,0,363.99,0.1784,642.2,1.76,165.3,7812,194.0,24,24,0,"{""COMPLETE"": 432}",672,2724,2808,26941.4,6.0,False,IDENTICAL,3.97,0.99

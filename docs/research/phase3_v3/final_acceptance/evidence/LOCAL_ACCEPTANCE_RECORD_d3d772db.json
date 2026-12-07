@@ -1,0 +1,39 @@
+{
+ "status": "ACCEPTANCE_PASS",
+ "steps": {
+  "A_run": 0,
+  "B_run": 0,
+  "C_partial": 0,
+  "C_resume": 0,
+  "A_vs_B_invariance": 0,
+  "A_vs_C_resume": 0,
+  "K_sigkill": {
+   "killed_attempt_file": "seed01__60_20_20__MI_TRAIN__FULL__C1.attempts.json",
+   "first_exit": 4,
+   "resume_exit": 0,
+   "killed_arm_attempts": [
+    "KILLED_UNATTRIBUTED",
+    null
+   ],
+   "finished_arms_untouched": true,
+   "finished_arms_before_kill": 1,
+   "status": "OK"
+  },
+  "A_vs_K_sigkill_recovery": 0,
+  "P_exact_parity_fail_count": 0,
+  "P_rows": 264,
+  "I_f3_f4_independence_violations": 0,
+  "H_historical_mismatch_count": 0,
+  "H_historical_rows": 36,
+  "D_aggregate_vs_row_decomposition_mismatch": 0,
+  "D_rows_checked": 14256,
+  "V_checkpoint_audit": 0
+ },
+ "contract_sha256": "ba00798e26efa89b63f3907399faee157ea8a0b3e603e24f37ddbe69568d48d2",
+ "params_sha256": "a55bfdfb58914525ddaa530af28f16009111c4ade69e82df8b02b711d363157c",
+ "scientific_params_sha256": "205b8f94f5c14eddd72deb01f51e93210ce5cf4cb676bf7d7f85b7762dd70ef8",
+ "execution_version": "phase3-v3-exec-20261207",
+ "commit": "d3d772dbe1d7bc4038a1ca3d5d1e32568c20ad7a",
+ "image": "",
+ "reference_sha256": "c1abb906d46b8acaac50e651f5f8ad116b3af9d52857b5d6dc494b661c9a31c5"
+}

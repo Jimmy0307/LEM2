@@ -1,0 +1,26 @@
+{
+ "1": {
+  "jobs": 432,
+  "max_job_peak_rss_mb": 191.0,
+  "mean_job_peak_rss_mb": 181.9,
+  "est_peak_concurrent_rss_mb_upper": 531.2,
+  "max_overlapping_jobs_1s_padded": 3,
+  "jobs_without_arm_rss": 0
+ },
+ "2": {
+  "jobs": 432,
+  "max_job_peak_rss_mb": 191.1,
+  "mean_job_peak_rss_mb": 181.9,
+  "est_peak_concurrent_rss_mb_upper": 762.9,
+  "max_overlapping_jobs_1s_padded": 4,
+  "jobs_without_arm_rss": 0
+ },
+ "4": {
+  "jobs": 432,
+  "max_job_peak_rss_mb": 191.0,
+  "mean_job_peak_rss_mb": 181.9,
+  "est_peak_concurrent_rss_mb_upper": 1514.2,
+  "max_overlapping_jobs_1s_padded": 8,
+  "jobs_without_arm_rss": 0
+ }
+}

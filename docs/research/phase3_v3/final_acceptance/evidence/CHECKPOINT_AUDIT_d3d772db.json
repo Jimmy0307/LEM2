@@ -1,0 +1,159 @@
+{
+ "run": "/home/user/lem2_backend_runs/v3_final/gates/e2e_v2_small",
+ "audit_code_execution_version": "phase3-v3-exec-20261207",
+ "params_sha256": "a55bfdfb58914525ddaa530af28f16009111c4ade69e82df8b02b711d363157c",
+ "checkpoint_files": 504,
+ "verdicts": {
+  "COMPATIBLE_V2": 504
+ },
+ "complete_budget_checkpoints": 504,
+ "per_dataset": {
+  "OML51__openml_1480": {
+   "COMPATIBLE_V2": 168
+  },
+  "PMLB__ecoli": {
+   "COMPATIBLE_V2": 168
+  },
+  "UCI20__iris": {
+   "COMPATIBLE_V2": 168
+  }
+ },
+ "temp_files": [],
+ "stop_markers": [],
+ "run_manifest": {
+  "params_sha256": "a55bfdfb58914525ddaa530af28f16009111c4ade69e82df8b02b711d363157c",
+  "prereg_version": "phase3-feature-iid-v2-20261204",
+  "evidence_mode": "all",
+  "execution": "LOCAL_SMOKE",
+  "contract_sha256": "",
+  "execution_version": null
+ },
+ "arm_files_v3": 0,
+ "recompute": {
+  "sampled": 16,
+  "runner_failures": 0,
+  "compare": {
+   "only_v2": 0,
+   "only_v3": 0,
+   "common": 16,
+   "arms_compared": 55,
+   "arms_ok_both": 55
+  },
+  "fields_compared": 1718,
+  "field_differences": 0,
+  "success_set_changes": [],
+  "mismatches": [],
+  "runs": [
+   {
+    "file": "checkpoints/UCI20__iris/seed02__80_20__NOISE__FULL.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/OML51__openml_1480/seed01__80_20__SOURCE__F2.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/UCI20__iris/seed01__80_20__NOISE__F6.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/OML51__openml_1480/seed01__64_16_20__SOURCE__F4.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/UCI20__iris/seed02__80_20__MI_TRAIN__F12.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/UCI20__iris/seed01__60_20_20__SOURCE__F16.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/OML51__openml_1480/seed01__80_20__RANDOM__F6.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/OML51__openml_1480/seed01__80_20__RANDOM__F4.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/PMLB__ecoli/seed02__80_20__SOURCE__F16.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/PMLB__ecoli/seed01__60_20_20__MI_TRAIN__F12.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/OML51__openml_1480/seed02__80_20__RANDOM__F8.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/OML51__openml_1480/seed02__80_20__NOISE__FULL.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/OML51__openml_1480/seed01__64_16_20__RANDOM__F12.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/OML51__openml_1480/seed01__60_20_20__NOISE__F8.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/OML51__openml_1480/seed01__64_16_20__NOISE__FULL.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   },
+   {
+    "file": "checkpoints/PMLB__ecoli/seed02__80_20__MI_TRAIN__F2.json",
+    "v3_rc": 0,
+    "log_tail": ""
+   }
+  ]
+ },
+ "resume": {
+  "task": [
+   "OML51:openml_1480",
+   1,
+   "80_20",
+   "RANDOM"
+  ],
+  "budgets": [
+   "F6",
+   "F4"
+  ],
+  "default": {
+   "rc": 1,
+   "refused": true,
+   "v2_files_untouched": true,
+   "missing_recomputed": false
+  },
+  "accept": {
+   "rc": 0,
+   "refused": false,
+   "v2_files_untouched": true,
+   "missing_recomputed": true,
+   "fields_compared": 240,
+   "field_differences": 0,
+   "mismatches": [],
+   "success_set_changes": []
+  },
+  "pass": true
+ },
+ "status": "COMPATIBLE"
+}
