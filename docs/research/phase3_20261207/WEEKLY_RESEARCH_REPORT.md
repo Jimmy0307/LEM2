@@ -11,6 +11,12 @@ V3 的本機程式與 x86_64 container acceptance 已完成 14 gates；V2 與 V3
 
 本週沒有啟動新的 50-dataset pilot 或 42-seed run，也沒有停止遠端程序；V2 結果不能和 V3 混合統計。
 
+## 視覺總覽
+
+![LEM2 Phase 3 visual atlas：研究主線、V2→V3 工程差異、驗收與 release gates](../teacher_dashboard/figures/phase3_visual_atlas.svg)
+
+圖版：[開啟 self-contained HTML/SVG visual atlas](../teacher_dashboard/figures/phase3_visual_atlas.html)。四個 panel 分別對應研究主線、V2→V3 architecture delta、V3 acceptance scorecard，以及 evidence level → release gate；圖中的 scope 與阻塞邊界與本報告正文相同。
+
 ## 證據等級
 
 | 等級 | 定義 | 本週用途 |

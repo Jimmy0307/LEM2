@@ -2,6 +2,8 @@
 
 - [完整週報：教授問題、V2 scalability/code review、V3 驗收數據與 release gates](../phase3_20261207/WEEKLY_RESEARCH_REPORT.md)
 - [證據索引與未取得的遠端證據](../phase3_20261207/EVIDENCE_REGISTER.md)
+- [Phase 3 visual atlas：研究主線、V2→V3 差異、驗收與 release gates](./figures/phase3_visual_atlas.html)
+- [Phase 3 visual atlas SVG 圖版](./figures/phase3_visual_atlas.svg)
 - 本週頁面只新增研究狀態入口，不改寫既有 8,820-row baseline；V3 acceptance 是本機／x86_64 container engineering evidence，不是大型 remote pilot 或 ARM64 結果。
 - Pages workflow 仍為手動 `workflow_dispatch`；只有成功 deployment run 後才可稱本週版本已發布。
 

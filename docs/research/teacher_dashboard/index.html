@@ -157,11 +157,19 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 <style>
 #audit-20261130{margin:24px 0 35px;padding:24px;border:1px solid #a9bdc2;border-radius:12px;background:var(--paper,#fff);color:var(--ink,#17252e);scroll-margin-top:100px}
 #audit-20261130 h2{font-size:clamp(22px,3vw,29px);margin:5px 0 12px}#audit-20261130 h3{margin:25px 0 10px;font-size:18px}#audit-20261130 p{max-width:none;margin:8px 0 13px}#audit-20261130 .au-kicker{font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--muted,#5d6c76)}#audit-20261130 .au-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:15px 0}#audit-20261130 .au-stat{border:1px solid var(--line,#d7dfe4);border-radius:8px;padding:13px}#audit-20261130 .au-stat strong{font-size:27px;display:block;line-height:1.4}#audit-20261130 .au-stat small{color:var(--muted,#5d6c76)}#audit-20261130 .au-scroll{overflow-x:auto}#audit-20261130 table{border-collapse:collapse;width:100%;font-size:14px}#audit-20261130 th,#audit-20261130 td{padding:9px;border-bottom:1px solid var(--line,#d7dfe4);text-align:left;vertical-align:top}#audit-20261130 th{font-weight:700}#audit-20261130 .au-note{border-left:3px solid #b88a42;padding:8px 12px;margin:14px 0;background:var(--warn-bg,rgba(180,140,50,.1))}#audit-20261130 .au-bar{display:flex;height:26px;border-radius:5px;overflow:hidden;margin:8px 0}#audit-20261130 .au-bar span{display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;white-space:nowrap}#audit-20261130 .au-progress{height:9px;border-radius:5px;background:#b7c0c6;overflow:hidden;margin:8px 0 12px}#audit-20261130 .au-progress i{height:100%;display:block;background:#367b68}#audit-20261130 .au-caption{font-size:12px;color:var(--muted,#5d6c76)}#audit-20261130 .au-key{font-weight:700;color:var(--link,#17607a)}
+<style>
+#phase3-visuals{margin:22px 0 24px;padding:20px 0 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#phase3-visuals .phase3-visual-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#phase3-visuals h2{margin:3px 0 4px;font-size:clamp(20px,3vw,27px)}
+#phase3-visuals .eyebrow{font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+#phase3-visuals .phase3-visual-frame{overflow-x:auto;background:#f7f7f2;border:1px solid var(--line);border-radius:8px}
+#phase3-visuals .phase3-visual-frame img{display:block;width:100%;min-width:900px;height:auto}
+@media(max-width:720px){#phase3-visuals{padding-top:16px}#phase3-visuals .phase3-visual-frame img{min-width:840px}}
 </style></head>
 <body>
 <header class="top"><div class="in">
 <div class="brand">Federated LEM2 研究報告</div>
-<nav aria-label="主要導覽"><a href="./final_20261202/" style="font-weight:800">12/2 最終結果</a><a href="#meeting-closure-20261201" style="font-weight:800">12/1 會議進度</a><a href="#algorithm-comparison-20261130" style="font-weight:800;color:var(--link)">其他演算法實測</a><a href="#audit-20261130" style="font-weight:800;color:var(--link)">11/30 最新成果</a><a href="#q1">1 19 欄</a><a href="#q2">2 誰比較好</a><a href="#q3">3 聯邦 vs 集中</a><a href="#q4">4 資料不均</a><a href="#q5">5 Coverage</a><a href="#q6">6 更多資料集</a><a href="./expanded42/" style="font-weight:800;color:var(--link)">最新：188 資料集 × 42 Seeds</a><a href="./results/">逐筆結果表</a></nav>
+<nav aria-label="主要導覽"><a href="./final_20261202/" style="font-weight:800">12/2 最終結果</a><a href="#phase3-visuals" style="font-weight:800;color:var(--link)">Phase 3 視覺總覽</a><a href="#meeting-closure-20261201" style="font-weight:800">12/1 會議進度</a><a href="#algorithm-comparison-20261130" style="font-weight:800;color:var(--link)">其他演算法實測</a><a href="#audit-20261130" style="font-weight:800;color:var(--link)">11/30 最新成果</a><a href="#q1">1 19 欄</a><a href="#q2">2 誰比較好</a><a href="#q3">3 聯邦 vs 集中</a><a href="#q4">4 資料不均</a><a href="#q5">5 Coverage</a><a href="#q6">6 更多資料集</a><a href="./expanded42/" style="font-weight:800;color:var(--link)">最新：188 資料集 × 42 Seeds</a><a href="./results/">逐筆結果表</a></nav>
 </div></header>
 <main>
 <section id="phase3-20261207" aria-labelledby="phase3-title">
@@ -171,6 +179,11 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 <p class="lead"><b>目前狀態：</b>V3 本機／x86_64 container 的 14 gates 通過；V2/V3 小型與中型可比對欄位 0 difference。大型 benchmark、ARM64 acceptance、遠端 V2 freeze、<code>dc2a706</code> 原始證據與 formal remote pilot 仍未完成。</p>
 <div class="warn">
 <p><b>教授要先知道的結論：</b>V2 的主要風險是 exact reduct 高維成本、dense intermediate、greedy recursion/cache、過度平行與 checkpoint 粒度，不是已證實的數學結果錯誤。V3 把它們轉成可驗收的 fast path、arm-level checkpoint、resource-aware scheduler、OOM breaker 與 audit gates；目前仍只能說 engineering acceptance PASS。</p>
+</div>
+<div id="phase3-visuals" class="phase3-visuals">
+<div class="phase3-visual-head"><div><span class="eyebrow">VISUAL ATLAS · 4 DIAGRAMS</span><h2>先看圖：研究主線、工程差異、驗收與 release blocker</h2></div><a class="btn alt" href="./figures/phase3_visual_atlas.html">開啟完整圖版</a></div>
+<p class="cap">依照本週 evidence boundary 將敘述轉成四個可核對的視覺主張；圖中的綠色是已驗證、黃色是待核對、紅色是 release blocker。</p>
+<div class="phase3-visual-frame"><img src="./figures/phase3_visual_atlas.svg" alt="LEM2 Phase 3 視覺總覽：研究主線、V2 到 V3 架構差異、驗收數據與 release gates"></div>
 </div>
 <div class="scroll"><table class="t"><thead><tr><th>Evidence gate</th><th>目前數字</th><th>邊界</th></tr></thead><tbody>
 <tr><td>V2/V3 small all</td><td class="pos">504 checkpoints · 1,716 arms · 54,388 fields · 0 differences</td><td>本機可比對，不是大型 benchmark</td></tr>
