@@ -42,7 +42,7 @@ case "$STAGE" in
     V2ARG=()
     if [ -n "${3:-}" ]; then EXTRA_MOUNT=(-v "$(realpath "$3")":/v2ro:ro); V2ARG=(--v2-run /v2ro); fi
     run 7200 v3_tests python -m pytest -p no:cacheprovider -q tests/test_phase3.py tests/test_phase3_v3_exact.py \
-      tests/test_phase3_v3_scheduler.py tests/test_phase3_v3_integration.py && \
+      tests/test_phase3_v3_scheduler.py tests/test_phase3_v3_integration.py tests/test_phase3_v3_remote_audit.py && \
     run 21600 v3_acceptance python -m phase3.acceptance_v3 --contract "$CONTRACT" --manifest "$ACC_MANIFEST" \
       --cache /out/cache --out /out/acceptance_v3 "${V2ARG[@]}" ;;
   oom_drill)   # real kernel OOM kill inside a 1 GB container -> OOM_KILLED -> breaker -> ack -> retry
@@ -51,7 +51,7 @@ case "$STAGE" in
   audit_v2)    # read-only compatibility audit of the archived V2 checkpoints (decisions Q2 / Q9)
     EXTRA_MOUNT=(-v "$(realpath "${3:?V2 run dir}")":/v2ro:ro)
     run 86400 v3_audit_v2 python -m phase3.checkpoint_audit /v2ro /out/v2_audit --cache /out/cache --sample 32 \
-      --resume-test ;;
+      --resume-test --contract "$CONTRACT" ;;
   pilot|full)
     run 2419200 "v3_$STAGE" python -m phase3.scheduler --contract "$CONTRACT" --stage "$STAGE" \
       --manifest "$MANIFEST" --run "/out/v3_$STAGE" --cache /out/cache "${ACK[@]}" ;;

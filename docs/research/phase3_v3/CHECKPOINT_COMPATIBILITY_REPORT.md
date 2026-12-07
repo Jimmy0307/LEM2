@@ -36,3 +36,26 @@
 | UNREADABLE | JSON 損毀 | 記錄檔名與錯誤；保留原檔 |
 | recompute 有差異 | V3 與 V2 數學結果不同 | **阻擋 Release**，逐欄列在 `mismatches` |
 | success set 變化 | 狀態不同（例如 V2 timeout、V3 OK） | 另列，不視為數學差異 |
+
+## ARM64 remote audit invocation fix (2026-12-07)
+
+The real 415-checkpoint V2 archive at the workstation passed the inventory checks on `31e063d3`, but all 32
+sampled recomputations were refused by the local smoke size guard: the audit launcher did not pass a contract
+or set remote execution for its runner subprocesses. This was an invocation failure, not a measured numerical
+mismatch. The failed report and the original acceptance are retained in the remote OUT history.
+
+The audit now accepts `--contract`, validates its execution/scientific/resource hashes and frozen arm timeout,
+and forwards both the contract and explicit remote mode to recomputation and both resume-test paths.
+Without an explicit contract, local guards remain active even if a parent has a remote-mode environment flag.
+The V3 launcher and optional acceptance audit pass the same V3 contract. Reports record audit commit/contract,
+per-sample progress and child error tails. All sampled checkpoint paths must be present in the comparison;
+a zero-field comparison with missing checkpoints cannot pass.
+
+This changes only audit invocation and its verification coverage. No core algorithm, dataset, sample seed,
+scientific parameter, timeout or compatibility treatment of resource-outcome changes is altered. The V2 run
+remains read-only; the corrected audit recomputes into scratch directories outside it. New regression tests
+cover remote/local guards, contract rejection, missing-source refusal, V2 resume refusal and comparison coverage.
+
+遠端修正：僅在明確提供且驗證通過的 contract 下，對 audit 重算與續跑子程序啟用 remote mode。
+未提供時保留 local smoke 保護；不更動科學設定或凍結來源。這次失敗紀錄保留，修正 commit 需重新
+執行 acceptance 與 audit，不能沿用舊 commit 的 PASS 紀錄，也不會自動啟動 pilot。

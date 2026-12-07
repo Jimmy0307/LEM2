@@ -11,7 +11,7 @@ For a V2 run directory (e.g. the archived V2 pilot, read-only):
   4. resume     optional (--resume-test): copy the sampled V2 checkpoints into a scratch run, remove one, and check
                 (a) V3 default refuses to resume over V2 checkpoints, (b) --accept-v2-checkpoints completes the
                 missing budget only, and the result equals the V2 file field by field.
-usage: python -m phase3.checkpoint_audit RUN_V2 OUT [--cache CACHE --sample N --seed S --resume-test]
+usage: python -m phase3.checkpoint_audit RUN_V2 OUT [--cache CACHE --sample N --seed S --resume-test --contract CONTRACT]
 """
 from __future__ import annotations
 
@@ -73,18 +73,43 @@ def inventory(run: Path):
     return rows, per_ds, temps, stops, manifest
 
 
-def _run(cmd, cwd):
-    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env={**os.environ, "PYTHONHASHSEED": "0"})
+def _run(cmd, cwd, *, contract=""):
+    # Only an explicit, validated contract enables remote audit execution. A leaked
+    # parent environment must never bypass the normal local smoke guard.
+    env = {**os.environ, "PYTHONHASHSEED": "0", "LEM2_PHASE3_REMOTE": "1" if contract else "0"}
+    if contract:
+        spec = validate_contract(contract)
+        env.update({k: str(v) for k, v in spec["scheduler"]["thread_env"].items()})
+    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=env)
     return p.returncode, (p.stdout + p.stderr)[-3000:]
 
 
-def recompute(run: Path, out: Path, cache: str, sample, repo: Path, evidence: str):
+def validate_contract(path):
+    spec = json.loads(Path(path).read_text())
+    hashes = param_hashes()
+    expected = {"params_sha256": hashes["params_sha256"],
+                "scientific_params_sha256": hashes["scientific_params_sha256"],
+                "resource_limits_sha256": hashes["resource_limits_sha256"],
+                "execution_version": EXECUTION_VERSION}
+    if any(spec.get(k) != value for k, value in expected.items()):
+        raise ValueError("audit contract does not match this execution version and frozen parameter hashes")
+    if spec["limits"]["arm_timeout_seconds"] != C.MODEL_TIMEOUT_SECONDS_REMOTE:
+        raise ValueError("audit contract arm timeout differs from frozen remote timeout")
+    return spec
+
+
+def contract_args(contract):
+    return ["--contract", str(Path(contract).resolve())] if contract else []
+
+
+def recompute(run: Path, out: Path, cache: str, sample, repo: Path, evidence: str, contract=""):
     from .compare_v2_v3 import compare
     scratch_v2, scratch_v3 = out / "sample_v2", out / "sample_v3"
     for d in (scratch_v2, scratch_v3):
         shutil.rmtree(d, ignore_errors=True)
     results = []
-    for r in sample:
+    for index, r in enumerate(sample, 1):
+        print(json.dumps({"audit_sample_started": index, "sampled": len(sample), "file": r["file"]}), flush=True)
         rec = json.loads((run / r["file"]).read_text())
         dst = scratch_v2 / r["file"]
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -93,8 +118,14 @@ def recompute(run: Path, out: Path, cache: str, sample, repo: Path, evidence: st
             shutil.copy2(ev, dst.parent / ev.name)
         rc, log = _run([sys.executable, "-m", "phase3.runner", "--out", str(scratch_v3), "--datasets", rec["dataset"],
                         "--seeds", str(rec["seed"]), "--protocols", rec["protocol"], "--orderings", rec["ordering"],
-                        "--budgets", rec["budget"], "--cache", cache, "--evidence", evidence], repo)
-        results.append({"file": r["file"], "v3_rc": rc, "log_tail": log[-300:] if rc else ""})
+                        "--budgets", rec["budget"], "--cache", cache, "--evidence", evidence] + contract_args(contract),
+                       repo, contract=contract)
+        results.append({"file": r["file"], "v3_rc": rc, "log_tail": log[-1000:] if rc else ""})
+        progress = {"completed_samples": index, "total_samples": len(sample), "runs": results}
+        tmp = out / "RECOMPUTE_PROGRESS.tmp"
+        tmp.write_text(json.dumps(progress, indent=1))
+        tmp.replace(out / "RECOMPUTE_PROGRESS.json")
+        print(json.dumps({"audit_sample_finished": index, **results[-1]}), flush=True)
     counts, table, succ, mism = compare(str(scratch_v2), str(scratch_v3))
     return {"sampled": len(sample), "runner_failures": sum(1 for x in results if x["v3_rc"]),
             "compare": dict(counts), "fields_compared": sum(t["compared"] for t in table),
@@ -102,7 +133,7 @@ def recompute(run: Path, out: Path, cache: str, sample, repo: Path, evidence: st
             "mismatches": mism[:50], "runs": results}
 
 
-def resume_test(run: Path, out: Path, cache: str, sample, repo: Path, evidence: str):
+def resume_test(run: Path, out: Path, cache: str, sample, repo: Path, evidence: str, contract=""):
     """Resume over V2 checkpoints: refused by default, completes only the missing budget with the audit flag."""
     from .compare_v2_v3 import compare
     src = out / "sample_v2"
@@ -129,12 +160,12 @@ def resume_test(run: Path, out: Path, cache: str, sample, repo: Path, evidence: 
         cmd = [sys.executable, "-m", "phase3.runner", "--out", str(d), "--datasets", ds, "--seeds", str(seed),
                "--protocols", proto, "--orderings", ordering, "--budgets", ",".join(b for _f, b in files),
                "--cache", cache, "--evidence", evidence] + (["--accept-v2-checkpoints"] if mode == "accept" else [])
-        rc, log = _run(cmd, repo)
+        rc, log = _run(cmd + contract_args(contract), repo, contract=contract)
         runlog = json.loads((d / "RUN_LOG.json").read_text()) if (d / "RUN_LOG.json").exists() else []
         refused = "resume refused" in log or any("resume refused" in r.get("status", "") for r in runlog)
         untouched = all((d / f).stat().st_mtime_ns == m for f, m in mt.items())
         res[mode] = {"rc": rc, "refused": refused, "v2_files_untouched": untouched,
-                     "missing_recomputed": (d / removed).exists()}
+                     "missing_recomputed": (d / removed).exists(), "log_tail": log[-1000:] if rc else ""}
         if mode == "accept" and (d / removed).exists():
             counts, table, succ, mism = compare(str(src), str(d))
             res[mode].update(fields_compared=sum(t["compared"] for t in table),
@@ -155,7 +186,10 @@ def main(argv=None):
     ap.add_argument("--sample", type=int, default=0)
     ap.add_argument("--seed", type=int, default=20261207)
     ap.add_argument("--resume-test", action="store_true")
+    ap.add_argument("--contract", default="", help="explicit V3 contract for remote audit recompute/resume; preserves local smoke guards otherwise")
     a = ap.parse_args(argv)
+    if a.contract:
+        validate_contract(a.contract)
     run, out = Path(a.run).resolve(), Path(a.out).resolve()
     if out == run or run in out.parents or out in run.parents:
         raise SystemExit("OUT must be disjoint from the audited run directory (neither inside nor containing it)")
@@ -173,18 +207,25 @@ def main(argv=None):
            "per_dataset": {k: dict(v) for k, v in sorted(per_ds.items())}, "temp_files": temps, "stop_markers": stops,
            "run_manifest": {k: manifest.get(k) for k in ("params_sha256", "prereg_version", "evidence_mode",
                                                          "execution", "contract_sha256", "execution_version")},
-           "arm_files_v3": len(list(run.glob("checkpoints/*/arms/*.json")))}
+           "arm_files_v3": len(list(run.glob("checkpoints/*/arms/*.json"))),
+           "audit_execution": "REMOTE" if a.contract else "LOCAL_SMOKE",
+           "audit_commit": os.environ.get("LEM2_COMMIT", ""),
+           "audit_contract_sha256": _sha(Path(a.contract)) if a.contract else ""}
     if a.sample and a.cache:
         repo = Path(__file__).resolve().parents[1]
         pool = [r for r in rows if r.get("verdict") == "COMPATIBLE_V2"]
         sample = random.Random(a.seed).sample(pool, min(a.sample, len(pool)))
         ev = Counter(r["evidence_mode"] for r in sample).most_common(1)[0][0] if sample else "none"
-        rep["recompute"] = recompute(run, out, a.cache, sample, repo, ev)
+        rep["recompute"] = recompute(run, out, a.cache, sample, repo, ev, contract=a.contract)
         if a.resume_test and sample:
-            rep["resume"] = resume_test(run, out, a.cache, sample, repo, ev)
+            rep["resume"] = resume_test(run, out, a.cache, sample, repo, ev, contract=a.contract)
     ok = verdicts.get("UNREADABLE", 0) == 0 and verdicts.get("INCOMPATIBLE_PARAMS", 0) == 0
     if "recompute" in rep:
-        ok = ok and rep["recompute"]["runner_failures"] == 0 and rep["recompute"]["field_differences"] == 0 \
+        ok = ok and rep["recompute"]["runner_failures"] == 0 \
+            and rep["recompute"]["compare"].get("common", 0) == rep["recompute"]["sampled"] \
+            and not rep["recompute"]["compare"].get("only_v2", 0) \
+            and not rep["recompute"]["compare"].get("only_v3", 0) \
+            and rep["recompute"]["field_differences"] == 0 \
             and not rep["recompute"]["mismatches"]
     if "resume" in rep:
         ok = ok and rep["resume"]["pass"]

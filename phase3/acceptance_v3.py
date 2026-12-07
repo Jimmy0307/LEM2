@@ -150,7 +150,7 @@ def main(argv=None):
     steps["D_rows_checked"] = int(len(dec))
     if a.v2_run:
         steps["V_checkpoint_audit"] = checkpoint_audit.main([a.v2_run, str(out / "v2_audit"), "--cache", a.cache,
-                                                             "--sample", "16", "--resume-test"])
+                                                             "--sample", "16", "--resume-test", "--contract", a.contract])
     zero = ("A_run", "B_run", "C_resume", "A_vs_B_invariance", "A_vs_C_resume", "A_vs_K_sigkill_recovery",
             "P_exact_parity_fail_count", "I_f3_f4_independence_violations", "H_historical_mismatch_count",
             "D_aggregate_vs_row_decomposition_mismatch") + (("V_checkpoint_audit",) if a.v2_run else ())
