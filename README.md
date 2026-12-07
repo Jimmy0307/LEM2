@@ -17,6 +17,7 @@
 - [2026-12-07 Phase 3 V2→V3 研究週報](docs/research/phase3_20261207/WEEKLY_RESEARCH_REPORT.md)（本機驗收、教授問題、V2 scalability review、V3 gates 與 release blockers）
 - [Phase 3 證據索引](docs/research/phase3_20261207/EVIDENCE_REGISTER.md)
 - [Phase 3 visual atlas（HTML/SVG）](docs/research/teacher_dashboard/figures/phase3_visual_atlas.html)
+- [Phase 3 key data charts（HTML/SVG）](docs/research/teacher_dashboard/figures/phase3_key_charts.html)
 
 
 ---

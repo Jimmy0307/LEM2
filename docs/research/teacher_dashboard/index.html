@@ -181,9 +181,10 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 <p><b>教授要先知道的結論：</b>V2 的主要風險是 exact reduct 高維成本、dense intermediate、greedy recursion/cache、過度平行與 checkpoint 粒度，不是已證實的數學結果錯誤。V3 把它們轉成可驗收的 fast path、arm-level checkpoint、resource-aware scheduler、OOM breaker 與 audit gates；目前仍只能說 engineering acceptance PASS。</p>
 </div>
 <div id="phase3-visuals" class="phase3-visuals">
-<div class="phase3-visual-head"><div><span class="eyebrow">VISUAL ATLAS · 4 DIAGRAMS</span><h2>先看圖：研究主線、工程差異、驗收與 release blocker</h2></div><a class="btn alt" href="./figures/phase3_visual_atlas.html">開啟完整圖版</a></div>
-<p class="cap">依照本週 evidence boundary 將敘述轉成四個可核對的視覺主張；圖中的綠色是已驗證、黃色是待核對、紅色是 release blocker。</p>
-<div class="phase3-visual-frame"><img src="./figures/phase3_visual_atlas.svg" alt="LEM2 Phase 3 視覺總覽：研究主線、V2 到 V3 架構差異、驗收數據與 release gates"></div>
+<div class="phase3-visual-head"><div><span class="eyebrow">KEY DATA CHARTS · 3 FIGURES</span><h2>先看數據：Accuracy、Parity、Release readiness</h2></div><a class="btn alt" href="./figures/phase3_key_charts.html">開啟完整圖表</a></div>
+<p class="cap">這裡先放真正的數據圖，不把重點藏在段落裡：兩種切分協定的 Accuracy、已核對欄位的 mismatch，以及 7 個 release gate 的目前狀態。</p>
+<div class="phase3-visual-frame"><img src="./figures/phase3_key_charts.svg" alt="LEM2 Phase 3 數據圖表：80/20 與 64/16/20 Accuracy 比較、parity mismatch rails、七個 release gate 狀態"></div>
+<p class="phase3-chart-links"><a class="btn" href="./figures/phase3_visual_atlas.html">工程架構與研究主線圖</a><a class="btn alt" href="./figures/phase3_visual_atlas.svg">下載完整視覺 atlas SVG</a></p>
 </div>
 <div class="scroll"><table class="t"><thead><tr><th>Evidence gate</th><th>目前數字</th><th>邊界</th></tr></thead><tbody>
 <tr><td>V2/V3 small all</td><td class="pos">504 checkpoints · 1,716 arms · 54,388 fields · 0 differences</td><td>本機可比對，不是大型 benchmark</td></tr>
