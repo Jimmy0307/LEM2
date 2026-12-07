@@ -114,7 +114,7 @@ Pages workflow 是 [teacher-dashboard-pages.yml](https://github.com/Jimmy0307/LE
 - [Teacher dashboard](https://jimmy0307.github.io/LEM2/research/teacher_dashboard/)
 - [本週 Phase 3 週報（GitHub）](https://github.com/Jimmy0307/LEM2/blob/research/weekly-report-20261207/docs/research/phase3_20261207/WEEKLY_RESEARCH_REPORT.md)
 
-Pages 的「已發布」只在 workflow run 成功後成立；本報告不把 GitHub branch push 或本機 acceptance 寫成 Pages 已部署。
+本週第一次從 `research/weekly-report-20261207` 觸發的 run `47766568630` 被 GitHub Pages environment protection 拒絕；同一個已驗證 commit `dec33998` fast-forward 到允許發布的 `research/report-ready-dashboard-20261109` 後，run `47766711438` 成功完成所有 release gates 與 deploy step。公開 URL smoke check：root `200`、teacher dashboard `200`，HTML 已包含本週 Phase 3 marker。這個 deployment 結果不代表 V3 remote pilot、ARM64 或 research release 已完成。
 
 ## Release gates／阻塞與下一步
 

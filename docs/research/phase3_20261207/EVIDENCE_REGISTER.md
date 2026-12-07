@@ -15,11 +15,11 @@
 | E09 | C | 本機 `D:\Desk\LEM2_expanded_resume\phase3_review_20261207\00_ARCHIVE\REMOTE_REPORTS.md` | 12/05 remote report、12/07 DGX Spark 轉述；raw cgroup/checkpoint/task log 未回收 |
 | E10 | C | 對話內 2026-12-07 11:46 SSH snapshot | 只作時間點 provenance；本機工作區沒有 snapshot 原檔，因此不填未可核對的模型級數字 |
 | E11 | A | [.github/workflows/teacher-dashboard-pages.yml](https://github.com/Jimmy0307/LEM2/blob/research/report-ready-dashboard-20261109/.github/workflows/teacher-dashboard-pages.yml) | Pages 手動觸發、baseline／19-column／results release gates、`docs/` artifact path |
-| E12 | B | [Pages workflow history](https://github.com/Jimmy0307/LEM2/actions/workflows/teacher-dashboard-pages.yml) | 已查到最近公開成功 run 為 dashboard branch 的 `704c08f`；新 branch 需另行 workflow dispatch 才會發布 |
+| E12 | A/B | [Pages workflow history](https://github.com/Jimmy0307/LEM2/actions/workflows/teacher-dashboard-pages.yml) | `47766568630`（weekly branch）被 environment protection 拒絕；同一 commit 從允許的 dashboard branch 以 `47766711438` 成功部署，公開 root／teacher dashboard smoke check 均 200 |
 
 ## 未取得的關鍵證據
 
 - 遠端 `dc2a706` branch／patch、acceptance record、cgroup OOM event timeline、task logs、134 budget checkpoints、per-arm RSS。
 - 12/07 11:46 SSH snapshot 的原始檔／receipt；本週不以對話摘要取代檔案證據。
 - ARM64 container acceptance 與大型 benchmark 的 execution receipt。
-- Pages 在本週 research branch 上的成功 deployment run；workflow 是 manual dispatch。
+- weekly research branch 不能直接部署 Pages；同一 commit 已由允許的既有 dashboard branch 成功發布，workflow 仍是 manual dispatch。
