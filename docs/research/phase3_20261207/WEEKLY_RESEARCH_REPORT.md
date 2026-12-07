@@ -147,7 +147,7 @@ Pages workflow 是 [teacher-dashboard-pages.yml](https://github.com/Jimmy0307/LE
 - [Teacher dashboard](https://jimmy0307.github.io/LEM2/research/teacher_dashboard/)
 - [本週 Phase 3 週報（GitHub）](https://github.com/Jimmy0307/LEM2/blob/research/diagram-redesign-20261207/docs/research/phase3_20261207/WEEKLY_RESEARCH_REPORT.md)
 
-本週第一次從 `research/weekly-report-20261207` 觸發的 run `47766568630` 被 GitHub Pages environment protection 拒絕；同一個已驗證 commit `dec33998` fast-forward 到允許發布的 `research/report-ready-dashboard-20261109` 後，run `47766711438` 成功完成所有 release gates 與 deploy step。其後 visual atlas 更新 commit `fe958e27` 以 run `47794227768` 成功發布，key data charts 更新 commit `1304c733` 再以 run `47797066413` 成功發布；公開 URL smoke check：root、teacher dashboard 與 key charts SVG/HTML 均 `200`。這些 deployment 結果不代表 V3 remote pilot、ARM64 或 research release 已完成。
+本週第一次從 `research/weekly-report-20261207` 觸發的 run `47766568630` 被 GitHub Pages environment protection 拒絕；同一個已驗證 commit `dec33998` fast-forward 到允許發布的 `research/report-ready-dashboard-20261109` 後，run `47766711438` 成功完成所有 release gates 與 deploy step。其後 visual atlas 更新 commit `fe958e27` 以 run `47794227768` 成功發布，key data charts 更新 commit `1304c733` 再以 run `47797066413` 成功發布；公開 URL smoke check：root、teacher dashboard 與 key charts SVG/HTML 均 `200`。本次依據圖 commit [`b1a0c6c8`](https://github.com/Jimmy0307/LEM2/commit/b1a0c6c822a1d953dcff40697540ab61427699cc) fast-forward 到 dashboard branch 後，由 [Pages run `47808933281`](https://github.com/Jimmy0307/LEM2/actions/runs/47808933281) 通過 release gates 與 deploy；新依據圖 SVG/HTML、root 和 teacher dashboard 公開 URL 均 HTTP 200，dashboard／圖檔內容標記核對通過。這些 deployment 結果不代表 V3 remote pilot、ARM64 或 research release 已完成。
 
 ## Release gates／阻塞與下一步
 
