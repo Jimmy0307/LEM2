@@ -165,6 +165,7 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 #phase3-visuals .phase3-visual-frame{overflow-x:auto;background:#f7f7f2;border:1px solid var(--line);border-radius:8px}
 #phase3-visuals .phase3-visual-frame img{display:block;width:100%;min-width:900px;height:auto}
 @media(max-width:720px){#phase3-visuals{padding-top:16px}#phase3-visuals .phase3-visual-frame img{min-width:840px}}
+#phase3-visuals .phase3-rationale-frame img{min-width:1200px}
 </style></head>
 <body>
 <header class="top"><div class="in">
@@ -184,6 +185,18 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 <div class="phase3-visual-head"><div><span class="eyebrow">KEY DATA CHARTS · 3 FIGURES</span><h2>先看數據：Accuracy、Parity、Release readiness</h2></div><a class="btn alt" href="./figures/phase3_key_charts.html">開啟完整圖表</a></div>
 <p class="cap">這裡先放真正的數據圖，不把重點藏在段落裡：兩種切分協定的 Accuracy、已核對欄位的 mismatch，以及 7 個 release gate 的目前狀態。</p>
 <div class="phase3-visual-frame"><img src="./figures/phase3_key_charts.svg" alt="LEM2 Phase 3 數據圖表：80/20 與 64/16/20 Accuracy 比較、parity mismatch rails、七個 release gate 狀態"></div>
+<div id="phase3-design-rationale" class="phase3-visual-head" style="margin-top:24px"><div><span class="eyebrow">WHY THESE FIXES · SOURCES → CODE → EVIDENCE</span><h2>老師問「根據什麼」：文獻原則如何連到 V3 改動</h2></div><a class="btn alt" href="./figures/phase3_design_rationale.html">開啟依據圖與完整摘要</a></div>
+<p class="cap">這張追溯圖把 V2 風險、文獻或本機 code review、V3 控制和本機驗收放在同一列。論文支持改法原則；V3 的正確性仍以自己的 oracle、parity 和恢復測試驗收。</p>
+<div class="phase3-visual-frame phase3-rationale-frame"><img src="./figures/phase3_design_rationale.svg" alt="V3 改法依據追溯圖：exact reduct、OOM scheduler、arm checkpoint、greedy/cache/dense memory 四列，包含文獻或本機 code review、V3 控制、本機驗收與未完成界線"></div>
+<h3>引用來源與支持範圍</h3>
+<ul class="links">
+<li><a href="https://doi.org/10.1527/tjsai.19.166">[1] Bao et al. (2004), An Efficient Method for Computing All Reducts</a><span>J-STAGE；說明 reduct 計算的組合 NP-hard 性質，不提供本專案的實際 benchmark。</span></li>
+<li><a href="https://doi.org/10.1016/j.artint.2010.04.018">[2] Qian et al. (2010), Positive approximation</a><span>AI；提出 heuristic attribute reduction 加速框架，不證明 V3 exact-minimum 實作。</span></li>
+<li><a href="https://doi.org/10.1145/3357223.3362730">[3] Chen et al. (2019), Pufferfish</a><span>ACM SoCC；支持容器 memory elasticity 與 scheduler-aware allocation 設計原則。</span></li>
+<li><a href="https://doi.org/10.4218/etrij.2018-0265">[4] Kavitha &amp; Anita (2020), Task failure resilience</a><span>ETRI Journal；MapReduce 失敗恢復研究，作 checkpoint 原則參考。</span></li>
+<li><a href="https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files">[5] Linux Kernel, cgroup v2 memory interface</a><span>官方文件定義 memory.events / oom_kill 計數；屬平台規格，不是論文。</span></li>
+</ul>
+<p class="cap"><strong>界線：</strong>greedy recursion、bounded cache 和 dense-matrix 風險來自本機 code review，沒有以外部論文充當直接證據；大型 benchmark、ARM64 與遠端 V2/V3 驗收仍未完成。</p>
 <p class="phase3-chart-links"><a class="btn" href="./figures/phase3_visual_atlas.html">工程架構與研究主線圖</a><a class="btn alt" href="./figures/phase3_visual_atlas.svg">下載完整視覺 atlas SVG</a></p>
 </div>
 <div class="scroll"><table class="t"><thead><tr><th>Evidence gate</th><th>目前數字</th><th>邊界</th></tr></thead><tbody>
@@ -192,7 +205,7 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 <tr><td>Historical / decomposition</td><td class="pos">36/36 · 0/14,256 mismatch</td><td>保留 V2 historical parity</td></tr>
 <tr><td>Release</td><td class="bad">BLOCKED</td><td>遠端 V2 freeze、dc2a706、ARM64、大型 calibration</td></tr>
 </tbody></table></div>
-<p><a class="btn" href="https://github.com/Jimmy0307/LEM2/blob/research/weekly-report-20261207/docs/research/phase3_20261207/WEEKLY_RESEARCH_REPORT.md">閱讀完整 Phase 3 週報</a><a class="btn alt" href="https://github.com/Jimmy0307/LEM2/blob/research/weekly-report-20261207/docs/research/phase3_20261207/EVIDENCE_REGISTER.md">查看證據索引</a><a class="btn alt" href="https://github.com/Jimmy0307/LEM2/tree/research/phase3-v3-optimized-20261207/docs/research/phase3_v3">查看 V3 原始文件</a></p>
+<p><a class="btn" href="https://github.com/Jimmy0307/LEM2/blob/research/diagram-redesign-20261207/docs/research/phase3_20261207/WEEKLY_RESEARCH_REPORT.md">閱讀完整 Phase 3 週報</a><a class="btn alt" href="https://github.com/Jimmy0307/LEM2/blob/research/diagram-redesign-20261207/docs/research/phase3_20261207/EVIDENCE_REGISTER.md">查看證據索引</a><a class="btn alt" href="https://github.com/Jimmy0307/LEM2/tree/research/phase3-v3-optimized-20261207/docs/research/phase3_v3">查看 V3 原始文件</a></p>
 <p class="cap"><strong>版本註記：</strong>GitHub read-only 查核可見 `research/phase3-v3-optimized-20261207` 與 `d3d772db`；這只證明 branch／commit 可見，不證明遠端 pilot、ARM64 或服務部署已完成。</p>
 </div>
 </section>

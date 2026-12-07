@@ -16,6 +16,12 @@
 | E10 | C | 對話內 2026-12-07 11:46 SSH snapshot | 只作時間點 provenance；本機工作區沒有 snapshot 原檔，因此不填未可核對的模型級數字 |
 | E11 | A | [.github/workflows/teacher-dashboard-pages.yml](https://github.com/Jimmy0307/LEM2/blob/research/report-ready-dashboard-20261109/.github/workflows/teacher-dashboard-pages.yml) | Pages 手動觸發、baseline／19-column／results release gates、`docs/` artifact path |
 | E12 | A/B | [Pages workflow history](https://github.com/Jimmy0307/LEM2/actions/workflows/teacher-dashboard-pages.yml) | `47766568630`（weekly branch）被 environment protection 拒絕；既有 dashboard branch 的 `47766711438`、`47794227768` 與 key charts 更新後的 `47797066413` 均成功部署，公開 root／teacher dashboard／key charts smoke check 均 200 |
+| E13 | Literature | [Bao et al. 2004 — An Efficient Method for Computing All Reducts](https://doi.org/10.1527/tjsai.19.166) | Rough-set reduct generation has combinatorial NP-hard aspects; supports the complexity rationale, not a runtime estimate for our data or V3 implementation |
+| E14 | Literature | [Qian et al. 2010 — Positive approximation](https://doi.org/10.1016/j.artint.2010.04.018) | Positive-approximation accelerator for heuristic attribute-reduction algorithms; the article does not validate our exact minimum-cardinality implementation |
+| E15 | Literature | [Chen et al. 2019 — Pufferfish](https://doi.org/10.1145/3357223.3362730) | Container memory elasticity and scheduler-aware allocation as a systems design principle; its cluster outcomes are not LEM2 V3 benchmark evidence |
+| E16 | Literature | [Kavitha & Anita 2020 — Task failure resilience for MapReduce](https://doi.org/10.4218/etrij.2018-0265) | Resume from interruption point in a MapReduce system; supports checkpoint/recovery rationale, not V3 ArmStore correctness |
+| E17 | Platform documentation | [Linux cgroup v2 memory interface](https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files) | Defines `memory.events`, `oom`, and `oom_kill` event counters; platform documentation, not an academic study |
+| E18 | A / local code review | [V3 acceptance report and weekly V2 review](https://github.com/Jimmy0307/LEM2/blob/research/diagram-redesign-20261207/docs/research/phase3_20261207/WEEKLY_RESEARCH_REPORT.md) | Greedy recursion observation, cache/dense intermediate review, local exact-oracle/parity/recovery evidence and scope limits; no external literature is claimed to directly prove those implementation-specific findings |
 
 ## 未取得的關鍵證據
 

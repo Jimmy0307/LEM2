@@ -2,7 +2,7 @@
 
 **期間：** 2026-11-30–2026-12-07（台北時間）
 **整理日期：** 2026-12-07
-**文件分支：** `research/weekly-report-20261207`，由 dashboard branch `3a50b40a` 延伸
+**文件分支：** `research/diagram-redesign-20261207`，由既有 dashboard 設計分支延伸
 **研究倉庫：** [Jimmy0307/LEM2](https://github.com/Jimmy0307/LEM2)
 
 ## 一句話狀態
@@ -72,6 +72,29 @@ V2 的原始交接與限制見 [REMOTE_HANDOFF.md](https://github.com/Jimmy0307/
 
 **Code review 結論：** V2 的數學路徑沒有被指出一個已證實的結果錯誤；但 exact search、dense intermediate、greedy cache、過度平行與過粗 checkpoint 足以使正式高維 run 不可完成或不可歸因。這是 scalability／observability failure，不是把 V2 結果直接判成錯誤。
 
+## V3 改法的依據：文獻原則 × 程式問題 × 驗收
+
+![V3 改法依據追溯圖：從文獻或本機 code review，連到 V2 風險、V3 控制、本機驗收與尚未完成的範圍](../teacher_dashboard/figures/phase3_design_rationale.svg)
+
+[單獨開啟依據圖與來源摘要](../teacher_dashboard/figures/phase3_design_rationale.html)。圖中把學術來源、本機 code review 和本機 V3 驗收分開：文獻提供問題背景或可參考原則，不代替我們的實作驗收。
+
+| V2 問題／教授可能追問 | 文獻或程式依據 | V3 改法與本機驗收 | 這項依據不能證明什麼 |
+|---|---|---|---|
+| Exact reduct 為何要改搜尋路徑？ | Bao 等人指出 rough-set 所有 reduct 的計算具組合 NP-hard 性質；Qian 等人的 positive approximation 加速的是其論文中的 heuristic reduction 算法。[1](https://doi.org/10.1527/tjsai.19.166) [2](https://doi.org/10.1016/j.artint.2010.04.018) | V3 使用 core pruning、壓縮決策表、增量 POS／bitset；423 exact-oracle tests 通過，V2/V3 有 54,388 欄位 0 差異。 | Qian 的 heuristic 結果不是我們 exact minimum-cardinality implementation 的正確性證明；目前也沒有大型資料的時間／峰值記憶體 benchmark。 |
+| Scheduler 與 OOM 為何需要 memory-aware control？ | Pufferfish 展示在它自己的 cluster setup 中，把 container memory management 與 scheduler 結合能處理 memory pressure；Linux cgroup v2 文件定義 `memory.events` / `oom_kill` 計數。[3](https://doi.org/10.1145/3357223.3362730) [5](https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files) | V3 加入 memory-tier admission、guard、OOM/SIGKILL breaker；本機 1 GB kernel OOM drill 完成 breaker → ack → retry。 | Pufferfish 的系統與實驗不是 LEM2 V3 的效能證據；遠端 V2 cgroup logs 尚未回收，本機 drill 也不代表遠端 OOM 已解決。 |
+| Checkpoint 為何細到 arm？ | Kavitha 與 Anita 的 MapReduce task failure resilience 方法允許從中斷位置續做；這是 fault-recovery 原則，不是 LEM2 方法論研究。[4](https://doi.org/10.4218/etrij.2018-0265) | V3 保存 arm checkpoint、attempt history 與 digest；本機 resume／SIGKILL 測試顯示 A vs K identical，且已完成 arm 不重算。 | 論文不能驗證 V3 的 ArmStore；遠端 V2 freeze、checkpoint 封存和遠端 V3 recovery acceptance 仍待原執行者提供。 |
+| Greedy recursion、cache 與 dense matrices 為何改？ | 這幾項來自本機 V2 code review：1,200／2,000 attributes 的遞迴錯誤、cache 上限與 dense intermediate 的記憶體風險；本週沒有找到可直接證明這個實作選擇的單篇外部論文。 | V3 改 iterative greedy、byte/entry-bounded cache 和 bitset-oriented support path；900／1,200／2,000 的 selected/POS 相同；15 cache 設定、454 arms、14,116 fields 0 差異。 | 這些是正確性／穩健性驗收，不是速度或省記憶體的證明；大型 peak-RSS 與 benchmark 尚未量測。 |
+
+**可回答教授的簡短說法：**「我們依 rough-set reduct 的組合成本研究，選擇用 core pruning 與壓縮表示減少重複工作；依 fault-tolerant computing 的經驗，把排程、OOM 診斷和 checkpoint 做細；greedy 與 dense-memory 部分則直接依本機 code review 的 traceback 和資料結構風險處理。論文是改法的理由，oracle、逐欄 parity、resume 和 OOM drill 才是 V3 自己的驗收。大型 benchmark、ARM64 和遠端驗收尚未完成。」
+
+### 來源摘要
+
+1. Bao, Y., Du, X., Deng, M., & Ishii, N. (2004). “An Efficient Method for Computing All Reducts.” *Journal of the Japanese Society for Artificial Intelligence*, 19(3), 166–173. [J-STAGE / DOI 10.1527/tjsai.19.166](https://doi.org/10.1527/tjsai.19.166)。該文指出計算所有 reduct 為組合 NP-hard；我們用它支持複雜度風險背景，不外推成特定資料集運行時間。
+2. Qian, Y., Liang, J., Pedrycz, W., & Dang, C. (2010). “Positive approximation: An accelerator for attribute reduction in rough set theory.” *Artificial Intelligence*, 174(9–10), 597–618. [ScienceDirect / DOI 10.1016/j.artint.2010.04.018](https://doi.org/10.1016/j.artint.2010.04.018)。作者提出加速 heuristic attribute reduction 的框架，並在論文所測試的改良算法中保持各自原有 reduct 與分類準確率；不代表 V3 exact-minimum 程式已被該文驗證。
+3. Chen, W., Pi, A., Wang, S., & Zhou, X. (2019). “Pufferfish: Container-driven Elastic Memory Management for Data-intensive Applications.” *SoCC ’19*, 259–271. [ACM / DOI 10.1145/3357223.3362730](https://doi.org/10.1145/3357223.3362730)。支持容器記憶體彈性與 scheduler-aware allocation 的系統設計方向；論文結果不等於本機 LEM2 的 benchmark。
+4. Kavitha, C., & Anita, X. (2020). “Task failure resilience technique for improving the performance of MapReduce in Hadoop.” *ETRI Journal*, 42(5), 748–760. [Wiley / DOI 10.4218/etrij.2018-0265](https://doi.org/10.4218/etrij.2018-0265)。該 MapReduce 方案支援失敗後從中斷狀態恢復；V3 arm-level checkpoint 的粒度是本專案工程選擇，仍須由 V3 自己的 kill/resume gate 驗收。
+5. Linux Kernel Documentation. [Control Group v2 — Memory Interface Files](https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files)。官方文件定義 cgroup `memory.events`、`oom`、`oom_kill` 計數；這是平台規格文件，不是學術論文。
+
 ## V3 程式改動
 
 V3 分支與原始 evidence 可由 [V3 branch](https://github.com/Jimmy0307/LEM2/tree/research/phase3-v3-optimized-20261207/docs/research/phase3_v3) 及 [d3d772db](https://github.com/Jimmy0307/LEM2/commit/d3d772dbe1d7bc4038a1ca3d5d1e32568c20ad7a) 追溯。
@@ -122,7 +145,7 @@ Pages workflow 是 [teacher-dashboard-pages.yml](https://github.com/Jimmy0307/LE
 
 - [GitHub Pages root](https://jimmy0307.github.io/LEM2/)
 - [Teacher dashboard](https://jimmy0307.github.io/LEM2/research/teacher_dashboard/)
-- [本週 Phase 3 週報（GitHub）](https://github.com/Jimmy0307/LEM2/blob/research/weekly-report-20261207/docs/research/phase3_20261207/WEEKLY_RESEARCH_REPORT.md)
+- [本週 Phase 3 週報（GitHub）](https://github.com/Jimmy0307/LEM2/blob/research/diagram-redesign-20261207/docs/research/phase3_20261207/WEEKLY_RESEARCH_REPORT.md)
 
 本週第一次從 `research/weekly-report-20261207` 觸發的 run `47766568630` 被 GitHub Pages environment protection 拒絕；同一個已驗證 commit `dec33998` fast-forward 到允許發布的 `research/report-ready-dashboard-20261109` 後，run `47766711438` 成功完成所有 release gates 與 deploy step。其後 visual atlas 更新 commit `fe958e27` 以 run `47794227768` 成功發布，key data charts 更新 commit `1304c733` 再以 run `47797066413` 成功發布；公開 URL smoke check：root、teacher dashboard 與 key charts SVG/HTML 均 `200`。這些 deployment 結果不代表 V3 remote pilot、ARM64 或 research release 已完成。
 
