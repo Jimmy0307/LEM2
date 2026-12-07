@@ -164,6 +164,24 @@ footer{max-width:1040px;margin:auto;padding:24px 20px 48px;color:var(--muted);fo
 <nav aria-label="主要導覽"><a href="./final_20261202/" style="font-weight:800">12/2 最終結果</a><a href="#meeting-closure-20261201" style="font-weight:800">12/1 會議進度</a><a href="#algorithm-comparison-20261130" style="font-weight:800;color:var(--link)">其他演算法實測</a><a href="#audit-20261130" style="font-weight:800;color:var(--link)">11/30 最新成果</a><a href="#q1">1 19 欄</a><a href="#q2">2 誰比較好</a><a href="#q3">3 聯邦 vs 集中</a><a href="#q4">4 資料不均</a><a href="#q5">5 Coverage</a><a href="#q6">6 更多資料集</a><a href="./expanded42/" style="font-weight:800;color:var(--link)">最新：188 資料集 × 42 Seeds</a><a href="./results/">逐筆結果表</a></nav>
 </div></header>
 <main>
+<section id="phase3-20261207" aria-labelledby="phase3-title">
+<div class="box">
+<div class="eyebrow">WEEKLY RESEARCH REPORT · 2026-12-07 · PHASE 3</div>
+<h1 id="phase3-title">V2 scalability review → V3 acceptance</h1>
+<p class="lead"><b>目前狀態：</b>V3 本機／x86_64 container 的 14 gates 通過；V2/V3 小型與中型可比對欄位 0 difference。大型 benchmark、ARM64 acceptance、遠端 V2 freeze、<code>dc2a706</code> 原始證據與 formal remote pilot 仍未完成。</p>
+<div class="warn">
+<p><b>教授要先知道的結論：</b>V2 的主要風險是 exact reduct 高維成本、dense intermediate、greedy recursion/cache、過度平行與 checkpoint 粒度，不是已證實的數學結果錯誤。V3 把它們轉成可驗收的 fast path、arm-level checkpoint、resource-aware scheduler、OOM breaker 與 audit gates；目前仍只能說 engineering acceptance PASS。</p>
+</div>
+<div class="scroll"><table class="t"><thead><tr><th>Evidence gate</th><th>目前數字</th><th>邊界</th></tr></thead><tbody>
+<tr><td>V2/V3 small all</td><td class="pos">504 checkpoints · 1,716 arms · 54,388 fields · 0 differences</td><td>本機可比對，不是大型 benchmark</td></tr>
+<tr><td>Container acceptance</td><td class="pos">457 passed · 28 skipped · 0 failed</td><td>x86_64；ARM64 尚未驗收</td></tr>
+<tr><td>Historical / decomposition</td><td class="pos">36/36 · 0/14,256 mismatch</td><td>保留 V2 historical parity</td></tr>
+<tr><td>Release</td><td class="bad">BLOCKED</td><td>遠端 V2 freeze、dc2a706、ARM64、大型 calibration</td></tr>
+</tbody></table></div>
+<p><a class="btn" href="https://github.com/Jimmy0307/LEM2/blob/research/weekly-report-20261207/docs/research/phase3_20261207/WEEKLY_RESEARCH_REPORT.md">閱讀完整 Phase 3 週報</a><a class="btn alt" href="https://github.com/Jimmy0307/LEM2/blob/research/weekly-report-20261207/docs/research/phase3_20261207/EVIDENCE_REGISTER.md">查看證據索引</a><a class="btn alt" href="https://github.com/Jimmy0307/LEM2/tree/research/phase3-v3-optimized-20261207/docs/research/phase3_v3">查看 V3 原始文件</a></p>
+<p class="cap"><strong>版本註記：</strong>GitHub read-only 查核可見 `research/phase3-v3-optimized-20261207` 與 `d3d772db`；這只證明 branch／commit 可見，不證明遠端 pilot、ARM64 或服務部署已完成。</p>
+</div>
+</section>
 <section id="audit-20261130" aria-labelledby="audit-title">
 <div class="au-kicker">教授會議 · 2026-11-30 約 19:25（台北時間）· 實際 checkpoint 結果</div>
 <h2 id="audit-title">80/20 → 64/16/20 → 60/20/20：實驗方法與 Accuracy 比較</h2>

@@ -1,3 +1,12 @@
+## 2026-12-07｜Phase 3 V2 → V3 研究週報與發布邊界
+
+- [完整週報：教授問題、V2 scalability/code review、V3 驗收數據與 release gates](../phase3_20261207/WEEKLY_RESEARCH_REPORT.md)
+- [證據索引與未取得的遠端證據](../phase3_20261207/EVIDENCE_REGISTER.md)
+- 本週頁面只新增研究狀態入口，不改寫既有 8,820-row baseline；V3 acceptance 是本機／x86_64 container engineering evidence，不是大型 remote pilot 或 ARM64 結果。
+- Pages workflow 仍為手動 `workflow_dispatch`；只有成功 deployment run 後才可稱本週版本已發布。
+
+---
+
 ## 2026-11-23｜188 × 42 Seeds 公開網站增補（六特徵基準）
 - [最新互動頁：188 資料集 × 42 Seeds](./expanded42/) 已包含原始特徵數／實際使用數、來源與名稱、完整特徵組（26 筆）和六特徵受限組（162 筆）、逐來源完成度、四情境 Accuracy／BA／Coverage／Conflict、資料下載鏈接。
 - 快照 20261123T114229；179/188 完整、30,078/31,584 模型成功。其餘 9 個尚未完成。實驗仍為 3 clients 同 Feature Schema 同 Target。

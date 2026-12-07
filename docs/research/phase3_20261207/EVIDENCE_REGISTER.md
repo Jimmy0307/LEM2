@@ -1,0 +1,25 @@
+# Phase 3 週報證據索引（2026-12-07）
+
+本表只列本週週報使用的來源；`A` 是可在本機或 GitHub 直接讀取的 primary artifact，`C` 是轉述／快照，不能替代 raw evidence。
+
+| Ref | 等級 | 來源 | 用途／限制 |
+|---|---|---|---|
+| E01 | B | [PROFESSOR_QA_TABLE.md](https://github.com/Jimmy0307/LEM2/blob/research/phase3-feature-iid-20261203/docs/research/phase3_20261203/PROFESSOR_QA_TABLE.md) @ `6ff5cfa0` | 教授 Q1–Q5、Q1–Q13、證據等級與 A4 逐列 transition 限制 |
+| E02 | B | [REMOTE_HANDOFF.md](https://github.com/Jimmy0307/LEM2/blob/research/phase3-feature-iid-20261203/docs/research/phase3_20261203/REMOTE_HANDOFF.md) @ `6ff5cfa0` | V2 contract、1,500 tasks、pilot/full 分離、不得推 main、結果回傳規則 |
+| E03 | A | [V3 acceptance report](https://github.com/Jimmy0307/LEM2/blob/research/phase3-v3-optimized-20261207/docs/research/phase3_v3/ACCEPTANCE_REPORT.md) @ `d3d772db` | 14 gates、container acceptance、V2/V3 parity、OOM drill、遠端待辦 |
+| E04 | A | [LOCAL_ACCEPTANCE_RECORD.json](https://github.com/Jimmy0307/LEM2/blob/research/phase3-v3-optimized-20261207/docs/research/phase3_v3/evidence/LOCAL_ACCEPTANCE_RECORD.json) | 本機 acceptance steps、hash、execution version；commit/image 空白是本機 record 的已知欄位 |
+| E05 | A | [CONTAINER_ACCEPTANCE_RECORD.json](https://github.com/Jimmy0307/LEM2/blob/research/phase3-v3-optimized-20261207/docs/research/phase3_v3/evidence/CONTAINER_ACCEPTANCE_RECORD.json) | container `ACCEPTANCE_PASS`、commit `4c76de3c`、image、step counts；x86_64 scope |
+| E06 | A | [V2/V3 summaries](https://github.com/Jimmy0307/LEM2/tree/research/phase3-v3-optimized-20261207/docs/research/phase3_v3/evidence) | 504/1,716/54,388、40994、evidence=none 的欄位比對與 success-set 狀態 |
+| E07 | B | [V3 final implementation summary](https://github.com/Jimmy0307/LEM2/blob/research/phase3-v3-optimized-20261207/docs/research/phase3_v3/FINAL_IMPLEMENTATION_SUMMARY.md) | V3 code scope、微型 benchmark、剩餘風險；其中「未 push」文字需由本週 GitHub state audit 校正 |
+| E08 | B | [V3 development log](https://github.com/Jimmy0307/LEM2/blob/research/phase3-v3-optimized-20261207/docs/research/phase3_v3/DEVELOPMENT_LOG.md) | V2→V3 時序、問題修正、未完成的 `dc2a706`／遠端／ARM64 |
+| E09 | C | 本機 `D:\Desk\LEM2_expanded_resume\phase3_review_20261207\00_ARCHIVE\REMOTE_REPORTS.md` | 12/05 remote report、12/07 DGX Spark 轉述；raw cgroup/checkpoint/task log 未回收 |
+| E10 | C | 對話內 2026-12-07 11:46 SSH snapshot | 只作時間點 provenance；本機工作區沒有 snapshot 原檔，因此不填未可核對的模型級數字 |
+| E11 | A | [.github/workflows/teacher-dashboard-pages.yml](https://github.com/Jimmy0307/LEM2/blob/research/report-ready-dashboard-20261109/.github/workflows/teacher-dashboard-pages.yml) | Pages 手動觸發、baseline／19-column／results release gates、`docs/` artifact path |
+| E12 | B | [Pages workflow history](https://github.com/Jimmy0307/LEM2/actions/workflows/teacher-dashboard-pages.yml) | 已查到最近公開成功 run 為 dashboard branch 的 `704c08f`；新 branch 需另行 workflow dispatch 才會發布 |
+
+## 未取得的關鍵證據
+
+- 遠端 `dc2a706` branch／patch、acceptance record、cgroup OOM event timeline、task logs、134 budget checkpoints、per-arm RSS。
+- 12/07 11:46 SSH snapshot 的原始檔／receipt；本週不以對話摘要取代檔案證據。
+- ARM64 container acceptance 與大型 benchmark 的 execution receipt。
+- Pages 在本週 research branch 上的成功 deployment run；workflow 是 manual dispatch。

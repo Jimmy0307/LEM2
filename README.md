@@ -13,7 +13,9 @@
 
 - [操作、研究邊界與版本路由說明](docs/research/teacher_dashboard/README.md)
 - [GitHub Pages 發布與完整瀏覽器驗證](https://github.com/Jimmy0307/LEM2/actions)
-- 此網站位於同一個研究分支 research/report-ready-dashboard-20261109，依 URL 子資料夾分功能，保持模型程式與正式 8,820 列資料的版本一致。
+- 既有網站基線位於 research/report-ready-dashboard-20261109；本週新增內容在 research/weekly-report-20261207，以 additive 文件與頁面入口呈現，正式發布仍受 Pages workflow gate 約束。
+- [2026-12-07 Phase 3 V2→V3 研究週報](docs/research/phase3_20261207/WEEKLY_RESEARCH_REPORT.md)（本機驗收、教授問題、V2 scalability review、V3 gates 與 release blockers）
+- [Phase 3 證據索引](docs/research/phase3_20261207/EVIDENCE_REGISTER.md)
 
 
 ---
