@@ -50,8 +50,11 @@ case "$STAGE" in
       tests/test_phase3_v3_scheduler.py -k real_cgroup_oom ;;
   audit_v2)    # read-only compatibility audit of the archived V2 checkpoints (decisions Q2 / Q9)
     EXTRA_MOUNT=(-v "$(realpath "${3:?V2 run dir}")":/v2ro:ro)
+    # V3.1: LEM2_AUDIT_ARGS passes audit flags through (e.g. "--legacy-producer-commit 528afd9e --status-only",
+    # "--workers 1"); the 24 h batch limit (run 86400) and every timeout are unchanged. Resume = same command.
+    read -r -a AUDIT_EXTRA <<< "${LEM2_AUDIT_ARGS:-}"
     run 86400 v3_audit_v2 python -m phase3.checkpoint_audit /v2ro /out/v2_audit --cache /out/cache --sample 32 \
-      --resume-test --contract "$CONTRACT" ;;
+      --resume-test --contract "$CONTRACT" "${AUDIT_EXTRA[@]}" ;;
   pilot|full)
     run 2419200 "v3_$STAGE" python -m phase3.scheduler --contract "$CONTRACT" --stage "$STAGE" \
       --manifest "$MANIFEST" --run "/out/v3_$STAGE" --cache /out/cache "${ACK[@]}" ;;

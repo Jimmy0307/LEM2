@@ -1,0 +1,22 @@
+O3__Balance_Scale rc=0 3.67 3.55 0.25 172444
+PMLB__analcatdata_dmft rc=0 4.09 4.10 0.24 172096
+UCI20__iris rc=0 2.43 2.28 0.16 169384
+PMLB__analcatdata_lawsuit rc=0 2.24 2.19 0.19 169100
+UCI20__haberman rc=0 2.18 2.16 0.14 169388
+UCI20__banknote rc=0 2.86 2.68 0.18 170344
+NEXT12__vertebral_column rc=0 3.56 3.46 0.21 170064
+PMLB__monk3 rc=0 5.12 3.59 0.25 170988
+PMLB__monk2 rc=0 4.91 4.96 0.26 171916
+OML51__openml_1480 rc=0 6.14 6.20 0.29 171480
+PMLB__ecoli rc=0 5.26 5.25 0.23 170816
+PMLB__glass2 rc=0 4.78 4.82 0.25 170860
+PMLB__saheart rc=0 7.56 7.40 0.28 171472
+PMLB__heart_disease_va_long_beach rc=0 7.03 5.55 0.26 170972
+NEXT12__vehicle_silhouettes rc=0 20.36 21.13 0.61 173760
+EXT7__voting_records rc=0 9.64 7.95 0.36 171168
+OML51__openml_40994 rc=0 12.92 13.07 0.41 172156
+EXT7__zoo rc=0 5.95 5.94 0.27 170720
+PMLB__auto_insurance_symboling rc=0 10.73 10.79 0.43 172612
+PMLB__GAMETES_Epistasis_2_Way_20atts_0.1H_EDM_1_1 rc=1 Command exited with non-zero status 1
+0.95 0.90 0.08 166256
+PROBE_ALL_DONE

@@ -1,0 +1,10 @@
+file,budget,arm,stage,calls,self_wall_s,wall_s,cpu_s,self_cpu_s,peak_rss_mb,non_ok_statuses
+local-host_3208.jsonl,,(budget),checkpoint_persistence,1,0.0002,0.0002,0.0002,0.0002,289.8,
+local-host_3208.jsonl,,(budget),layout,1,0.0001,0.0001,0.0001,0.0001,246.8,
+local-host_3208.jsonl,seed01__60_20_20__SOURCE__F16,(budget),budget_total,1,0.0034,300.0208,313.5814,0.0036,305.8,
+local-host_3208.jsonl,seed01__60_20_20__SOURCE__F16,(budget),layout,2,0.0058,0.0058,0.006,0.006,246.9,
+local-host_3208.jsonl,seed01__60_20_20__SOURCE__F16,C1,arm_total,1,0.0156,300.0102,313.5704,0.0165,305.8,
+local-host_3208.jsonl,seed01__60_20_20__SOURCE__F16,C1,checkpoint_persistence,3,0.0014,0.0014,0.0014,0.0014,289.8,
+local-host_3208.jsonl,seed01__60_20_20__SOURCE__F16,C1,discretization,5,0.0543,0.0543,0.0562,0.0562,247.0,
+local-host_3208.jsonl,seed01__60_20_20__SOURCE__F16,C1,lem2_induction,1,299.8964,299.8964,313.4506,313.4506,305.8,_Timeout
+local-host_3208.jsonl,seed01__60_20_20__SOURCE__F16,C1,local_exact_reduct,1,0.0439,0.0439,0.0471,0.0471,247.5,

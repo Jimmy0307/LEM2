@@ -1,0 +1,13 @@
+--- a/phase3/loader.py
++++ b/phase3/loader.py
+@@ -261,8 +261,8 @@
+     if dataset in PERMANENTLY_EXCLUDED:
+         raise Excluded(f"{dataset}: EXCLUDED_RESOURCE_LIMIT")
+     stem = Path(cache_dir) / "prepared" / dataset.replace(":", "__", 1)
+-    rec = json.loads(stem.with_suffix(".json").read_text())
+-    blob = stem.with_suffix(".pkl").read_bytes()
++    rec = json.loads(stem.with_name(stem.name + ".json").read_text())
++    blob = stem.with_name(stem.name + ".pkl").read_bytes()
+     if hashlib.sha256(blob).hexdigest() != rec.get("pickle_sha256"):
+         raise SourceMismatch(f"{dataset}: cache pickle bytes do not match the FETCH record (not unpickled)")
+     full = pickle.loads(blob)

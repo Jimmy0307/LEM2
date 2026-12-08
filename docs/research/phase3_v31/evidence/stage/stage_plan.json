@@ -1,0 +1,214 @@
+[
+ {
+  "id": "cov10k_F12_prof",
+  "sample": "BENCH:covertype_n10000",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "profile": true
+ },
+ {
+  "id": "cov10k_F12_plain",
+  "sample": "BENCH:covertype_n10000",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "profile": false
+ },
+ {
+  "id": "cov10k_F16_prof",
+  "sample": "BENCH:covertype_n10000",
+  "k": 16,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "profile": true
+ },
+ {
+  "id": "cov50k_F12_prof",
+  "sample": "BENCH:covertype_n50000",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "profile": true
+ },
+ {
+  "id": "cov50k_F12_plain",
+  "sample": "BENCH:covertype_n50000",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "profile": false
+ },
+ {
+  "id": "cov100k_F12_prof",
+  "sample": "BENCH:covertype_n100000",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "profile": true
+ },
+ {
+  "id": "higgs10k_F12_prof",
+  "sample": "BENCH:openml_42769_n10000",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "profile": true
+ },
+ {
+  "id": "higgs10k_F16_prof",
+  "sample": "BENCH:openml_42769_n10000",
+  "k": 16,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "profile": true
+ },
+ {
+  "id": "covfull_F6_prof",
+  "sample": "BENCH:covertype_n581012",
+  "k": 6,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "profile": true
+ },
+ {
+  "id": "higgs1M_F6_prof",
+  "sample": "BENCH:openml_42769_n1000000",
+  "k": 6,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "profile": true
+ },
+ {
+  "id": "higgs50k_F16_C1_timeout300_prof",
+  "sample": "BENCH:openml_42769_n50000",
+  "k": 16,
+  "controls": [
+   "C1"
+  ],
+  "arm_timeout": 300,
+  "wall_cap": 1200,
+  "rss_cap_mb": 5500,
+  "profile": true
+ }
+]

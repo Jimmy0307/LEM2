@@ -1,0 +1,487 @@
+[
+ {
+  "id": "small_Balance_Scale",
+  "kind": "runner",
+  "dataset": "O3:Balance Scale",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_analcatdata_dmft",
+  "kind": "runner",
+  "dataset": "PMLB:analcatdata_dmft",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_iris",
+  "kind": "runner",
+  "dataset": "UCI20:iris",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_analcatdata_lawsuit",
+  "kind": "runner",
+  "dataset": "PMLB:analcatdata_lawsuit",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_haberman",
+  "kind": "runner",
+  "dataset": "UCI20:haberman",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_banknote",
+  "kind": "runner",
+  "dataset": "UCI20:banknote",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_vertebral_column",
+  "kind": "runner",
+  "dataset": "NEXT12:vertebral_column",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_monk3",
+  "kind": "runner",
+  "dataset": "PMLB:monk3",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_monk2",
+  "kind": "runner",
+  "dataset": "PMLB:monk2",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_openml_1480",
+  "kind": "runner",
+  "dataset": "OML51:openml_1480",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_ecoli",
+  "kind": "runner",
+  "dataset": "PMLB:ecoli",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_glass2",
+  "kind": "runner",
+  "dataset": "PMLB:glass2",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_saheart",
+  "kind": "runner",
+  "dataset": "PMLB:saheart",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_heart_disease_va_long_beach",
+  "kind": "runner",
+  "dataset": "PMLB:heart_disease_va_long_beach",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_vehicle_silhouettes",
+  "kind": "runner",
+  "dataset": "NEXT12:vehicle_silhouettes",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_voting_records",
+  "kind": "runner",
+  "dataset": "EXT7:voting_records",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_openml_40994",
+  "kind": "runner",
+  "dataset": "OML51:openml_40994",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_zoo",
+  "kind": "runner",
+  "dataset": "EXT7:zoo",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "small_auto_insurance_symboling",
+  "kind": "runner",
+  "dataset": "PMLB:auto_insurance_symboling",
+  "cache": "/home/user/lem2_backend_runs/v31/cost_probe/cache",
+  "mode": "shadow"
+ },
+ {
+  "id": "cov10k_F12_shadow",
+  "kind": "sample",
+  "sample": "BENCH:covertype_n10000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "shadow"
+ },
+ {
+  "id": "cov10k_F12_replace",
+  "kind": "sample",
+  "sample": "BENCH:covertype_n10000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "replace"
+ },
+ {
+  "id": "cov10k_F16_shadow",
+  "kind": "sample",
+  "sample": "BENCH:covertype_n10000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 16,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "shadow"
+ },
+ {
+  "id": "cov10k_F16_replace",
+  "kind": "sample",
+  "sample": "BENCH:covertype_n10000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 16,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "replace"
+ },
+ {
+  "id": "higgs10k_F12_shadow",
+  "kind": "sample",
+  "sample": "BENCH:openml_42769_n10000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "shadow"
+ },
+ {
+  "id": "higgs10k_F12_replace",
+  "kind": "sample",
+  "sample": "BENCH:openml_42769_n10000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "replace"
+ },
+ {
+  "id": "cov50k_F12_shadow",
+  "kind": "sample",
+  "sample": "BENCH:covertype_n50000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "shadow"
+ },
+ {
+  "id": "cov50k_F12_replace",
+  "kind": "sample",
+  "sample": "BENCH:covertype_n50000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "replace"
+ },
+ {
+  "id": "cov100k_F12_shadow",
+  "kind": "sample",
+  "sample": "BENCH:covertype_n100000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "shadow"
+ },
+ {
+  "id": "cov100k_F12_replace",
+  "kind": "sample",
+  "sample": "BENCH:covertype_n100000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 12,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "replace"
+ },
+ {
+  "id": "covfull_F6_shadow",
+  "kind": "sample",
+  "sample": "BENCH:covertype_n581012",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 6,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "shadow"
+ },
+ {
+  "id": "covfull_F6_replace",
+  "kind": "sample",
+  "sample": "BENCH:covertype_n581012",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 6,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "replace"
+ },
+ {
+  "id": "higgs1M_F6_shadow",
+  "kind": "sample",
+  "sample": "BENCH:openml_42769_n1000000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 6,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "shadow"
+ },
+ {
+  "id": "higgs1M_F6_replace",
+  "kind": "sample",
+  "sample": "BENCH:openml_42769_n1000000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 6,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "replace"
+ },
+ {
+  "id": "higgs10k_F16_shadow",
+  "kind": "sample",
+  "sample": "BENCH:openml_42769_n10000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 16,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "shadow"
+ },
+ {
+  "id": "higgs10k_F16_replace",
+  "kind": "sample",
+  "sample": "BENCH:openml_42769_n10000",
+  "samples": "/home/user/lem2_backend_runs/v3_final/bench/samples",
+  "k": 16,
+  "controls": [
+   "C0",
+   "C1",
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "C1G",
+   "F2G"
+  ],
+  "arm_timeout": 600,
+  "wall_cap": 3600,
+  "rss_cap_mb": 5500,
+  "mode": "replace"
+ }
+]

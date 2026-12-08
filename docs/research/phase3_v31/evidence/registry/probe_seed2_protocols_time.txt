@@ -1,0 +1,20 @@
+O3__Balance_Scale rc=0 8.44 7.21 0.15 173360
+PMLB__analcatdata_dmft rc=0 7.21 7.38 0.12 173076
+UCI20__iris rc=0 3.06 3.07 0.11 169888
+PMLB__analcatdata_lawsuit rc=0 3.03 3.01 0.15 170276
+UCI20__haberman rc=0 2.86 2.87 0.10 169916
+UCI20__banknote rc=0 4.29 3.70 0.09 171148
+NEXT12__vertebral_column rc=0 4.91 4.94 0.17 170492
+PMLB__monk3 rc=0 5.89 5.97 0.16 171304
+PMLB__monk2 rc=0 10.57 9.32 0.17 173640
+OML51__openml_1480 rc=0 9.96 10.10 0.27 171908
+PMLB__ecoli rc=0 7.92 8.13 0.12 170740
+PMLB__glass2 rc=0 9.04 7.91 0.17 171108
+PMLB__saheart rc=0 12.93 13.35 0.15 172292
+PMLB__heart_disease_va_long_beach rc=0 8.76 9.02 0.16 171520
+NEXT12__vehicle_silhouettes rc=0 48.89 47.68 0.25 176168
+EXT7__voting_records rc=0 13.71 14.24 0.21 171652
+OML51__openml_40994 rc=0 30.11 29.47 0.24 173312
+EXT7__zoo rc=0 9.55 9.90 0.24 171156
+PMLB__auto_insurance_symboling rc=0 21.54 20.64 0.21 172724
+PROBE_ALL_DONE

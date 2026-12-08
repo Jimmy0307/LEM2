@@ -1,0 +1,16 @@
+stage,calls,self_wall_s,share_of_arm_wall_pct,max_peak_rss_mb
+lem2_induction,17,55.047,39.94,1977.0
+greedy_reduct,4,32.675,23.71,1742.6
+rule_table,9,12.448,9.03,1647.5
+rule_context,36,9.27,6.73,1609.4
+arm_other,9,8.47,6.15,1977.0
+rule_matching,78,8.413,6.1,1634.0
+budget:other,1,4.899,,1977.0
+conflict_resolution,18,4.393,3.19,1634.0
+scoring,108,3.976,2.88,1634.0
+global_exact_reduct,1,1.363,0.99,1550.6
+local_exact_reduct,6,0.926,0.67,1625.7
+discretization,21,0.832,0.6,1637.3
+budget:layout,3,0.033,,1161.8
+checkpoint_persistence,27,0.007,0.01,1637.3
+budget:checkpoint_persistence,1,0.002,,1579.9

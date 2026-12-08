@@ -1,0 +1,9 @@
+stage,calls,self_wall_s,share_of_arm_wall_pct,max_peak_rss_mb
+lem2_induction,1,299.896,99.96,305.8
+discretization,5,0.054,0.02,247.0
+local_exact_reduct,1,0.044,0.01,247.5
+arm_other,1,0.016,0.01,305.8
+budget:layout,3,0.006,,246.9
+budget:other,1,0.003,,305.8
+checkpoint_persistence,3,0.001,0.0,289.8
+budget:checkpoint_persistence,1,0.0,,289.8
