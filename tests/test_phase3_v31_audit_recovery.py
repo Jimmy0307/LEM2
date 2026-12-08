@@ -135,7 +135,7 @@ def test_sequential_parallel_and_interrupted_audits_are_identical(tmp_path, v2ru
         assert r["statistics"]["parity"] == _report(seq)["statistics"]["parity"]
     assert _report(par)["recompute"]["execution_policy"]["workers"] == 3
     led = S.ledger_records(cut)
-    assert [r["event"] for r in led] == ["START", "END", "START", "END"]
+    assert [r["event"] for r in led] == ["START", "COMPUTE_BEGIN", "END", "START", "COMPUTE_BEGIN", "END"]
     assert json.loads((cut / S.MANIFEST).read_text())["frozen_by_attempt"] == led[0]["attempt_id"]
 
 
@@ -193,7 +193,7 @@ def test_batch_deadline_kill_then_resume(tmp_path, v2run, sig):
     want = "OPERATOR_INTERRUPT" if sig == signal.SIGTERM else "KILLED_UNATTRIBUTED"
     assert rep["recompute"]["job_failure_classes"].get(want, 0) >= 1      # the killed job is on record
     events = [r["event"] for r in S.ledger_records(out)]
-    assert events[-2:] == ["START", "END"]
+    assert events[-3:] == ["START", "COMPUTE_BEGIN", "END"]
     if sig == signal.SIGKILL:
         assert "ENDED_UNRECORDED" in events
 
@@ -281,21 +281,104 @@ def test_refusals_never_modify_state(tmp_path, v2run):
     out = tmp_path / "out"
     _audit(v2run, out, "--stop-after-jobs", "2", check=A.EXIT_INCOMPLETE)
     snap = S.tree_inventory(out, ("sample_v2", "sample_v3", "budget_evidence"))
-    other_seed = _audit(v2run, out, "--seed", "7")                                 # R1: another sample
-    assert other_seed.returncode != 0 and "R1" in other_seed.stdout + other_seed.stderr
+    reports = {n: S.sha_file(out / n) for n in ("CHECKPOINT_AUDIT.json", "CHECKPOINT_INVENTORY.csv", S.MANIFEST)}
+
+    def refused(p, word):
+        assert p.returncode == S.EXIT_REFUSED and word in p.stderr, p.stdout + p.stderr
+        assert {n: S.sha_file(out / n) for n in reports} == reports         # refused before any report write
+        assert not (out / "history").exists() or not any((out / "history").iterdir())
+
+    refused(_audit(v2run, out, "--seed", "7"), "R1")                                 # R1: another sample
     tampered = out / "sample_v2" / json.loads((out / S.MANIFEST).read_text())["budgets"][0]["file"]
     original = tampered.read_bytes()
     tampered.write_bytes(original + b" ")
-    assert "R1" in (lambda p: p.stdout + p.stderr)(_audit(v2run, out))
+    refused(_audit(v2run, out), "R1")
     tampered.write_bytes(original)
     foreign = out / "sample_v3" / "checkpoints" / "OML51__openml_1480" / "arms" / "seed09__80_20__SOURCE__F2__C0.json"
     foreign.write_text("{}")
-    assert "R4" in (lambda p: p.stdout + p.stderr)(_audit(v2run, out))
+    refused(_audit(v2run, out), "R4")
     foreign.unlink()
-    assert "exceeds the contract" in (lambda p: p.stdout + p.stderr)(_audit(v2run, out, "--memory-budget-gib", "999"))
+    refused(_audit(v2run, out, "--memory-budget-gib", "999"), "exceeds the contract")
     with S.AuditLock(out):                                                           # duplicate invocation
-        assert "holds" in (lambda p: p.stdout + p.stderr)(_audit(v2run, out))
+        assert _audit(v2run, out).returncode == S.EXIT_REFUSED
+    assert all(r.get("status") == "REFUSED" for r in S.ledger_records(out) if r["event"] == "END"
+               and r.get("refusal"))
+    assert sum(1 for r in S.ledger_records(out) if r["event"] == "COMPUTE_BEGIN") == 1
     st = _audit(v2run, out, "--status-only", check=A.EXIT_INCOMPLETE)
     assert _report(out)["recompute"]["status_only"], st.stdout
     assert S.tree_inventory(out, ("sample_v2", "sample_v3", "budget_evidence")) == snap
     assert [r["status"] for r in S.ledger_records(out) if r["event"] == "END"][-1] == "INCOMPLETE"
+
+
+
+FP_CHILD = r"""
+import sys
+from phase3 import audit_state as S, checkpoint_audit as A
+S.compute_fingerprint = lambda repo, *a, **k: "f" * 64            # a checkout with other compute sources
+raise SystemExit(A.main(sys.argv[1:]))
+"""
+
+
+@needs_cache
+def test_refused_foreign_fingerprint_does_not_poison_the_out(tmp_path, v2run):
+    """Review H1: an invocation from a different checkout is refused and leaves no producer record behind."""
+    out = tmp_path / "out"
+    _audit(v2run, out, "--stop-after-jobs", "1", check=A.EXIT_INCOMPLETE)
+    for extra in ((), ("--status-only",)):
+        p = subprocess.run([sys.executable, "-c", FP_CHILD, str(v2run), str(out), "--cache", str(CACHE), "--sample",
+                            str(N), *extra], cwd=ROOT, capture_output=True, text=True, timeout=600, env=ENV)
+        assert p.returncode == S.EXIT_REFUSED and "R3" in p.stderr, p.stdout + p.stderr
+    assert S.producer_fingerprints(out) == {S.compute_fingerprint(ROOT)}
+    _audit(v2run, out, check=0)
+    fresh = tmp_path / "fresh"                                             # status-only never records a producer
+    p = subprocess.run([sys.executable, "-c", FP_CHILD, str(v2run), str(fresh), "--cache", str(CACHE), "--sample",
+                        str(N), "--status-only"], cwd=ROOT, capture_output=True, text=True, timeout=600, env=ENV)
+    assert p.returncode == A.EXIT_INCOMPLETE, p.stdout + p.stderr
+    assert S.producer_fingerprints(fresh) == set()
+    _audit(v2run, fresh, check=0)
+
+
+@needs_cache
+def test_failed_job_blocks_until_the_operator_requeues_it(tmp_path, v2run):
+    """Review H2: a FAILED budget job (program / I/O error) is reported BLOCKED (exit 6), never retried silently;
+    --requeue-failed-jobs resumes it with its attempt history kept."""
+    bad = tmp_path / "bad_cache"
+    shutil.copytree(CACHE, bad)
+    pkl = bad / "prepared" / "OML51__openml_1480.pkl"
+    pkl.write_bytes(pkl.read_bytes()[:-1] + b"\x00")                      # FETCH record no longer matches
+    out = tmp_path / "out"
+    p = subprocess.run([sys.executable, "-m", "phase3.checkpoint_audit", str(v2run), str(out), "--cache", str(bad),
+                        "--sample", str(N), "--stop-after-jobs", "1"], cwd=ROOT, capture_output=True, text=True,
+                       timeout=900, env=ENV)
+    assert p.returncode == A.EXIT_BLOCKED, p.stdout + p.stderr
+    rep = _report(out)
+    assert rep["status"] == "BLOCKED" and rep["recompute"]["failed_jobs"] == 1
+    _audit(v2run, out, check=A.EXIT_BLOCKED)                               # no silent retry with the good cache
+    assert _report(out)["recompute"]["failed_jobs"] == 1
+    _audit(v2run, out, "--requeue-failed-jobs", check=0)
+    rep = _report(out)
+    assert rep["status"] == "COMPATIBLE" and rep["statistics"]["completion"]["budgets_complete"] == N
+    assert len(rep["recompute"]["requeued_jobs"]) == 1
+    jobs = [json.loads(f.read_text()) for f in (out / "sample_v3" / "scheduler" / "jobs").glob("*.json")]
+    sources = [at.get("source") for j in jobs for at in j["attempts"]]
+    assert sources.count("AUDIT_OPERATOR_REQUEUE") == 1
+    assert [r for r in S.ledger_records(out) if r["event"] == "REQUEUE"]
+
+
+@needs_cache
+def test_checkpoints_without_run_manifest_are_refused(tmp_path, v2run):
+    """Review M4: provenance of existing V3 checkpoints must be checkable (R2), and budget checkpoints carry the
+    contract / execution mode of this invocation (R5)."""
+    out = tmp_path / "out"
+    _audit(v2run, out, "--stop-after-jobs", "2", check=A.EXIT_INCOMPLETE)
+    mf = out / "sample_v3" / "RUN_MANIFEST.json"
+    keep = mf.read_bytes()
+    mf.unlink()
+    p = _audit(v2run, out)
+    assert p.returncode == S.EXIT_REFUSED and "no RUN_MANIFEST" in p.stderr
+    mf.write_bytes(keep)
+    b = next((out / "sample_v3" / "checkpoints").glob("*/*.json"))
+    rec = json.loads(b.read_text())
+    b.write_text(json.dumps({**rec, "execution": "REMOTE"}))
+    p = _audit(v2run, out)
+    assert p.returncode == S.EXIT_REFUSED and "R5" in p.stderr

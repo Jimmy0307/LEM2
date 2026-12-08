@@ -4,8 +4,11 @@ Audit OUT layout (OUT is disjoint from the read-only V2 run; nothing below is ev
   AUDIT_SAMPLE_MANIFEST.json   the sample, frozen on first use: seed, pool hash, ordered budgets with V2 file SHA-256.
                                Every later invocation re-derives the sample and must match it exactly (never resampled,
                                never replaced, timed-out budgets stay in the sample).
-  AUDIT_ATTEMPTS.jsonl         append-only invocation ledger: START / END, and ENDED_UNRECORDED for an invocation that
-                               was killed (e.g. the 24 h batch deadline) before it could write its END record.
+  AUDIT_ATTEMPTS.jsonl         append-only invocation ledger: START / END, ENDED_UNRECORDED for an invocation that
+                               was killed (e.g. the 24 h batch deadline) before it could write its END record,
+                               COMPUTE_BEGIN (compute fingerprint) when an invocation passed every check and starts
+                               to compute, and REQUEUE when the operator re-queued FAILED budget jobs. A refused or
+                               status-only invocation leaves only START / END (it never poisons R3).
   LEGACY_STATE_INVENTORY.json  first V3.1 invocation over an OUT written by the pre-V3.1 audit: SHA-256 of every file.
   AUDIT_INTEGRITY.json         after every invocation: adopted arm / budget checkpoints byte-identical, attempt
                                histories append-only (an attempt left STARTED may only be closed).
@@ -18,13 +21,17 @@ Compatibility rules for reusing existing V3 results (anything else is refused; u
                          equals the deterministic sample of the current V2 inventory, V2 file hashes included.
   R2 run identity        sample_v3/RUN_MANIFEST.json: params / scientific params / prereg / execution version /
                          evidence mode equal this code's; execution mode and contract SHA-256 equal this invocation's.
+                         Existing checkpoints without a RUN_MANIFEST.json are refused; no runner may still be
+                         writing sample_v3 (an orphan of an earlier audit is detected in /proc and refused).
   R3 compute identity    every producer of existing results has the same compute fingerprint as this code (SHA-256
-                         of the frozen sources and the Phase 3 compute modules). A legacy OUT has no producer record,
+                         of the frozen sources, the frozen source metadata and the Phase 3 compute modules; raw
+                         bytes, so a CRLF checkout is refused rather than silently accepted). A legacy OUT has no producer record,
                          so the operator must declare its commit (--legacy-producer-commit), which must be listed in
                          KNOWN_PRODUCER_FINGERPRINTS with this code's fingerprint.
   R4 arm identity        every arm checkpoint belongs to a sampled budget and carries this code's parameter identity
                          (layout / budget features are verified again by the runner when it loads the arm).
-  R5 budget identity     every budget checkpoint belongs to the sample, is complete, and has this code's identity.
+  R5 budget identity     every budget checkpoint belongs to the sample, is complete, and has this code's identity,
+                         including the contract SHA-256 and execution mode of this invocation.
 Finalized outcomes are reused, never retried: an arm stored as RESOURCE_BLOCKED (TIMEOUT, cap, retry limit) is loaded
 from its checkpoint by the runner exactly like an OK arm.
 """
@@ -51,14 +58,15 @@ ATTEMPTS = "AUDIT_ATTEMPTS.jsonl"
 LEGACY_INVENTORY = "LEGACY_STATE_INVENTORY.json"
 INTEGRITY = "AUDIT_INTEGRITY.json"
 REPORT_FILES = ("CHECKPOINT_AUDIT.json", "CHECKPOINT_INVENTORY.csv", "RECOMPUTE_PROGRESS.json", INTEGRITY,
-                "RESUME_TEST.json")
+                "RESUME_TEST.json", "sample_v3/RUN_LOG.json")
+EXIT_REFUSED = 2
 COMPUTE_GLOBS = ("roughset/**/*.py", "fedrs/**/*.py", "harness/**/*.py", "phase3/config.py", "phase3/controls.py",
                  "phase3/runner.py", "phase3/loader.py", "phase3/orderings.py", "phase3/evidence.py",
                  "phase3/parity.py", "phase3/exec_config.py", "phase3/armstore.py", "phase3/resources.py",
-                 "phase3/fast/*.py")
+                 "phase3/fast/*.py", "phase3/data/FROZEN_SOURCES_186.json")
 # Commits whose compute fingerprint was verified locally (tests/test_phase3_v31_audit_recovery.py recomputes it from
 # git for every entry). 528afd9e is the remote audit commit that produced the 2026-12-07/08 partial audit.
-V3_COMPUTE_FINGERPRINT = "9bf2aabe3f920b5b0718cb0298855cb3db20c9ee2b71de696460a0c999e010ee"
+V3_COMPUTE_FINGERPRINT = "db0cbf67f0f23f8ad1c4eaa2d6abd1497fc78cdc3a8d4b885eaa2a5a75645b32"
 KNOWN_PRODUCER_FINGERPRINTS = {
     "d3d772dbe1d7bc4038a1ca3d5d1e32568c20ad7a": V3_COMPUTE_FINGERPRINT,     # accepted local baseline
     "31e063d32ed38c81689dfbe19ff7e3a4d4dd2ece": V3_COMPUTE_FINGERPRINT,     # pushed V3
@@ -69,10 +77,15 @@ INTERRUPTED_CLASSES = {"OPERATOR_INTERRUPT", "INTERRUPTED_UNCLASSIFIED", "KILLED
 
 
 class AuditRefused(SystemExit):
-    """An existing audit state violates a compatibility rule; nothing was executed or modified."""
+    """An existing audit state violates a compatibility rule; refused before any computation or report write
+    (exit code EXIT_REFUSED; only the ledger START / END records of the refused invocation are appended)."""
 
     def __init__(self, msg):
-        super().__init__(f"audit refused: {msg}")
+        super().__init__(EXIT_REFUSED)
+        self.msg = f"audit refused: {msg}"
+
+    def __str__(self):
+        return self.msg
 
 
 def now():
@@ -150,6 +163,18 @@ def _sample_view(m):
         "budgets": [(e["file"], e["v2_sha256"]) for e in m["budgets"]]}
 
 
+def verify_sample(out: Path, fresh: dict) -> dict:
+    """R1 without writing: the stored manifest (if any) equals the re-derived sample; returns the sample to use."""
+    p = out / MANIFEST
+    if p.exists():
+        stored = json.loads(p.read_text())
+        if _sample_view(stored) != _sample_view(fresh):
+            raise AuditRefused(f"{MANIFEST} does not match the sample re-derived from the V2 run (R1); the V2 run or the "
+                               f"sampling parameters changed - the sample is never replaced")
+        return stored
+    return fresh
+
+
 def load_or_freeze_sample(out: Path, fresh: dict, attempt_id: str) -> dict:
     p = out / MANIFEST
     if p.exists():
@@ -195,26 +220,47 @@ def check_producer(declared: str, fingerprint: str):
     return full
 
 
+def _copy_verified(src: Path, dst: Path):
+    """Copy via tmp + rename; an existing copy must be byte-identical to its source."""
+    if dst.exists():
+        if sha_file(dst) != sha_file(src):
+            raise AuditRefused(f"sample_v2 copy {dst.name} differs from the V2 run (R1)")
+        return False
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(dst.name + ".copy.tmp")
+    shutil.copy2(src, tmp)
+    if sha_file(tmp) != sha_file(src):
+        raise AuditRefused(f"copy of {src.name} is not byte-identical (R1)")
+    tmp.replace(dst)
+    return True
+
+
+def check_v2_sources(run: Path, out: Path, manifest: dict):
+    """R1 without writing: every sampled V2 file still has its frozen hash and every existing copy matches."""
+    for e in manifest["budgets"]:
+        src, dst = run / e["file"], out / "sample_v2" / e["file"]
+        if sha_file(src) != e["v2_sha256"]:
+            raise AuditRefused(f"V2 checkpoint {e['file']} changed since the sample was frozen (R1)")
+        if dst.exists() and sha_file(dst) != e["v2_sha256"]:
+            raise AuditRefused(f"sample_v2 copy of {e['file']} differs from the V2 run (R1)")
+        for ev in src.parent.glob(Path(e["file"]).stem + "__*.parquet"):
+            d = dst.parent / ev.name
+            if d.exists() and sha_file(d) != sha_file(ev):
+                raise AuditRefused(f"sample_v2 evidence copy {ev.name} differs from the V2 run (R1)")
+
+
 def stage_v2_copies(run: Path, out: Path, manifest: dict) -> dict:
-    """Copy each sampled V2 checkpoint (and its evidence parquet) once; an existing copy must be byte-identical."""
+    """Copy each sampled V2 checkpoint and its evidence parquet once (atomic, verified); existing copies must match."""
+    check_v2_sources(run, out, manifest)
     copied = verified = 0
     for e in manifest["budgets"]:
         src, dst = run / e["file"], out / "sample_v2" / e["file"]
-        if dst.exists():
-            if sha_file(dst) != e["v2_sha256"]:
-                raise AuditRefused(f"sample_v2 copy of {e['file']} differs from the V2 run (R1)")
+        for ev in sorted(src.parent.glob(Path(e["file"]).stem + "__*.parquet")):
+            _copy_verified(ev, dst.parent / ev.name)
+        if _copy_verified(src, dst):
+            copied += 1
+        else:
             verified += 1
-            continue
-        if sha_file(src) != e["v2_sha256"]:
-            raise AuditRefused(f"V2 checkpoint {e['file']} changed since the sample was frozen (R1)")
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        for ev in src.parent.glob(Path(e["file"]).stem + "__*.parquet"):
-            if not (dst.parent / ev.name).exists():
-                shutil.copy2(ev, dst.parent / ev.name)
-        tmp = dst.with_name(dst.name + ".copy.tmp")
-        shutil.copy2(src, tmp)
-        tmp.replace(dst)
-        copied += 1
     return {"copied": copied, "verified_existing": verified}
 
 
@@ -234,7 +280,12 @@ def check_v3_state(v3: Path, manifest: dict, run_meta: dict) -> dict:
     """R2, R4, R5 over an existing V3 run directory. Returns counts; raises AuditRefused on any violation."""
     if not v3.exists():
         return {"run_manifest": "ABSENT", "arm_files": 0, "budget_files": 0}
+    live = live_runners(v3)
+    if live:
+        raise AuditRefused(f"runner processes are still writing sample_v3 (pids {live}); stop them first (R2)")
     mf = v3 / "RUN_MANIFEST.json"
+    if not mf.exists() and any(v3.glob("checkpoints/**/*.json")):
+        raise AuditRefused("sample_v3 has checkpoints but no RUN_MANIFEST.json: provenance unknown (R2)")
     if mf.exists():
         rec = json.loads(mf.read_text())
         bad = {k: rec.get(k) for k, v in run_meta.items() if rec.get(k) != v}
@@ -259,12 +310,29 @@ def check_v3_state(v3: Path, manifest: dict, run_meta: dict) -> dict:
         if (p.parent.name, p.stem) not in stems:
             raise AuditRefused(f"budget checkpoint {p.name} does not belong to the frozen sample (R5)")
         rec = json.loads(p.read_text())
-        bad = {k: rec.get(k) for k, v in ident.items() if rec.get(k) != v}
+        want = {**ident, "contract_sha256": run_meta["contract_sha256"], "execution": run_meta["execution"]}
+        bad = {k: rec.get(k) for k, v in want.items() if rec.get(k) != v}
         if not rec.get("complete") or bad:
             raise AuditRefused(f"budget checkpoint {p.name} incomplete or of another identity (R5): {bad}")
         n_budget += 1
     return {"run_manifest": "MATCH" if mf.exists() else "ABSENT", "arm_files": n_arm, "budget_files": n_budget,
             "temp_files": sorted(p.relative_to(v3).as_posix() for p in v3.glob("checkpoints/**/*.tmp"))}
+
+
+def live_runners(v3: Path) -> list:
+    """PIDs of live processes whose command line writes into v3 (phase3 runner / stage profiler --out v3)."""
+    pids, target = [], str(v3.resolve())
+    for d in Path("/proc").glob("[0-9]*"):
+        try:
+            argv = (d / "cmdline").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        args = [x.decode("utf-8", "replace") for x in argv if x]
+        if int(d.name) == os.getpid() or not any(m in args for m in ("phase3.runner", "phase3.stage_profile")):
+            continue
+        if any(Path(args[i + 1]).resolve().as_posix() == target for i, x in enumerate(args[:-1]) if x == "--out"):
+            pids.append(int(d.name))
+    return sorted(pids)
 
 
 def tree_inventory(root: Path, subdirs) -> dict:
@@ -430,7 +498,8 @@ def start_attempt(out: Path, info: dict) -> str:
 
 
 def producer_fingerprints(out: Path) -> set:
-    return {r.get("compute_fingerprint") for r in ledger_records(out) if r["event"] == "START"} - {None}
+    """Fingerprints of invocations that computed (COMPUTE_BEGIN); refused / status-only invocations do not count."""
+    return {r.get("compute_fingerprint") for r in ledger_records(out) if r["event"] == "COMPUTE_BEGIN"} - {None}
 
 
 def archive_reports(out: Path, attempt_id: str) -> list:
@@ -440,7 +509,7 @@ def archive_reports(out: Path, attempt_id: str) -> list:
         if p.exists():
             d = out / "history" / attempt_id
             d.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(p, d / n)
+            shutil.copy2(p, d / n.replace("/", "__"))
             saved.append(n)
     return saved
 

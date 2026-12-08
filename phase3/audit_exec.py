@@ -82,7 +82,7 @@ def audit_contract(contract: dict, evidence: str, workers: int, memory_budget_gi
 
 def run_budgets(out: Path, manifest: dict, contract_path: str, contract: dict, cache: str, *, workers: int,
                 memory_budget_gib, profile: bool, remote: bool, attempt_id: str, order="light_first",
-                stop_after_jobs=0, diagnosis_ack="") -> dict:
+                stop_after_jobs=0, diagnosis_ack="", requeue_failed=False) -> dict:
     v3 = out / "sample_v3"
     v3.mkdir(parents=True, exist_ok=True)
     (v3 / "scheduler").mkdir(parents=True, exist_ok=True)
@@ -92,6 +92,7 @@ def run_budgets(out: Path, manifest: dict, contract_path: str, contract: dict, c
                         diagnosis_ack=diagnosis_ack, plan_only=False, job_unit="",
                         runner_module="phase3.stage_profile" if profile else "phase3.runner")
     sch = AuditScheduler(a, c, manifest["budgets"], out, attempt_id)
+    requeued = requeue_failed_jobs(out, sch, manifest, attempt_id) if requeue_failed else []
     sch.extra_env = {"LEM2_PHASE3_REMOTE": "1" if remote else "0"}
     if profile:
         sch.extra_env[PROFILE_ENV] = str(out / "stage_profile")
@@ -101,8 +102,30 @@ def run_budgets(out: Path, manifest: dict, contract_path: str, contract: dict, c
         p = sch.ledger.path(audit_job_id(e))
         jobs[audit_job_id(e)] = json.loads(p.read_text()) if p.exists() else {"state": "NOT_LAUNCHED", "attempts": []}
     merge_runner_logs(v3, sch, manifest)
-    return {"scheduler_exit": rc, "policy": policy, "jobs": jobs, "runner_module": a.runner_module}
+    return {"scheduler_exit": rc, "policy": policy, "jobs": jobs, "runner_module": a.runner_module, "requeued": requeued}
 
+
+
+def requeue_failed_jobs(out: Path, sch: Scheduler, manifest: dict, attempt_id: str) -> list:
+    """Operator decision (--requeue-failed-jobs): FAILED budget jobs become PENDING again. The job attempt history and
+    its unattributed-interruption counter are kept, finalized arm checkpoints (TIMEOUT, cap, retry limit) are loaded by
+    the runner and never retried, PARITY_STOP / SKIPPED_STOPPED_LINE jobs are never re-queued."""
+    done = []
+    for e in manifest["budgets"]:
+        p = sch.ledger.path(audit_job_id(e))
+        if not p.exists():
+            continue
+        rec = json.loads(p.read_text())
+        if rec["state"] != "FAILED":
+            continue
+        rec["attempts"].append({"n": len(rec["attempts"]) + 1, "source": "AUDIT_OPERATOR_REQUEUE", "utc": S.now(),
+                                "audit_attempt": attempt_id, "previous_state": "FAILED"})
+        rec["state"] = "PENDING"
+        S.atomic_json(p, rec)
+        done.append(audit_job_id(e))
+    if done:
+        S.append_ledger(out, {"event": "REQUEUE", "attempt_id": attempt_id, "utc": S.now(), "jobs": done})
+    return done
 
 
 def merge_runner_logs(v3: Path, sch: Scheduler, manifest: dict):
