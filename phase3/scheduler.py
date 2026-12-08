@@ -255,6 +255,15 @@ class Scheduler:
         self.stop_sent_at = None
         self.events = []
         self.oom0 = oom_kill_count()
+        self.extra_env = {}                     # V3.1 audit: explicit child environment (remote flag, profiling)
+
+    # ---------------------------------------------------------------- hooks --
+    def build_jobs(self):
+        """Job set of this run (V3.1: overridden by the checkpoint audit for its fixed sample of budgets)."""
+        return build_jobs(self.a.manifest, self.stage, self.sched, self.a.cache)
+
+    def on_job_end(self, job: Job, cls):
+        """Called after every reaped job attempt (V3.1: the audit persists per-budget comparison evidence)."""
 
     # -------------------------------------------------------------- helpers --
     def log_event(self, kind, **kw):
@@ -309,7 +318,7 @@ class Scheduler:
                "--job-id", job.job_id, "--job-log", str(sd / "job_logs" / f"{self._fn(job)}.json"),
                "--retry-limit", str(self.sched.get("oom_retry_limit", 1))]
         env = dict(os.environ, PYTHONHASHSEED="0", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
-                   MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
+                   MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1", **self.extra_env)
         (sd / "stdio").mkdir(parents=True, exist_ok=True)
         (sd / "job_logs").mkdir(parents=True, exist_ok=True)
         (sd / "job_logs" / f"{self._fn(job)}.json").unlink(missing_ok=True)     # never read a previous attempt's log
@@ -471,7 +480,7 @@ class Scheduler:
 
     def execute(self):
         a, sched = self.a, self.sched
-        jobs, tasks = build_jobs(a.manifest, self.stage, sched, a.cache)
+        jobs, tasks = self.build_jobs()
         if a.plan_only:
             plan = Counter((j.tier, j.reservation_gib) for j in jobs)
             print(json.dumps({"tasks": len(tasks), "jobs": len(jobs),
@@ -520,6 +529,7 @@ class Scheduler:
         while order or self.running:
             self._operator_stop_step()
             for job, cls in self.reap(jobs, len(tasks)):
+                self.on_job_end(job, cls)
                 if cls == "OPERATOR_INTERRUPT":
                     operator_pending = True           # stays PENDING for the next scheduler invocation
                 if cls in ("OOM_KILLED", "KILLED_UNATTRIBUTED") and not breaker:

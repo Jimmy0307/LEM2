@@ -57,59 +57,76 @@ def compare(run2, run3):
     field_rows, success_changes, mismatches = Counter(), [], []
     counts = Counter(only_v2=len(set(f2) - set(f3)), only_v3=len(set(f3) - set(f2)), common=len(common))
     for rel in common:
-        a, b = json.loads(Path(f2[rel]).read_text()), json.loads(Path(f3[rel]).read_text())
-        for fld in BUDGET_FIELDS:
-            field_rows[("budget", fld, "compared")] += 1
-            if not _eq(a.get(fld), b.get(fld)):
-                field_rows[("budget", fld, "different")] += 1
-                mismatches.append({"file": rel, "arm": "", "field": fld})
-        pa, pb = a.get("parity", {}), b.get("parity", {})
-        for pair in sorted(set(pa) | set(pb)):
-            field_rows[("parity", "pass", "compared")] += 1
-            if pa.get(pair, {}).get("pass") != pb.get(pair, {}).get("pass"):
-                field_rows[("parity", "pass", "different")] += 1
-                mismatches.append({"file": rel, "arm": pair, "field": "parity.pass"})
-        for arm in sorted(set(a.get("controls", {})) | set(b.get("controls", {}))):
-            ea, eb = a["controls"].get(arm), b["controls"].get(arm)
-            if ea is None or eb is None:
-                mismatches.append({"file": rel, "arm": arm, "field": "ARM_PRESENCE"})
-                continue
-            counts["arms_compared"] += 1
-            if ea["status"] != eb["status"]:
-                success_changes.append({"file": rel, "arm": arm, "v2_status": ea["status"], "v3_status": eb["status"]})
-                counts["success_set_changes"] += 1
-                continue
-            if ea["status"] != "OK":
-                counts["arms_same_block"] += 1
-                continue
-            counts["arms_ok_both"] += 1
-            for fld in ("rows", "reducts", "meta", "rules", "global_reduct"):
-                va, vb = _strip(ea.get(fld), TIMING), _strip(eb.get(fld), TIMING)
-                if fld == "rows":
-                    cols = sorted({c for r in (va or []) + (vb or []) for c in r})
-                    for c in cols:
-                        field_rows[("rows", c, "compared")] += 1
-                        if [r.get(c) for r in va or []] != [r.get(c) for r in vb or []]:
-                            field_rows[("rows", c, "different")] += 1
-                            mismatches.append({"file": rel, "arm": arm, "field": f"rows.{c}"})
-                    continue
-                field_rows[("arm", fld, "compared")] += 1
-                if not _eq(va, vb):
-                    field_rows[("arm", fld, "different")] += 1
-                    mismatches.append({"file": rel, "arm": arm, "field": fld})
-            for split in sorted(set(ea.get("evidence_files", {})) | set(eb.get("evidence_files", {}))):
-                field_rows[("evidence", split, "compared")] += 1
-                ha = _parquet_sha(Path(f2[rel]).parent / ea.get("evidence_files", {}).get(split, {}).get("file", "-"))
-                hb = _parquet_sha(Path(f3[rel]).parent / eb.get("evidence_files", {}).get(split, {}).get("file", "-"))
-                if ha is None or ha != hb:
-                    field_rows[("evidence", split, "different")] += 1
-                    mismatches.append({"file": rel, "arm": arm, "field": f"evidence.{split}"})
+        compare_pair(rel, f2[rel], f3[rel], field_rows, counts, success_changes, mismatches)
+    return counts, field_table(field_rows), success_changes, mismatches
+
+
+def field_table(field_rows):
     table = []
     for (grp, fld, kind), n in sorted(field_rows.items()):
         if kind == "compared":
             table.append({"group": grp, "field": fld, "compared": n,
                           "different": field_rows.get((grp, fld, "different"), 0)})
-    return counts, table, success_changes, mismatches
+    return table
+
+
+def compare_budget(rel, path2, path3):
+    """One budget checkpoint pair (V3.1 per-budget audit evidence); same rules as compare()."""
+    field_rows, success_changes, mismatches = Counter(), [], []
+    counts = Counter(only_v2=0, only_v3=0, common=1)
+    compare_pair(rel, path2, path3, field_rows, counts, success_changes, mismatches)
+    return counts, field_table(field_rows), success_changes, mismatches
+
+
+def compare_pair(rel, path2, path3, field_rows, counts, success_changes, mismatches):
+    """Field-by-field comparison of one budget checkpoint present in both runs (accumulates into the counters)."""
+    a, b = json.loads(Path(path2).read_text()), json.loads(Path(path3).read_text())
+    for fld in BUDGET_FIELDS:
+        field_rows[("budget", fld, "compared")] += 1
+        if not _eq(a.get(fld), b.get(fld)):
+            field_rows[("budget", fld, "different")] += 1
+            mismatches.append({"file": rel, "arm": "", "field": fld})
+    pa, pb = a.get("parity", {}), b.get("parity", {})
+    for pair in sorted(set(pa) | set(pb)):
+        field_rows[("parity", "pass", "compared")] += 1
+        if pa.get(pair, {}).get("pass") != pb.get(pair, {}).get("pass"):
+            field_rows[("parity", "pass", "different")] += 1
+            mismatches.append({"file": rel, "arm": pair, "field": "parity.pass"})
+    for arm in sorted(set(a.get("controls", {})) | set(b.get("controls", {}))):
+        ea, eb = a["controls"].get(arm), b["controls"].get(arm)
+        if ea is None or eb is None:
+            mismatches.append({"file": rel, "arm": arm, "field": "ARM_PRESENCE"})
+            continue
+        counts["arms_compared"] += 1
+        if ea["status"] != eb["status"]:
+            success_changes.append({"file": rel, "arm": arm, "v2_status": ea["status"], "v3_status": eb["status"]})
+            counts["success_set_changes"] += 1
+            continue
+        if ea["status"] != "OK":
+            counts["arms_same_block"] += 1
+            continue
+        counts["arms_ok_both"] += 1
+        for fld in ("rows", "reducts", "meta", "rules", "global_reduct"):
+            va, vb = _strip(ea.get(fld), TIMING), _strip(eb.get(fld), TIMING)
+            if fld == "rows":
+                cols = sorted({c for r in (va or []) + (vb or []) for c in r})
+                for c in cols:
+                    field_rows[("rows", c, "compared")] += 1
+                    if [r.get(c) for r in va or []] != [r.get(c) for r in vb or []]:
+                        field_rows[("rows", c, "different")] += 1
+                        mismatches.append({"file": rel, "arm": arm, "field": f"rows.{c}"})
+                continue
+            field_rows[("arm", fld, "compared")] += 1
+            if not _eq(va, vb):
+                field_rows[("arm", fld, "different")] += 1
+                mismatches.append({"file": rel, "arm": arm, "field": fld})
+        for split in sorted(set(ea.get("evidence_files", {})) | set(eb.get("evidence_files", {}))):
+            field_rows[("evidence", split, "compared")] += 1
+            ha = _parquet_sha(Path(path2).parent / ea.get("evidence_files", {}).get(split, {}).get("file", "-"))
+            hb = _parquet_sha(Path(path3).parent / eb.get("evidence_files", {}).get(split, {}).get("file", "-"))
+            if ha is None or ha != hb:
+                field_rows[("evidence", split, "different")] += 1
+                mismatches.append({"file": rel, "arm": arm, "field": f"evidence.{split}"})
 
 
 def main(run2, run3, out):

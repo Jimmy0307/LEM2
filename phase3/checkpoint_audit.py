@@ -6,33 +6,48 @@ For a V2 run directory (e.g. the archived V2 pilot, read-only):
                 The checkpoint count reported is the ACTUAL count on disk (decision Q2), per dataset.
   2. identity   V3 compatibility verdict per file: same params_sha256 / prereg / evidence mode -> COMPATIBLE_V2
                 (resumable by V3 only with --accept-v2-checkpoints; formal V3 results are a separate run, Q9).
-  3. recompute  optional (--cache, --sample N): recompute N sampled complete budgets with the V3 runner in a scratch
-                directory and compare field by field with the V2 file (phase3.compare_v2_v3 on the sampled set).
-  4. resume     optional (--resume-test): copy the sampled V2 checkpoints into a scratch run, remove one, and check
+  3. recompute  optional (--cache, --sample N): recompute N sampled complete budgets with the V3 runner and compare
+                field by field with the V2 file (phase3.compare_v2_v3 on the sampled set).
+  4. resume     optional (--resume-test): copy the sampled V2 checkpoints into a scratch run, leave one out, and check
                 (a) V3 default refuses to resume over V2 checkpoints, (b) --accept-v2-checkpoints completes the
                 missing budget only, and the result equals the V2 file field by field.
-usage: python -m phase3.checkpoint_audit RUN_V2 OUT [--cache CACHE --sample N --seed S --resume-test --contract CONTRACT]
+
+V3.1 (non-destructive, resumable; see phase3.audit_state for the state layout and the compatibility rules R1-R5):
+  * nothing is deleted: sample_v2 / sample_v3 / resume_* are reused across invocations; the sample is frozen in
+    AUDIT_SAMPLE_MANIFEST.json and verified on every invocation (never resampled or replaced);
+  * finished budgets and finished arms (OK or finalized RESOURCE_BLOCKED, e.g. TIMEOUT) are never recomputed or
+    retried; an incomplete budget resumes at its first unfinished arm; attempt histories are append-only;
+  * recomputation runs as budget-level jobs of the V3 scheduler (phase3.audit_exec): --workers 1 (default) is
+    sequential, --workers N is bounded by the contract memory tiers / budget; outputs are identical either way;
+  * per-budget comparison evidence is persisted as soon as a budget completes; the report separates completion,
+    scientific success, parity and resource failures; exit 0 COMPATIBLE, 1 NOT_COMPATIBLE, 5 INCOMPLETE (resume
+    later with the same command), 4 circuit breaker open, 75 operator stop, 2 refused;
+  * --status-only reports the state on disk without computing anything.
+usage: python -m phase3.checkpoint_audit RUN_V2 OUT [--cache CACHE --sample N --seed S --resume-test --contract CONTRACT
+       --workers N --memory-budget-gib G --legacy-producer-commit SHA --no-stage-profile --status-only]
 """
 from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import os
-import random
 import shutil
 import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from . import audit_state as S
 from .exec_config import EXECUTION_VERSION, param_hashes
 from . import config as C
 
+EXIT_INCOMPLETE = 5
+DEFAULT_CONTRACT = Path(__file__).resolve().parent / "remote" / "REMOTE_EXPERIMENT_CONTRACT_V3.json"
+
 
 def _sha(p: Path):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    return S.sha_file(p)
 
 
 def inventory(run: Path):
@@ -102,39 +117,62 @@ def contract_args(contract):
     return ["--contract", str(Path(contract).resolve())] if contract else []
 
 
-def recompute(run: Path, out: Path, cache: str, sample, repo: Path, evidence: str, contract=""):
+def recompute(run: Path, out: Path, cache: str, sample, repo: Path, evidence: str, contract="", *, manifest=None,
+              workers=1, memory_budget_gib=None, profile=True, attempt_id="", order="light_first",
+              stop_after_jobs=0, diagnosis_ack=""):
+    """Recompute the sampled budgets that are not finished yet (never deletes; resumes partial budgets)."""
+    from .audit_exec import job_tail, run_budgets
     from .compare_v2_v3 import compare
-    scratch_v2, scratch_v3 = out / "sample_v2", out / "sample_v3"
-    for d in (scratch_v2, scratch_v3):
-        shutil.rmtree(d, ignore_errors=True)
-    results = []
-    for index, r in enumerate(sample, 1):
-        print(json.dumps({"audit_sample_started": index, "sampled": len(sample), "file": r["file"]}), flush=True)
-        rec = json.loads((run / r["file"]).read_text())
-        dst = scratch_v2 / r["file"]
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(run / r["file"], dst)
-        for ev in (run / r["file"]).parent.glob(Path(r["file"]).stem + "__*.parquet"):
-            shutil.copy2(ev, dst.parent / ev.name)
-        rc, log = _run([sys.executable, "-m", "phase3.runner", "--out", str(scratch_v3), "--datasets", rec["dataset"],
-                        "--seeds", str(rec["seed"]), "--protocols", rec["protocol"], "--orderings", rec["ordering"],
-                        "--budgets", rec["budget"], "--cache", cache, "--evidence", evidence] + contract_args(contract),
-                       repo, contract=contract)
-        results.append({"file": r["file"], "v3_rc": rc, "log_tail": log[-1000:] if rc else ""})
-        progress = {"completed_samples": index, "total_samples": len(sample), "runs": results}
-        tmp = out / "RECOMPUTE_PROGRESS.tmp"
-        tmp.write_text(json.dumps(progress, indent=1))
-        tmp.replace(out / "RECOMPUTE_PROGRESS.json")
-        print(json.dumps({"audit_sample_finished": index, **results[-1]}), flush=True)
-    counts, table, succ, mism = compare(str(scratch_v2), str(scratch_v3))
-    return {"sampled": len(sample), "runner_failures": sum(1 for x in results if x["v3_rc"]),
+    manifest = manifest or S.manifest_for(run, [r["file"] for r in sample], evidence=evidence)
+    S.stage_v2_copies(run, out, manifest)
+    cpath = contract or str(DEFAULT_CONTRACT)
+    ex = run_budgets(out, manifest, cpath, json.loads(Path(cpath).read_text()), cache, workers=workers,
+                     memory_budget_gib=memory_budget_gib, profile=profile, remote=bool(contract),
+                     attempt_id=attempt_id, order=order, stop_after_jobs=stop_after_jobs, diagnosis_ack=diagnosis_ack)
+    v3 = out / "sample_v3"
+    runs = []
+    for e in manifest["budgets"]:
+        from .audit_exec import audit_job_id
+        jid = audit_job_id(e)
+        j = ex["jobs"][jid]
+        last = next((at for at in reversed(j.get("attempts", [])) if "returncode" in at), {})
+        rc = last.get("returncode")
+        failed = j["state"] in ("FAILED", "PARITY_STOP")
+        runs.append({"file": e["file"], "job_state": j["state"], "v3_rc": rc,
+                     "log_tail": job_tail(v3, jid) if failed else ""})
+    states = S.budget_states(v3, manifest)
+    evidence_recs = [S.persist_budget_evidence(out, e, attempt_id) for e, s in zip(manifest["budgets"], states)
+                     if s["state"] == "COMPLETE"]
+    counts, table, succ, mism = compare(str(out / "sample_v2"), str(v3))
+    done = sum(1 for s in states if s["state"] == "COMPLETE")
+    terminal = sum(1 for r in runs if r["job_state"] in ("COMPLETE", "FAILED", "PARITY_STOP"))
+    S.atomic_json(out / "RECOMPUTE_PROGRESS.json", {"attempt_id": attempt_id, "completed_samples": terminal,
+                                                    "complete_budgets": done, "total_samples": len(runs), "runs": runs})
+    return {"sampled": len(manifest["budgets"]), "runner_failures": sum(1 for r in runs if r["job_state"] in
+                                                                         ("FAILED", "PARITY_STOP")),
+            "complete_budgets": done, "pending_budgets": len(states) - done,
             "compare": dict(counts), "fields_compared": sum(t["compared"] for t in table),
             "field_differences": sum(t["different"] for t in table), "success_set_changes": succ,
-            "mismatches": mism[:50], "runs": results}
+            "mismatches": mism[:50], "runs": runs, "scheduler_exit": ex["scheduler_exit"],
+            "execution_policy": ex["policy"], "runner_module": ex["runner_module"],
+            "evidence_records": len([r for r in evidence_recs if r]),
+            "job_failure_classes": dict(_job_classes(ex["jobs"]))}
+
+
+def _job_classes(jobs):
+    from .audit_exec import job_failure_classes
+    return job_failure_classes(jobs)
+
+
+def _copy_if_absent(src: Path, dst: Path):
+    if not dst.exists():
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
 
 
 def resume_test(run: Path, out: Path, cache: str, sample, repo: Path, evidence: str, contract=""):
-    """Resume over V2 checkpoints: refused by default, completes only the missing budget with the audit flag."""
+    """Resume over V2 checkpoints: refused by default, completes only the missing budget with the audit flag.
+    V3.1: the scratch runs are kept and reused (a finished accept-mode budget is not recomputed)."""
     from .compare_v2_v3 import compare
     src = out / "sample_v2"
     by_task = defaultdict(list)
@@ -144,18 +182,18 @@ def resume_test(run: Path, out: Path, cache: str, sample, repo: Path, evidence: 
     key, files = max(by_task.items(), key=lambda kv: len(kv[1]))
     ds, seed, proto, ordering = key
     res = {"task": list(key), "budgets": [b for _f, b in files]}
+    removed = files[-1][0]
     for mode in ("default", "accept"):
         d = out / f"resume_{mode}"
-        shutil.rmtree(d, ignore_errors=True)
-        for f, _b in files:
-            (d / f).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src / f, d / f)
+        reused = d.exists()
+        for f, _b in files[:-1]:
+            _copy_if_absent(src / f, d / f)
+            if S.sha_file(d / f) != S.sha_file(src / f):
+                raise S.AuditRefused(f"resume_{mode}/{f} differs from its sample_v2 source")
             for ev in (src / f).parent.glob(Path(f).stem + "__*.parquet"):
-                shutil.copy2(ev, (d / f).parent / ev.name)
+                _copy_if_absent(ev, (d / f).parent / ev.name)
         if (run / "RUN_MANIFEST.json").exists():
-            shutil.copy2(run / "RUN_MANIFEST.json", d / "RUN_MANIFEST.json")
-        removed = files[-1][0]
-        (d / removed).unlink()
+            _copy_if_absent(run / "RUN_MANIFEST.json", d / "RUN_MANIFEST.json")
         mt = {f: (d / f).stat().st_mtime_ns for f, _b in files[:-1]}
         cmd = [sys.executable, "-m", "phase3.runner", "--out", str(d), "--datasets", ds, "--seeds", str(seed),
                "--protocols", proto, "--orderings", ordering, "--budgets", ",".join(b for _f, b in files),
@@ -164,7 +202,7 @@ def resume_test(run: Path, out: Path, cache: str, sample, repo: Path, evidence: 
         runlog = json.loads((d / "RUN_LOG.json").read_text()) if (d / "RUN_LOG.json").exists() else []
         refused = "resume refused" in log or any("resume refused" in r.get("status", "") for r in runlog)
         untouched = all((d / f).stat().st_mtime_ns == m for f, m in mt.items())
-        res[mode] = {"rc": rc, "refused": refused, "v2_files_untouched": untouched,
+        res[mode] = {"rc": rc, "refused": refused, "v2_files_untouched": untouched, "scratch_reused": reused,
                      "missing_recomputed": (d / removed).exists(), "log_tail": log[-1000:] if rc else ""}
         if mode == "accept" and (d / removed).exists():
             counts, table, succ, mism = compare(str(src), str(d))
@@ -175,10 +213,11 @@ def resume_test(run: Path, out: Path, cache: str, sample, repo: Path, evidence: 
                        and res["default"]["v2_files_untouched"] and res["accept"]["rc"] == 0
                        and res["accept"]["missing_recomputed"] and res["accept"]["v2_files_untouched"]
                        and res["accept"].get("field_differences", 1) == 0 and not res["accept"].get("mismatches"))
+    S.atomic_json(out / "RESUME_TEST.json", res)
     return res
 
 
-def main(argv=None):
+def _parser():
     ap = argparse.ArgumentParser()
     ap.add_argument("run")
     ap.add_argument("out")
@@ -187,13 +226,62 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=20261207)
     ap.add_argument("--resume-test", action="store_true")
     ap.add_argument("--contract", default="", help="explicit V3 contract for remote audit recompute/resume; preserves local smoke guards otherwise")
-    a = ap.parse_args(argv)
+    ap.add_argument("--workers", type=int, default=1, help="V3.1: concurrent budget jobs (bounded by memory tiers)")
+    ap.add_argument("--memory-budget-gib", type=float, default=None, help="V3.1: lower than the contract budget only")
+    ap.add_argument("--order", default="light_first", choices=("light_first", "cost_desc", "shuffled"))
+    ap.add_argument("--legacy-producer-commit", default="", help="V3.1: commit that wrote a pre-V3.1 audit OUT (R3)")
+    ap.add_argument("--no-stage-profile", action="store_true", help="V3.1: run the plain runner (no stage records)")
+    ap.add_argument("--status-only", action="store_true", help="V3.1: report the state on disk; compute nothing")
+    ap.add_argument("--diagnosis-ack", default="", help="V3.1: acknowledge an open scheduler circuit breaker")
+    ap.add_argument("--stop-after-jobs", type=int, default=0, help="tests only: launch at most N budget jobs")
+    return ap
+
+
+def main(argv=None):
+    a = _parser().parse_args(argv)
     if a.contract:
         validate_contract(a.contract)
     run, out = Path(a.run).resolve(), Path(a.out).resolve()
     if out == run or run in out.parents or out in run.parents:
         raise SystemExit("OUT must be disjoint from the audited run directory (neither inside nor containing it)")
     out.mkdir(parents=True, exist_ok=True)
+    with S.AuditLock(out):
+        return _audit(a, run, out)
+
+
+def _audit(a, run: Path, out: Path):
+    repo = Path(__file__).resolve().parents[1]
+    fingerprint = S.compute_fingerprint(repo)
+    remote = bool(a.contract)
+    cpath = a.contract or str(DEFAULT_CONTRACT)
+    contract_sha = _sha(Path(cpath))
+    legacy = S.legacy_state(out)
+    prior_fps = S.producer_fingerprints(out)
+    attempt_id = S.start_attempt(out, {"commit": S.code_commit(repo), "compute_fingerprint": fingerprint,
+                                       "contract_sha256": contract_sha, "execution": "REMOTE" if remote else "LOCAL_SMOKE",
+                                       "workers": a.workers, "status_only": a.status_only, "legacy_out": legacy,
+                                       "argv": sys.argv[1:]})
+    status, rep = "REFUSED", {}
+    try:
+        rep = _audit_body(a, run, out, repo, fingerprint, remote, cpath, contract_sha, legacy, prior_fps, attempt_id)
+        status = rep["status"]
+        return _exit_code(rep)
+    finally:
+        S.append_ledger(out, {"event": "END", "attempt_id": attempt_id, "utc": S.now(), "status": status,
+                              "statistics": rep.get("statistics", {}).get("completion")})
+
+
+def _exit_code(rep):
+    if rep["status"] == "COMPATIBLE":
+        return 0
+    if rep["status"] == "NOT_COMPATIBLE":
+        return 1
+    rc = rep.get("recompute", {}).get("scheduler_exit")
+    return rc if rc in (4, 75) else EXIT_INCOMPLETE
+
+
+def _audit_body(a, run, out, repo, fingerprint, remote, cpath, contract_sha, legacy, prior_fps, attempt_id):
+    archived = S.archive_reports(out, attempt_id)
     rows, per_ds, temps, stops, manifest = inventory(run)
     cols = list(dict.fromkeys(k for r in rows for k in r))
     with open(out / "CHECKPOINT_INVENTORY.csv", "w", newline="", encoding="utf-8") as fh:
@@ -208,31 +296,95 @@ def main(argv=None):
            "run_manifest": {k: manifest.get(k) for k in ("params_sha256", "prereg_version", "evidence_mode",
                                                          "execution", "contract_sha256", "execution_version")},
            "arm_files_v3": len(list(run.glob("checkpoints/*/arms/*.json"))),
-           "audit_execution": "REMOTE" if a.contract else "LOCAL_SMOKE",
-           "audit_commit": os.environ.get("LEM2_COMMIT", ""),
-           "audit_contract_sha256": _sha(Path(a.contract)) if a.contract else ""}
+           "audit_execution": "REMOTE" if remote else "LOCAL_SMOKE",
+           "audit_commit": S.code_commit(repo), "audit_contract_sha256": contract_sha if a.contract else "",
+           "audit_version": "V3.1", "attempt_id": attempt_id, "compute_fingerprint": fingerprint,
+           "archived_previous_reports": archived}
     if a.sample and a.cache:
-        repo = Path(__file__).resolve().parents[1]
-        pool = [r for r in rows if r.get("verdict") == "COMPATIBLE_V2"]
-        sample = random.Random(a.seed).sample(pool, min(a.sample, len(pool)))
-        ev = Counter(r["evidence_mode"] for r in sample).most_common(1)[0][0] if sample else "none"
-        rep["recompute"] = recompute(run, out, a.cache, sample, repo, ev, contract=a.contract)
-        if a.resume_test and sample:
-            rep["resume"] = resume_test(run, out, a.cache, sample, repo, ev, contract=a.contract)
-    ok = verdicts.get("UNREADABLE", 0) == 0 and verdicts.get("INCOMPATIBLE_PARAMS", 0) == 0
-    if "recompute" in rep:
-        ok = ok and rep["recompute"]["runner_failures"] == 0 \
-            and rep["recompute"]["compare"].get("common", 0) == rep["recompute"]["sampled"] \
-            and not rep["recompute"]["compare"].get("only_v2", 0) \
-            and not rep["recompute"]["compare"].get("only_v3", 0) \
-            and rep["recompute"]["field_differences"] == 0 \
-            and not rep["recompute"]["mismatches"]
-    if "resume" in rep:
-        ok = ok and rep["resume"]["pass"]
-    rep["status"] = "COMPATIBLE" if ok else "NOT_COMPATIBLE"
+        _sampled(a, run, out, rows, rep, fingerprint, remote, cpath, contract_sha, legacy, prior_fps, attempt_id, repo)
+    rep["status"] = _status(rep, verdicts)
     (out / "CHECKPOINT_AUDIT.json").write_text(json.dumps(rep, indent=1, default=str))
-    print(json.dumps({k: rep[k] for k in ("status", "checkpoint_files", "verdicts")}))
-    return 0 if ok else 1
+    print(json.dumps({k: rep.get(k) for k in ("status", "checkpoint_files", "verdicts")}))
+    return rep
+
+
+def _sampled(a, run, out, rows, rep, fingerprint, remote, cpath, contract_sha, legacy, prior_fps, attempt_id, repo):
+    fresh = S.derive_sample(run, rows, a.seed, a.sample)
+    adoption = {"legacy_out": legacy, "rules": "R1-R5 (phase3.audit_state)"}
+    if legacy:
+        adoption["legacy_progress_files"] = len(S.check_legacy_progress(out, fresh))
+        adoption["legacy_producer"] = S.check_producer(a.legacy_producer_commit, fingerprint)
+        if not (out / S.LEGACY_INVENTORY).exists():
+            S.atomic_json(out / S.LEGACY_INVENTORY, {"attempt_id": attempt_id, "utc": S.now(),
+                                                     "files": S.tree_inventory(out, ("sample_v2", "sample_v3",
+                                                                                     "resume_default", "resume_accept")),
+                                                     "progress": json.loads((out / "RECOMPUTE_PROGRESS.json").read_text())
+                                                     if (out / "RECOMPUTE_PROGRESS.json").exists() else None})
+    bad_fp = sorted(fp for fp in prior_fps if fp != fingerprint)
+    if bad_fp:
+        raise S.AuditRefused(f"earlier invocations ran with another compute fingerprint {bad_fp} (R3)")
+    man = S.load_or_freeze_sample(out, fresh, attempt_id)
+    v3 = out / "sample_v3"
+    run_meta = S.expected_run_meta(contract_sha, remote, man["evidence_mode"])
+    adoption["v3_state"] = S.check_v3_state(v3, man, run_meta)
+    S.stage_v2_copies(run, out, man)
+    before = S.integrity_snapshot(v3) if v3.exists() else {"checkpoints": {}, "attempts": {}}
+    rep["sample"] = {"seed": man["sample_seed"], "size": len(man["budgets"]), "pool_size": man["pool_size"],
+                     "evidence_mode": man["evidence_mode"], "frozen_utc": man.get("frozen_utc")}
+    rep["adoption"] = adoption
+    sample = [{"file": e["file"]} for e in man["budgets"]]
+    if a.status_only:
+        rep["recompute"] = _status_only(out, man, attempt_id)
+    else:
+        rep["recompute"] = recompute(run, out, a.cache, sample, repo, man["evidence_mode"], contract=a.contract,
+                                     manifest=man, workers=a.workers, memory_budget_gib=a.memory_budget_gib,
+                                     profile=not a.no_stage_profile, attempt_id=attempt_id, order=a.order,
+                                     stop_after_jobs=a.stop_after_jobs, diagnosis_ack=a.diagnosis_ack)
+    after = S.integrity_snapshot(v3) if v3.exists() else {"checkpoints": {}, "attempts": {}}
+    integ = {**S.verify_integrity(before, after), "attempt_id": attempt_id}
+    S.atomic_json(out / S.INTEGRITY, integ)
+    rep["integrity"] = integ
+    states = S.budget_states(v3, man)
+    evid = [json.loads(p.read_text()) for e in man["budgets"] for p in [S.evidence_path(out, e)] if p.exists()]
+    rep["budget_states"] = [{k: s[k] for k in ("budget_id", "state", "arms_expected", "arms_recorded")} for s in states]
+    rep["statistics"] = S.statistics(states, evid, Counter(rep["recompute"].get("job_failure_classes", {})))
+    if a.resume_test and sample:
+        if rep["recompute"].get("pending_budgets", 0) == 0 and rep["recompute"].get("scheduler_exit", 0) not in (4, 75):
+            rep["resume"] = resume_test(run, out, a.cache, sample, repo, man["evidence_mode"], contract=a.contract)
+        else:
+            rep["resume"] = {"pass": None, "deferred": "recompute incomplete; the resume test runs after the sample"}
+
+
+def _status_only(out, man, attempt_id):
+    from .compare_v2_v3 import compare
+    v3 = out / "sample_v3"
+    states = S.budget_states(v3, man)
+    for e, s in zip(man["budgets"], states):
+        if s["state"] == "COMPLETE":
+            S.persist_budget_evidence(out, e, attempt_id)
+    counts, table, succ, mism = compare(str(out / "sample_v2"), str(v3)) if v3.exists() else (Counter(), [], [], [])
+    done = sum(1 for s in states if s["state"] == "COMPLETE")
+    return {"sampled": len(states), "runner_failures": 0, "complete_budgets": done, "pending_budgets": len(states) - done,
+            "compare": dict(counts), "fields_compared": sum(t["compared"] for t in table),
+            "field_differences": sum(t["different"] for t in table), "success_set_changes": succ,
+            "mismatches": mism[:50], "runs": [], "scheduler_exit": None, "status_only": True}
+
+
+def _status(rep, verdicts):
+    ok = verdicts.get("UNREADABLE", 0) == 0 and verdicts.get("INCOMPATIBLE_PARAMS", 0) == 0
+    rc = rep.get("recompute")
+    if rc is not None:
+        if rc["runner_failures"] or rc["field_differences"] or rc["mismatches"] or not rep.get("integrity", {}).get("pass", True):
+            return "NOT_COMPATIBLE"
+        if rc.get("pending_budgets", 0):
+            return "INCOMPLETE"
+        ok = ok and rc["compare"].get("common", 0) == rc["sampled"] and not rc["compare"].get("only_v2", 0) \
+            and not rc["compare"].get("only_v3", 0)
+    if "resume" in rep:
+        if rep["resume"].get("pass") is None:
+            return "INCOMPLETE" if ok else "NOT_COMPATIBLE"
+        ok = ok and rep["resume"]["pass"]
+    return "COMPATIBLE" if ok else "NOT_COMPATIBLE"
 
 
 if __name__ == "__main__":
