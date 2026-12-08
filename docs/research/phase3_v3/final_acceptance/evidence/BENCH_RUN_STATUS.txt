@@ -1,0 +1,9 @@
+20:12:06 phaseA start
+02:51:37 RESTART after WSL/host restart (uptime reset); e2e resumes from e2e_results.jsonl (21 units), primitive phase A restarts (no rows had been persisted)
+02:51:42 phaseA start
+03:50:36 primitive A rc=0
+07:40:49 e2e A rc=0
+07:40:49 phaseB start
+09:49:08 e2e B rc=0
+10:23:24 primitive B rc=0
+10:23:24 BENCH_DONE
