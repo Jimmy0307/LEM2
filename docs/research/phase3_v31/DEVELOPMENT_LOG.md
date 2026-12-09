@@ -148,8 +148,8 @@ Separate branch `experiment/v4-lem2-bitset-20261209` (8a6816ea); see `V4_FEASIBI
 `phase3/loader.load_cached` uses `Path.with_suffix`, so `PMLB:GAMETES_Epistasis_2_Way_20atts_0.1H_EDM_1_1` (a
 DATASET50 member) and 5 reserve datasets can never load. The failure is closed: LOAD_FAILED, PROGRAM_ERROR.
 - Reproducer: strict xfail.
-- Fix: verified out of tree, **not applied**, because it changes the compute fingerprint. Decision D2 in
-  `REMOTE_HANDOFF_SPEC.md`.
+- Fix: applied in a03c45b8 after approval (D2, option A). It is an isolated commit with a declared, tested compute
+  equivalence; the pre-fix baseline is 95d908a6 (§10).
 
 Details: `DEFECT_V31_01_DOTTED_CACHE_PATH.md`.
 
@@ -171,23 +171,25 @@ issues.
 | L3: parquet copy not atomic or verified | Fixed |
 | L4: fingerprint did not cover the frozen source metadata | Fixed |
 | L1: status-only semantics | Documented |
-| M2: batch kills consume the arm retry | Not changed: retry policy, decision D3. Mitigated by the launcher's graceful SIGTERM (120 s grace < 300 s kill-after) |
+| M2: batch kills consume the arm retry | Fixed after approval (D3) in a12a2417: a verified batch deadline is BATCH_DEADLINE, which consumes no retry (§10) |
 
 All fixes are in commit db10c475.
 
-## 9. Commits (local)
+## 9. Commits
 
 | Commit | Content |
 |---|---|
 | 0674ea55 | P1–P3 implementation and tests |
 | db10c475 | review fixes, DEFECT-V31-01 reproducer |
 | f560b4a3 | computational budget registry |
-| (next) | documentation, evidence, launcher pass-through |
+| 95d908a6 | documentation, evidence, launcher pass-through (pre-fix baseline) |
+| a03c45b8 | DEFECT-V31-01 fix (D2 option A, isolated) |
+| a12a2417 | D3 batch deadline, D4 requeue approval, launcher deadline record, appended logs, acceptance runs V3.1 tests |
+| (docs tip) | closure documents and evidence |
 | 8a6816ea (experiment branch) | V4 bitset LEM2 and shadow harness |
 
-Full local suite after all changes: `tests/test_phase3*.py` gives **511 passed, 1 skipped, 1 xfailed** (7 min 41 s).
-- The skip is the kernel-OOM drill, which only runs in a memory-limited container.
-- The xfail is the DEFECT-V31-01 reproducer.
+Full local suite at 95d908a6: `tests/test_phase3*.py` gave 511 passed, 1 skipped and 1 xfailed (7 min 41 s). The
+closure result is in §10.
 
 Local environment incidents: WSL stopped unexpectedly twice during this work.
 - **About 02:11.** The stage benchmark had just started. It was rerun with a resumable plan: partial run directories
@@ -195,3 +197,31 @@ Local environment incidents: WSL stopped unexpectedly twice during this work.
 - **About 02:35.** No job was running. WSL hung for about 15 minutes and then rebooted.
 
 No repository state was lost either time. Later long runs used a Windows keep-awake helper.
+
+## 10. Closure after the D1–D7 approval (2026-12-09)
+
+- **D2, DEFECT-V31-01 (a03c45b8).** The isolated loader fix and `DECLARED_EQUIVALENCES`.
+  - Tests check that the pre-fix commit differs from this tree only in the two loader lines, and that the path is
+    unchanged for every undotted name.
+  - A pre-fix partial audit resumes identically.
+  - Real checkpoints: 532 identical on 19 datasets; GAMETES now computes.
+  - Registry rebuilt: GAMETES is MEASURED at 93.3 s per task.
+- **D3 (a12a2417).**
+  - The launcher records timeout exits.
+  - A scheduler job killed with its scheduler is BATCH_DEADLINE only when its recorded deadline matches a launcher
+    record with an exit at or after it; a container OOM also exits 137, but before the deadline.
+  - A legacy open attempt is closed that way only against an operator record from the launcher log.
+  - BATCH_DEADLINE is not retryable, so no retry is consumed. Histories are kept.
+  - Launcher batch logs are now appended. Before, each run overwrote the previous run's log, which is deadline
+    evidence.
+- **D4 (a12a2417).**
+  - `--requeue-diagnosis FILE` (diagnosis, approved_by, job list) is mandatory and checked before any write.
+  - The approval is archived and hashed into the ledger.
+- **D5 / D6 / D7.** The runbook starts with 2 workers and has a 2 → 3 gate. V4 stays experimental. The private
+  evidence bundle stays outside git.
+- **Test race found and fixed.** `test_batch_deadline_kill_then_resume[SIGTERM]` depended on host load. The
+  scheduler forwards SIGTERM on its 1 s poll, so on an idle host a ~2 s job finished first. The test now also signals
+  the job, and scheduler forwarding stays covered by the scheduler tests. It was reproduced 4 of 4 times before the
+  fix and passed 3 of 3 after.
+- **Not done, by instruction:** no remote operation, audit restart, pilot, `main` change, timeout extension, frozen
+  parameter change, V5 or further optimization.

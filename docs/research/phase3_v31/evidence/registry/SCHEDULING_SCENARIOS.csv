@@ -1,19 +1,19 @@
 workers,order,scenario,jobs,jobs_by_tier,total_core_hours,makespan_hours,longest_job_hours,jobs_over_contract_job_timeout,core_hours_by_tier,"lower_bound_hours_max(total_over_workers,longest)"
-4,light_first,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.2,18.8,0.48,0,L:74.5|M:0.0|S:0.6,18.8
-4,light_first,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,141115.3,35280.6,168.0,1020,L:7974.6|M:25200.0|S:107940.7,35278.8
-4,light_first,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,141115.6,35280.7,168.0,1020,L:7974.7|M:25200.0|S:107940.9,35278.9
-4,cost_desc,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.2,18.8,0.48,0,L:74.5|M:0.0|S:0.6,18.8
-4,cost_desc,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,141115.3,35331.7,168.0,1020,L:7974.6|M:25200.0|S:107940.7,35278.8
-4,cost_desc,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,141115.6,35331.7,168.0,1020,L:7974.7|M:25200.0|S:107940.9,35278.9
-8,light_first,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.2,18.7,0.48,0,L:74.5|M:0.0|S:0.6,9.4
-8,light_first,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,141115.3,18621.6,168.0,1020,L:7974.6|M:25200.0|S:107940.7,17639.4
-8,light_first,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,141115.6,18621.6,168.0,1020,L:7974.7|M:25200.0|S:107940.9,17639.4
-8,cost_desc,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.2,18.6,0.48,0,L:74.5|M:0.0|S:0.6,9.4
-8,cost_desc,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,141115.3,17670.6,168.0,1020,L:7974.6|M:25200.0|S:107940.7,17639.4
-8,cost_desc,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,141115.6,17670.6,168.0,1020,L:7974.7|M:25200.0|S:107940.9,17639.4
-16,light_first,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.2,18.7,0.48,0,L:74.5|M:0.0|S:0.6,4.7
-16,light_first,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,141115.3,10304.7,168.0,1020,L:7974.6|M:25200.0|S:107940.7,8819.7
-16,light_first,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,141115.6,10304.7,168.0,1020,L:7974.7|M:25200.0|S:107940.9,8819.7
-16,cost_desc,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.2,18.6,0.48,0,L:74.5|M:0.0|S:0.6,4.7
-16,cost_desc,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,141115.3,9218.0,168.0,1020,L:7974.6|M:25200.0|S:107940.7,8819.7
-16,cost_desc,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,141115.6,9218.0,168.0,1020,L:7974.7|M:25200.0|S:107940.9,8819.7
+4,light_first,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.9,19.0,0.48,0,L:74.5|M:0.0|S:1.4,19.0
+4,light_first,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,136076.1,34020.7,168.0,990,L:7974.6|M:25200.0|S:102901.5,34019.0
+4,light_first,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,136076.3,34020.8,168.0,990,L:7974.7|M:25200.0|S:102901.6,34019.1
+4,cost_desc,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.9,19.0,0.48,0,L:74.5|M:0.0|S:1.4,19.0
+4,cost_desc,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,136076.1,34051.7,168.0,990,L:7974.6|M:25200.0|S:102901.5,34019.0
+4,cost_desc,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,136076.3,34051.7,168.0,990,L:7974.7|M:25200.0|S:102901.6,34019.1
+8,light_first,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.9,18.8,0.48,0,L:74.5|M:0.0|S:1.4,9.5
+8,light_first,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,136076.1,17991.2,168.0,990,L:7974.6|M:25200.0|S:102901.5,17009.5
+8,light_first,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,136076.3,17991.3,168.0,990,L:7974.7|M:25200.0|S:102901.6,17009.5
+8,cost_desc,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.9,18.6,0.48,0,L:74.5|M:0.0|S:1.4,9.5
+8,cost_desc,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,136076.1,17057.0,168.0,990,L:7974.6|M:25200.0|S:102901.5,17009.5
+8,cost_desc,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,136076.3,17057.0,168.0,990,L:7974.7|M:25200.0|S:102901.6,17009.5
+16,light_first,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.9,18.8,0.48,0,L:74.5|M:0.0|S:1.4,4.7
+16,light_first,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,136076.1,9991.2,168.0,990,L:7974.6|M:25200.0|S:102901.5,8504.8
+16,light_first,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,136076.3,9991.3,168.0,990,L:7974.7|M:25200.0|S:102901.6,8504.8
+16,cost_desc,LOWER_BOUND (unknown units 0 s; censored units at the cap they reached),3570,L:1680|M:600|S:1290,75.9,18.6,0.48,0,L:74.5|M:0.0|S:1.4,4.7
+16,cost_desc,POINT_WHERE_KNOWN (unknown / censored units at the remote arm timeout),3570,L:1680|M:600|S:1290,136076.1,8917.2,168.0,990,L:7974.6|M:25200.0|S:102901.5,8504.8
+16,cost_desc,CEILING (every unit at the remote arm timeout or its measured maximum),3570,L:1680|M:600|S:1290,136076.3,8917.3,168.0,990,L:7974.7|M:25200.0|S:102901.6,8504.8

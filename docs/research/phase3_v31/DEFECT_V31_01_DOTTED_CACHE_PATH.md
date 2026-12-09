@@ -1,7 +1,15 @@
 # DEFECT-V31-01: `load_cached` cannot find cache entries for dataset names that contain a dot
 
-Status: **reproduced; fix proposed, not applied**. It needs a decision, because the fix changes the compute fingerprint
-(see §4).
+Status: **fixed in a03c45b8 (decision D2, option A, approved 2026-12-09).**
+- The pre-fix baseline is 95d908a6. The fix commit contains only the loader change, the declared equivalence and
+  their tests.
+- The compute fingerprint moves from db0cbf67… to 5012baf2…. Results of the old fingerprint are adopted only through
+  `audit_state.DECLARED_EQUIVALENCES`, which the tests verify from git.
+- Real checkpoints: on 19 datasets, 532 budget checkpoints are identical before and after the fix (0 field
+  differences). GAMETES went from LOAD_FAILED to 28 complete budgets
+  (`evidence/defect_fix/COMPARE_PRE_VS_POST_FIX.json`).
+
+The analysis below is kept as written before the fix.
 
 ## 1. Symptom (reproducible)
 
@@ -48,8 +56,8 @@ Impact without the fix:
 
 `tests/test_phase3_v31_defect_dotted_cache.py`:
 - `test_affected_names_in_frozen_lists` is a pure path check that passes today.
-- `test_dotted_dataset_loads_from_a_verified_fetch_cache` is `xfail(strict=True, raises=FileNotFoundError)`. Once
-  the loader is fixed it XPASSes, which pytest reports as a failure, so the marker must then be removed.
+- `test_dotted_dataset_loads_from_a_verified_fetch_cache` was a strict xfail before the fix. It passes now, and the
+  marker has been removed.
 
 ## 4. Proposed fix (`DEFECT_V31_01.patch`, verified out of tree)
 

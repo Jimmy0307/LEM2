@@ -1,0 +1,21 @@
+O3__Balance_Scale rc=0
+PMLB__analcatdata_dmft rc=0
+UCI20__iris rc=0
+PMLB__analcatdata_lawsuit rc=0
+UCI20__haberman rc=0
+UCI20__banknote rc=0
+NEXT12__vertebral_column rc=0
+PMLB__monk3 rc=0
+PMLB__monk2 rc=0
+OML51__openml_1480 rc=0
+PMLB__ecoli rc=0
+PMLB__glass2 rc=0
+PMLB__saheart rc=0
+PMLB__heart_disease_va_long_beach rc=0
+NEXT12__vehicle_silhouettes rc=0
+EXT7__voting_records rc=0
+OML51__openml_40994 rc=0
+EXT7__zoo rc=0
+PMLB__auto_insurance_symboling rc=0
+PMLB__GAMETES_Epistasis_2_Way_20atts_0.1H_EDM_1_1 rc=0
+COMPAT_DONE

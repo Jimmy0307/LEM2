@@ -52,73 +52,20 @@ Local ingestion after receipt is read-only. Run every command on a local copy, n
   is a local dry check of the R1–R5 adoption on a scratch copy. The pristine copy is kept.
 - Check whether the frozen sample contains a GAMETES budget (DEFECT-V31-01).
 
-## 2. Preconditions before any remote V3.1 run (all need approval)
+## 2. Decisions (approved by the user on 2026-12-09, with conditions)
 
-1. Approval to push the V3.1 branch. Nothing is pushed yet.
-2. A decision on DEFECT-V31-01 (options A, B or C in `DEFECT_V31_01_DOTTED_CACHE_PATH.md`).
-3. **Remote re-acceptance of the V3.1 commit.** Acceptance is commit-bound, and V3.1 changes `phase3/scheduler.py`
-   (hooks), `checkpoint_audit.py` and `compare_v2_v3.py`. Run the acceptance stage with the V3.1 tests added:
-   - `tests/test_phase3_v31_audit_recovery.py`
-   - `tests/test_phase3_v31_stage_profile.py`
-   - `tests/test_phase3_v31_cost_registry.py`
-4. dc2a706 integration and ARM64 acceptance are still listed as pending. They are independent of this handoff and are
-   not affected by V3.1.
-
-## 3. Resume procedure (when approved)
-
-The launcher change on the V3.1 branch adds a pass-through only. `run 86400` is unchanged: the 24 h batch limit and
-the timeouts are not extended.
-
-```
-LEM2_AUDIT_ARGS="--legacy-producer-commit 528afd9e --status-only" docker/phase3/remote_run_v3.sh <args> audit_v2 <V2_RUN_DIR>
-LEM2_AUDIT_ARGS="--legacy-producer-commit 528afd9e --workers 1"   docker/phase3/remote_run_v3.sh <args> audit_v2 <V2_RUN_DIR>
-```
-
-1. **Status-only first.**
-   - Expected: exit 5 (INCOMPLETE).
-   - `CHECKPOINT_AUDIT.json` shows `adoption.legacy_out = true` and `legacy_producer = 528afd9e…`, with 22 COMPLETE,
-     1 PARTIAL and 9 NOT_STARTED budgets.
-   - `LEGACY_STATE_INVENTORY.json` holds a SHA-256 of every pre-existing file.
-   - Exit 2 means refused: the message names the rule (R1–R5), and nothing has been computed. Stop and hand the
-     message back.
-2. **Resume.**
-   - Finished arms are loaded and never recomputed. This covers the 188 OK, the 13 finalized TIMEOUT (never retried)
-     and the 5 design caps.
-   - The partial budget resumes at its first unfinished arm. Its interrupted attempt is closed as
-     `INTERRUPTED_UNCLASSIFIED`. Under the frozen V3 retry rule this uses that arm's single retry (see §4).
-   - The 9 not-started budgets run.
-   - Evidence is written per budget as each one completes.
-   - `AUDIT_INTEGRITY.json` must show `pass: true`: adopted checkpoints byte-identical and attempt histories
-     append-only.
-3. **If the 24 h batch ends again.**
-   - `timeout -s TERM -k 300` sends SIGTERM. The V3.1 scheduler stops gracefully within its 120 s
-     `operator_grace_seconds`, so the running arm is closed as `OPERATOR_INTERRUPT` (no retry used) and the run
-     exits 75.
-   - Rerun the same command. Expected progress is about 10.4 h for the 55 estimated arms plus an unknown amount for
-     the 22 unestimated ones.
-4. **Exit codes.**
-   - 0 COMPATIBLE
-   - 1 NOT_COMPATIBLE (field difference, V3 parity stop or integrity failure)
-   - 2 refused
-   - 4 circuit breaker open: diagnose, then set `LEM2_DIAGNOSIS_ACK`
-   - 5 INCOMPLETE: rerun
-   - 6 BLOCKED: a budget job FAILED, for example on a program or I/O error. Diagnose, then add
-     `--requeue-failed-jobs`, which needs approval.
-   - 75 operator stop: rerun
-
-Workers:
-- `--workers 1` reproduces the sequential audit, and is the default.
-- `--workers N` (bounded by the contract's 56 GiB, tier reservations and the L ≤ 4 / XL ≤ 2 caps) gave byte-identical
-  science locally with 3 workers.
-- Arms close to the 3,600 s cap may still behave differently under contention (review M6). Recommendation: at most
-  4 workers, and only after the status-only check.
-
-## 4. Open decisions for the user (not resolved by V3.1)
-
-| ID | Decision | Default if not decided |
+| ID | Decision | Implemented in |
 |---|---|---|
-| D1 | Push V3.1 and run remote re-acceptance | Nothing is pushed; the remote stays on 528afd9e |
-| D2 | DEFECT-V31-01 option A, B or C | No fix; GAMETES fails closed |
-| D3 | Review M2: should an interrupted attempt whose cause is a batch-level kill consume the single arm retry? This would be a retry-policy change. | Frozen V3 rule kept. V3.1 avoids new cases through graceful SIGTERM, but a host crash or a hard `docker kill` still uses the retry |
-| D4 | `--requeue-failed-jobs` when an audit run reports BLOCKED | Not used without approval |
-| D5 | Audit workers (1 or ≤ 4) | 1 |
+| D1 | Push V3.1 and V4 to their own GitHub branches. 9abef5cc was inspected first and goes only as an ancestor of V3.1 | `VERSION_RECONCILIATION.md` |
+| D2 | DEFECT-V31-01 option A: an isolated fix commit, the pre-fix baseline 95d908a6 kept, compatibility and fingerprints verified | a03c45b8 |
+| D3 | A verified batch-deadline interruption does not consume an arm retry. All attempt history is kept | a12a2417 (`phase3/batch_deadline.py`) |
+| D4 | A failed-job requeue needs a diagnosis and explicit approval. Finalized arm timeouts are never retried | a12a2417 (`--requeue-diagnosis`) |
+| D5 | 2 audit workers first; 3 only after resource validation | `REMOTE_RESUME_RUNBOOK.md` steps 5–6 |
+| D6 | V4 stays experimental until integrated acceptance, ARM64 verification and full-size performance validation | `V4_FEASIBILITY_REPORT.md` §5 |
+| D7 | Private evidence bundle with a SHA-256 manifest for the handoff | closure report (local path; not in git) |
+
+## 3. Resume procedure
+
+See `REMOTE_RESUME_RUNBOOK.md`. Every step that computes on the remote host still needs the user's explicit
+go-ahead, and none has been run. Correction to the earlier draft of this spec: the launcher argument order is
+`docker/phase3/remote_run_v3.sh audit_v2 <OUT_ROOT> <V2_RUN_DIR>`.

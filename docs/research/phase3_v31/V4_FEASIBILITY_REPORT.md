@@ -101,7 +101,18 @@ them.
 Recommendation: no intra-model parallelism before the remote evidence (audit handoff and remote V2 pilot times) shows
 where the critical path actually is on remote hardware.
 
-## 5. What adopting V4 would require (decision items, not done)
+## 5. Status: experimental (decision D6, 2026-12-09)
+
+V4 stays experimental on `experiment/v4-lem2-bitset-20261209`, which is pushed as its own branch. No Phase 3 run
+uses it. It may be considered for the pilot only after **all** of the following pass:
+1. integrated acceptance: V4 wired into the V3.1 runner on its own branch, passing the full acceptance stage and
+   shadow-mode equivalence over the acceptance manifest;
+2. ARM64 verification;
+3. full-size performance validation on the remote hardware, including FULL-width budgets of the wide datasets.
+
+No V5 or further optimization work is started.
+
+### What adopting V4 would require (not done)
 
 1. A decision on whether to use bitset LEM2 in the pilot. It would change the compute fingerprint. Because the rules
    are identical, prior V3 results stay comparable, but R3 adoption would need a declared and tested equivalence, as

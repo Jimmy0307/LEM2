@@ -1,6 +1,8 @@
 # V3.1 Computational Budget Registry: frozen DATASET50, pilot stage (P4)
 
 Status: **engineering planning, not research results.** It is built by `python -m phase3.cost_registry` (command in §6).
+Final build: after the DEFECT-V31-01 fix (a03c45b8), GAMETES was measured with the fixed loader and is now MEASURED.
+The pre-fix build is kept in `evidence/registry_prefix/`.
 The data are in `evidence/registry/`:
 - `COMPUTATIONAL_BUDGET_REGISTRY.csv`: per dataset;
 - `COST_BY_ARM_UNIT.csv`: per (dataset, ordering, budget, arm) unit of one task;
@@ -42,7 +44,7 @@ Additional rules:
 
 | Source label | What | Units |
 |---|---|---|
-| LOCAL_V3_PROBE | V3 runner, full data, 20 small datasets (≤ 2,000 rows, ≤ 24 features; local smoke guard). Seed 1 / 60_20_20 for all; seed 2 / 80_20 and 64_16_20 for 19. GAMETES could not run (DEFECT-V31-01) | all units of these datasets |
+| LOCAL_V3_PROBE | V3 runner, full data, 20 small datasets (≤ 2,000 rows, ≤ 24 features; local smoke guard). Seed 1 / 60_20_20 for all; seed 2 / 80_20 and 64_16_20 for 19. GAMETES: seed 1 / 60_20_20 after the DEFECT-V31-01 fix (it failed to load before) | all units of these datasets |
 | LOCAL_V3_BENCH | V3 scaling benchmark (`v3_final/bench`), SOURCE ordering. Full-row permutations of covertype (581,012 rows) and Higgs (1,000,000 rows) at F6, F12 and F16, arm timeout 600 s, wall cap 1,800 s | some covertype / Higgs units; censored ones |
 | LOCAL_V3_STAGEBENCH | stage bench (this report set); full-row covertype F6 and Higgs F6 | same |
 | LOCAL_V2_BENCH | V2 scaling benchmark | context only |
@@ -52,8 +54,8 @@ Additional rules:
 ## 3. Results per dataset (one task)
 
 Datasets by evidence class:
-- **MEASURED: 19.** All 20 small probe datasets except GAMETES.
-  - Measured task time 0.8–20.1 s (point).
+- **MEASURED: 20.** All 20 small probe datasets.
+  - Measured task time 0.8–20.1 s (point), and 93.3 s for GAMETES (1,600 rows, 20 features).
   - Peak RSS ≤ 170 MB.
   - All S tier.
 - **RIGHT_CENSORED: 2.**
@@ -63,18 +65,17 @@ Datasets by evidence class:
     lower bound 1,622 s. Peak RSS 2.2 GB.
   - Censored units: on covertype full F16, C0 and C1 (exact) hit `TIMEOUT>600s` locally. The Higgs full F12 budget
     hit the 1,800 s wall cap.
-- **UNKNOWN: 29.** Includes GAMETES (blocked by the defect, not by cost) and every dataset above 2,000 rows except
-  the two benchmark datasets.
+- **UNKNOWN: 28.** Every dataset above 2,000 rows except the two benchmark datasets.
 
 Arm units per task over all 50 datasets: 7,150, split as follows.
 
 | Class | Units |
 |---|---|
-| MEASURED | 2,037 |
+| MEASURED | 2,205 |
 | ESTIMATED | 47 |
 | RIGHT_CENSORED | 4 |
 | DESIGN_CAP | 364 |
-| UNKNOWN | 4,698 |
+| UNKNOWN | 4,530 |
 
 ## 4. Scheduling scenarios (pilot, 1,500 tasks)
 
@@ -88,25 +89,25 @@ Totals: 3,570 jobs (S 1,290, M 600, L 1,680). Durations are the scenario bounds,
 
 | Workers | Order | Scenario | Total core-h | Makespan h | Longest job h | Jobs that could exceed the 48 h job timeout |
 |---|---|---|---|---|---|---|
-| 4 | light_first | LOWER BOUND | 75.2 | 18.8 | 0.48 | 0 |
-| 8 | light_first | LOWER BOUND | 75.2 | 18.7 | 0.48 | 0 |
-| 16 | light_first | LOWER BOUND | 75.2 | 18.7 | 0.48 | 0 |
-| 16 | cost_desc | LOWER BOUND | 75.2 | 18.6 | 0.48 | 0 |
-| 16 | light_first | POINT WHERE KNOWN | 141,115 | 10,305 | 168 | 1,020 |
-| 16 | cost_desc | CEILING | 141,116 | 9,218 | 168 | 1,020 |
+| 4 | light_first | LOWER BOUND | 75.9 | 19.0 | 0.48 | 0 |
+| 8 | light_first | LOWER BOUND | 75.9 | 18.8 | 0.48 | 0 |
+| 16 | light_first | LOWER BOUND | 75.9 | 18.8 | 0.48 | 0 |
+| 16 | cost_desc | LOWER BOUND | 75.9 | 18.6 | 0.48 | 0 |
+| 16 | light_first | POINT WHERE KNOWN | 136,076 | 9,991 | 168 | 990 |
+| 16 | cost_desc | CEILING | 136,076 | 8,917 | 168 | 990 |
 
-Lower bound by tier: L 74.5 core-h, M 0.0, S 0.6.
+Lower bound by tier: L 74.5 core-h, M 0.0, S 1.4.
 
 ## 5. What this means: uncertainty and long-tail risk
 
-1. **The two L-tier datasets set a minimum makespan of about 18.6–18.8 h for the pilot, whatever the number of
+1. **The two L-tier datasets set a minimum makespan of about 18.6–19.0 h for the pilot, whatever the number of
    workers.**
    - Their lower-bound work is 74.5 core-hours, and the contract runs at most 4 L jobs at a time. 4 vs 16 workers
      does not change this bound.
    - The bound is itself a lower bound. It counts censored units at the local cap reached (600 s), unknown units at 0,
      and uses local hardware.
 2. **Uncertainty is dominated by UNKNOWN units, not by the measured ones.**
-   - The gap between 75 and 141,000 core-hours is mostly the 3,600 s arm cap applied to 4,698 unknown units per task.
+   - The gap between 76 and 136,000 core-hours is mostly the 3,600 s arm cap applied to 4,530 unknown units per task.
    - The ceiling only says the contract caps make the pilot finite. It is not an expectation.
 3. **Wide, unmeasured datasets bundled into large jobs are a long-tail risk against the 48 h job timeout.**
    - The contract job unit follows the FULL-width tier.
@@ -116,7 +117,7 @@ Lower bound by tier: L 74.5 core-h, M 0.0, S 0.6.
        and openml_1486 (118).
    - Their FULL-width budgets run greedy reduct and LEM2 over hundreds of attributes. Exact arms are design-capped.
    - A JOB_TIMEOUT is retried once and then FAILED.
-   - Under the ceiling, 1,020 jobs could exceed 48 h. That figure covers every unmeasured S or M dataset, because an
+   - Under the ceiling, 990 jobs could exceed 48 h. That figure covers every unmeasured S or M dataset, because an
      unknown unit is set to the 3,600 s cap, so it marks where evidence is missing, not a prediction.
    - The six wide datasets are the ones where the job bundling makes a real timeout plausible.
    - None of them has a local measurement. The remote V2 pilot times or the audit sample are the first evidence to
