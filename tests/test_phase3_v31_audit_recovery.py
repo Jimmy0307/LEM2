@@ -39,7 +39,9 @@ def _git(*args):
 
 @pytest.mark.skipif(_git("rev-parse", "HEAD").returncode != 0, reason="no git repository")
 def test_known_producers_and_this_tree_share_the_v3_compute_fingerprint():
-    assert S.compute_fingerprint(ROOT) == S.V3_COMPUTE_FINGERPRINT, "compute sources changed: V3.1 must not"
+    assert S.compute_fingerprint(ROOT) == S.V31_COMPUTE_FINGERPRINT, "compute sources changed without a declaration"
+    assert S.fingerprint_compatible(S.V3_COMPUTE_FINGERPRINT, S.V31_COMPUTE_FINGERPRINT)   # DEFECT-V31-01 only
+    assert not S.fingerprint_compatible("f" * 64, S.V31_COMPUTE_FINGERPRINT)
     for commit, fp in S.KNOWN_PRODUCER_FINGERPRINTS.items():
         if _git("cat-file", "-e", commit).returncode != 0:
             continue
@@ -382,3 +384,33 @@ def test_checkpoints_without_run_manifest_are_refused(tmp_path, v2run):
     b.write_text(json.dumps({**rec, "execution": "REMOTE"}))
     p = _audit(v2run, out)
     assert p.returncode == S.EXIT_REFUSED and "R5" in p.stderr
+
+
+PRE_FIX_CHILD = r"""
+import sys
+from phase3 import audit_state as S, checkpoint_audit as A
+S.compute_fingerprint = lambda repo, *a, **k: S.V3_COMPUTE_FINGERPRINT     # the pre-fix (DEFECT-V31-01) producer
+raise SystemExit(A.main(sys.argv[1:]))
+"""
+
+
+@needs_cache
+def test_pre_fix_producer_is_adopted_under_the_declared_equivalence(tmp_path, v2run):
+    """D2 option A: a partial audit computed by the pre-fix code (V3 fingerprint) resumes under the fixed code; the
+    adopted arms are reused byte-identically and the result equals a fresh audit by the fixed code."""
+    out, ref = tmp_path / "out", tmp_path / "ref"
+    p = subprocess.run([sys.executable, "-c", PRE_FIX_CHILD, str(v2run), str(out), "--cache", str(CACHE), "--sample",
+                        str(N), "--stop-after-jobs", "3"], cwd=ROOT, capture_output=True, text=True, timeout=900,
+                       env=ENV)
+    assert p.returncode == A.EXIT_INCOMPLETE, p.stdout + p.stderr
+    assert S.producer_fingerprints(out) == {S.V3_COMPUTE_FINGERPRINT}
+    files0, att0 = _arm_state(out)
+    _audit(v2run, out, check=0)
+    files1, att1 = _arm_state(out)
+    assert all(files1[n] == h for n, h in files0.items()) and all(att1[n] == a for n, a in att0.items())
+    rep = _report(out)
+    assert rep["adoption"]["declared_equivalences_used"] == ["DEFECT-V31-01 loader cache path"]
+    assert S.producer_fingerprints(out) == {S.V3_COMPUTE_FINGERPRINT, S.V31_COMPUTE_FINGERPRINT}
+    _audit(v2run, ref, check=0)
+    _same_science(ref, out)
+    assert _evidence_view(out) == _evidence_view(ref)

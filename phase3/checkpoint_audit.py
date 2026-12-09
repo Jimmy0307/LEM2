@@ -316,7 +316,11 @@ def _preflight(c, rows):
     if c.legacy:
         adoption["legacy_progress_files"] = len(S.check_legacy_progress(out, fresh))
         adoption["legacy_producer"] = S.check_producer(a.legacy_producer_commit, c.fingerprint)
-    bad_fp = sorted(fp for fp in S.producer_fingerprints(out) if fp != c.fingerprint)
+    bad_fp = sorted(fp for fp in S.producer_fingerprints(out) if not S.fingerprint_compatible(fp, c.fingerprint))
+    adoption["declared_equivalences_used"] = sorted(
+        S.DECLARED_EQUIVALENCES[fp]["change"] for fp in S.producer_fingerprints(out) | (
+            {S.KNOWN_PRODUCER_FINGERPRINTS[adoption["legacy_producer"]]} if adoption.get("legacy_producer") else set())
+        if fp != c.fingerprint and fp in S.DECLARED_EQUIVALENCES)
     if bad_fp:
         raise S.AuditRefused(f"earlier computing invocations ran with another compute fingerprint {bad_fp} (R3)")
     man = S.verify_sample(out, fresh)

@@ -27,7 +27,8 @@ Compatibility rules for reusing existing V3 results (anything else is refused; u
                          of the frozen sources, the frozen source metadata and the Phase 3 compute modules; raw
                          bytes, so a CRLF checkout is refused rather than silently accepted). A legacy OUT has no producer record,
                          so the operator must declare its commit (--legacy-producer-commit), which must be listed in
-                         KNOWN_PRODUCER_FINGERPRINTS with this code's fingerprint.
+                         KNOWN_PRODUCER_FINGERPRINTS with this code's fingerprint. A fingerprint listed in
+                         DECLARED_EQUIVALENCES (DEFECT-V31-01 loader path fix) counts as this code's.
   R4 arm identity        every arm checkpoint belongs to a sampled budget and carries this code's parameter identity
                          (layout / budget features are verified again by the runner when it loads the arm).
   R5 budget identity     every budget checkpoint belongs to the sample, is complete, and has this code's identity,
@@ -72,6 +73,26 @@ KNOWN_PRODUCER_FINGERPRINTS = {
     "31e063d32ed38c81689dfbe19ff7e3a4d4dd2ece": V3_COMPUTE_FINGERPRINT,     # pushed V3
     "528afd9e6c411ea86e0718fa99b1edf4c87c26fa": V3_COMPUTE_FINGERPRINT,     # remote audit fix (partial audit producer)
 }
+# DEFECT-V31-01 (decision D2, option A). The only compute-source change between the V3 producers above and this code
+# is the loader cache-path fix in phase3/loader.py (two lines: Path.with_suffix(ext) -> with_name(name + ext)). For a
+# dataset name without a '.' both build the same path; a dotted name failed to load (FileNotFoundError) before the
+# fix, so no pre-fix result exists for it. Results of the pre-fix fingerprint are therefore declared compute-
+# equivalent; tests/test_phase3_v31_defect_dotted_cache.py verifies from git that the pre-fix commit and this tree
+# differ in exactly that change, and that the path is unchanged for every dataset name without a dot.
+V31_COMPUTE_FINGERPRINT = "5012baf2f47ac7477de7783620cb0e79301f451b58dbd88267d6f2d1552fbde1"
+DEFECT_V31_01_PRE_FIX_COMMIT = "95d908a6fa3fa02d9dde6cd60c8f1fbbcd3a7bfc"
+DECLARED_EQUIVALENCES = {
+    V3_COMPUTE_FINGERPRINT: {"equivalent_to": V31_COMPUTE_FINGERPRINT, "change": "DEFECT-V31-01 loader cache path",
+                              "files": ("phase3/loader.py",), "pre_fix_commit": DEFECT_V31_01_PRE_FIX_COMMIT},
+}
+
+
+def fingerprint_compatible(producer: str, current: str) -> bool:
+    """R3: identical compute fingerprint, or a declared and tested equivalence (DECLARED_EQUIVALENCES)."""
+    if producer == current:
+        return True
+    eq = DECLARED_EQUIVALENCES.get(producer)
+    return bool(eq and eq["equivalent_to"] == current)
 INTERRUPTED_CLASSES = {"OPERATOR_INTERRUPT", "INTERRUPTED_UNCLASSIFIED", "KILLED_UNATTRIBUTED", "OOM_KILLED",
                        "MEMORY_GUARD_KILLED", "JOB_TIMEOUT"}
 
@@ -215,7 +236,7 @@ def check_producer(declared: str, fingerprint: str):
     if full is None:
         raise AuditRefused(f"producer commit {declared!r} is not a known compute-equivalent producer (R3)")
     known = KNOWN_PRODUCER_FINGERPRINTS[full]
-    if known != fingerprint:
+    if not fingerprint_compatible(known, fingerprint):
         raise AuditRefused(f"producer {full[:8]} compute fingerprint {known} differs from this code's {fingerprint} (R3)")
     return full
 
