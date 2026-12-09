@@ -170,12 +170,13 @@ def test_batch_deadline_kill_then_resume(tmp_path, v2run, sig):
     assert hit, "no open arm attempt observed"
     files0, att0 = _arm_state(out)
     os.killpg(proc.pid, sig)
-    if sig == signal.SIGKILL:                 # a killed container takes the job process groups with it
-        pid = json.loads(hit.read_text())[-1]["pid"]
-        try:
-            os.killpg(pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
+    # The signal also reaches the running job at once: a killed container takes the job groups with it, and for
+    # SIGTERM this removes a race with the scheduler's 1 s poll (a ~2 s job could finish before the forwarded stop;
+    # the forwarding itself is covered by tests/test_phase3_v3_scheduler.py).
+    try:
+        os.killpg(json.loads(hit.read_text())[-1]["pid"], sig)
+    except ProcessLookupError:
+        pass
     proc.communicate(timeout=600)
     if sig == signal.SIGTERM:
         assert proc.returncode == 75 and _report(out)["status"] == "INCOMPLETE"
@@ -357,14 +358,32 @@ def test_failed_job_blocks_until_the_operator_requeues_it(tmp_path, v2run):
     assert rep["status"] == "BLOCKED" and rep["recompute"]["failed_jobs"] == 1
     _audit(v2run, out, check=A.EXIT_BLOCKED)                               # no silent retry with the good cache
     assert _report(out)["recompute"]["failed_jobs"] == 1
-    _audit(v2run, out, "--requeue-failed-jobs", check=0)
+    p = _audit(v2run, out, "--requeue-failed-jobs")                       # D4: no diagnosis -> refused, nothing written
+    assert p.returncode == S.EXIT_REFUSED and "--requeue-diagnosis" in p.stderr
+    failed = [r["job_id"] for f in (out / "sample_v3" / "scheduler" / "jobs").glob("*.json")
+              for r in [json.loads(f.read_text())] if r["state"] == "FAILED"]
+    others = [r["job_id"] for f in (out / "sample_v3" / "scheduler" / "jobs").glob("*.json")
+              for r in [json.loads(f.read_text())] if r["state"] != "FAILED"]
+    assert len(failed) == 1
+    ap = tmp_path / "approval.json"
+    ap.write_text(json.dumps({"diagnosis": "corrupted cache pickle; cache replaced", "approved_by": "", "jobs": failed}))
+    assert _audit(v2run, out, "--requeue-failed-jobs", "--requeue-diagnosis", str(ap)).returncode == S.EXIT_REFUSED
+    ap.write_text(json.dumps({"diagnosis": "x", "approved_by": "operator", "jobs": failed + others[:1]}))
+    p = _audit(v2run, out, "--requeue-failed-jobs", "--requeue-diagnosis", str(ap))
+    assert p.returncode == S.EXIT_REFUSED and "not a FAILED job" in p.stderr
+    assert _report(out)["recompute"]["failed_jobs"] == 1                   # refusals wrote no report
+    ap.write_text(json.dumps({"diagnosis": "corrupted cache pickle; cache replaced", "approved_by": "operator",
+                              "jobs": failed}))
+    _audit(v2run, out, "--requeue-failed-jobs", "--requeue-diagnosis", str(ap), check=0)
     rep = _report(out)
     assert rep["status"] == "COMPATIBLE" and rep["statistics"]["completion"]["budgets_complete"] == N
     assert len(rep["recompute"]["requeued_jobs"]) == 1
     jobs = [json.loads(f.read_text()) for f in (out / "sample_v3" / "scheduler" / "jobs").glob("*.json")]
     sources = [at.get("source") for j in jobs for at in j["attempts"]]
     assert sources.count("AUDIT_OPERATOR_REQUEUE") == 1
-    assert [r for r in S.ledger_records(out) if r["event"] == "REQUEUE"]
+    req = [r for r in S.ledger_records(out) if r["event"] == "REQUEUE"]
+    assert len(req) == 1 and req[0]["approved_by"] == "operator" and req[0]["approval_sha256"] == S.sha_file(ap)
+    assert S.sha_file(out / req[0]["approval_copy"]) == S.sha_file(ap)
 
 
 @needs_cache
@@ -414,3 +433,99 @@ def test_pre_fix_producer_is_adopted_under_the_declared_equivalence(tmp_path, v2
     _audit(v2run, ref, check=0)
     _same_science(ref, out)
     assert _evidence_view(out) == _evidence_view(ref)
+
+
+# ---------------------------------------------------------------------- D3: verified batch deadline, no retry --
+def test_batch_deadline_attempts_never_count_toward_the_retry_limit(tmp_path):
+    from phase3.armstore import ArmStore
+    from phase3 import batch_deadline as BD
+    st = ArmStore(tmp_path / "seed01__60_20_20__SOURCE__F2.json", {"x": 1}, "J", retry_limit=1)
+    st.dir.mkdir(parents=True, exist_ok=True)
+    closed = {"state": "ENDED", "outcome": "INTERRUPTED"}
+    st._write_attempts("C0", [{**closed, "failure_class": BD.CLASS}] * 3)
+    assert st.decide("C0") == (None, None)                             # three deadline kills: still runnable
+    st._write_attempts("C1", [{**closed, "failure_class": "KILLED_UNATTRIBUTED"}] * 2)
+    assert st.decide("C1")[0].startswith("RESOURCE_BLOCKED")           # unverified kills consume the retry
+
+
+def test_batch_deadline_verification_rules(tmp_path):
+    from phase3 import batch_deadline as BD
+    log = tmp_path / "BATCH_DEADLINES.jsonl"
+    log.write_text("\n".join([
+        json.dumps({"source": "LAUNCHER", "deadline_epoch": 1000, "rc": 137, "ended_epoch": 1300}),
+        json.dumps({"source": "LAUNCHER", "deadline_epoch": 2000, "rc": 137, "ended_epoch": 1500}),   # OOM, not deadline
+        json.dumps({"source": "LAUNCHER", "deadline_epoch": 3000, "rc": 1, "ended_epoch": 3300}),     # not a timeout exit
+        "not json",
+        json.dumps({"source": "OPERATOR_FROM_LAUNCHER_LOG", "label": "v3_audit_v2", "rc": 124,
+                    "ended_utc": "2026-12-08T05:04:00Z", "launcher_log_sha256": "a" * 64})]))
+    e = BD.read_log(log)
+    assert len(e) == 3
+    assert BD.verify_scheduled({"batch_deadline_epoch": 1000}, e, 1400)["ended_epoch"] == 1300
+    assert BD.verify_scheduled({"batch_deadline_epoch": 1000}, e, 999) is None       # deadline not reached
+    assert BD.verify_scheduled({"batch_deadline_epoch": 2000}, e, 9999) is None      # exit before the deadline
+    assert BD.verify_scheduled({"batch_deadline_epoch": 3000}, e, 9999) is None
+    assert BD.verify_scheduled({}, e, 9999) is None                                 # attempt without a deadline
+    assert BD.verify_legacy("2026-12-08T03:00:00+00:00", e)["label"] == "v3_audit_v2"
+    assert BD.verify_legacy("2026-12-08T06:00:00+00:00", e) is None                  # started after the exit
+    assert BD.verify_legacy("garbage", e) is None
+
+
+@needs_cache
+@pytest.mark.parametrize("verified", [True, False])
+def test_verified_batch_deadline_kill_does_not_consume_the_retry(tmp_path, v2run, verified):
+    """A container SIGKILL at the batch deadline (timeout -k) with the launcher's deadline record: the killed job and
+    its open arm attempt are closed as BATCH_DEADLINE (no retry consumed); without a matching record they stay
+    KILLED_UNATTRIBUTED. Either way the attempt is kept and the audit completes identically."""
+    out, log = tmp_path / "out", tmp_path / "BATCH_DEADLINES.jsonl"
+    dl = int(time.time())
+    env = {**ENV, "LEM2_BATCH_DEADLINE_EPOCH": str(dl), "LEM2_BATCH_DEADLINE_LOG": str(log)}
+    proc = subprocess.Popen([sys.executable, "-m", "phase3.checkpoint_audit", str(v2run), str(out), "--cache",
+                             str(CACHE), "--sample", str(N)], cwd=ROOT, env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True, start_new_session=True)
+    hit = _wait_open_attempt(out, proc)
+    assert hit, "no open arm attempt observed"
+    os.killpg(proc.pid, signal.SIGKILL)
+    try:
+        os.killpg(json.loads(hit.read_text())[-1]["pid"], signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    proc.communicate(timeout=600)
+    log.write_text(json.dumps({"source": "LAUNCHER", "label": "v3_audit_v2", "rc": 137,
+                               "deadline_epoch": dl if verified else dl + 1, "ended_epoch": int(time.time()) + 1}) + "\n")
+    p = subprocess.run([sys.executable, "-m", "phase3.checkpoint_audit", str(v2run), str(out), "--cache", str(CACHE),
+                        "--sample", str(N)], cwd=ROOT, capture_output=True, text=True, timeout=1800,
+                       env={**ENV, "LEM2_BATCH_DEADLINE_LOG": str(log)})
+    assert p.returncode == 0, p.stdout + p.stderr
+    killed = json.loads(hit.read_text())
+    want = "BATCH_DEADLINE" if verified else "KILLED_UNATTRIBUTED"
+    assert [a["failure_class"] for a in killed] == [want, None] and killed[-1]["outcome"] == "OK"
+    if verified:
+        assert killed[0]["detail"]["batch_deadline"]["deadline_epoch"] == dl
+    rep = _report(out)
+    assert rep["status"] == "COMPATIBLE" and rep["recompute"]["job_failure_classes"].get(want, 0) == 1
+    other = "KILLED_UNATTRIBUTED" if verified else "BATCH_DEADLINE"
+    assert rep["recompute"]["job_failure_classes"].get(other, 0) == 0
+
+
+@needs_cache
+def test_legacy_open_attempt_closed_as_batch_deadline_with_operator_record(tmp_path, v2run):
+    """Legacy OUT (pre-V3.1 producer): the open arm attempt is closed as BATCH_DEADLINE only against an operator
+    record transcribed from the launcher log; the finalized TIMEOUT arm stays final."""
+    out, e, t_arm, k_arm = _make_legacy_out(tmp_path, v2run)
+    log = tmp_path / "BATCH_DEADLINES.jsonl"
+    time.sleep(1.1)                                          # the deadline exit is after the attempt started
+    log.write_text(json.dumps({"source": "OPERATOR_FROM_LAUNCHER_LOG", "label": "v3_audit_v2", "rc": 124,
+                               "ended_utc": S.now(), "launcher_log_sha256": "b" * 64}) + "\n")
+    p = subprocess.run([sys.executable, "-m", "phase3.checkpoint_audit", str(v2run), str(out), "--cache", str(CACHE),
+                        "--sample", str(N), "--legacy-producer-commit", "528afd9e"], cwd=ROOT, capture_output=True,
+                       text=True, timeout=1800, env={**ENV, "LEM2_BATCH_DEADLINE_LOG": str(log)})
+    assert p.returncode == 0, p.stdout + p.stderr
+    arms = out / "sample_v3" / "checkpoints" / e["dataset"].replace(":", "__", 1) / "arms"
+    stem = S.stem_of(e)
+    k_att = json.loads((arms / f"{stem}__{k_arm}.attempts.json").read_text())
+    assert [a["failure_class"] for a in k_att] == ["BATCH_DEADLINE", None]
+    assert k_att[0]["detail"]["batch_deadline"]["source"] == "OPERATOR_FROM_LAUNCHER_LOG"
+    assert len(json.loads((arms / f"{stem}__{t_arm}.attempts.json").read_text())) == 1     # TIMEOUT stays final
+    rep = _report(out)
+    assert rep["adoption"]["batch_deadline_closed_attempts"] == [f"{stem}__{k_arm}.attempts.json"]
+    assert rep["status"] == "COMPATIBLE" and rep["integrity"]["pass"]

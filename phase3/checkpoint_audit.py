@@ -23,11 +23,14 @@ V3.1 (non-destructive, resumable; see phase3.audit_state for the state layout an
     scientific success, parity and resource failures; exit 0 COMPATIBLE, 1 NOT_COMPATIBLE (comparison difference,
     V3 parity stop or integrity failure), 2 refused (a compatibility rule failed; checked before anything is
     written), 5 INCOMPLETE (resume later with the same command), 6 BLOCKED (a budget job FAILED, e.g. a program or
-    I/O error: diagnose, then resume with --requeue-failed-jobs), 4 circuit breaker open, 75 operator stop;
+    I/O error: diagnose, then resume with --requeue-failed-jobs --requeue-diagnosis FILE naming the approved jobs),
+    4 circuit breaker open, 75 operator stop;
+  * a verified batch deadline (launcher record, phase3.batch_deadline) does not consume an arm retry (decision D3);
   * --status-only computes nothing: it still takes the OUT lock, appends START / END to the ledger, freezes the
     sample on first use, copies the sampled V2 files and rewrites the reports (previous ones archived first).
 usage: python -m phase3.checkpoint_audit RUN_V2 OUT [--cache CACHE --sample N --seed S --resume-test --contract CONTRACT
-       --workers N --memory-budget-gib G --legacy-producer-commit SHA --no-stage-profile --status-only]
+       --workers N --memory-budget-gib G --legacy-producer-commit SHA --no-stage-profile --status-only
+       --requeue-failed-jobs --requeue-diagnosis FILE]
 """
 from __future__ import annotations
 
@@ -124,7 +127,7 @@ def contract_args(contract):
 
 def recompute(run: Path, out: Path, cache: str, sample, repo: Path, evidence: str, contract="", *, manifest=None,
               workers=1, memory_budget_gib=None, profile=True, attempt_id="", order="light_first",
-              stop_after_jobs=0, diagnosis_ack="", requeue_failed=False):
+              stop_after_jobs=0, diagnosis_ack="", requeue_approval=None):
     """Recompute the sampled budgets that are not finished yet (never deletes; resumes partial budgets)."""
     from .audit_exec import job_tail, run_budgets
     from .compare_v2_v3 import compare
@@ -134,7 +137,7 @@ def recompute(run: Path, out: Path, cache: str, sample, repo: Path, evidence: st
     ex = run_budgets(out, manifest, cpath, json.loads(Path(cpath).read_text()), cache, workers=workers,
                      memory_budget_gib=memory_budget_gib, profile=profile, remote=bool(contract),
                      attempt_id=attempt_id, order=order, stop_after_jobs=stop_after_jobs, diagnosis_ack=diagnosis_ack,
-                     requeue_failed=requeue_failed)
+                     requeue_approval=requeue_approval)
     v3 = out / "sample_v3"
     runs = []
     for e in manifest["budgets"]:
@@ -245,8 +248,10 @@ def _parser():
     ap.add_argument("--diagnosis-ack", default="", help="V3.1: acknowledge an open scheduler circuit breaker")
     ap.add_argument("--stop-after-jobs", type=int, default=0, help="tests only: launch at most N budget jobs")
     ap.add_argument("--requeue-failed-jobs", action="store_true",
-                    help="V3.1 operator decision after diagnosis: FAILED budget jobs become PENDING again (recorded; "
-                         "finalized arms are never retried; PARITY_STOP is never re-queued)")
+                    help="V3.1 operator decision after diagnosis: the approved FAILED budget jobs become PENDING again "
+                         "(recorded; finalized arms are never retried; PARITY_STOP is never re-queued)")
+    ap.add_argument("--requeue-diagnosis", default="",
+                    help="V3.1 (D4): JSON {diagnosis, approved_by, jobs: [...]}, required by --requeue-failed-jobs")
     return ap
 
 
@@ -327,6 +332,11 @@ def _preflight(c, rows):
     run_meta = S.expected_run_meta(c.contract_sha, c.remote, man["evidence_mode"])
     adoption["v3_state"] = S.check_v3_state(out / "sample_v3", man, run_meta)
     S.check_v2_sources(c.run, out, man)
+    if a.requeue_failed_jobs or a.requeue_diagnosis:
+        from .audit_exec import check_requeue_approval
+        if not a.requeue_failed_jobs or a.status_only:
+            raise S.AuditRefused("--requeue-diagnosis is only used together with --requeue-failed-jobs (not status-only)")
+        adoption["requeue_approval"] = check_requeue_approval(a.requeue_diagnosis, out, man)
     if not a.status_only:
         from .audit_exec import audit_contract
         audit_contract(json.loads(Path(c.cpath).read_text()), man["evidence_mode"], a.workers, a.memory_budget_gib)
@@ -384,11 +394,14 @@ def _sampled(c, rep, fresh, man, adoption):
     else:
         S.append_ledger(out, {"event": "COMPUTE_BEGIN", "attempt_id": attempt_id, "utc": S.now(),
                               "compute_fingerprint": c.fingerprint})
+        if c.legacy or (out / S.LEGACY_INVENTORY).exists():
+            from . import batch_deadline as BD
+            adoption["batch_deadline_closed_attempts"] = S.close_legacy_deadline_attempts(out, BD.read_log())
         rep["recompute"] = recompute(run, out, a.cache, sample, c.repo, man["evidence_mode"], contract=a.contract,
                                      manifest=man, workers=a.workers, memory_budget_gib=a.memory_budget_gib,
                                      profile=not a.no_stage_profile, attempt_id=attempt_id, order=a.order,
                                      stop_after_jobs=a.stop_after_jobs, diagnosis_ack=a.diagnosis_ack,
-                                     requeue_failed=a.requeue_failed_jobs)
+                                     requeue_approval=adoption.get("requeue_approval"))
     after = S.integrity_snapshot(v3) if v3.exists() else {"checkpoints": {}, "attempts": {}}
     integ = {**S.verify_integrity(before, after), "attempt_id": attempt_id}
     S.atomic_json(out / S.INTEGRITY, integ)

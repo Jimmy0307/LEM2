@@ -42,6 +42,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import config as C
+from . import batch_deadline as BD
 from .armstore import atomic_json, close_open_attempts
 from .exec_config import EXECUTION_VERSION, param_hashes
 from .loader import frozen_meta
@@ -326,7 +327,8 @@ class Scheduler:
         proc = subprocess.Popen(cmd, env=env, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
         job.state = "RUNNING"
         job.attempts.append({"n": len(job.attempts) + 1, "started_utc": _now(), "pid": proc.pid, "tier": job.tier,
-                             "reservation_gib": job.reservation_gib, "oom_kill_before": oom_kill_count()})
+                             "reservation_gib": job.reservation_gib, "oom_kill_before": oom_kill_count(),
+                             "batch_deadline_epoch": BD.current_deadline()})
         self.ledger.save(job)
         self.running[proc.pid] = {"job": job, "proc": proc, "start": time.time(), "res": job.reservation_gib,
                                   "peak": 0, "killed_by": None, "out": out}
@@ -602,7 +604,8 @@ class Scheduler:
         grace = float(self.sched.get("operator_grace_seconds", 120))
         if self.stop_sent_at is None:
             self.stop_sent_at = time.time()
-            self.log_event("OPERATOR_STOP", signal=self.stop_requested)
+            self.log_event("OPERATOR_STOP", signal=self.stop_requested, batch_deadline_epoch=BD.current_deadline(),
+                           at_or_after_batch_deadline=BD.deadline_reached())
         for pid, r in self.running.items():         # also reaches jobs launched while the signal was pending
             if r.get("term_sent") is None:
                 r["killed_by"] = r["killed_by"] or "OPERATOR_INTERRUPT"
@@ -614,7 +617,9 @@ class Scheduler:
     def _recover_running(self, j: Job):
         """Ledger says RUNNING: the scheduler died. A still-alive orphan group of this job is stopped first (SIGTERM,
         grace, SIGKILL) so the job is never run twice concurrently; it is an orchestrator interruption
-        (OPERATOR_INTERRUPT, no retry consumed). A dead group is an unclassified kill (KILLED_UNATTRIBUTED)."""
+        (OPERATOR_INTERRUPT, no retry consumed). A dead group is an unclassified kill (KILLED_UNATTRIBUTED), unless
+        the launcher verified that the batch deadline killed it (BATCH_DEADLINE, decision D3: no retry consumed;
+        see phase3.batch_deadline)."""
         pgid = j.attempts[-1].get("pid") if j.attempts else None
         alive = orphan_alive(pgid, j.job_id)
         if alive:
@@ -625,11 +630,13 @@ class Scheduler:
             while orphan_alive(pgid, j.job_id):
                 self._kill(int(pgid), signal.SIGKILL)
                 time.sleep(0.2)
-        cls = "OPERATOR_INTERRUPT" if alive else "KILLED_UNATTRIBUTED"
-        j.attempts[-1].update(failure_class=cls, ended_utc=_now(), scheduler_restart=True, orphan_was_alive=alive)
+        ev = None if alive or not j.attempts else BD.verify_scheduled(j.attempts[-1], BD.read_log(), time.time())
+        cls = "OPERATOR_INTERRUPT" if alive else BD.CLASS if ev else "KILLED_UNATTRIBUTED"
+        detail = {"scheduler_restart": True, "orphan_was_alive": alive, **({"batch_deadline": ev} if ev else {})}
+        j.attempts[-1].update(failure_class=cls, ended_utc=_now(), **detail)
         close_open_attempts(self.run, j.dataset, [f"seed{j.seed:02d}__{j.protocol}__{o}__{b}"
                                                   for o in j.orderings for b in j.budgets],
-                            j.job_id, cls, {"scheduler_restart": True, "orphan_was_alive": alive})
+                            j.job_id, cls, detail)
         j.state = "PENDING"
         self.ledger.save(j)
         self.log_event("RECOVER_RUNNING", job=j.job_id, orphan_was_alive=alive, failure_class=cls)

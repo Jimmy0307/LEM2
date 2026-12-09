@@ -33,6 +33,9 @@ Compatibility rules for reusing existing V3 results (anything else is refused; u
                          (layout / budget features are verified again by the runner when it loads the arm).
   R5 budget identity     every budget checkpoint belongs to the sample, is complete, and has this code's identity,
                          including the contract SHA-256 and execution mode of this invocation.
+Batch deadline (decision D3): an arm attempt interrupted by a verified batch deadline is closed as BATCH_DEADLINE
+and does not consume the arm retry (phase3.batch_deadline); for a legacy OUT, attempts the pre-V3.1 producer left
+open are closed that way only against an operator record transcribed from the launcher log.
 Finalized outcomes are reused, never retried: an arm stored as RESOURCE_BLOCKED (TIMEOUT, cap, retry limit) is loaded
 from its checkpoint by the runner exactly like an OK arm.
 """
@@ -94,7 +97,7 @@ def fingerprint_compatible(producer: str, current: str) -> bool:
     eq = DECLARED_EQUIVALENCES.get(producer)
     return bool(eq and eq["equivalent_to"] == current)
 INTERRUPTED_CLASSES = {"OPERATOR_INTERRUPT", "INTERRUPTED_UNCLASSIFIED", "KILLED_UNATTRIBUTED", "OOM_KILLED",
-                       "MEMORY_GUARD_KILLED", "JOB_TIMEOUT"}
+                       "MEMORY_GUARD_KILLED", "JOB_TIMEOUT", "BATCH_DEADLINE"}
 
 
 class AuditRefused(SystemExit):
@@ -212,6 +215,27 @@ def legacy_state(out: Path) -> bool:
     """An OUT written by the pre-V3.1 audit (scratch dirs / progress file but no frozen sample manifest)."""
     return not (out / MANIFEST).exists() and any((out / n).exists() for n in ("sample_v3", "sample_v2",
                                                                                "RECOMPUTE_PROGRESS.json"))
+
+
+def close_legacy_deadline_attempts(out: Path, entries: list) -> list:
+    """D3 for an OUT adopted from the pre-V3.1 audit: arm attempts its runner left open (no job id) are closed as
+    BATCH_DEADLINE when batch_deadline.verify_legacy verifies them; anything else is left for the runner, which
+    closes it as INTERRUPTED_UNCLASSIFIED (retry consumed). Attempt histories are only closed, never rewritten."""
+    from . import batch_deadline as BD
+    if not (out / LEGACY_INVENTORY).exists():
+        return []
+    closed = []
+    for p in sorted((out / "sample_v3").glob("checkpoints/*/arms/*.attempts.json")):
+        att = json.loads(p.read_text())
+        if not att or att[-1]["state"] != "STARTED" or att[-1].get("job_id"):
+            continue
+        ev = BD.verify_legacy(att[-1].get("started_utc"), entries)
+        if ev:
+            att[-1].update(state="ENDED", ended_utc=now(), outcome="INTERRUPTED", failure_class=BD.CLASS,
+                           detail={"batch_deadline": ev, "closed_by": "V3.1 legacy adoption"})
+            atomic_json(p, att)
+            closed.append(p.name)
+    return closed
 
 
 def check_legacy_progress(out: Path, fresh: dict):

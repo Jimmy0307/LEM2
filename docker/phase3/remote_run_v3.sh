@@ -25,13 +25,25 @@ mkdir -p "$OUT/logs"
 EXTRA_MOUNT=()
 
 run() {  # run <timeout_s> <label> <cmd...>   (always --network none)
-  local TO=$1 LABEL=$2; shift 2
+  # V3.1 (D3): the batch deadline is exported to the container; when `timeout` fires (124 TERM, 137 KILL) the exit is
+  # recorded in $OUT/BATCH_DEADLINES.jsonl, which lets the next invocation verify that the deadline (and not a crash or
+  # an OOM kill) interrupted a job, so the interrupted arm attempt does not consume its retry. Limits are unchanged.
+  local TO=$1 LABEL=$2 DL RC; shift 2
+  DL=$(( $(date +%s) + TO ))
+  # batch logs are appended, never overwritten: an earlier batch's log is deadline evidence (V3.1)
+  printf '=== %s start %s commit %s deadline_epoch %s ===\n' "$LABEL" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$COMMIT" "$DL" >> "$OUT/logs/${LABEL}.log"
   docker run --rm --init --name "lem2p3v3-${LABEL}-$$" --cpus "$CPUS" --memory "$MEM" --memory-swap "$MEM" \
     --pids-limit 4096 --network none -v "$REPO":/work:ro -v "$OUT":/out:rw "${EXTRA_MOUNT[@]}" \
     -e LEM2_COMMIT="$COMMIT" -e LEM2_PHASE3_IMAGE="$TAG" -e PYTHONHASHSEED=0 -e PYTHONDONTWRITEBYTECODE=1 \
     -e LEM2_V3_TEST_CACHE=/out/cache -e LEM2_OOM_DRILL="${LEM2_OOM_DRILL:-0}" \
-    -w /work "$TAG" timeout -s TERM -k 300 "$TO" "$@" 2>&1 | tee "$OUT/logs/${LABEL}.log"
-  return "${PIPESTATUS[0]}"
+    -e LEM2_BATCH_DEADLINE_EPOCH="$DL" -e LEM2_BATCH_DEADLINE_LOG=/out/BATCH_DEADLINES.jsonl \
+    -w /work "$TAG" timeout -s TERM -k 300 "$TO" "$@" 2>&1 | tee -a "$OUT/logs/${LABEL}.log"
+  RC=${PIPESTATUS[0]}
+  if [ "$RC" = 124 ] || [ "$RC" = 137 ]; then
+    printf '{"source":"LAUNCHER","label":"%s","deadline_epoch":%d,"rc":%d,"ended_epoch":%d,"ended_utc":"%s","commit":"%s"}\n' \
+      "$LABEL" "$DL" "$RC" "$(date +%s)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$COMMIT" >> "$OUT/BATCH_DEADLINES.jsonl"
+  fi
+  return "$RC"
 }
 
 ACK=()
@@ -42,7 +54,9 @@ case "$STAGE" in
     V2ARG=()
     if [ -n "${3:-}" ]; then EXTRA_MOUNT=(-v "$(realpath "$3")":/v2ro:ro); V2ARG=(--v2-run /v2ro); fi
     run 7200 v3_tests python -m pytest -p no:cacheprovider -q tests/test_phase3.py tests/test_phase3_v3_exact.py \
-      tests/test_phase3_v3_scheduler.py tests/test_phase3_v3_integration.py tests/test_phase3_v3_remote_audit.py && \
+      tests/test_phase3_v3_scheduler.py tests/test_phase3_v3_integration.py tests/test_phase3_v3_remote_audit.py \
+      tests/test_phase3_v31_audit_recovery.py tests/test_phase3_v31_stage_profile.py tests/test_phase3_v31_cost_registry.py \
+      tests/test_phase3_v31_defect_dotted_cache.py && \
     run 21600 v3_acceptance python -m phase3.acceptance_v3 --contract "$CONTRACT" --manifest "$ACC_MANIFEST" \
       --cache /out/cache --out /out/acceptance_v3 "${V2ARG[@]}" ;;
   oom_drill)   # real kernel OOM kill inside a 1 GB container -> OOM_KILLED -> breaker -> ack -> retry

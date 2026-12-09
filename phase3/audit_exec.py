@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
 from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
@@ -82,7 +83,7 @@ def audit_contract(contract: dict, evidence: str, workers: int, memory_budget_gi
 
 def run_budgets(out: Path, manifest: dict, contract_path: str, contract: dict, cache: str, *, workers: int,
                 memory_budget_gib, profile: bool, remote: bool, attempt_id: str, order="light_first",
-                stop_after_jobs=0, diagnosis_ack="", requeue_failed=False) -> dict:
+                stop_after_jobs=0, diagnosis_ack="", requeue_approval=None) -> dict:
     v3 = out / "sample_v3"
     v3.mkdir(parents=True, exist_ok=True)
     (v3 / "scheduler").mkdir(parents=True, exist_ok=True)
@@ -92,7 +93,7 @@ def run_budgets(out: Path, manifest: dict, contract_path: str, contract: dict, c
                         diagnosis_ack=diagnosis_ack, plan_only=False, job_unit="",
                         runner_module="phase3.stage_profile" if profile else "phase3.runner")
     sch = AuditScheduler(a, c, manifest["budgets"], out, attempt_id)
-    requeued = requeue_failed_jobs(out, sch, manifest, attempt_id) if requeue_failed else []
+    requeued = requeue_failed_jobs(out, sch, manifest, attempt_id, requeue_approval) if requeue_approval else []
     sch.extra_env = {"LEM2_PHASE3_REMOTE": "1" if remote else "0"}
     if profile:
         sch.extra_env[PROFILE_ENV] = str(out / "stage_profile")
@@ -106,25 +107,65 @@ def run_budgets(out: Path, manifest: dict, contract_path: str, contract: dict, c
 
 
 
-def requeue_failed_jobs(out: Path, sch: Scheduler, manifest: dict, attempt_id: str) -> list:
-    """Operator decision (--requeue-failed-jobs): FAILED budget jobs become PENDING again. The job attempt history and
-    its unattributed-interruption counter are kept, finalized arm checkpoints (TIMEOUT, cap, retry limit) are loaded by
-    the runner and never retried, PARITY_STOP / SKIPPED_STOPPED_LINE jobs are never re-queued."""
+def _job_ledger_path(v3: Path, jid: str) -> Path:
+    from .scheduler import Ledger
+    return Ledger.path(SimpleNamespace(dir=v3 / "scheduler" / "jobs"), jid)      # read-only: no directory created
+
+
+def check_requeue_approval(path: str, out: Path, manifest: dict) -> dict:
+    """D4: --requeue-failed-jobs needs --requeue-diagnosis FILE, a JSON object with a non-empty "diagnosis", a
+    non-empty "approved_by" and the explicit list of "jobs" to re-queue; every listed job must be an audit job of
+    this sample that is FAILED now. Checked before anything is written (AuditRefused otherwise)."""
+    if not path:
+        raise S.AuditRefused("--requeue-failed-jobs needs --requeue-diagnosis FILE (diagnosis + explicit approval, D4)")
+    p = Path(path)
+    try:
+        rec = json.loads(p.read_text())
+    except (OSError, ValueError) as exc:
+        raise S.AuditRefused(f"requeue diagnosis {path} is not readable JSON ({exc})")
+    jobs = rec.get("jobs") if isinstance(rec, dict) else None
+    if not (isinstance(rec, dict) and str(rec.get("diagnosis", "")).strip() and str(rec.get("approved_by", "")).strip()
+            and isinstance(jobs, list) and jobs and all(isinstance(j, str) for j in jobs)):
+        raise S.AuditRefused("requeue diagnosis must give diagnosis, approved_by and a non-empty list of jobs (D4)")
+    known = {audit_job_id(e) for e in manifest["budgets"]}
+    for jid in jobs:
+        lp = _job_ledger_path(out / "sample_v3", jid)
+        state = json.loads(lp.read_text())["state"] if jid in known and lp.exists() else None
+        if state != "FAILED":
+            raise S.AuditRefused(f"requeue approval lists {jid!r}, which is not a FAILED job of this audit (D4)")
+    return {"file": str(p), "sha256": S.sha_file(p), "approved_by": str(rec["approved_by"]).strip(),
+            "jobs": sorted(set(jobs))}
+
+
+def requeue_failed_jobs(out: Path, sch: Scheduler, manifest: dict, attempt_id: str, approval: dict) -> list:
+    """Operator decision (--requeue-failed-jobs --requeue-diagnosis FILE, D4): the approved FAILED budget jobs become
+    PENDING again. The approval file is kept in requeue_approvals/; the job attempt history and its unattributed-
+    interruption counter are kept; finalized arm checkpoints (TIMEOUT, cap, retry limit) are loaded by the runner and
+    never retried; PARITY_STOP / SKIPPED_STOPPED_LINE jobs are never re-queued."""
+    keep = out / "requeue_approvals" / f"{attempt_id}.json"
+    keep.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(approval["file"], keep)
+    if S.sha_file(keep) != approval["sha256"]:
+        raise S.AuditRefused("requeue diagnosis changed while the audit was starting (D4)")
     done = []
     for e in manifest["budgets"]:
-        p = sch.ledger.path(audit_job_id(e))
-        if not p.exists():
+        jid = audit_job_id(e)
+        p = sch.ledger.path(jid)
+        if jid not in approval["jobs"] or not p.exists():
             continue
         rec = json.loads(p.read_text())
         if rec["state"] != "FAILED":
             continue
         rec["attempts"].append({"n": len(rec["attempts"]) + 1, "source": "AUDIT_OPERATOR_REQUEUE", "utc": S.now(),
-                                "audit_attempt": attempt_id, "previous_state": "FAILED"})
+                                "audit_attempt": attempt_id, "previous_state": "FAILED",
+                                "approval_sha256": approval["sha256"], "approved_by": approval["approved_by"]})
         rec["state"] = "PENDING"
         S.atomic_json(p, rec)
-        done.append(audit_job_id(e))
+        done.append(jid)
     if done:
-        S.append_ledger(out, {"event": "REQUEUE", "attempt_id": attempt_id, "utc": S.now(), "jobs": done})
+        S.append_ledger(out, {"event": "REQUEUE", "attempt_id": attempt_id, "utc": S.now(), "jobs": done,
+                              "approval_sha256": approval["sha256"], "approved_by": approval["approved_by"],
+                              "approval_copy": str(keep.relative_to(out))})
     return done
 
 
