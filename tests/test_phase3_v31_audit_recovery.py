@@ -34,10 +34,13 @@ ENV = {**os.environ, "PYTHONHASHSEED": "0", "LEM2_PHASE3_REMOTE": "0"}
 
 
 def _git(*args):
-    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, timeout=60)
+    try:
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, timeout=60)
+    except FileNotFoundError:                       # no git binary: skip with a reason instead of a collection error
+        return subprocess.CompletedProcess(["git", *args], 127, b"", b"git not installed")
 
 
-@pytest.mark.skipif(_git("rev-parse", "HEAD").returncode != 0, reason="no git repository")
+@pytest.mark.skipif(_git("rev-parse", "HEAD").returncode != 0, reason="no git binary or repository")
 def test_known_producers_and_this_tree_share_the_v3_compute_fingerprint():
     assert S.compute_fingerprint(ROOT) == S.V31_COMPUTE_FINGERPRINT, "compute sources changed without a declaration"
     assert S.fingerprint_compatible(S.V3_COMPUTE_FINGERPRINT, S.V31_COMPUTE_FINGERPRINT)   # DEFECT-V31-01 only
@@ -471,43 +474,6 @@ def test_batch_deadline_verification_rules(tmp_path):
 
 
 @needs_cache
-@pytest.mark.parametrize("verified", [True, False])
-def test_verified_batch_deadline_kill_does_not_consume_the_retry(tmp_path, v2run, verified):
-    """A container SIGKILL at the batch deadline (timeout -k) with the launcher's deadline record: the killed job and
-    its open arm attempt are closed as BATCH_DEADLINE (no retry consumed); without a matching record they stay
-    KILLED_UNATTRIBUTED. Either way the attempt is kept and the audit completes identically."""
-    out, log = tmp_path / "out", tmp_path / "BATCH_DEADLINES.jsonl"
-    dl = int(time.time())
-    env = {**ENV, "LEM2_BATCH_DEADLINE_EPOCH": str(dl), "LEM2_BATCH_DEADLINE_LOG": str(log)}
-    proc = subprocess.Popen([sys.executable, "-m", "phase3.checkpoint_audit", str(v2run), str(out), "--cache",
-                             str(CACHE), "--sample", str(N)], cwd=ROOT, env=env, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, text=True, start_new_session=True)
-    hit = _wait_open_attempt(out, proc)
-    assert hit, "no open arm attempt observed"
-    os.killpg(proc.pid, signal.SIGKILL)
-    try:
-        os.killpg(json.loads(hit.read_text())[-1]["pid"], signal.SIGKILL)
-    except ProcessLookupError:
-        pass
-    proc.communicate(timeout=600)
-    log.write_text(json.dumps({"source": "LAUNCHER", "label": "v3_audit_v2", "rc": 137,
-                               "deadline_epoch": dl if verified else dl + 1, "ended_epoch": int(time.time()) + 1}) + "\n")
-    p = subprocess.run([sys.executable, "-m", "phase3.checkpoint_audit", str(v2run), str(out), "--cache", str(CACHE),
-                        "--sample", str(N)], cwd=ROOT, capture_output=True, text=True, timeout=1800,
-                       env={**ENV, "LEM2_BATCH_DEADLINE_LOG": str(log)})
-    assert p.returncode == 0, p.stdout + p.stderr
-    killed = json.loads(hit.read_text())
-    want = "BATCH_DEADLINE" if verified else "KILLED_UNATTRIBUTED"
-    assert [a["failure_class"] for a in killed] == [want, None] and killed[-1]["outcome"] == "OK"
-    if verified:
-        assert killed[0]["detail"]["batch_deadline"]["deadline_epoch"] == dl
-    rep = _report(out)
-    assert rep["status"] == "COMPATIBLE" and rep["recompute"]["job_failure_classes"].get(want, 0) == 1
-    other = "KILLED_UNATTRIBUTED" if verified else "BATCH_DEADLINE"
-    assert rep["recompute"]["job_failure_classes"].get(other, 0) == 0
-
-
-@needs_cache
 def test_legacy_open_attempt_closed_as_batch_deadline_with_operator_record(tmp_path, v2run):
     """Legacy OUT (pre-V3.1 producer): the open arm attempt is closed as BATCH_DEADLINE only against an operator
     record transcribed from the launcher log; the finalized TIMEOUT arm stays final."""
@@ -529,3 +495,153 @@ def test_legacy_open_attempt_closed_as_batch_deadline_with_operator_record(tmp_p
     rep = _report(out)
     assert rep["adoption"]["batch_deadline_closed_attempts"] == [f"{stem}__{k_arm}.attempts.json"]
     assert rep["status"] == "COMPATIBLE" and rep["integrity"]["pass"]
+
+
+# --------------------------------------------------- hotfix: deterministic kill points (fault injection) --
+FAULT_DIR = ROOT / "tests" / "_fault"
+
+
+def _kill_at(v2run, out, point, env_extra, tmp_path, nth=2):
+    """Run the audit until the runner is frozen at <point> (tests/_fault/sitecustomize.py), then SIGKILL the audit
+    and the job process groups together, as a container kill at the batch deadline does."""
+    marker = tmp_path / f"fault_{point}.json"
+    env = {**ENV, **env_extra, "LEM2_TEST_FAULT": f"{point}:{nth}:{marker}",
+           "PYTHONPATH": os.pathsep.join([str(FAULT_DIR), str(ROOT)])}
+    proc = subprocess.Popen([sys.executable, "-m", "phase3.checkpoint_audit", str(v2run), str(out), "--cache",
+                             str(CACHE), "--sample", str(N)], cwd=ROOT, env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True, start_new_session=True)
+    try:
+        deadline = time.time() + 600
+        while not marker.exists() and time.time() < deadline and proc.poll() is None:
+            time.sleep(0.05)
+        assert marker.exists(), "fault point not reached: " + (proc.stdout.read() if proc.poll() is not None else "")
+        m = json.loads(marker.read_text())
+        os.killpg(m["pid"], signal.SIGKILL)
+    finally:                                         # the audit, the scheduler and every job group go down together
+        for f in tmp_path.glob("fault_*.json"):
+            try:
+                os.killpg(json.loads(f.read_text())["pid"], signal.SIGKILL)
+            except (ProcessLookupError, ValueError, OSError):
+                pass
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.communicate(timeout=600)
+    arms = out / "sample_v3" / "checkpoints" / DS.replace(":", "__", 1) / "arms"
+    return m, arms / m["attempts_file"], arms / m["arm_file"]
+
+
+@needs_cache
+@pytest.mark.parametrize("verified", [True, False])
+@pytest.mark.parametrize("point", ["after_start", "after_save"])
+def test_deadline_kill_at_deterministic_points(tmp_path, v2run, point, verified):
+    """Remote failure 2026-12-11 (test_verified_batch_deadline_kill_does_not_consume_the_retry[True]: attempts
+    ['BATCH_DEADLINE'] instead of ['BATCH_DEADLINE', None]): a kill after the arm checkpoint was written but before its
+    attempt was closed. That attempt finished; it must be closed from its own checkpoint, not recorded as interrupted;
+    the checkpoint is reused byte-identically and no attempt is added or invented."""
+    out, log = tmp_path / "out", tmp_path / "BATCH_DEADLINES.jsonl"
+    dl = int(time.time())
+    m, att_p, arm_p = _kill_at(v2run, out, point, {"LEM2_BATCH_DEADLINE_EPOCH": str(dl)}, tmp_path)
+    at_kill = json.loads(att_p.read_text())
+    assert at_kill[-1]["state"] == "STARTED" and len(at_kill) == 1
+    arm_sha = S.sha_file(arm_p) if arm_p.exists() else None
+    assert (arm_sha is not None) == (point == "after_save")
+    log.write_text(json.dumps({"source": "LAUNCHER", "label": "v3_audit_v2", "rc": 137,
+                               "deadline_epoch": dl if verified else dl + 1, "ended_epoch": int(time.time()) + 1}) + "\n")
+    p = subprocess.run([sys.executable, "-m", "phase3.checkpoint_audit", str(v2run), str(out), "--cache", str(CACHE),
+                        "--sample", str(N)], cwd=ROOT, capture_output=True, text=True, timeout=1800,
+                       env={**ENV, "LEM2_BATCH_DEADLINE_LOG": str(log)})
+    assert p.returncode == 0, p.stdout + p.stderr
+    cls = "BATCH_DEADLINE" if verified else "KILLED_UNATTRIBUTED"
+    att = json.loads(att_p.read_text())
+    entry = json.loads(arm_p.read_text())["entry"]
+    if point == "after_start":
+        assert [a["failure_class"] for a in att] == [cls, None] and att[-1]["outcome"] == entry["status"]
+    else:
+        assert S.sha_file(arm_p) == arm_sha                                   # not recomputed
+        assert len(att) == 1, att                                              # no attempt added
+        a = att[0]
+        assert a["state"] == "ENDED" and a["outcome"] == entry["status"]
+        assert a["failure_class"] == entry["failure_class"]
+        assert a["detail"]["reconciled_from_checkpoint"] == arm_p.name
+        assert a["detail"]["checkpoint_sha256"] == arm_sha and a["detail"]["end_unrecorded"] is True
+        assert a["detail"]["job_interruption_class"] == cls
+    rep = _report(out)
+    assert rep["status"] == "COMPATIBLE" and rep["integrity"]["pass"]
+    assert rep["recompute"]["job_failure_classes"].get(cls, 0) == 1           # the killed job is on record
+    assert all(a["state"] == "ENDED" for f in arm_p.parent.glob("*.attempts.json") for a in json.loads(f.read_text()))
+
+
+def _attempts_fixture(tmp_path, att, entry_attempts, status="OK", fclass=None, job_id="J"):
+    arms = tmp_path / "checkpoints" / "DS" / "arms"
+    arms.mkdir(parents=True)
+    ap = arms / "seed01__60_20_20__SOURCE__F2__C0.attempts.json"
+    ap.write_text(json.dumps(att))
+    cp = arms / "seed01__60_20_20__SOURCE__F2__C0.json"
+    if entry_attempts is not None:
+        cp.write_text(json.dumps({"ident": {}, "arm": "C0", "entry": {"status": status, "failure_class": fclass,
+                                                                      "attempts": entry_attempts}}))
+    return ap, cp
+
+
+def test_reconcile_only_with_checkpoint_evidence_from_the_open_attempt(tmp_path):
+    from phase3.attempt_reconcile import reconcile_attempt
+    opened = {"attempt": 1, "state": "STARTED", "job_id": "J"}
+    ap, cp = _attempts_fixture(tmp_path / "a", [opened], {"n": 1, "classes": [None]})
+    assert reconcile_attempt(ap, "J", "BATCH_DEADLINE") == cp.name
+    a = json.loads(ap.read_text())
+    assert len(a) == 1 and a[0]["state"] == "ENDED" and a[0]["outcome"] == "OK" and a[0]["failure_class"] is None
+    assert a[0]["detail"]["checkpoint_sha256"] == S.sha_file(cp) and a[0]["detail"]["end_unrecorded"]
+    before = ap.read_bytes()
+    assert reconcile_attempt(ap, "J", "X") is None and ap.read_bytes() == before        # closed: never rewritten
+    timeout_entry = _attempts_fixture(tmp_path / "t", [opened], {"n": 1, "classes": [None]},
+                                      status="RESOURCE_BLOCKED: TIMEOUT>3600s", fclass="ARM_TIMEOUT")
+    assert reconcile_attempt(timeout_entry[0], "J")
+    assert json.loads(timeout_entry[0].read_text())[0]["failure_class"] == "ARM_TIMEOUT"
+    two = [{"attempt": 1, "state": "ENDED", "failure_class": "BATCH_DEADLINE"}, {**opened, "attempt": 2}]
+    for name, att, summ, job in (("nockpt", [opened], None, "J"),                     # no checkpoint: interrupted
+                                 ("older", two, {"n": 1, "classes": [None]}, "J"),    # written by another attempt
+                                 ("closedcls", [opened], {"n": 1, "classes": ["X"]}, "J"),
+                                 ("otherjob", [opened], {"n": 1, "classes": [None]}, "K")):
+        ap2, _ = _attempts_fixture(tmp_path / name, att, summ)
+        before = ap2.read_bytes()
+        assert reconcile_attempt(ap2, job, "BATCH_DEADLINE") is None and ap2.read_bytes() == before, name
+
+
+@needs_cache
+def test_legacy_attempt_left_open_after_its_checkpoint_is_reconciled(tmp_path, v2run):
+    """Pre-V3.1 OUT: the runner was killed between ArmStore.save and ArmStore.end of the finalized TIMEOUT arm.
+    Adoption closes that attempt from its checkpoint as the timeout it was (no recompute, no retry, no new attempt)."""
+    out, e, t_arm, k_arm = _make_legacy_out(tmp_path, v2run)
+    arms = out / "sample_v3" / "checkpoints" / e["dataset"].replace(":", "__", 1) / "arms"
+    stem = S.stem_of(e)
+    t_file = arms / f"{stem}__{t_arm}.json"
+    ap = arms / f"{stem}__{t_arm}.attempts.json"
+    entry = json.loads(t_file.read_text())["entry"]
+    att = json.loads(ap.read_text())
+    assert len(att) == 1
+    att[-1] = {k: v for k, v in att[-1].items() if k not in ("ended_utc", "outcome", "failure_class", "detail")}
+    att[-1]["state"] = "STARTED"                                    # exactly what a kill after save leaves behind
+    ap.write_text(json.dumps(att))
+    sha = S.sha_file(t_file)
+    _audit(v2run, out, "--legacy-producer-commit", "528afd9e", check=0)
+    after = json.loads(ap.read_text())
+    assert len(after) == 1 and after[0]["state"] == "ENDED"
+    assert after[0]["outcome"] == entry["status"] and after[0]["failure_class"] == entry["failure_class"]
+    assert after[0]["detail"]["reconciled_from_checkpoint"] == t_file.name
+    assert after[0]["detail"]["job_interruption_class"] == "PRE_V31_UNRECORDED"
+    assert S.sha_file(t_file) == sha                                # finalized TIMEOUT reused, never retried
+    k_att = json.loads((arms / f"{stem}__{k_arm}.attempts.json").read_text())
+    assert [a["failure_class"] for a in k_att] == ["INTERRUPTED_UNCLASSIFIED", None]   # truly interrupted: unchanged
+    rep = _report(out)
+    assert rep["adoption"]["reconciled_legacy_attempts"] == [t_file.name]
+    assert rep["status"] == "COMPATIBLE" and rep["integrity"]["pass"]
+
+
+def test_git_is_available_where_acceptance_requires_it():
+    """The V3.1 acceptance image ships git (docker/phase3/Dockerfile.v31); the launcher's acceptance stage sets
+    LEM2_REQUIRE_GIT=1 so that the fingerprint / equivalence checks can never be skipped silently there."""
+    if os.environ.get("LEM2_REQUIRE_GIT") != "1":
+        pytest.skip("LEM2_REQUIRE_GIT not set (only the remote acceptance stage requires git)")
+    assert _git("rev-parse", "HEAD").returncode == 0, _git("rev-parse", "HEAD").stderr

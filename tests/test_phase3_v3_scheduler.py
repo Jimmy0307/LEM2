@@ -416,3 +416,39 @@ def test_audit_refuses_out_containing_run(tmp_path):
     p = subprocess.run([sys.executable, "-m", "phase3.checkpoint_audit", str(run), str(tmp_path / "a")], cwd=ROOT,
                        capture_output=True, text=True)
     assert p.returncode != 0 and "disjoint" in (p.stdout + p.stderr)
+
+
+# ---------------------------------------------- hotfix 2026-12-11: kill between arm checkpoint and attempt end --
+def test_reap_sigkill_after_arm_checkpoint_closes_attempt_from_checkpoint(tmp_path):
+    """Reap path: the job is SIGKILLed after its arm checkpoint was written but before the attempt was closed. The
+    attempt is closed from the checkpoint (outcome OK, no interruption class, no retry used), the job-level kill stays
+    on record (breaker), and the resumed job reuses the arm: no second attempt, nothing recomputed."""
+    cp, man, run, cache = _setup(tmp_path, n_ds=3, plan={_jid(0): ["sigkill_after_save", "ok"]})
+    rc, out = _sched(cp, man, run, cache)
+    assert rc == 4, out                                                   # an unattributed job kill still opens it
+    led = _ledger(run)[_jid(0)]
+    assert led["attempts"][-1]["failure_class"] == "KILLED_UNATTRIBUTED"
+    assert led["attempts"][-1]["reconciled_arm_attempts"] == ["seed01__80_20__SOURCE__F2__C1.json"]
+    assert led["attempts"][-1]["closed_arm_attempts"] == []
+    assert led.get("unattributed_interruptions", 0) == 0                 # the kill hit an arm boundary
+    att = _attempts(run, 0)
+    assert len(att) == 1 and att[0]["state"] == "ENDED" and att[0]["outcome"] == "OK" and att[0]["failure_class"] is None
+    assert att[0]["detail"]["job_interruption_class"] == "KILLED_UNATTRIBUTED"
+    arm = run / "checkpoints" / "FAKE__d00" / "arms" / "seed01__80_20__SOURCE__F2__C1.json"
+    sha = arm.read_bytes()
+    br = json.loads((run / "scheduler" / "CIRCUIT_BREAKER.json").read_text())
+    (tmp_path / "ack.json").write_text(json.dumps({"breaker_id": br["breaker_id"], "diagnosis": "test", "action": "retry"}))
+    rc, out = _sched(cp, man, run, cache, "--diagnosis-ack", str(tmp_path / "ack.json"))
+    assert rc == 0, out
+    assert _attempts(run, 0) == att and arm.read_bytes() == sha        # reused: no new attempt, no rewrite
+    assert _progress(run)["tasks_failed"] == 0
+
+
+def test_reap_program_error_after_arm_checkpoint_closes_attempt_from_checkpoint(tmp_path):
+    cp, man, run, cache = _setup(tmp_path, n_ds=3, plan={_jid(0): ["fail_after_save"]})
+    rc, out = _sched(cp, man, run, cache)
+    led = _ledger(run)[_jid(0)]
+    assert led["state"] == "FAILED" and led["attempts"][-1]["failure_class"] == "PROGRAM_ERROR", out
+    assert led["attempts"][-1]["reconciled_arm_attempts"] == ["seed01__80_20__SOURCE__F2__C1.json"]
+    att = _attempts(run, 0)
+    assert len(att) == 1 and att[0]["outcome"] == "OK" and att[0]["detail"]["job_interruption_class"] == "PROGRAM_ERROR"

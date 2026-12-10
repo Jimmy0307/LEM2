@@ -217,6 +217,15 @@ def legacy_state(out: Path) -> bool:
                                                                                "RECOMPUTE_PROGRESS.json"))
 
 
+def reconcile_legacy_attempts(out: Path) -> list:
+    """Hotfix 2026-12-11: open attempts the pre-V3.1 runner left behind although their arm checkpoint was written
+    (killed between ArmStore.save and ArmStore.end) are closed from that checkpoint (phase3.attempt_reconcile)."""
+    from .attempt_reconcile import reconcile_tree
+    if not (out / LEGACY_INVENTORY).exists():
+        return []
+    return reconcile_tree(out / "sample_v3", job_id="", kill_class="PRE_V31_UNRECORDED")
+
+
 def close_legacy_deadline_attempts(out: Path, entries: list) -> list:
     """D3 for an OUT adopted from the pre-V3.1 audit: arm attempts its runner left open (no job id) are closed as
     BATCH_DEADLINE when batch_deadline.verify_legacy verifies them; anything else is left for the runner, which
@@ -224,7 +233,7 @@ def close_legacy_deadline_attempts(out: Path, entries: list) -> list:
     from . import batch_deadline as BD
     if not (out / LEGACY_INVENTORY).exists():
         return []
-    closed = []
+    closed = []                     # attempts whose checkpoint was already written are reconciled first (hotfix)
     for p in sorted((out / "sample_v3").glob("checkpoints/*/arms/*.attempts.json")):
         att = json.loads(p.read_text())
         if not att or att[-1]["state"] != "STARTED" or att[-1].get("job_id"):

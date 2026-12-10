@@ -396,6 +396,7 @@ def _sampled(c, rep, fresh, man, adoption):
                               "compute_fingerprint": c.fingerprint})
         if c.legacy or (out / S.LEGACY_INVENTORY).exists():
             from . import batch_deadline as BD
+            adoption["reconciled_legacy_attempts"] = S.reconcile_legacy_attempts(out)
             adoption["batch_deadline_closed_attempts"] = S.close_legacy_deadline_attempts(out, BD.read_log())
         rep["recompute"] = recompute(run, out, a.cache, sample, c.repo, man["evidence_mode"], contract=a.contract,
                                      manifest=man, workers=a.workers, memory_budget_gib=a.memory_budget_gib,

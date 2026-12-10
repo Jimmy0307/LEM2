@@ -43,6 +43,7 @@ from pathlib import Path
 
 from . import config as C
 from . import batch_deadline as BD
+from .attempt_reconcile import reconcile_job
 from .armstore import atomic_json, close_open_attempts
 from .exec_config import EXECUTION_VERSION, param_hashes
 from .loader import frozen_meta
@@ -409,13 +410,16 @@ class Scheduler:
             job.state = "FAILED"
             cls = "PROGRAM_ERROR"
         at["failure_class"] = cls
+        stems = [f"seed{job.seed:02d}__{job.protocol}__{o}__{b}" for o in job.orderings for b in job.budgets]
+        reconciled = [] if rc == 0 else reconcile_job(self.run, job.dataset, stems, job.job_id, cls or job.state)
+        if reconciled:                                  # arm finished, its attempt end was never recorded (hotfix)
+            at["reconciled_arm_attempts"] = reconciled
         if cls in RETRYABLE_JOB or cls == "OPERATOR_INTERRUPT":
-            stems = [f"seed{job.seed:02d}__{job.protocol}__{o}__{b}" for o in job.orderings for b in job.budgets]
             closed = close_open_attempts(self.run, job.dataset, stems, job.job_id, cls,
                                          {"returncode": rc, "peak_group_rss_gib": at["peak_group_rss_gib"]})
             at["closed_arm_attempts"] = closed
             if cls in RETRYABLE_JOB:
-                if not closed:
+                if not closed and not reconciled:           # a kill at an arm boundary stays attributed to the arm
                     job.unattributed_interruptions += 1
                     if job.unattributed_interruptions > int(self.sched.get("oom_retry_limit", 1)):
                         job.state = "FAILED"
@@ -633,10 +637,11 @@ class Scheduler:
         ev = None if alive or not j.attempts else BD.verify_scheduled(j.attempts[-1], BD.read_log(), time.time())
         cls = "OPERATOR_INTERRUPT" if alive else BD.CLASS if ev else "KILLED_UNATTRIBUTED"
         detail = {"scheduler_restart": True, "orphan_was_alive": alive, **({"batch_deadline": ev} if ev else {})}
-        j.attempts[-1].update(failure_class=cls, ended_utc=_now(), **detail)
-        close_open_attempts(self.run, j.dataset, [f"seed{j.seed:02d}__{j.protocol}__{o}__{b}"
-                                                  for o in j.orderings for b in j.budgets],
-                            j.job_id, cls, detail)
+        stems = [f"seed{j.seed:02d}__{j.protocol}__{o}__{b}" for o in j.orderings for b in j.budgets]
+        reconciled = reconcile_job(self.run, j.dataset, stems, j.job_id, cls)          # checkpoint already written
+        j.attempts[-1].update(failure_class=cls, ended_utc=_now(), **detail,
+                              **({"reconciled_arm_attempts": reconciled} if reconciled else {}))
+        close_open_attempts(self.run, j.dataset, stems, j.job_id, cls, detail)
         j.state = "PENDING"
         self.ledger.save(j)
         self.log_event("RECOVER_RUNNING", job=j.job_id, orphan_was_alive=alive, failure_class=cls)

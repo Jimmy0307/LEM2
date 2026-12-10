@@ -4,6 +4,8 @@ Accepts the runner's CLI. Behaviour per job attempt comes from RUN/fake_plan.jso
 b_i is used on launch i (last one repeats); default "ok". Behaviours:
   ok | fail (program error) | parity (PARITY_STOP) | sigkill (SIGKILL itself while an arm attempt is open)
   hog:MB (allocate MB and sleep) | sleep:S (sleep S seconds inside the arm; SIGTERM -> operator interrupt, exit 75)
+  sigkill_after_save / fail_after_save (arm checkpoint written, then SIGKILL / program error before the attempt is
+  closed: the save -> end window of phase3.runner.run_budget). As in phase3.runner, a saved arm is reused on resume.
 The arm-attempt bookkeeping uses the real ArmStore, so retry / final-status semantics are the production ones.
 """
 from __future__ import annotations
@@ -65,15 +67,23 @@ def main():
                         final_failed.append({"arm_file": f"{path.stem}__C1.json", "status": c1["status"]})
                     continue
                 store = ArmStore(path, ident, a.job_id, int(a.retry_limit or 1))
-                final, _cls = store.decide("C1")
+                prev = store.load("C1")
+                final, _cls = (None, None) if prev else store.decide("C1")
                 act = b if ((target is None and first) or target == lab) else "ok"
                 first = False
                 arm_status = "OK"
-                if final:
+                if prev:
+                    arm_status = prev["entry"]["status"]
+                elif final:
                     final_failed.append({"arm_file": store.path("C1").name, "status": final})
                     arm_status = final
                 else:
                     store.start("C1")
+                    if act in ("sigkill_after_save", "fail_after_save"):
+                        store.save("C1", {"status": "OK", "failure_class": None, "attempts": store.summary("C1")})
+                        if act == "fail_after_save":
+                            raise RuntimeError("injected program error after the arm checkpoint")
+                        os.kill(os.getpid(), signal.SIGKILL)
                     if act == "sigkill":
                         os.kill(os.getpid(), signal.SIGKILL)
                     if act.startswith("hog:"):
