@@ -1,5 +1,7 @@
 #!/bin/bash
-# Phase 3 V3 launcher (Amendment A5). Same image as V2 (no new dependency); V3 commit mounted read-only at /work.
+# Phase 3 V3 launcher (Amendment A5). V3 commit mounted read-only at /work.
+# V3.1 hotfix (2026-12-11): default image lem2-phase3:v31-git-20261211 = the V2 image + git only (docker/phase3/
+# Dockerfile.v31; identical Python environment). The acceptance stage refuses an image without git.
 # The V2 launcher docker/phase3/remote_run.sh is kept unchanged for V2 reproduction.
 #
 #   docker/phase3/remote_run_v3.sh <stage> <out_dir> [arg]
@@ -14,7 +16,7 @@ set -u
 STAGE=${1:?stage}; OUT=$(realpath -m "${2:?out_dir}")
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 case "$OUT/" in "$REPO"/*) echo "output dir must be outside the repo" >&2; exit 2;; esac
-TAG=${LEM2_PHASE3_IMAGE_TAG:-lem2-phase3:v1-20261203}
+TAG=${LEM2_PHASE3_IMAGE_TAG:-lem2-phase3:v31-git-20261211}
 CPUS=${P3_CPUS:-16}; MEM=${P3_MEMORY:-64g}
 CONTRACT=/work/phase3/remote/REMOTE_EXPERIMENT_CONTRACT_V3.json
 MANIFEST=/work/docs/research/phase3_20261203/DATASET50_MANIFEST.csv
@@ -23,6 +25,10 @@ COMMIT=$(git -C "$REPO" rev-parse HEAD)
 [ -z "$(git -C "$REPO" status --porcelain)" ] || { echo "refusing: repo tree is not clean" >&2; exit 2; }
 mkdir -p "$OUT/logs"
 EXTRA_MOUNT=()
+# git metadata outside the checkout (a `git worktree`): mount it read-only at the same path so git works in /work
+GIT_COMMON=$(git -C "$REPO" rev-parse --path-format=absolute --git-common-dir)
+GIT_MOUNT=()
+case "$GIT_COMMON/" in "$REPO"/*) ;; *) GIT_MOUNT=(-v "$GIT_COMMON":"$GIT_COMMON":ro);; esac
 
 run() {  # run <timeout_s> <label> <cmd...>   (always --network none)
   # V3.1 (D3): the batch deadline is exported to the container; when `timeout` fires (124 TERM, 137 KILL) the exit is
@@ -33,10 +39,12 @@ run() {  # run <timeout_s> <label> <cmd...>   (always --network none)
   # batch logs are appended, never overwritten: an earlier batch's log is deadline evidence (V3.1)
   printf '=== %s start %s commit %s deadline_epoch %s ===\n' "$LABEL" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$COMMIT" "$DL" >> "$OUT/logs/${LABEL}.log"
   docker run --rm --init --name "lem2p3v3-${LABEL}-$$" --cpus "$CPUS" --memory "$MEM" --memory-swap "$MEM" \
-    --pids-limit 4096 --network none -v "$REPO":/work:ro -v "$OUT":/out:rw "${EXTRA_MOUNT[@]}" \
+    --pids-limit 4096 --network none -v "$REPO":/work:ro -v "$OUT":/out:rw "${GIT_MOUNT[@]}" "${EXTRA_MOUNT[@]}" \
     -e LEM2_COMMIT="$COMMIT" -e LEM2_PHASE3_IMAGE="$TAG" -e PYTHONHASHSEED=0 -e PYTHONDONTWRITEBYTECODE=1 \
     -e LEM2_V3_TEST_CACHE=/out/cache -e LEM2_OOM_DRILL="${LEM2_OOM_DRILL:-0}" \
     -e LEM2_BATCH_DEADLINE_EPOCH="$DL" -e LEM2_BATCH_DEADLINE_LOG=/out/BATCH_DEADLINES.jsonl \
+    -e LEM2_REQUIRE_GIT="${LEM2_REQUIRE_GIT:-0}" -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory \
+    -e GIT_CONFIG_VALUE_0=/work \
     -w /work "$TAG" timeout -s TERM -k 300 "$TO" "$@" 2>&1 | tee -a "$OUT/logs/${LABEL}.log"
   RC=${PIPESTATUS[0]}
   if [ "$RC" = 124 ] || [ "$RC" = 137 ]; then
@@ -53,7 +61,15 @@ case "$STAGE" in
   acceptance)
     V2ARG=()
     if [ -n "${3:-}" ]; then EXTRA_MOUNT=(-v "$(realpath "$3")":/v2ro:ro); V2ARG=(--v2-run /v2ro); fi
-    run 7200 v3_tests python -m pytest -p no:cacheprovider -q tests/test_phase3.py tests/test_phase3_v3_exact.py \
+    # git is required here: the fingerprint / declared-equivalence tests must not be skipped (V3.1 hotfix)
+    docker image inspect "$TAG" >/dev/null 2>&1 \
+      || { echo "refusing: image $TAG not found (build docker/phase3/Dockerfile.v31, runbook step 3)" >&2; exit 2; }
+    docker run --rm --network none -v "$REPO":/work:ro "${GIT_MOUNT[@]}" -e GIT_CONFIG_COUNT=1 \
+      -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/work -w /work "$TAG" \
+      sh -c 'git --version && cat /opt/phase3-lock/git-version.txt 2>/dev/null; test "$(git rev-parse HEAD)" = "$1"' \
+      sh "$COMMIT" >> "$OUT/logs/v3_tests.log" 2>&1 \
+      || { echo "refusing: image $TAG has no git, or git cannot read $REPO at $COMMIT (build docker/phase3/Dockerfile.v31)" >&2; exit 2; }
+    LEM2_REQUIRE_GIT=1 run 7200 v3_tests python -m pytest -p no:cacheprovider -q -rs tests/test_phase3.py tests/test_phase3_v3_exact.py \
       tests/test_phase3_v3_scheduler.py tests/test_phase3_v3_integration.py tests/test_phase3_v3_remote_audit.py \
       tests/test_phase3_v31_audit_recovery.py tests/test_phase3_v31_stage_profile.py tests/test_phase3_v31_cost_registry.py \
       tests/test_phase3_v31_defect_dotted_cache.py && \

@@ -1,0 +1,26 @@
+# Phase 3 V3.1 acceptance image (hotfix 2026-12-11): lem2-phase3:v1-20261203 + git, nothing else.
+#
+# Why: the V3.1 acceptance tests verify the compute fingerprint and the DEFECT-V31-01 declared equivalence against git
+# history (tests/test_phase3_v31_defect_dotted_cache.py, tests/test_phase3_v31_audit_recovery.py). The v1 image has no
+# git binary, which on 2026-12-11 produced 2 collection errors on the remote host. The Python environment is untouched
+# (no pip step): `pip freeze` of this image equals that of the base (checked by the launcher's acceptance preflight).
+#
+# Build on the remote host, after the base image exists (docker/phase3/Dockerfile):
+#   docker build --build-arg BASE=lem2-phase3:v1-20261203 -t lem2-phase3:v31-git-20261211 -f docker/phase3/Dockerfile.v31 docker/phase3
+# The installed git version is recorded in /opt/phase3-lock/git-version.txt and printed by the acceptance stage.
+ARG BASE=lem2-phase3:v1-20261203
+FROM ${BASE}
+
+USER root
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends 'git=1:2.39.*' \
+ && rm -rf /var/lib/apt/lists/* \
+ && dpkg-query -W -f='${Package}=${Version}\n' git > /opt/phase3-lock/git-version.txt \
+ && git --version
+USER spark
+WORKDIR /work
+# /work is the host checkout mounted read-only and owned by another uid: allow git to read it (read-only use only).
+ENV LEM2_PHASE3_IMAGE=lem2-phase3:v31-git-20261211 \
+    GIT_CONFIG_COUNT=1 \
+    GIT_CONFIG_KEY_0=safe.directory \
+    GIT_CONFIG_VALUE_0=/work

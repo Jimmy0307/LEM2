@@ -46,7 +46,10 @@ def test_dotted_dataset_loads_from_a_verified_fetch_cache():
 
 
 def _git(*args):
-    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, timeout=60)
+    try:
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, timeout=60)
+    except FileNotFoundError:                       # no git binary: skip with a reason instead of a collection error
+        return subprocess.CompletedProcess(["git", *args], 127, b"", b"git not installed")
 
 
 def test_path_is_unchanged_for_every_undotted_frozen_name():
@@ -63,7 +66,7 @@ def test_path_is_unchanged_for_every_undotted_frozen_name():
 
 
 @pytest.mark.skipif(_git("cat-file", "-e", S.DEFECT_V31_01_PRE_FIX_COMMIT).returncode != 0,
-                    reason="pre-fix commit not in this clone")
+                    reason="no git binary, or the pre-fix commit is not in this clone")
 def test_declared_equivalence_is_exactly_the_loader_path_change():
     """The pre-fix commit and this tree differ, among the compute sources, only in the declared two loader lines."""
     pre = S.DEFECT_V31_01_PRE_FIX_COMMIT
