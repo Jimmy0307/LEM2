@@ -1,4 +1,4 @@
-# V3 / V3.1 / V4 Version Reconciliation (2026-12-09)
+# V3 / V3.1 / V4 Version Reconciliation (2026-12-09; hotfix rows 2026-12-11)
 
 "Fingerprint" is the compute fingerprint from `phase3.audit_state.compute_fingerprint`: a SHA-256 over the frozen
 sources, the frozen source metadata and the Phase 3 compute modules. The test
@@ -19,6 +19,8 @@ recomputes it from git for every known producer.
 | a03c45b8 | **DEFECT-V31-01 fix (D2 option A), isolated**: loader path, declared equivalence | not on GitHub | **5012baf2…** |
 | a12a2417 | D3 verified batch deadline, D4 requeue approval, launcher deadline record and appended logs, acceptance runs V3.1 tests | not on GitHub | 5012baf2… |
 | (docs tip) | this closure: runbook, reconciliation, final registry, verdict | — | 5012baf2… |
+| (hotfix code) | **DEFECT-V31-02 fix**: arm attempt closed from its own checkpoint after a kill between save and end; git acceptance image `Dockerfile.v31`; launcher preflight. Branch `hotfix/phase3-v3.1-attempt-reconcile-20261211` | not on GitHub | 5012baf2… (unchanged: bookkeeping only) |
+| (hotfix docs) | `HOTFIX_20261211_ATTEMPT_RECONCILE.md`, runbook step 2/3 corrections, evidence | not on GitHub | 5012baf2… |
 | 8a6816ea | V4 experiment: bitset LEM2 and shadow harness, on 0674ea55 | not on GitHub | not a producer (V4 is never called by Phase 3 runs) |
 
 Full fingerprints:

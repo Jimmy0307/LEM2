@@ -2,14 +2,24 @@
 
 Status: **prepared, not executed.** None of the steps below has been run on the remote host.
 
-- Steps 1 and 2 are copy-only and may be done as soon as the user says so.
+Hotfix 2026-12-11 (branch `hotfix/phase3-v3.1-attempt-reconcile-20261211`, see `HOTFIX_20261211_ATTEMPT_RECONCILE.md`):
+- the code to run is now the **hotfix tip**: it fixes the attempt-history defect found by the remote acceptance run of
+  2026-12-11 and makes git part of the acceptance image;
+- step 2 is corrected (pristine log copy, exit 124 or 137, which open attempt it applies to);
+- step 3 builds the git image `lem2-phase3:v31-git-20261211` first.
+On 2026-12-11 the remote host already ran the V3.1 tests at 742af3f7 (`lem2-phase3:v31-git-20261209`, built by the
+operator). If that run used `$OUT_ROOT`, it appended to `logs/v3_tests.log` only; it stopped at the failing test, so
+`acceptance_v3/` was not rewritten. Step 1 is still required and still comes first.
+
+- Steps 1 and 2 compute nothing and may be done as soon as the user says so. Step 1 only copies; step 2 appends at
+  most one operator line to `$OUT_ROOT/BATCH_DEADLINES.jsonl` and changes nothing else.
 - Steps 3 onwards **start computation on the remote host**. They require the user's explicit go-ahead for each step.
   Approval of the V3.1 design (D1–D7, 2026-12-09) is not approval to run it.
 - The formal pilot, the 42-seed run and any change to `main` are out of scope.
 
 Fixed facts:
-- The code to run is the tip of branch `research/phase3-v3.1-audit-recovery-20261209`. The closure report gives the
-  exact SHA (`<V31_TIP>` below). The code commits are listed in `VERSION_RECONCILIATION.md`.
+- The code to run is the tip of branch `hotfix/phase3-v3.1-attempt-reconcile-20261211` (on top of V3.1 742af3f7).
+  The hotfix report gives the exact SHA (`<V31_TIP>` below). The code commits are listed in `VERSION_RECONCILIATION.md`.
 - The compute fingerprint is `5012baf2f47ac7477de7783620cb0e79301f451b58dbd88267d6f2d1552fbde1`. It is declared
   equivalent to `db0cbf67…`, the 528afd9e producer of the partial audit, for the DEFECT-V31-01 loader fix only.
 - Limits are unchanged: `run 86400` (24 h batch), arm timeout 3,600 s, job timeout 172,800 s, operator grace 120 s.
@@ -20,7 +30,7 @@ Variables used below (set them on the remote host):
 REPO=/path/to/LEM2           # the remote clone used for 528afd9e
 OUT_ROOT=/path/to/out        # the OUT root of the 12/08 audit: it contains v2_audit/, logs/, cache/
 V2_RUN_DIR=/path/to/v2_run   # the archived V2 pilot run (mounted read-only by the launcher)
-TAG=lem2-phase3:v1-20261203  # image tag used on 12/08
+TAG=lem2-phase3:v1-20261203  # image tag used on 12/08 (step 1 records its ID; steps 3+ use the git image below)
 ```
 
 ## Step 1: preserve and hand back the 12/08 state (copy only, before any V3.1 command)
@@ -54,31 +64,67 @@ What it must contain:
 
 ## Step 2: record the 12/08 batch-deadline exit (decision D3)
 
-The 528afd9e launcher wrote no deadline record. Without one, the arm attempt left open on 12/08 would be closed as
-`INTERRUPTED_UNCLASSIFIED`, which uses the arm's single retry. With the record below it is closed as `BATCH_DEADLINE`,
-which uses none. The attempt history is kept either way.
+The 528afd9e launcher wrote no deadline record. When V3.1 adopts the 12/08 OUT, every arm attempt the old runner left
+open (state `STARTED`, no `job_id`) is closed in this order; the attempt history is kept in every case:
+1. **its arm checkpoint was already written** (killed between writing the checkpoint and closing the attempt): closed
+   from that checkpoint with the arm's own outcome, `detail.reconciled_from_checkpoint`; the arm is reused, never
+   recomputed (hotfix 2026-12-11);
+2. **no checkpoint, and an operator deadline record below covers it**: closed as `BATCH_DEADLINE`, no retry used;
+3. **anything else**: closed by the runner as `INTERRUPTED_UNCLASSIFIED`, which uses the arm's single retry.
 
-Write the record only if the operator confirms that the 12/08 batch ended with **exit 124** from `timeout`. The time
-is the log file's last write:
+2a. List the open attempts **from the step 1 copy** (read-only; nothing in `$OUT_ROOT` is touched):
 
 ```
-L="$OUT_ROOT/logs/v3_audit_v2.log"
-printf '{"source":"OPERATOR_FROM_LAUNCHER_LOG","label":"v3_audit_v2","rc":124,"ended_utc":"%s","launcher_log_sha256":"%s","note":"2026-12-08 24 h batch deadline (528afd9e)"}\n' \
-  "$(date -u -r "$L" +%Y-%m-%dT%H:%M:%SZ)" "$(sha256sum "$L" | cut -d' ' -f1)" >> "$OUT_ROOT/BATCH_DEADLINES.jsonl"
+python3 - "$HAND/v2_audit/sample_v3" <<'PY'
+import json, sys, pathlib
+for p in sorted(pathlib.Path(sys.argv[1]).glob("checkpoints/*/arms/*.attempts.json")):
+    a = json.load(open(p))
+    if a and a[-1].get("state") == "STARTED" and not a[-1].get("job_id"):
+        ck = p.with_name(p.name[:-len(".attempts.json")] + ".json")
+        print(p.name, a[-1].get("started_utc"), "checkpoint-written" if ck.exists() else "no-checkpoint")
+PY
 ```
 
-- The `launcher_log_sha256` must equal the hash of `logs/v3_audit_v2.log` in the step 1 handoff.
-- Only attempts that started before `ended_utc` and were left open by the pre-V3.1 runner are closed this way.
-  Finalized arms (the 13 TIMEOUT and 5 design caps) are never touched or retried.
+If nothing is printed, or every line says `checkpoint-written`, no record is needed: skip 2b.
+
+2b. Write the record only if the operator confirms from the shell history or the terminal that the 12/08 batch was
+ended by `timeout`: **exit 124** (TERM) or **137** (KILL, 300 s after TERM). Put the confirmed code in `RC`. Any other
+exit, or no way to confirm it: write nothing (case 3 applies). The time and the hash are taken from the **step 1
+copy** of the log, never from `$OUT_ROOT/logs`, which any V3.1 `audit_v2` run appends to:
+
+```
+RC=124                                  # or 137: the confirmed exit code, nothing else
+L="$HAND/logs/v3_audit_v2.log"          # the pristine copy from step 1 (cp -a kept its mtime)
+printf '{"source":"OPERATOR_FROM_LAUNCHER_LOG","label":"v3_audit_v2","rc":%d,"ended_utc":"%s","launcher_log_sha256":"%s","note":"2026-12-08 24 h batch deadline (528afd9e); time = last write of the launcher log"}\n' \
+  "$RC" "$(date -u -r "$L" +%Y-%m-%dT%H:%M:%SZ)" "$(sha256sum "$L" | cut -d' ' -f1)" >> "$OUT_ROOT/BATCH_DEADLINES.jsonl"
+grep -c OPERATOR_FROM_LAUNCHER_LOG "$OUT_ROOT/BATCH_DEADLINES.jsonl"   # must print 1; never write a second one
+```
+
+- `launcher_log_sha256` must equal the line for `logs/v3_audit_v2.log` in `$HAND/HANDOFF_SHA256SUMS.txt`.
+- A record with any other `rc` is ignored by the code (`batch_deadline.read_log`).
+- Only attempts that started before `ended_utc` and have no checkpoint are closed as `BATCH_DEADLINE`. Finalized arms
+  (the 13 TIMEOUT and 5 design caps) are never touched or retried.
+- Include `BATCH_DEADLINES.jsonl` in the next handoff.
 
 ## Step 3: check out V3.1 and re-accept it (needs the user's go-ahead)
 
 ```
-git -C "$REPO" fetch origin research/phase3-v3.1-audit-recovery-20261209
+git -C "$REPO" fetch origin hotfix/phase3-v3.1-attempt-reconcile-20261211
 git -C "$REPO" checkout --detach <V31_TIP>
 test "$(git -C "$REPO" rev-parse HEAD)" = "<V31_TIP>" && test -z "$(git -C "$REPO" status --porcelain)" && echo OK
+# the acceptance image: the 12/08 image + git only (identical pip freeze); the launcher uses it by default
+docker build --build-arg BASE=lem2-phase3:v1-20261203 -t lem2-phase3:v31-git-20261211 \
+  -f "$REPO/docker/phase3/Dockerfile.v31" "$REPO/docker/phase3"
+diff <(docker run --rm lem2-phase3:v1-20261203 pip freeze) <(docker run --rm lem2-phase3:v31-git-20261211 pip freeze) \
+  && docker run --rm lem2-phase3:v31-git-20261211 cat /opt/phase3-lock/git-version.txt
 docker/phase3/remote_run_v3.sh acceptance "$OUT_ROOT" "$V2_RUN_DIR"
 ```
+
+The acceptance stage refuses (exit 2) if the image has no git or git cannot read the checkout at `<V31_TIP>`.
+A clone made with `git worktree` works: the launcher mounts its git directory read-only. Expected test summary in
+`logs/v3_tests.log`: no failures, and every `SKIPPED` line one of the reasons listed in
+`HOTFIX_20261211_ATTEMPT_RECONCILE.md` §4 (the OOM drill always; the cache-dependent tests only if `$OUT_ROOT/cache`
+lacks the acceptance datasets).
 
 The acceptance stage now includes the four `tests/test_phase3_v31_*.py` files.
 - The batch limits are unchanged: 7,200 s for the tests and 21,600 s for acceptance.

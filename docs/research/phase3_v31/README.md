@@ -24,3 +24,8 @@ Tests:
 
 The design of the audit state and the compatibility rules R1–R5 is documented in the `phase3/audit_state.py` module
 docstring. `evidence/` holds the CSV and JSON data behind the reports, with hashes in `SHA256SUMS`.
+
+## Hotfix 2026-12-11
+
+`HOTFIX_20261211_ATTEMPT_RECONCILE.md`: DEFECT-V31-02 (arm attempt vs arm checkpoint after a kill between save and
+end, found by the remote acceptance run), git in the acceptance image, skipped-test analysis, runbook step 2 fix.
