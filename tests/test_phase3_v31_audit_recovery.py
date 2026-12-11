@@ -573,40 +573,108 @@ def test_deadline_kill_at_deterministic_points(tmp_path, v2run, point, verified)
     assert all(a["state"] == "ENDED" for f in arm_p.parent.glob("*.attempts.json") for a in json.loads(f.read_text()))
 
 
-def _attempts_fixture(tmp_path, att, entry_attempts, status="OK", fclass=None, job_id="J"):
+IDENT = {"params_sha256": "p" * 64, "execution_version": "x", "evidence_mode": "lean"}
+STEM = "seed01__60_20_20__SOURCE__F2"
+
+
+def _attempts_fixture(tmp_path, att, entry_attempts, status="OK", fclass=None, arm="C0", rec_arm=None, ident=IDENT):
     arms = tmp_path / "checkpoints" / "DS" / "arms"
     arms.mkdir(parents=True)
-    ap = arms / "seed01__60_20_20__SOURCE__F2__C0.attempts.json"
+    ap = arms / f"{STEM}__{arm}.attempts.json"
     ap.write_text(json.dumps(att))
-    cp = arms / "seed01__60_20_20__SOURCE__F2__C0.json"
+    cp = arms / f"{STEM}__{arm}.json"
     if entry_attempts is not None:
-        cp.write_text(json.dumps({"ident": {}, "arm": "C0", "entry": {"status": status, "failure_class": fclass,
-                                                                      "attempts": entry_attempts}}))
+        cp.write_text(json.dumps({"ident": ident, "arm": rec_arm or arm,
+                                  "entry": {"status": status, "failure_class": fclass, "attempts": entry_attempts}}))
     return ap, cp
 
 
 def test_reconcile_only_with_checkpoint_evidence_from_the_open_attempt(tmp_path):
-    from phase3.attempt_reconcile import reconcile_attempt
-    opened = {"attempt": 1, "state": "STARTED", "job_id": "J"}
+    """Attempt identity, checkpoint identity, 'written by this attempt' and SHA-256 integrity must all hold;
+    otherwise nothing is written. The end time is never taken from a file mtime."""
+    from phase3.attempt_reconcile import ENDED_UTC_SOURCE, reconcile_attempt
+    opened = {"attempt": 1, "state": "STARTED", "job_id": "J", "started_utc": "2026-12-11T00:00:00+00:00"}
     ap, cp = _attempts_fixture(tmp_path / "a", [opened], {"n": 1, "classes": [None]})
+    os.utime(cp, (0, 0))                                               # a misleading mtime (1970) must not be used
     assert reconcile_attempt(ap, "J", "BATCH_DEADLINE") == cp.name
     a = json.loads(ap.read_text())
     assert len(a) == 1 and a[0]["state"] == "ENDED" and a[0]["outcome"] == "OK" and a[0]["failure_class"] is None
-    assert a[0]["detail"]["checkpoint_sha256"] == S.sha_file(cp) and a[0]["detail"]["end_unrecorded"]
+    d = a[0]["detail"]
+    assert d["checkpoint_sha256"] == S.sha_file(cp) and d["end_unrecorded"] and d["ended_utc_source"] == ENDED_UTC_SOURCE
+    assert not a[0]["ended_utc"].startswith("1970") and "mtime" not in json.dumps(a)
     before = ap.read_bytes()
     assert reconcile_attempt(ap, "J", "X") is None and ap.read_bytes() == before        # closed: never rewritten
-    timeout_entry = _attempts_fixture(tmp_path / "t", [opened], {"n": 1, "classes": [None]},
-                                      status="RESOURCE_BLOCKED: TIMEOUT>3600s", fclass="ARM_TIMEOUT")
-    assert reconcile_attempt(timeout_entry[0], "J")
-    assert json.loads(timeout_entry[0].read_text())[0]["failure_class"] == "ARM_TIMEOUT"
-    two = [{"attempt": 1, "state": "ENDED", "failure_class": "BATCH_DEADLINE"}, {**opened, "attempt": 2}]
-    for name, att, summ, job in (("nockpt", [opened], None, "J"),                     # no checkpoint: interrupted
-                                 ("older", two, {"n": 1, "classes": [None]}, "J"),    # written by another attempt
-                                 ("closedcls", [opened], {"n": 1, "classes": ["X"]}, "J"),
-                                 ("otherjob", [opened], {"n": 1, "classes": [None]}, "K")):
-        ap2, _ = _attempts_fixture(tmp_path / name, att, summ)
+
+    retried = [{"attempt": 1, "state": "ENDED", "failure_class": "BATCH_DEADLINE"}, {**opened, "attempt": 2}]
+    ok2 = _attempts_fixture(tmp_path / "ok2", retried, {"n": 2, "classes": ["BATCH_DEADLINE", None]})
+    assert reconcile_attempt(ok2[0], "J") and json.loads(ok2[0].read_text())[0]["failure_class"] == "BATCH_DEADLINE"
+    tmo = _attempts_fixture(tmp_path / "t", [opened], {"n": 1, "classes": [None]},
+                            status="RESOURCE_BLOCKED: TIMEOUT>3600s", fclass="ARM_TIMEOUT")
+    assert reconcile_attempt(tmo[0], "J")
+    assert json.loads(tmo[0].read_text())[0]["failure_class"] == "ARM_TIMEOUT"           # finalized as it was
+
+    cases = {
+        "no checkpoint (really interrupted)": dict(att=[opened], summ=None),
+        "checkpoint of an earlier attempt": dict(att=retried, summ={"n": 1, "classes": [None]}),
+        "earlier history differs": dict(att=retried, summ={"n": 2, "classes": ["KILLED_UNATTRIBUTED", None]}),
+        "checkpoint taken after close": dict(att=[opened], summ={"n": 1, "classes": ["X"]}),
+        "attempt of another job": dict(att=[opened], summ={"n": 1, "classes": [None]}, job="K"),
+        "attempt numbering broken": dict(att=[{**opened, "attempt": 3}], summ={"n": 1, "classes": [None]}),
+        "checkpoint of another arm": dict(att=[opened], summ={"n": 1, "classes": [None]}, rec_arm="C1"),
+        "checkpoint without run identity": dict(att=[opened], summ={"n": 1, "classes": [None]}, ident={}),
+        "already closed": dict(att=[{**opened, "state": "ENDED", "failure_class": "OPERATOR_INTERRUPT"}],
+                               summ={"n": 1, "classes": [None]}),
+    }
+    for name, c in cases.items():
+        ap2, _ = _attempts_fixture(tmp_path / name.replace(" ", "_"), c["att"], c["summ"], rec_arm=c.get("rec_arm"),
+                                   ident=c.get("ident", IDENT))
         before = ap2.read_bytes()
-        assert reconcile_attempt(ap2, job, "BATCH_DEADLINE") is None and ap2.read_bytes() == before, name
+        assert reconcile_attempt(ap2, c.get("job", "J"), "BATCH_DEADLINE") is None and ap2.read_bytes() == before, name
+
+    bad, _ = _attempts_fixture(tmp_path / "malformed", ["x", {**opened, "attempt": 2}], {"n": 2, "classes": [None, None]})
+    assert reconcile_attempt(bad, "J") is None                                            # refused, no crash
+    ro, _ = _attempts_fixture(tmp_path / "readonly", [opened], {"n": 1, "classes": [None]})
+    before = ro.read_bytes()
+    ro.parent.chmod(0o555)
+    try:
+        if not os.access(ro.parent, os.W_OK):                                             # (root ignores modes)
+            assert reconcile_attempt(ro, "J") is None and ro.read_bytes() == before      # write failed: not closed
+    finally:
+        ro.parent.chmod(0o755)
+
+    ap3, cp3 = _attempts_fixture(tmp_path / "otherrun", [opened], {"n": 1, "classes": [None]})
+    (cp3.parent / f"{STEM}__C1.json").write_text(json.dumps({"ident": {**IDENT, "params_sha256": "q" * 64},
+                                                             "arm": "C1", "entry": {"status": "OK"}}))
+    before = ap3.read_bytes()
+    assert reconcile_attempt(ap3, "J") is None and ap3.read_bytes() == before            # sibling of another run
+    (cp3.parent / f"{STEM}__C1.json").write_text(json.dumps({"ident": IDENT, "arm": "C1", "entry": {"status": "OK"}}))
+    assert reconcile_attempt(ap3, "J") == cp3.name                                        # same run: accepted
+
+
+@needs_cache
+def test_legacy_operator_interrupt_uses_no_retry_and_needs_no_deadline_record(tmp_path, v2run):
+    """The 12/08 remote state: the open arm was already closed ENDED / OPERATOR_INTERRUPT by the 528afd9e runner on
+    SIGTERM. No STARTED attempt remains, so no deadline record is needed and none is created; OPERATOR_INTERRUPT is
+    not retryable, so the arm is simply run again as attempt 2 and nothing is final."""
+    out, e, t_arm, k_arm = _make_legacy_out(tmp_path, v2run)
+    arms = out / "sample_v3" / "checkpoints" / e["dataset"].replace(":", "__", 1) / "arms"
+    stem = S.stem_of(e)
+    kp = arms / f"{stem}__{k_arm}.attempts.json"
+    att = json.loads(kp.read_text())
+    assert att[-1]["state"] == "STARTED"
+    att[-1].update(state="ENDED", ended_utc="2026-12-08T05:00:00+00:00", outcome="INTERRUPTED",
+                   failure_class="OPERATOR_INTERRUPT")
+    kp.write_text(json.dumps(att))
+    assert not (out / "BATCH_DEADLINES.jsonl").exists()
+    _audit(v2run, out, "--legacy-producer-commit", "528afd9e", check=0)
+    after = json.loads(kp.read_text())
+    assert [a["failure_class"] for a in after] == ["OPERATOR_INTERRUPT", None]
+    assert after[0] == att[0]                                          # the original record is kept byte-for-byte
+    assert json.loads((arms / f"{stem}__{k_arm}.json").read_text())["entry"]["status"] == "OK"
+    assert not (out / "BATCH_DEADLINES.jsonl").exists()                # nothing invented to complete the procedure
+    rep = _report(out)
+    assert rep["adoption"]["batch_deadline_closed_attempts"] == [] and rep["adoption"]["reconciled_legacy_attempts"] == []
+    assert rep["status"] == "COMPATIBLE" and rep["integrity"]["pass"]
 
 
 @needs_cache
