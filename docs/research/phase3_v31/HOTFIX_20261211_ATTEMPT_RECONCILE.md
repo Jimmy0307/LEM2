@@ -57,11 +57,18 @@ New module `phase3/attempt_reconcile.py` (bookkeeping only; not in `COMPUTE_GLOB
 - the last attempt is `STARTED`;
 - the arm checkpoint exists and parses, and its `entry.attempts` summary has `n` = number of attempts and `None` as
   the last class, i.e. it was written by this very attempt;
-- the attempt belongs to the job being reconciled (pre-V3.1: to no job).
+- attempt identity: its number equals its position, and it belongs to the job being reconciled (pre-V3.1: to no
+  job);
+- checkpoint identity: the checkpoint's `arm` is this arm and its run `ident` is non-empty and equal to that of every
+  other arm checkpoint of the same budget;
+- the checkpoint's recorded history of the earlier attempts equals the attempts file (classes[:-1]);
+- integrity: the SHA-256 recorded is of the very bytes checked, re-verified (with the attempts file) right before
+  the write. Any failed condition writes nothing.
 
 It is then closed exactly as `ArmStore.end` would have closed it: outcome = the entry's status, failure class = the
-entry's class (`None`, or `ARM_TIMEOUT` etc. for a finalized arm). `ended_utc` = the checkpoint's mtime (marked
-`ended_utc_source`); `detail` records the checkpoint name and SHA-256, `end_unrecorded: true` and the class of the kill
+entry's class (`None`, or `ARM_TIMEOUT` etc. for a finalized arm). The real end time was never recorded and is not
+reconstructed: no file mtime is used; `ended_utc` is the reconciliation time, stated in `detail.ended_utc_source`.
+`detail` records the checkpoint name and SHA-256, `end_unrecorded: true` and the class of the kill
 that hit the job. Nothing is recomputed, no attempt is added, no closed attempt is rewritten. Otherwise the attempt is
 left to the existing interruption path unchanged.
 
@@ -114,40 +121,41 @@ Coverage that the remote acceptance cannot provide, and where it is verified ins
 
 ## 5. Legacy deadline runbook (step 2) corrections
 
-`REMOTE_RESUME_RUNBOOK.md` step 2:
-- time and hash are taken from the **pristine step 1 copy** of `logs/v3_audit_v2.log`, not the live log, which any
-  V3.1 `audit_v2` run appends to;
-- exit **124 or 137** (`timeout -s TERM -k 300`), the confirmed one; other exit codes are ignored by the code;
-- 2a lists the open attempts from the copy and says which need no record (checkpoint already written: closed from the
-  checkpoint by this hotfix);
-- at most one operator line; the header no longer calls step 2 copy-only.
+`REMOTE_RESUME_RUNBOOK.md` step 2 (revised again before the push, 2026-12-11):
+- decided by attempt **state** from the step 1 copy; **no file mtime is used** as a deadline end time (neither the
+  live log, nor its copy, nor a checkpoint);
+- the reported 12/08 state (F2G `ENDED / OPERATOR_INTERRUPT`) needs **no record**: `OPERATOR_INTERRUPT` is not
+  retryable, so no retry is used; no `BATCH_DEADLINES.jsonl` is created to complete the procedure
+  (`test_legacy_operator_interrupt_uses_no_retry_and_needs_no_deadline_record`);
+- a `STARTED` attempt without checkpoint: stop; a record only with the user's approval and an attested end-time
+  source, exit 124 or 137; otherwise it uses its retry, on record.
 Step 3 builds and checks the git image before acceptance.
 
 ## 6. Tests
 
-All at the hotfix tree (code identical to the hotfix code commit).
+Final, at the pushed tree (after the pre-push tightening). The earlier runs at 86d89510 are kept as evidence too.
 
-| Run | Result | Log |
+| Run | Result | Log (`evidence/tests/`) |
 |---|---|---|
 | Reproduction on the unfixed code (742af3f7 + new test) | `after_save` 2 failed (remote symptom), `after_start` 2 passed | §2 |
-| Reap-path tests on the unfixed scheduler | 2 failed (`reconciled_arm_attempts` missing; attempt closed as interrupted) | — |
-| Deterministic kill-point tests, fixed code, 3 repeats | 4 passed × 3 | `evidence/tests/hotfix_20261211_final.log` |
-| Full Phase 3 suite, local venv (9 files) | **526 passed, 2 skipped**, 10 min 40 s | `evidence/tests/full_suite_tests_phase3_hotfix_20261211.log` |
-| Acceptance test files in `lem2-phase3:v31-git-20261211`, `--network none`, read-only `/work`, `LEM2_REQUIRE_GIT=1` | **500 passed, 28 skipped**, 0 failed, 14 min | `evidence/tests/container_acceptance_files_hotfix_20261211.log` |
-| Scheduler tests (incl. 2 new reap-path tests) | 21 passed, 1 skipped | in the full suite |
-| Protected paths vs 742af3f7 (`roughset`, `fedrs`, `harness`, `phase3/config.py`, `runner.py`, `armstore.py`, `loader.py`, `exec_config.py`, `phase3/remote`, `phase3/data`) | no difference | `evidence/tests/hotfix_20261211_final.log` |
+| Reap-path tests on the unfixed scheduler | 2 failed | — |
+| Deterministic kill-point tests, 3 repeats | 4 passed × 3 | `hotfix_prepush_20261211.log` |
+| Full Phase 3 suite, local venv (9 files) | **527 passed, 2 skipped** (OOM drill; require-git check, acceptance only), 10 min 56 s | `full_suite_tests_phase3_hotfix_prepush_20261211.log` |
+| Acceptance test files in `lem2-phase3:v31-git-20261211`, `--network none`, read-only `/work`, `LEM2_REQUIRE_GIT=1` | **501 passed, 28 skipped** (structural, §4), 0 failed, 14 min | `container_acceptance_files_hotfix_prepush_20261211.log` |
+| Protected paths vs 742af3f7 (`roughset`, `fedrs`, `harness`, `phase3/config.py`, `runner.py`, `armstore.py`, `loader.py`, `exec_config.py`, `phase3/remote`, `phase3/data`) | no difference | `hotfix_prepush_20261211.log` |
 | Compute fingerprint | `5012baf2…`, unchanged | same |
+| At 86d89510 (before the pre-push tightening) | local 526 passed / 2 skipped; container 500 passed / 28 skipped | `*_hotfix_20261211.log` |
 
-Not run: the 6 h `acceptance_v3` stage and the OOM drill container (both unchanged by this hotfix; they run in the
-remote re-acceptance).
+Not run: the 6 h `acceptance_v3` stage and the OOM drill container (unchanged; they run in the remote re-acceptance).
 
-## 7. Independent review
+## 7. Independent reviews
 
-A separate reviewer agent read the diff without the author's conclusions: 0 CRITICAL, 0 HIGH, 5 MEDIUM, 6 LOW;
-verdict APPROVE. Addressed: reconcile on every non-zero exit (M1), reap-path tests (M2), runbook header (M3), this
-report (M4), launcher image preflight message (M5), fault-injection marker claimed atomically and processes always
-killed (L2), `safe.directory` narrowed from `*` to `/work` (L5). Accepted as is: `ended_utc` from the checkpoint mtime
-(labelled), Dockerfile pinned to bookworm's git series (fails closed elsewhere), bash ≥ 4.4 already required.
+Two separate reviewer agents read the code without the author's conclusions; both found 0 CRITICAL and 0 HIGH. All
+findings and their dispositions: `evidence/review/HOTFIX_20261211_CODE_REVIEW.md`.
+- Review 1 (whole diff): APPROVE; 5 MEDIUM and 3 LOW fixed, the rest accepted with reasons.
+- Review 2 (tightened evidence rule, adversarial): no way found to close an interrupted or unrelated attempt; write
+  failure and malformed file now mean "not reconciled" (fixed); concurrent writers on one arm documented as a limit
+  (binding would change `runner.py`, inside the frozen fingerprint).
 
 ## 8. Not done (out of scope or needs authorization)
 

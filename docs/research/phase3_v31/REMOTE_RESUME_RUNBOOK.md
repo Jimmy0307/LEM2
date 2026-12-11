@@ -5,14 +5,15 @@ Status: **prepared, not executed.** None of the steps below has been run on the 
 Hotfix 2026-12-11 (branch `hotfix/phase3-v3.1-attempt-reconcile-20261211`, see `HOTFIX_20261211_ATTEMPT_RECONCILE.md`):
 - the code to run is now the **hotfix tip**: it fixes the attempt-history defect found by the remote acceptance run of
   2026-12-11 and makes git part of the acceptance image;
-- step 2 is corrected (pristine log copy, exit 124 or 137, which open attempt it applies to);
+- step 2 is corrected: decided by attempt state, no file mtime used, no record when no `STARTED` attempt is
+  left (the reported 12/08 state);
 - step 3 builds the git image `lem2-phase3:v31-git-20261211` first.
 On 2026-12-11 the remote host already ran the V3.1 tests at 742af3f7 (`lem2-phase3:v31-git-20261209`, built by the
 operator). If that run used `$OUT_ROOT`, it appended to `logs/v3_tests.log` only; it stopped at the failing test, so
 `acceptance_v3/` was not rewritten. Step 1 is still required and still comes first.
 
-- Steps 1 and 2 compute nothing and may be done as soon as the user says so. Step 1 only copies; step 2 appends at
-  most one operator line to `$OUT_ROOT/BATCH_DEADLINES.jsonl` and changes nothing else.
+- Steps 1 and 2 compute nothing and may be done as soon as the user says so. Step 1 only copies; step 2 reads
+  the copy and normally writes nothing (an operator record only with the user's explicit approval).
 - Steps 3 onwards **start computation on the remote host**. They require the user's explicit go-ahead for each step.
   Approval of the V3.1 design (D1–D7, 2026-12-09) is not approval to run it.
 - The formal pilot, the 42-seed run and any change to `main` are out of scope.
@@ -62,49 +63,51 @@ What it must contain:
 - `logs/v3_audit_v2.log`;
 - the commit, image and hash files.
 
-## Step 2: record the 12/08 batch-deadline exit (decision D3)
+## Step 2: open arm attempts of the 12/08 audit (decision D3; normally nothing to write)
 
-The 528afd9e launcher wrote no deadline record. When V3.1 adopts the 12/08 OUT, every arm attempt the old runner left
-open (state `STARTED`, no `job_id`) is closed in this order; the attempt history is kept in every case:
-1. **its arm checkpoint was already written** (killed between writing the checkpoint and closing the attempt): closed
-   from that checkpoint with the arm's own outcome, `detail.reconciled_from_checkpoint`; the arm is reused, never
-   recomputed (hotfix 2026-12-11);
-2. **no checkpoint, and an operator deadline record below covers it**: closed as `BATCH_DEADLINE`, no retry used;
-3. **anything else**: closed by the runner as `INTERRUPTED_UNCLASSIFIED`, which uses the arm's single retry.
+When V3.1 adopts the 12/08 OUT, an arm attempt is handled by its **state**, never by a time stamp:
+- `ENDED` with `OPERATOR_INTERRUPT` (the 528afd9e runner caught the deadline SIGTERM and closed it): kept as is.
+  `OPERATOR_INTERRUPT` is not retryable (`armstore.RETRYABLE`), so it uses **no retry**; the arm runs again as
+  attempt 2. This is the reported state of the 12/08 open arm (F2G).
+- `STARTED` and its arm checkpoint was already written: closed from that checkpoint (hotfix 2026-12-11), arm reused.
+- `STARTED`, no checkpoint, no deadline record: closed as `INTERRUPTED_UNCLASSIFIED`, which uses the arm's retry.
 
-2a. List the open attempts **from the step 1 copy** (read-only; nothing in `$OUT_ROOT` is touched):
+2a. List every arm whose last attempt is not a normal end, **from the step 1 copy** (read-only):
 
 ```
 python3 - "$HAND/v2_audit/sample_v3" <<'PY'
 import json, sys, pathlib
 for p in sorted(pathlib.Path(sys.argv[1]).glob("checkpoints/*/arms/*.attempts.json")):
     a = json.load(open(p))
-    if a and a[-1].get("state") == "STARTED" and not a[-1].get("job_id"):
+    last = a[-1] if a else {}
+    if last.get("state") == "STARTED" or last.get("failure_class") in ("OPERATOR_INTERRUPT", "INTERRUPTED_UNCLASSIFIED"):
         ck = p.with_name(p.name[:-len(".attempts.json")] + ".json")
-        print(p.name, a[-1].get("started_utc"), "checkpoint-written" if ck.exists() else "no-checkpoint")
+        print(p.name, last.get("state"), last.get("failure_class"), "job=" + str(last.get("job_id") or "-"),
+              "checkpoint-written" if ck.exists() else "no-checkpoint")
 PY
 ```
 
-If nothing is printed, or every line says `checkpoint-written`, no record is needed: skip 2b.
+2b. Decide from that list:
+- **No `STARTED` line** (expected: F2G shows `ENDED OPERATOR_INTERRUPT`): write **nothing**. Do not create
+  `$OUT_ROOT/BATCH_DEADLINES.jsonl` and do not add a record to complete the procedure. Go to step 3.
+- `STARTED ... checkpoint-written` only: write nothing; the hotfix closes it from the checkpoint.
+- `STARTED ... no-checkpoint`: **stop and hand the list to the user.** A deadline record for it may be written only
+  with the user's explicit approval, and only with an end time from an independent, attested source (for example
+  the operator's terminal record of when the batch was started, plus the 86,400 s limit). **No file mtime is
+  evidence** of the deadline end: not of `logs/v3_audit_v2.log`, not of its step 1 copy, not of any checkpoint
+  (copies, archives and later appends all change or preserve mtimes arbitrarily). Without such a source, write
+  nothing; the attempt then uses its one retry, which the attempt history records.
 
-2b. Write the record only if the operator confirms from the shell history or the terminal that the 12/08 batch was
-ended by `timeout`: **exit 124** (TERM) or **137** (KILL, 300 s after TERM). Put the confirmed code in `RC`. Any other
-exit, or no way to confirm it: write nothing (case 3 applies). The time and the hash are taken from the **step 1
-copy** of the log, never from `$OUT_ROOT/logs`, which any V3.1 `audit_v2` run appends to:
+If a record is approved, it has this form (one line; `ENDED_UTC` and `ENDED_UTC_SOURCE` from the attested source,
+`RC` 124 or 137 as confirmed; any other `rc` is ignored by `batch_deadline.read_log`):
 
 ```
-RC=124                                  # or 137: the confirmed exit code, nothing else
-L="$HAND/logs/v3_audit_v2.log"          # the pristine copy from step 1 (cp -a kept its mtime)
-printf '{"source":"OPERATOR_FROM_LAUNCHER_LOG","label":"v3_audit_v2","rc":%d,"ended_utc":"%s","launcher_log_sha256":"%s","note":"2026-12-08 24 h batch deadline (528afd9e); time = last write of the launcher log"}\n' \
-  "$RC" "$(date -u -r "$L" +%Y-%m-%dT%H:%M:%SZ)" "$(sha256sum "$L" | cut -d' ' -f1)" >> "$OUT_ROOT/BATCH_DEADLINES.jsonl"
-grep -c OPERATOR_FROM_LAUNCHER_LOG "$OUT_ROOT/BATCH_DEADLINES.jsonl"   # must print 1; never write a second one
+printf '{"source":"OPERATOR_FROM_LAUNCHER_LOG","label":"v3_audit_v2","rc":%d,"ended_utc":"%s","ended_utc_source":"%s","launcher_log_sha256":"%s","approved_by":"%s"}\n' \
+  "$RC" "$ENDED_UTC" "$ENDED_UTC_SOURCE" "$(sha256sum "$HAND/logs/v3_audit_v2.log" | cut -d' ' -f1)" "$APPROVED_BY" \
+  >> "$OUT_ROOT/BATCH_DEADLINES.jsonl"
 ```
 
-- `launcher_log_sha256` must equal the line for `logs/v3_audit_v2.log` in `$HAND/HANDOFF_SHA256SUMS.txt`.
-- A record with any other `rc` is ignored by the code (`batch_deadline.read_log`).
-- Only attempts that started before `ended_utc` and have no checkpoint are closed as `BATCH_DEADLINE`. Finalized arms
-  (the 13 TIMEOUT and 5 design caps) are never touched or retried.
-- Include `BATCH_DEADLINES.jsonl` in the next handoff.
+Finalized arms (the 13 TIMEOUT and 5 design caps) are never touched or retried in any case.
 
 ## Step 3: check out V3.1 and re-accept it (needs the user's go-ahead)
 
