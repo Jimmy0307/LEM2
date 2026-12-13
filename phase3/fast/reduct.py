@@ -171,7 +171,7 @@ def frozen_subset_count(k: int, s_star: int) -> int:
     return sum(comb(k, s) for s in range(0, s_star + 1))
 
 
-def select_minimum_reduct_fast(df: pd.DataFrame, features: Sequence[str], target: str,
+def _select_minimum_reduct_v3(df: pd.DataFrame, features: Sequence[str], target: str,
                                selection: str = "LEXICOGRAPHIC_FIRST", core_pruning: bool = True,
                                stats: Optional[ReductStats] = None) -> ReductSelectionResult:
     """Drop-in for ``roughset.reduct.select_minimum_reduct`` (identical ReductSelectionResult)."""
@@ -275,3 +275,11 @@ def verify_compression(df: pd.DataFrame, features: Sequence[str], target: str) -
     out["pos_full"] = PosOracle(t, ReductStats()).pos(tuple(range(len(feats)))) == _positive_region_size(df, feats, target)
     out["ok"] = all(v for k, v in out.items() if isinstance(v, bool))
     return out
+
+
+def select_minimum_reduct_fast(df, features, target, selection="LEXICOGRAPHIC_FIRST", core_pruning=True, stats=None):
+    """Candidate dispatcher: keep V3 for <=16; exact lazy clauses for wider tables."""
+    if len(features) <= 16:
+        return _select_minimum_reduct_v3(df, features, target, selection, core_pruning, stats)
+    from .wide_exact import select_minimum_reduct_wide
+    return select_minimum_reduct_wide(df, features, target, selection, core_pruning, stats)

@@ -18,8 +18,8 @@ from dataclasses import asdict, dataclass, fields, replace
 
 from . import config as C
 
-EXECUTION_VERSION = "phase3-v3-exec-20261207"
-AMENDMENT = "A5"
+EXECUTION_VERSION = "phase3-v4-wide-diagnostic-20261213"
+AMENDMENT = "EXPERIMENTAL_WIDE_NOT_APPROVED_PREREGISTRATION"
 V2_PARAMS_SHA256 = "a55bfdfb58914525ddaa530af28f16009111c4ade69e82df8b02b711d363157c"
 
 # Classification of the frozen config.params() keys (A5 §2). Every key must be in exactly one class.

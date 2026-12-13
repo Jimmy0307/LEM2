@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 
-PREREG_VERSION = "phase3-feature-iid-v2-20261204"
+PREREG_VERSION = "phase3-wide-diagnostic-20261213"
 SELECTION_SEED = 20261203                 # DATASET50 selection (select_dataset50.py)
 ORDERING_SEED = 20261203                  # RANDOM ordering / NOISE values: default_rng([ORDERING_SEED, seed, stream])
 SEEDS_PILOT = tuple(range(1, 11))         # 10-seed pilot
@@ -24,7 +24,7 @@ N_CLIENTS = 3
 VARIANTS = ("A_ALL_RULES", "B2_TRUE_AS_FALLBACK")
 PRIMARY_POLICY = "STANDARD_VOTING"
 # Exact minimum-cardinality reduct: attempted only up to this many condition attributes; larger -> RESOURCE_BLOCKED
-MAX_EXACT_FEATURES = 16
+MAX_EXACT_FEATURES = 54
 MODEL_TIMEOUT_SECONDS_LOCAL = 600
 MODEL_TIMEOUT_SECONDS_REMOTE = 3600
 MODEL_MEMORY_GIB_LOCAL = 2
