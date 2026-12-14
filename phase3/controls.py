@@ -27,14 +27,15 @@ from fedrs.predict import POLICIES, build_context, candidate_profile, match_matr
 from harness.components import SplitManager, partition
 from harness.contracts import DatasetHandle
 from roughset.evaluation import majority_class_from_clients
-from roughset.pipeline import induce_lem2_on_reduct
+from v4.lem2_bitset import induce_lem2_on_reduct
 from roughset.reduct import select_minimum_reduct
 from roughset.reduct_fast import greedy_pos
 
 from .evidence import correct_by_state, state_counts
 from .config import CONTROLS, DISCRETIZER, MAX_EXACT_FEATURES, VARIANTS
 from .exec_config import OPTS
-from .fast.greedy import cache_entries_for, greedy_pos_iter
+from .fast.greedy import cache_entries_for
+from .fast.greedy_compressed import greedy_pos_compressed as greedy_pos_iter
 from .fast.induce import induce_federation_fast, lem2_frame
 from .fast.predict import SupportBitsets, resolve_policies
 from .fast.reduct import ReductStats, reduct_input_key, select_minimum_reduct_fast

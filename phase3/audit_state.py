@@ -67,7 +67,7 @@ EXIT_REFUSED = 2
 COMPUTE_GLOBS = ("roughset/**/*.py", "fedrs/**/*.py", "harness/**/*.py", "phase3/config.py", "phase3/controls.py",
                  "phase3/runner.py", "phase3/loader.py", "phase3/orderings.py", "phase3/evidence.py",
                  "phase3/parity.py", "phase3/exec_config.py", "phase3/armstore.py", "phase3/resources.py",
-                 "phase3/fast/*.py", "phase3/data/FROZEN_SOURCES_186.json")
+                 "phase3/fast/*.py", "v4/*.py", "phase3/data/FROZEN_SOURCES_186.json")
 # Commits whose compute fingerprint was verified locally (tests/test_phase3_v31_audit_recovery.py recomputes it from
 # git for every entry). 528afd9e is the remote audit commit that produced the 2026-12-07/08 partial audit.
 V3_COMPUTE_FINGERPRINT = "db0cbf67f0f23f8ad1c4eaa2d6abd1497fc78cdc3a8d4b885eaa2a5a75645b32"

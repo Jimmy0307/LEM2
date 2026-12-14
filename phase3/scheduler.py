@@ -692,6 +692,8 @@ def main(argv=None):
         raise SystemExit("contract was frozen for different analysis parameters")
     if contract.get("execution_version") != EXECUTION_VERSION:
         raise SystemExit(f"contract is for execution version {contract.get('execution_version')!r}, code is {EXECUTION_VERSION}")
+    if a.stage in ("pilot", "full"):
+        raise SystemExit("diagnostic candidate: formal pilot/full disabled")
     if a.stage in ("pilot", "full") and not a.plan_only:
         acc = Path(contract["acceptance_record"])
         rec = json.loads(acc.read_text()) if acc.exists() else {}

@@ -15,7 +15,7 @@ from typing import Dict, Mapping, Sequence
 import pandas as pd
 
 from fedrs.induce import LocalModel, beta_positive_mask
-from roughset.pipeline import induce_lem2_on_reduct
+from v4.lem2_bitset import induce_lem2_on_reduct
 from roughset.reduct import select_minimum_reduct
 
 from .reduct import ReductStats, select_minimum_reduct_fast
