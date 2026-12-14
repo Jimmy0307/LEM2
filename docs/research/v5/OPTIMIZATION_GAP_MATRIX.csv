@@ -1,0 +1,9 @@
+area,v3_local_evidence,v4_spark_status,v5_status
+Exact POS,"Compressed patterns; prefix partitions; core pruning","Wide solver unavailable","NOT_IMPLEMENTED"
+Reduct persistence,"Selected result only in finished arm","Not inspected","NOT_IMPLEMENTED"
+LEM2 induction,"Frozen induction; experimental bitset separate branch","Actual census backend unknown","NOT_IMPLEMENTED"
+Enumeration,"All minimum candidates held in memory while searching","Not inspected","NOT_IMPLEMENTED"
+Checkpoints,"Atomic arm and attempt checkpoints","Not inspected","NOT_IMPLEMENTED"
+Recovery,"Arm scope results are selected-only","Census unavailable","PARTIAL: local read-only inventory"
+Hardware,"Local laptop hardware only","Spark not inspected","BLOCKED"
+Benchmark,"No V5 benchmark","V4 comparison unavailable","NOT_RUN"

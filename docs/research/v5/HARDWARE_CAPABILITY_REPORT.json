@@ -1,0 +1,19 @@
+{
+  "status": "PARTIAL",
+  "target_spark": "UNAVAILABLE",
+  "census": "UNKNOWN",
+  "local_host": {
+    "os": "Microsoft Windows NT 10.0.26300.0",
+    "physical_memory_bytes": 34070192128,
+    "physical_cores": 24,
+    "logical_processors": 32,
+    "cpu": "Intel(R) Core(TM) i9-14900HX",
+    "memory_bandwidth": "NOT_MEASURED",
+    "gpu_memory_mib": 8151,
+    "driver": "616.92",
+    "architecture": "AMD64",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "python": "3.14.2",
+    "cuda_toolchain": "NOT_CHECKED"
+  }
+}
