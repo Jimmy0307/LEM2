@@ -3,5 +3,6 @@
 docs/research/redesign_20261116/** text=auto eol=lf
 docs/research/teacher_dashboard/data/redesign_20261116/** text=auto eol=lf
 docs/research/teacher_dashboard/redesign/** text=auto eol=lf
+docs/research/v5/** text eol=lf
 *.parquet binary
 *.gz binary

@@ -1,9 +1,9 @@
 area,v3_local_evidence,v4_spark_status,v5_status
 Exact POS,"Compressed patterns; prefix partitions; core pruning","Wide lazy clause solver above 16 features","NOT_IMPLEMENTED: new solver"
-Reduct persistence,"Selected result only in finished arm","Same arm-level persistence","PARTIAL: prepared table checkpoint API"
+Reduct persistence,"Selected result only in finished arm","Same arm-level persistence","PARTIAL: scoped atomic exact and greedy checkpoints"
 LEM2 induction,"Frozen induction; experimental bitset separate branch","Bitset import in configured Census path","NOT_IMPLEMENTED: new optimization"
 Enumeration,"All minimum candidates held in memory while searching","Wide minimum candidates held in memory","NOT_IMPLEMENTED: streaming or resume"
-Checkpoints,"Atomic arm and attempt checkpoints","No verified independent reduct checkpoint","PARTIAL: prepared table reduct checkpoint"
-Recovery,"Arm scope results are selected-only","Census snapshot inventoried only at job level","PARTIAL: local read-only inventory"
+Checkpoints,"Atomic arm and attempt checkpoints","No verified independent reduct checkpoint","PARTIAL: scope-level completed checkpoint resume"
+Recovery,"Arm scope results are selected-only","Read-only Census arm inventory recovered","PARTIAL: no complete candidate sets or safe deduplication"
 Hardware,"Local laptop hardware only","Basic Spark capability inspected","PARTIAL: bandwidth and resource authorization unknown"
 Benchmark,"No V5 benchmark","V4 tests passed locally","NOT_RUN: speed comparison"

@@ -1,4 +1,5 @@
 import json
+import base64
 import subprocess
 import sys
 
@@ -21,9 +22,19 @@ def test_checkpoint_all_minima_and_no_overwrite(tmp_path):
     rec = json.loads(path.read_text(encoding="utf-8"))
     assert rec["result"]["candidate_reducts"] == [["a"], ["b"]]
     assert rec["full_positive_region_size"] == 4
+    assert list(np.unpackbits(np.frombuffer(base64.b64decode(rec["full_positive_region"]["data"]), dtype=np.uint8),
+                              bitorder="little")[:4]) == [1, 1, 1, 1]
     assert rec["enumeration_complete"] is True
     with pytest.raises(FileExistsError):
         compute_checkpoint(df, ["b", "a"], "y", path, CONTEXT)
+    assert compute_checkpoint(df, ["b", "a"], "y", path, CONTEXT, resume=True) == result
+    changed = dict(CONTEXT, training_scope="different-client")
+    with pytest.raises(ValueError, match="resume refused"):
+        compute_checkpoint(df, ["b", "a"], "y", path, changed, resume=True)
+    rec["result"]["candidate_count"] = 100
+    path.write_text(json.dumps(rec), encoding="utf-8")
+    with pytest.raises(ValueError, match="resume refused"):
+        compute_checkpoint(df, ["b", "a"], "y", path, CONTEXT, resume=True)
 
 
 def test_inconsistent_table_and_failure_is_not_checkpointed(tmp_path):
@@ -32,6 +43,9 @@ def test_inconsistent_table_and_failure_is_not_checkpointed(tmp_path):
     result = compute_checkpoint(df, ["a", "b"], "y", path, CONTEXT)
     assert result == select_minimum_reduct(df, ["a", "b"], "y")
     assert json.loads(path.read_text())["full_positive_region_size"] == 1
+    rec = json.loads(path.read_text())
+    assert list(np.unpackbits(np.frombuffer(base64.b64decode(rec["full_positive_region"]["data"]), dtype=np.uint8),
+                              bitorder="little")[:3]) == [0, 0, 1]
     with pytest.raises(ValueError):
         compute_checkpoint(df, ["a"], "y", tmp_path / "bad.json", {})
     assert not (tmp_path / "bad.json").exists()
@@ -45,6 +59,13 @@ def test_randomized_checkpoint_matches_exhaustive_reference(tmp_path):
         features = ["z", "b", "a"]
         result = compute_checkpoint(df, features, "y", tmp_path / f"{n}.json", CONTEXT)
         assert result == select_minimum_reduct(df, features, "y")
+
+
+@pytest.mark.parametrize("values", [[None, "a", None, "b"], pd.Categorical([None, "a", None, "b"])])
+def test_missing_values_preserve_positive_region_membership(tmp_path, values):
+    df = pd.DataFrame({"a": values, "y": ["0", "1", "0", "1"]})
+    result = compute_checkpoint(df, ["a"], "y", tmp_path / "missing.json", CONTEXT)
+    assert result == select_minimum_reduct(df, ["a"], "y")
 
 
 def test_prepared_parquet_cli(tmp_path):

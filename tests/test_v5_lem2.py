@@ -1,0 +1,35 @@
+import random
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from phase3.v5_lem2 import induce_lem2, induce_lem2_on_reduct
+from v4.lem2_bitset import induce_lem2 as reference
+from v4.lem2_bitset import induce_lem2_on_reduct as reference_reduct
+from v4.shadow import canonical
+
+
+@pytest.mark.parametrize("seed", range(80))
+def test_reused_partition_matches_v4_rules(seed):
+    rng = random.Random(seed)
+    n = rng.randrange(1, 65)
+    frame = pd.DataFrame({f"x{i}": [rng.choice(["a", "b", "c", np.nan]) for _ in range(n)] for i in range(3)})
+    frame["y"] = [rng.choice(["0", "1", "2"]) for _ in range(n)]
+    if seed % 2:
+        frame["x1"] = pd.Categorical(frame["x1"])
+    frame.index = np.arange(n) + 101
+    cols = ["x2", "x0", "x1"]
+    try:
+        wanted = canonical(reference(frame, cols, "y", source="test"))
+    except Exception as exc:
+        with pytest.raises(type(exc)):
+            induce_lem2(frame, cols, "y", source="test")
+    else:
+        assert canonical(induce_lem2(frame, cols, "y", source="test")) == wanted
+
+
+@pytest.mark.parametrize("decisions", [[], ["0", "0"], ["0", "1"]])
+def test_empty_reduct(decisions):
+    frame = pd.DataFrame({"y": decisions})
+    assert canonical(induce_lem2_on_reduct(frame, [], "y")) == canonical(reference_reduct(frame, [], "y"))

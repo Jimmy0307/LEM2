@@ -1,0 +1,12 @@
+{
+  "execution_version": "phase3-v5-reduct-only-local-smoke-1",
+  "mode": "LOCAL_SMOKE_EXPERIMENTAL",
+  "formal_acceptance": "NOT_GRANTED",
+  "max_rows": 2000,
+  "max_original_features": 24,
+  "max_jobs": 400,
+  "max_workers": 1,
+  "max_seconds_per_job": 600,
+  "max_rss_gib": 2,
+  "note": "Experimental local smoke only; sampled RSS monitoring is not a hard OS memory limit. No pilot, full experiment or Census modification is authorized."
+}
