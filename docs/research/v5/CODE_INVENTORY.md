@@ -1,4 +1,6 @@
-# Code inventory: provisional V3.1 baseline
+# Code inventory: original V3.1 baseline
+
+The table below records the initial V3.1 inspection. V4 was later retrieved and merged; see `SPARK_READONLY_STATUS.md` for the verified V4 path and `KNOWN_LIMITATIONS.md` for outstanding work.
 
 | Path | Observed role |
 | --- | --- |

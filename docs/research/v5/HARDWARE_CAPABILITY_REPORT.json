@@ -1,7 +1,29 @@
 {
   "status": "PARTIAL",
-  "target_spark": "UNAVAILABLE",
-  "census": "UNKNOWN",
+  "target_spark": {
+    "memory_allocation": "NOT_AUTHORIZED_FOR_NEW_BATCH",
+    "gpu_memory": "N/A via nvidia-smi",
+    "architecture": "aarch64",
+    "logical_cpus": 20,
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "gpu": "NVIDIA GB10",
+    "memory_bandwidth": "NOT_MEASURED",
+    "python": "3.12.3",
+    "driver": "580.159.03",
+    "gcc": "13.3.0",
+    "physical_memory_gib": 121,
+    "package_availability": {
+      "pyarrow": true,
+      "scipy": true,
+      "cupy": false,
+      "numba": false,
+      "pyroaring": false,
+      "torch": false,
+      "ortools": false,
+      "pysat": false
+    }
+  },
+  "census": "INACTIVE_AT_INSPECTION",
   "local_host": {
     "os": "Microsoft Windows NT 10.0.26300.0",
     "physical_memory_bytes": 34070192128,

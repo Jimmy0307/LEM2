@@ -1,6 +1,6 @@
 # V5 preliminary architecture inventory
 
-Status: PARTIAL. This describes local V3.1 commit `524f3921e692b332da5b59e4d4205cdf4a52ec91`, not the unavailable Spark V4 wide candidate. Census configuration and runtime are unverified.
+Status: PARTIAL historical baseline. This section describes V3.1 commit `524f3921e692b332da5b59e4d4205cdf4a52ec91`; V4 and Census observations obtained later are recorded in `SPARK_READONLY_STATUS.md`.
 
 `phase3.scheduler` admits jobs using worker and memory reservations; `phase3.runner.run_task` loads data and creates a split, client layout, ordered features and budget. `run_budget` creates an `ArmStore`, applies control-specific discretization, and calls `_run_one_arm` / `fit_control`. The control chooses central, pooled global or individual client input; exact local search calls `phase3.fast.induce.induce_client_fast` and `phase3.fast.reduct.select_minimum_reduct_fast`. The latter compresses decision patterns, uses a POS oracle with prefix partitions and core pruning, enumerates by cardinality, and chooses the lexicographically first candidate. Frozen `roughset.pipeline.induce_lem2_on_reduct` then calls LEM2; evaluation and rule construction follow. Only after the full arm returns does the runner write the arm checkpoint; attempts are separate records. A timeout in LEM2 does not prove that a persisted reduct exists.
 
