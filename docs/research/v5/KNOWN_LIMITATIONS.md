@@ -10,4 +10,6 @@ The study-shaped plan counts scopes before reuse; safe deduplication and use of 
 
 An isolated V5 LEM2 experiment reuses equivalence classes and has small differential tests and a single synthetic benchmark; it is not selected by the Phase 3 runner and is not validated as a replacement. The synthetic-only timing is documented in `ENGINEERING_PROGRESS_20261215.md`, with no cross-dataset or OpenML 42769 speedup claim.
 
-NOT_IMPLEMENTED: rule checkpoints, search-level resume, streaming enumeration, alternative exact solver, broad scientific parity/benchmark suites, ARM64 deployment package and remaining requested documents. No formal acceptance is claimed. No Census, pilot, or full experiment was started or modified.
+An alternative SciPy/HiGHS lazy MILP backend is implemented and tested on small Windows and ARM64 cases, including a 55-feature synthetic case; it is not integrated with the launcher. Numerical solver status is not an independent exact-arithmetic certificate, so outputs are labeled experimental and are not promoted to production REDUCT_COMPLETE. Search-level resume, streaming enumeration, resource admission beyond the local-smoke contract and a validated production ARM64 deployment package remain unavailable.
+
+NOT_IMPLEMENTED: rule checkpoints, broad scientific parity and benchmark suites, adaptive bitmap/native/GPU acceleration and remaining requested documents. No formal acceptance is claimed. No Census, pilot, or full experiment was started or modified.

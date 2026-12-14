@@ -1,0 +1,6 @@
+backend,availability,optimality,enumeration,validation,status
+V4 Python wide,"Windows and Spark; existing candidate","lazy POS constraints and minimum hitting sets","in-memory all minimum candidates","689 existing candidate tests locally","experimental V4 diagnostic"
+SciPy HiGHS MILP,"Windows scipy 1.17.1 and Spark ARM64 scipy 1.18.1","numerical solver reports optimal with zero requested relative gap","fixed cardinality with lazy POS checks and blocking constraints","36 exhaustive-oracle and edge tests on Windows and Spark; 55-feature synthetic complete set","experimental only; no independent exact-arithmetic certificate; not integrated"
+Native C++/Rust,"not assessed","not implemented","not implemented","not tested","NOT_IMPLEMENTED"
+SAT/MaxSAT,"pysat absent from Spark environment","not implemented","not implemented","not tested","NOT_IMPLEMENTED"
+OR-Tools CP-SAT,"absent from Spark environment","not implemented","not implemented","not tested","NOT_IMPLEMENTED"

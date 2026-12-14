@@ -1,7 +1,7 @@
 area,v3_local_evidence,v4_spark_status,v5_status
-Exact POS,"Compressed patterns; prefix partitions; core pruning","Wide lazy clause solver above 16 features","NOT_IMPLEMENTED: new solver"
+Exact POS,"Compressed patterns; prefix partitions; core pruning","Wide lazy clause solver above 16 features","PARTIAL: experimental HiGHS backend; no independent proof certificate"
 Reduct persistence,"Selected result only in finished arm","Same arm-level persistence","PARTIAL: scoped atomic exact and greedy checkpoints"
-LEM2 induction,"Frozen induction; experimental bitset separate branch","Bitset import in configured Census path","NOT_IMPLEMENTED: new optimization"
+LEM2 induction,"Frozen induction; experimental bitset separate branch","Bitset import in configured Census path","PARTIAL: isolated lower-approximation reuse with synthetic parity tests"
 Enumeration,"All minimum candidates held in memory while searching","Wide minimum candidates held in memory","NOT_IMPLEMENTED: streaming or resume"
 Checkpoints,"Atomic arm and attempt checkpoints","No verified independent reduct checkpoint","PARTIAL: scope-level completed checkpoint resume"
 Recovery,"Arm scope results are selected-only","Read-only Census arm inventory recovered","PARTIAL: no complete candidate sets or safe deduplication"

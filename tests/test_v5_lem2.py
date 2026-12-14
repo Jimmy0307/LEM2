@@ -33,3 +33,16 @@ def test_reused_partition_matches_v4_rules(seed):
 def test_empty_reduct(decisions):
     frame = pd.DataFrame({"y": decisions})
     assert canonical(induce_lem2_on_reduct(frame, [], "y")) == canonical(reference_reduct(frame, [], "y"))
+
+
+@pytest.mark.parametrize("values", [["a", None, "a", "b"], ["a", np.nan, "b", np.nan],
+                                    pd.Categorical(["a", None, "a", "b"])])
+def test_missing_decision_matches_v4(values):
+    frame = pd.DataFrame({"x": [0, 0, 1, 1], "y": values})
+    try:
+        wanted = canonical(reference(frame, ["x"], "y"))
+    except Exception as exc:
+        with pytest.raises(type(exc)):
+            induce_lem2(frame, ["x"], "y")
+    else:
+        assert canonical(induce_lem2(frame, ["x"], "y")) == wanted
