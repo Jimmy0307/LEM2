@@ -137,24 +137,20 @@ def main():
     if not 0 < args.timeout <= 600 or not 0 < args.memory_budget <= 2:
         parser.error("local smoke limits: timeout <=600s and memory <=2 GiB")
     if not args.internal_worker:
-        import psutil
+        from phase3.v5_monitor import process_tree_rss
         cmd = [sys.executable, "-m", "phase3.v5_reduct_checkpoint", *sys.argv[1:], "--internal-worker"]
         env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
         proc = subprocess.Popen(cmd, env=env)
         start = time.monotonic()
         try:
-            try:
-                monitored = psutil.Process(proc.pid)
-            except psutil.NoSuchProcess:
-                raise SystemExit(proc.wait())
             while proc.poll() is None:
                 if time.monotonic() - start > args.timeout:
                     proc.kill()
                     proc.wait()
                     raise SystemExit("REDUCT_TIMEOUT")
                 try:
-                    rss = monitored.memory_info().rss + sum(p.memory_info().rss for p in monitored.children(recursive=True))
-                except psutil.Error:
+                    rss = process_tree_rss(proc.pid)
+                except (OSError, RuntimeError):
                     if proc.poll() is None:
                         proc.kill()
                         proc.wait()

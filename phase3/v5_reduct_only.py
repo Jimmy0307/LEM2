@@ -151,7 +151,7 @@ def worker(job, cache, output, contract_hash, resume):
 
 
 def run_guarded(job, args, out, contract_hash):
-    import psutil
+    from phase3.v5_monitor import process_tree_rss
     work = out / "jobs" / job["job_id"]
     work.mkdir(parents=True, exist_ok=True)
     spec = work / "job.json"
@@ -167,10 +167,6 @@ def run_guarded(job, args, out, contract_hash):
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
     with (work / "worker.log").open("ab") as log:
         proc = subprocess.Popen(cmd, stdout=log, stderr=log, env=env)
-        try:
-            monitored = psutil.Process(proc.pid)
-        except psutil.NoSuchProcess:
-            monitored = None
         start = time.monotonic()
         state = None
         try:
@@ -179,11 +175,10 @@ def run_guarded(job, args, out, contract_hash):
                     state = "REDUCT_TIMEOUT"
                 else:
                     try:
-                        rss = monitored.memory_info().rss if monitored else 0
-                        rss += sum(p.memory_info().rss for p in monitored.children(recursive=True) if p.is_running()) if monitored else 0
+                        rss = process_tree_rss(proc.pid)
                         if rss > args.memory_budget * 1024**3:
                             state = "REDUCT_RESOURCE_BLOCKED"
-                    except psutil.Error:
+                    except (OSError, RuntimeError):
                         # If the process is still alive but cannot be measured,
                         # the memory budget cannot be enforced: fail closed.
                         if proc.poll() is None:
