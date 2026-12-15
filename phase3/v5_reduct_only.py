@@ -10,6 +10,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -81,7 +83,7 @@ def _protected_output(out, cache, inventory):
             raise ValueError(f"output overlaps protected input: {source}")
 
 
-def worker(job, cache, output, contract_hash, resume, solver="v4", timeout=600):
+def worker(job, cache, output, contract_hash, resume, solver="v4", timeout=600, execution_mode="LOCAL_SMOKE_EXPERIMENTAL"):
     # Linux runner dependencies include the Unix resource module; this worker
     # deliberately imports them only after the planner's admission checks.
     started = time.monotonic()
@@ -102,10 +104,18 @@ def worker(job, cache, output, contract_hash, resume, solver="v4", timeout=600):
     from phase3.v5_scopes import prepare_control
     from phase3.v5_greedy_checkpoint import compute_greedy
 
+    meta_path = Path(cache) / "prepared" / (job["dataset"].replace(":", "__", 1) + ".json")
+    expected_metadata = job.get("cache_metadata_sha256")
+    if expected_metadata and hashlib.sha256(meta_path.read_bytes()).hexdigest() != expected_metadata:
+        raise ValueError("prepared cache metadata changed since plan")
     full = load_cached(job["dataset"], cache)
+    if expected_metadata and hashlib.sha256(meta_path.read_bytes()).hexdigest() != expected_metadata:
+        raise ValueError("prepared cache metadata changed during loading")
     if len(full.frame) != job["source_rows"] or len(full.features) != job["source_features"]:
         raise ValueError("inventory differs from verified prepared cache")
-    if len(full.frame) > C.LOCAL_SMOKE_MAX_ROWS or len(full.features) > C.LOCAL_SMOKE_MAX_FEATURES:
+    if execution_mode not in {"LOCAL_SMOKE_EXPERIMENTAL", "LARGE_REDUCT_EXPERIMENTAL"}:
+        raise ValueError("unknown execution mode")
+    if execution_mode == "LOCAL_SMOKE_EXPERIMENTAL" and (len(full.frame) > C.LOCAL_SMOKE_MAX_ROWS or len(full.features) > C.LOCAL_SMOKE_MAX_FEATURES):
         raise ValueError("local smoke guard")
     base = make_layout(full.frame, full.target, job["seed"], job["protocol"])
 
@@ -144,7 +154,9 @@ def worker(job, cache, output, contract_hash, resume, solver="v4", timeout=600):
                                       "labels": {k: list(v) for k, v in cut.labels.items()},
                                       "original_features": features, "condition_features": cond},
                    "scientific_parameters": {"job": job, "contract_sha256": contract_hash,
-                                             "execution_version": VERSION, "layout": base.hashes}}
+                                             "execution_version": ("phase3-v5-large-reduct-experimental-20261215"
+                                                                   if execution_mode == "LARGE_REDUCT_EXPERIMENTAL" else VERSION),
+                                             "layout": base.hashes}}
         suffix = ".sqlite" if job["kind"] == "EXACT" and solver == "persistent" else ".json"
         path = output / (digest(scope) + suffix)
         if job["kind"] == "EXACT":
@@ -175,39 +187,71 @@ def run_guarded(job, args, out, contract_hash):
     cmd = [sys.executable, "-m", "phase3.v5_reduct_only", "--internal-job", str(spec), "--cache", args.cache,
            "--out", str(work / "scopes"), "--internal-contract-hash", contract_hash,
            "--solver", args.solver, "--timeout", str(args.timeout)]
+    if getattr(args, "large_contract", None):
+        cmd += ["--internal-large-contract", str(args.large_contract)]
     if args.resume:
         cmd.append("--resume")
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
     with (work / "worker.log").open("ab") as log:
-        proc = subprocess.Popen(cmd, stdout=log, stderr=log, env=env)
+        proc = subprocess.Popen(cmd, stdout=log, stderr=log, env=env, start_new_session=(os.name == "posix"))
         start = time.monotonic()
-        state = None
+        state, reason = None, None
         try:
             while proc.poll() is None:
                 if time.monotonic() - start > args.timeout:
-                    state = "REDUCT_TIMEOUT"
+                    state, reason = "REDUCT_TIMEOUT", "WALL_TIME_BUDGET"
                 else:
                     try:
                         rss = process_tree_rss(proc.pid)
                         if rss > args.memory_budget * 1024**3:
-                            state = "REDUCT_RESOURCE_BLOCKED"
+                            state, reason = "REDUCT_RESOURCE_BLOCKED", "RSS_BUDGET"
                     except (OSError, RuntimeError):
                         # If the process is still alive but cannot be measured,
                         # the memory budget cannot be enforced: fail closed.
                         if proc.poll() is None:
-                            state = "REDUCT_RESOURCE_BLOCKED"
+                            state, reason = "REDUCT_RESOURCE_BLOCKED", "RSS_UNAVAILABLE"
+                    size_limit = getattr(args, "max_output_bytes", 0)
+                    if size_limit and tree_bytes(work) > size_limit:
+                        state, reason = "REDUCT_RESOURCE_BLOCKED", "OUTPUT_SIZE_BUDGET"
+                    minimum_free = getattr(args, "min_free_bytes", 0)
+                    if minimum_free and shutil.disk_usage(work).free < minimum_free:
+                        state, reason = "REDUCT_RESOURCE_BLOCKED", "LOW_DISK_SPACE"
                 if state:
-                    proc.kill()
+                    stop_worker(proc)
                     break
                 time.sleep(0.1)
             code = proc.wait()
         finally:
             if proc.poll() is None:
-                proc.kill()
+                stop_worker(proc)
                 proc.wait()
     return {"job_id": job["job_id"], "state": state or {0: "COMPLETE", 10: "REDUCT_SEARCHING",
                                                            11: "REDUCT_ENUMERATION_PARTIAL"}.get(code, "FAILED"),
-            "exit_code": code, "wall_seconds": round(time.monotonic() - start, 3)}
+            "reason": reason, "exit_code": code, "wall_seconds": round(time.monotonic() - start, 3)}
+
+
+def tree_bytes(path):
+    total = 0
+    for root, _, files in os.walk(path):
+        for name in files:
+            try:
+                total += (Path(root) / name).stat().st_size
+            except FileNotFoundError:
+                continue
+    return total
+
+
+def stop_worker(proc):
+    """Stop only the isolated process group created for this job."""
+    if proc.poll() is not None:
+        return
+    if os.name == "posix":
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    else:
+        proc.kill()
 
 
 def main(argv=None):
@@ -230,10 +274,19 @@ def main(argv=None):
     ap.add_argument("--plan-only", action="store_true")
     ap.add_argument("--internal-job", help=argparse.SUPPRESS)
     ap.add_argument("--internal-contract-hash", default="", help=argparse.SUPPRESS)
+    ap.add_argument("--internal-large-contract", default="", help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
     if args.internal_job:
+        mode = "LOCAL_SMOKE_EXPERIMENTAL"
+        if args.internal_large_contract:
+            from phase3.v5_large import check_cgroup, read_contract
+            contract, actual_hash = read_contract(Path(args.internal_large_contract))
+            if actual_hash != args.internal_contract_hash or args.solver != "persistent" or args.timeout > contract["job_timeout_seconds"]:
+                raise ValueError("large-worker contract mismatch")
+            check_cgroup(contract)
+            mode = contract["mode"]
         state = worker(json.loads(Path(args.internal_job).read_text(encoding="utf-8")), args.cache, Path(args.out),
-                       args.internal_contract_hash, args.resume, args.solver, args.timeout)
+                       args.internal_contract_hash, args.resume, args.solver, args.timeout, mode)
         return {"COMPLETE": 0, "REDUCT_SEARCHING": 10, "REDUCT_ENUMERATION_PARTIAL": 11}[state]
     if not args.datasets or not args.contract:
         ap.error("--datasets and an independent --contract are required")

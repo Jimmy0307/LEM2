@@ -1,0 +1,20 @@
+{
+  "execution_version": "phase3-v5-large-reduct-experimental-20261215",
+  "mode": "LARGE_REDUCT_EXPERIMENTAL",
+  "status": "EXPERIMENTAL_NOT_FORMAL_ACCEPTANCE",
+  "scope": {"datasets": "inventory_all", "seeds": [1], "protocols": ["80_20", "60_20_20", "64_16_20"], "orderings": ["SOURCE", "MI_TRAIN", "RANDOM", "NOISE"], "budgets": ["F2", "F4", "F6", "F8", "F12", "F16", "FULL"], "controls": ["C1", "F1", "F2", "F3", "F4"]},
+  "solver": "persistent",
+  "max_workers": 2,
+  "job_timeout_seconds": 3600,
+  "job_rss_gib": 8,
+  "service_memory_gib": 20,
+  "service_cpu_cores": 2,
+  "service_runtime_seconds": 28800,
+  "job_output_gib": 2,
+  "total_output_gib": 100,
+  "minimum_free_disk_gib": 50,
+  "thread_budget_per_worker": 1,
+  "reuse": "NONE",
+  "pilot_full_authorized": false,
+  "note": "Independent exploratory reduct-only job; no change to Census or formal research gates. Timeouts and resource blocks remain partial. The service cgroup is a hard aggregate memory cap; per-job RSS is sampled."
+}

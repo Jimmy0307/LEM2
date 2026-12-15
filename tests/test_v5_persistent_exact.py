@@ -102,6 +102,21 @@ def test_interrupted_transaction_replays_without_loss(tmp_path, monkeypatch):
     assert sorted(iter_solutions(path)) == [("a",), ("b",)]
 
 
+def test_failed_initial_publish_leaves_no_checkpoint(tmp_path, monkeypatch):
+    import phase3.v5_persistent_exact as backend
+    frame = pd.DataFrame({"a": [0, 1], "y": [0, 1]})
+    path = tmp_path / "red.db"
+    original = backend.os.link
+    def interrupted(*args):
+        raise OSError("injected publish failure")
+    monkeypatch.setattr(backend.os, "link", interrupted)
+    with pytest.raises(OSError, match="publish failure"):
+        search(frame, ["a"], "y", path, CONTEXT)
+    assert not path.exists()
+    monkeypatch.setattr(backend.os, "link", original)
+    assert search(frame, ["a"], "y", path, CONTEXT)["enumeration_complete"]
+
+
 def test_killed_process_recovers_committed_frontier(tmp_path):
     frame = pd.DataFrame({"a": [0, 0, 1, 1], "b": [0, 1, 0, 1], "y": [0, 1, 1, 0]})
     path = tmp_path / "killed.db"

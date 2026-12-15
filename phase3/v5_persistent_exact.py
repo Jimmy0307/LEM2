@@ -14,6 +14,7 @@ from pathlib import Path
 import pickle
 import platform
 import sqlite3
+import tempfile
 import time
 
 import numpy as np
@@ -96,40 +97,46 @@ def _open(path, identity, full_pos, positive_region, resume):
         if resume:
             raise FileNotFoundError(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        fd, temporary = tempfile.mkstemp(prefix=path.name + ".init.", suffix=".tmp", dir=path.parent)
         os.close(fd)
-        new = True
+        try:
+            initial = sqlite3.connect(temporary, timeout=10, isolation_level=None)
+            try:
+                initial.execute("PRAGMA synchronous=FULL")
+                initial.execute("BEGIN IMMEDIATE")
+                initial.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+                initial.execute("CREATE TABLE solutions (solution TEXT PRIMARY KEY)")
+                state = {"phase": "SEARCH", "k": 0, "next": [], "matches": 0, "selected": None,
+                         "subsets_checked": 0, "solution_sha256": None}
+                initial.executemany("INSERT INTO metadata VALUES (?, ?)",
+                                    [("identity", _json(identity)), ("full_pos", _json(full_pos)),
+                                     ("full_positive_region", _json(positive_region)), ("state", _json(state))])
+                initial.execute("COMMIT")
+            finally:
+                initial.close()
+            # An interrupted initialization never publishes an incomplete database.
+            os.link(temporary, path)
+        finally:
+            os.unlink(temporary)
     else:
         if not resume:
             raise FileExistsError(path)
-        new = False
     conn = sqlite3.connect(path, timeout=10, isolation_level=None)
     try:
         conn.execute("PRAGMA synchronous=FULL")
-        if new:
-            conn.execute("BEGIN IMMEDIATE")
-            conn.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
-            conn.execute("CREATE TABLE solutions (solution TEXT PRIMARY KEY)")
-            state = {"phase": "SEARCH", "k": 0, "next": [], "matches": 0, "selected": None,
-                     "subsets_checked": 0, "solution_sha256": None}
-            conn.executemany("INSERT INTO metadata VALUES (?, ?)",
-                             [("identity", _json(identity)), ("full_pos", _json(full_pos)),
-                              ("full_positive_region", _json(positive_region)), ("state", _json(state))])
-            conn.execute("COMMIT")
-        else:
-            if conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
-                raise ValueError("SQLite integrity check failed")
-            data = dict(conn.execute("SELECT key, value FROM metadata"))
-            if (json.loads(data["identity"]) != identity or json.loads(data["full_pos"]) != full_pos
-                    or json.loads(data["full_positive_region"]) != positive_region):
-                raise ValueError("checkpoint identity mismatch; resume refused")
-            state = json.loads(data["state"])
-            _validate_state(state, len(identity["features"]))
-            actual = conn.execute("SELECT COUNT(*) FROM solutions").fetchone()[0]
-            if actual != state["matches"]:
-                raise ValueError("checkpoint solution count mismatch; resume refused")
-            if state["phase"] == "COMPLETE" and state["solution_sha256"] != _solution_digest(conn):
-                raise ValueError("checkpoint solution digest mismatch; resume refused")
+        if conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+            raise ValueError("SQLite integrity check failed")
+        data = dict(conn.execute("SELECT key, value FROM metadata"))
+        if (json.loads(data["identity"]) != identity or json.loads(data["full_pos"]) != full_pos
+                or json.loads(data["full_positive_region"]) != positive_region):
+            raise ValueError("checkpoint identity mismatch; resume refused")
+        state = json.loads(data["state"])
+        _validate_state(state, len(identity["features"]))
+        actual = conn.execute("SELECT COUNT(*) FROM solutions").fetchone()[0]
+        if actual != state["matches"]:
+            raise ValueError("checkpoint solution count mismatch; resume refused")
+        if state["phase"] == "COMPLETE" and state["solution_sha256"] != _solution_digest(conn):
+            raise ValueError("checkpoint solution digest mismatch; resume refused")
         return conn
     except BaseException:
         conn.close()
