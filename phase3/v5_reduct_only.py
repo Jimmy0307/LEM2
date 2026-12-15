@@ -81,9 +81,10 @@ def _protected_output(out, cache, inventory):
             raise ValueError(f"output overlaps protected input: {source}")
 
 
-def worker(job, cache, output, contract_hash, resume):
+def worker(job, cache, output, contract_hash, resume, solver="v4", timeout=600):
     # Linux runner dependencies include the Unix resource module; this worker
     # deliberately imports them only after the planner's admission checks.
+    started = time.monotonic()
     if os.name == "nt":
         # Historical imports require this Unix module, but this reduct-only path
         # does not call it; resource monitoring is performed by the parent.
@@ -97,6 +98,7 @@ def worker(job, cache, output, contract_hash, resume):
     from phase3.loader import load_cached
     from phase3.orderings import add_noise, budget_features, n_noise, order_features
     from phase3.v5_reduct_checkpoint import compute_checkpoint
+    from phase3.v5_persistent_exact import search as persistent_search
     from phase3.v5_scopes import prepare_control
     from phase3.v5_greedy_checkpoint import compute_greedy
 
@@ -143,11 +145,21 @@ def worker(job, cache, output, contract_hash, resume):
                                       "original_features": features, "condition_features": cond},
                    "scientific_parameters": {"job": job, "contract_sha256": contract_hash,
                                              "execution_version": VERSION, "layout": base.hashes}}
-        path = output / (digest(scope) + ".json")
+        suffix = ".sqlite" if job["kind"] == "EXACT" and solver == "persistent" else ".json"
+        path = output / (digest(scope) + suffix)
         if job["kind"] == "EXACT":
-            compute_checkpoint(frame, cond, full.target, path, context, resume=resume)
+            if solver == "persistent":
+                remaining = max(0.001, timeout * 0.9 - (time.monotonic() - started))
+                result = persistent_search(frame, cond, full.target, path, context, resume=resume and path.exists(),
+                                           max_seconds=remaining)
+                if not result["enumeration_complete"]:
+                    print(canonical({k: result[k] for k in ("state", "reason", "known_solutions", "subsets_checked")}))
+                    return result["state"]
+            else:
+                compute_checkpoint(frame, cond, full.target, path, context, resume=resume and path.exists())
         else:
-            compute_greedy(frame, cond, full.target, path, context, resume=resume)
+            compute_greedy(frame, cond, full.target, path, context, resume=resume and path.exists())
+    return "COMPLETE"
 
 
 def run_guarded(job, args, out, contract_hash):
@@ -161,7 +173,8 @@ def run_guarded(job, args, out, contract_hash):
     else:
         spec.write_text(canonical(job), encoding="utf-8")
     cmd = [sys.executable, "-m", "phase3.v5_reduct_only", "--internal-job", str(spec), "--cache", args.cache,
-           "--out", str(work / "scopes"), "--internal-contract-hash", contract_hash]
+           "--out", str(work / "scopes"), "--internal-contract-hash", contract_hash,
+           "--solver", args.solver, "--timeout", str(args.timeout)]
     if args.resume:
         cmd.append("--resume")
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
@@ -192,7 +205,8 @@ def run_guarded(job, args, out, contract_hash):
             if proc.poll() is None:
                 proc.kill()
                 proc.wait()
-    return {"job_id": job["job_id"], "state": state or ("COMPLETE" if code == 0 else "FAILED"),
+    return {"job_id": job["job_id"], "state": state or {0: "COMPLETE", 10: "REDUCT_SEARCHING",
+                                                           11: "REDUCT_ENUMERATION_PARTIAL"}.get(code, "FAILED"),
             "exit_code": code, "wall_seconds": round(time.monotonic() - start, 3)}
 
 
@@ -208,7 +222,7 @@ def main(argv=None):
     ap.add_argument("--cache", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--contract")
-    ap.add_argument("--solver", choices=["v4"], default="v4")
+    ap.add_argument("--solver", choices=["v4", "persistent"], default="v4")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=600)
     ap.add_argument("--memory-budget", type=float, default=2, help="GiB; sampled RSS guard")
@@ -218,9 +232,9 @@ def main(argv=None):
     ap.add_argument("--internal-contract-hash", default="", help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
     if args.internal_job:
-        worker(json.loads(Path(args.internal_job).read_text(encoding="utf-8")), args.cache, Path(args.out),
-               args.internal_contract_hash, args.resume)
-        return
+        state = worker(json.loads(Path(args.internal_job).read_text(encoding="utf-8")), args.cache, Path(args.out),
+                       args.internal_contract_hash, args.resume, args.solver, args.timeout)
+        return {"COMPLETE": 0, "REDUCT_SEARCHING": 10, "REDUCT_ENUMERATION_PARTIAL": 11}[state]
     if not args.datasets or not args.contract:
         ap.error("--datasets and an independent --contract are required")
     if args.workers != 1 or not (0 < args.timeout <= 600) or not (0 < args.memory_budget <= 2):

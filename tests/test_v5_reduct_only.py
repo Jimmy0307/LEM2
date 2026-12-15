@@ -103,6 +103,14 @@ def test_cli_subprocess_exact_scopes_resume_and_timeout(tmp_path):
     assert [r["state"] for r in status["results"]] == ["COMPLETE"] * 5
     assert len(list((out / "jobs").glob("*/scopes/*.json"))) == 7
     subprocess.run(cmd + ["--resume"], check=True, capture_output=True, text=True, timeout=90)
+    persistent_out = tmp_path / "persistent"
+    persistent = list(cmd)
+    persistent[persistent.index(str(out))] = str(persistent_out)
+    persistent[persistent.index("C1,F1,F2,F3,F4")] = "C1,F2"
+    persistent += ["--solver", "persistent"]
+    subprocess.run(persistent, check=True, capture_output=True, text=True, timeout=90)
+    assert len(list((persistent_out / "jobs").glob("*/scopes/*.sqlite"))) == 4
+    subprocess.run(persistent + ["--resume"], check=True, capture_output=True, text=True, timeout=90)
     timeout_out = tmp_path / "timeout"
     cmd[cmd.index(str(out))] = str(timeout_out)
     cmd[cmd.index("30")] = "0.001"
