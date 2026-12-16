@@ -5,9 +5,14 @@ match. This does not deduplicate historical selected-only evidence.
 """
 from __future__ import annotations
 
+import hashlib
 import pickle
 
 from phase3.v5_persistent_exact import _identity, _json
+
+
+def _row_digest(row_ids):
+    return hashlib.sha256(_json(row_ids).encode("utf-8")).hexdigest()
 
 
 def group_inputs(records, *, max_retained_bytes=64 * 1024 * 1024):
@@ -28,8 +33,14 @@ def group_inputs(records, *, max_retained_bytes=64 * 1024 * 1024):
         scope = context.get("training_scope") if isinstance(context, dict) else None
         if not isinstance(scope, dict) or scope.get("control") not in {"C1", "F1", "F2", "F3", "F4"} or not scope.get("scope"):
             raise ValueError("explicit exact control and client scope required")
+        row_ids = record.get("row_ids")
+        if ("__row_id__" not in frame or not isinstance(row_ids, list) or len(row_ids) != len(frame)
+                or any(type(x) is not int for x in row_ids) or len(set(row_ids)) != len(row_ids)
+                or frame["__row_id__"].tolist() != row_ids or context.get("row_identity") != _row_digest(row_ids)):
+            raise ValueError("ordered unique row IDs and matching digest required")
         identity = _identity(frame, features, target, context)
-        data = pickle.dumps(frame[features + [target]], protocol=5)
+        # Include actual IDs in the byte comparison; their hash is not proof of equality.
+        data = pickle.dumps((frame[features + [target]], row_ids), protocol=5)
         key = _json({"identity": identity, "scope": scope, "target": target, "features": features, "context": context})
         match = None
         if scope["control"] not in {"F3", "F4"}:

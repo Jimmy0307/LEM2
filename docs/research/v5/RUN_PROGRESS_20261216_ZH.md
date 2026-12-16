@@ -10,7 +10,13 @@
 
 2026-12-16 10:13 已在同一獨立輸出目錄、同一 commit 與契約啟動 `lem2-v5-reduct-20261216-resume34d.service`。它先重讀並驗證既有 checkpoint，重複事件不能計成新 job。10:13:47 有 3,047 個不重複 job 曾完成；恢復工作仍在進行，不能把此數字當成 50 資料集全部完成。帳號 `Linger=no`，未變更；若所有使用者工作階段結束，服務可能再次停止，須檢查 checkpoint 與狀態後恢復。
 
-為避免 SSH 工作階段關閉時使用者服務管理程序再次結束，已在本機啟動有界的 SSH 工作階段保留程序，僅維持已授權帳號的登入並查詢此 V5 unit 狀態；不啟動、停止或修改服務。它在 unit 結束或最多約 8 小時 15 分後退出，密碼不寫入磁碟。2026-12-16 10:20 已確認 Spark 使用者有額外登入工作階段且 `Linger=no` 不變。此機制仍依賴本機、網路與 SSH 連線持續可用，並非持久性保證；本機狀態記錄為 `C:/Users/user/.codex-stable/worktrees/lem2-v5/spark-session-hold-20261216.json`。
+10:29 已重新核對先前 3,047 個完成工作，服務維持 `active/running`。當時正在計算 `PMLB:spectf` 的 C1／F2、FULL 44 特徵工作；兩者在各自已開始的 scope 均處於搜尋大小 7 的階段，約已檢查 1,324 萬與 1,392 萬個子集合，尚無已找到的合法解。這些是執行中快照，不能推論最小基數、完整候選數或最終失敗。
+
+10:32 唯讀檢查顯示，這兩個 SQLite 檔案的建立時間分別為前一日 11:15:09 與 11:15:52，修改時間已更新至當日 10:32，支持原 checkpoint 在續跑時被繼續更新；時間戳本身不替代完整正確性驗證。
+
+對上述實際輸入進行獨立、受限的 core 診斷：F2 三個 client 的 core size 為 0、0、1，C1 為 1；這只識別必要屬性，不能證明最小基數或完整解集。證據 `SPECTF_CORE_DIAGNOSTIC.json` 的 SHA-256 為 `244d3fe75e0ee0c58525c448934af7f341968a35ffd88689fd924d4abb63985c`。該診斷沒有修改正在執行的 solver 或其 checkpoint。
+
+為避免 SSH 工作階段關閉時使用者服務管理程序再次結束，曾在本機啟動有界的 SSH 工作階段保留程序；不啟動、停止或修改服務，密碼不寫入磁碟。第一條連線在 2026-12-16 10:22 左右被遠端重設；服務當時仍在執行。有定期互動的第二條連線已保持超過三分鐘，最多持續約 8 小時 15 分。`Linger=no` 不變，此機制仍依賴本機、網路與 SSH 連線持續可用，並非持久性保證；狀態記錄為 `C:/Users/user/.codex-stable/worktrees/lem2-v5/spark-session-hold-20261216-retry1.json`。
 
 ## 科學檢查
 
@@ -23,3 +29,5 @@
 ## 正式驗收阻擋
 
 2026-12-15 與 12-16 的唯讀檢查均顯示 Docker 預設 endpoint 回覆 permission denied；既有正式 Docker launcher 無法使用目前帳號啟動。輸出目錄保留 `FORMAL_ACCEPTANCE_PREFLIGHT.json`，狀態為 `BLOCKED`，SHA-256 `ae65868437bf190ef63d0e146f223932bc17289564205d1f0d3de74c09f05f5e`。V5 尚未建立可替代既有正式 gate 的獨立驗收憑證，V3.1 原有六筆 parity 差異仍未釐清。不得把本次原生服務或診斷測試宣稱為正式驗收通過；未使用 sudo、未修改權限或啟用 linger。
+
+2026-12-16 本機 Docker 唯讀檢查亦無法連接 Docker Desktop Linux engine；本機替代環境尚未具備，且本機 x86 驗證本身不能替代 ARM64 正式驗收。

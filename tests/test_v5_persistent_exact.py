@@ -70,6 +70,18 @@ def test_skipped_frontier_is_refused(tmp_path):
         search(frame, ["a", "b"], "y", path, CONTEXT, resume=True)
 
 
+def test_corrupted_lexicographic_selection_is_refused(tmp_path):
+    frame = pd.DataFrame({"a": [0, 1], "b": [0, 1], "y": [0, 1]})
+    path = tmp_path / "selected.db"
+    search(frame, ["a", "b"], "y", path, CONTEXT)
+    with sqlite3.connect(path) as conn:
+        state = json.loads(conn.execute("SELECT value FROM metadata WHERE key='state'").fetchone()[0])
+        state["selected"] = ["b"]
+        conn.execute("UPDATE metadata SET value=? WHERE key='state'", (json.dumps(state),))
+    with pytest.raises(ValueError, match="lexicographically first"):
+        search(frame, ["a", "b"], "y", path, CONTEXT, resume=True)
+
+
 def test_high_dimension_and_empty_reduct(tmp_path):
     features = [f"x{i:02}" for i in range(55)]
     frame = pd.DataFrame({**{f: [0, 1] for f in features}, "y": [0, 1]})

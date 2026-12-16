@@ -66,12 +66,29 @@ def _solution_digest(conn):
     return h.hexdigest()
 
 
+def _minimum_solution(conn):
+    selected = None
+    for (item,) in conn.execute("SELECT solution FROM solutions"):
+        candidate = tuple(json.loads(item))
+        if selected is None or candidate < selected:
+            selected = candidate
+    return selected
+
+
 def _validate_state(state, width):
     k, phase, combo = state["k"], state["phase"], state["next"]
-    if not isinstance(k, int) or not 0 <= k <= width or phase not in {"SEARCH", "COMPLETE"}:
+    if type(k) is not int or not 0 <= k <= width or phase not in {"SEARCH", "COMPLETE"}:
         raise ValueError("invalid checkpoint state")
-    if not isinstance(state["matches"], int) or not 0 <= state["matches"] <= math.comb(width, k):
+    if type(state["matches"]) is not int or not 0 <= state["matches"] <= math.comb(width, k):
         raise ValueError("invalid checkpoint solution count")
+    selected = state.get("selected")
+    if ((state["matches"] == 0 and selected is not None) or
+            (state["matches"] > 0 and (not isinstance(selected, list) or len(selected) != k
+                                      or any(not isinstance(x, str) for x in selected)
+                                      or selected != sorted(set(selected))))):
+        raise ValueError("invalid checkpoint selected reduct")
+    if type(state["subsets_checked"]) is not int or state["subsets_checked"] < 0:
+        raise ValueError("invalid checkpoint subset count")
     before = sum(math.comb(width, size) for size in range(k))
     if phase == "COMPLETE":
         if combo is not None or state["matches"] == 0 or state["subsets_checked"] != before + math.comb(width, k):
@@ -135,8 +152,13 @@ def _open(path, identity, full_pos, positive_region, resume):
         actual = conn.execute("SELECT COUNT(*) FROM solutions").fetchone()[0]
         if actual != state["matches"]:
             raise ValueError("checkpoint solution count mismatch; resume refused")
-        if state["phase"] == "COMPLETE" and state["solution_sha256"] != _solution_digest(conn):
-            raise ValueError("checkpoint solution digest mismatch; resume refused")
+        if state["phase"] == "COMPLETE":
+            if state["solution_sha256"] != _solution_digest(conn):
+                raise ValueError("checkpoint solution digest mismatch; resume refused")
+            if tuple(state["selected"]) != _minimum_solution(conn):
+                raise ValueError("checkpoint selected reduct is not lexicographically first")
+        if state["matches"] and not conn.execute("SELECT 1 FROM solutions WHERE solution=?", (_json(state["selected"]),)).fetchone():
+            raise ValueError("checkpoint selected reduct not in solutions")
         return conn
     except BaseException:
         conn.close()
@@ -200,6 +222,8 @@ def search(frame, features, target, path, context, *, resume=False, max_seconds=
                         state["phase"] = "COMPLETE"
                         state["next"] = None
                         _validate_state(state, len(features))
+                        if tuple(state["selected"]) != _minimum_solution(conn):
+                            raise RuntimeError("selected reduct does not match enumerated solutions")
                         state["solution_sha256"] = _solution_digest(conn)
                         break
                     elif state["k"] < len(features):
