@@ -4,7 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from phase3.v5_lem2 import induce_lem2, induce_lem2_on_reduct
+from phase3.v5_lem2 import choose_best_pair, induce_lem2, induce_lem2_on_reduct
+from v4.lem2_bitset import choose_best_pair as reference_choose
 from v4.lem2_bitset import induce_lem2 as reference
 from v4.lem2_bitset import induce_lem2_on_reduct as reference_reduct
 from v4.shadow import canonical
@@ -46,3 +47,16 @@ def test_missing_decision_matches_v4(values):
             induce_lem2(frame, ["x"], "y")
     else:
         assert canonical(induce_lem2(frame, ["x"], "y")) == wanted
+
+
+def test_single_pass_keeps_stable_ties_and_failure():
+    class SameRepr:
+        def __repr__(self):
+            return "same"
+    first, second = ("a", SameRepr()), ("a", SameRepr())
+    blocks = {first: 0b11, second: 0b11}
+    sizes = {pair: 2 for pair in blocks}
+    assert choose_best_pair(blocks, sizes, 0b11, []) == reference_choose(blocks, sizes, 0b11, []) == first
+    assert choose_best_pair(blocks, sizes, 0b11, [first]) == second
+    with pytest.raises(RuntimeError, match="No candidate pair"):
+        choose_best_pair(blocks, sizes, 0, [])

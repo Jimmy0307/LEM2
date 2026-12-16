@@ -3,6 +3,7 @@ import pytest
 
 from phase3.v5_benchmark_lem2 import benchmark as lem2_benchmark
 from phase3.v5_benchmark_reduct import benchmark as reduct_benchmark
+from phase3.v5_benchmark_persistent import benchmark as persistent_benchmark
 
 
 def test_small_benchmarks_check_rules_and_complete_candidate_set():
@@ -27,3 +28,10 @@ def test_parquet_preflight_rejects_rows_before_loading(tmp_path, monkeypatch):
     monkeypatch.setattr(pd, "read_parquet", must_not_load)
     with pytest.raises(ValueError, match="row guard"):
         read_local_parquet(path, ["a"], max_rows=10)
+
+
+def test_persistent_pair_compares_complete_solutions(tmp_path):
+    frame = pd.DataFrame({"a": [0, 1], "b": [0, 1], "y": [0, 1]})
+    report = persistent_benchmark(frame, ["a", "b"], "y", tmp_path / "paired")
+    assert report["candidate_set_equal"]
+    assert report["results"]["lazy"]["candidate_count"] == 2

@@ -2,3 +2,4 @@ case,kind,rows,features,repeats,v4_seconds,v5_seconds,v4_over_v5,parity,limitati
 synthetic_seed_20261215,LEM2_lower_partition_reuse,400,6,7,0.0117021,0.0057501,2.0351,rule_sequence_equal,"Local Windows medians; one synthetic table; no general or OpenML speedup claim"
 synthetic_seed_20261215,exact_v3_vs_v4_wide,400,6,1,0.0035178,0.0012378,,complete_candidate_set_equal,"V3 first then V4; cold single measurement; no speedup inference"
 synthetic_55_duplicate_features,exact_v4_wide_vs_highs_experimental,4,55,1,0.0114104,0.1128610,,complete_candidate_set_equal,"55 identical attributes; 55 size-one solutions; cold single measurement; no general performance claim"
+synthetic_seed_20261215,LEM2_partition_reuse_plus_single_pass,400,6,7,0.0109188,0.0052138,2.0942,rule_sequence_equal,"Local Windows medians; one synthetic table; comparison includes both optimizations; not an ablation"
