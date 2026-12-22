@@ -1,0 +1,58 @@
+# 07 主要結果
+
+所有數字為 14 個公開資料集、42 seeds、3 個 Client 的平均；NoRule 一律算錯。pp = 百分點。
+
+## 對五個研究問題的回答
+
+| RQ | 回答 | 主要證據 |
+|---|---|---|
+| RQ1 分割方法是否影響結果？ | Random permutation 與原本的 stratified 等效；label skew 才有大影響 | NoRule 差 −0.03 pp（等效）；α=0.1 時 Conflict 高 40.9 pp |
+| RQ2 NoRule 從哪裡來？ | 不是聯邦合併（0 筆）。4 個資料集來自矛盾的訓練資料，9 個來自 LEM2 沒選入可用規則 | 12,169 筆逐列歸因 |
+| RQ3 能否提高有效 Coverage？ | 分布相近時，沒有策略勝過「NoRule 猜多數類別」；label skew 下有改善 | +0.31 pp（不顯著）；α=0.5 時 +5.48 pp（探索性） |
+| RQ4 有沒有協作增益？ | 對 Local-only 有；對 Centralized 沒有可靠的優勢 | +7.79 pp（14/14 同向）；兩邊最佳化後 +0.13 pp（不顯著） |
+| RQ5 是否穩定？ | 對 Local-only 的優勢穩定；策略效果集中在少數資料集 | 逐一剔除資料集後仍為 +6.91 至 +8.38 pp |
+
+## 五項最重要的發現
+
+1. **主要問題多半是 Conflict，不是 NoRule。** Federated 的錯誤在 11 個資料集主要來自 Conflict；nursery 為 3.00 pp 對 0.35 pp。例外是 yeast、glass、tictactoe。
+2. **聯邦合併不會造成 NoRule，反而讓它降低**：Centralized 22.5%、Local 19.3%、Federated 8.5%。代價是 Conflict 由 7.3% 升到 32.2%。
+3. **換成 random permutation 是正確的設計，但不會改善成績。**
+4. **「提高 Coverage」很容易是假象。** Partial matching 讓作答率到 100%，但救回的每一列內部規則都互相矛盾，成績與猜多數類別相同。
+5. **Federated 看似勝過 Centralized，主要是拒答較少。** 只看已作答的列，Centralized 較準（80.6% 對 78.5%）。
+
+## Table 1　主要模型
+
+| 模型 | NoRule % | Conflict % | 答對率 % | NoRule 改猜多數類別後 % | Balanced Acc % |
+|---|---:|---:|---:|---:|---:|
+| Centralized | 22.52 | 7.35 | 66.59 | 74.70 | 61.95 |
+| Local-only 平均（random permutation） | 19.29 | 8.98 | 66.21 | 73.25 | 59.53 |
+| Federated，random permutation | 8.52 | 32.16 | 73.99 | 76.98 | 65.83 |
+| Federated，Dirichlet α=0.5 | 5.29 | 50.34 | 68.31 | 70.25 | 60.09 |
+| Federated，Dirichlet α=0.1 | 2.15 | 73.03 | 60.62 | 61.47 | 51.42 |
+
+## Table 2　nursery（教授指定的資料集）
+
+| 模型 | NoRule % | Conflict % | 答對率 % |
+|---|---:|---:|---:|
+| Centralized | 1.69 | 2.26 | 97.83 |
+| Federated，random permutation | 0.35 | 18.57 | 96.22 |
+
+與 12/21 的 nursery 結果（NoRule 0.35%、Conflict 18.98%）相近但不逐一相同，因為這裡先切 80/20 再分 Client。教授版流程另以回歸測試核對，84/84 完全相同。
+
+## 圖表索引
+
+| 圖 | 內容 | 表 |
+|---|---|---|
+| [1](figures/fig01_architecture.png) | 研究架構 | — |
+| [2](figures/fig02_partition.png) | 分割方法比較 | T01–T05 |
+| [3](figures/fig03_case_types.png) | Single / Consensus / Conflict / NoRule | T01、T21 |
+| [4](figures/fig04_norule_causes.png) | NoRule 歸因 | T06、T07、T31 |
+| [5](figures/fig05_funnel.png) | 規則生成到有效決策 | T08 |
+| [6](figures/fig06_tradeoff.png) | Coverage、Accuracy、Conflict 取捨 | T11、T16 |
+| [7](figures/fig07_models.png) | 三種模型比較 | T17–T21 |
+| [8](figures/fig08_seed_robustness.png) | seed 穩定性與區間 | T14、T18 |
+| [9](figures/fig09_complexity.png) | 規則複雜度與 Coverage | T11 |
+| [10](figures/fig10_scaling.png) | 時間、記憶體、擴展性 | SCALING、T29 |
+| [11](figures/fig11_learning_curve.png) | 訓練量與 NoRule | T09 |
+
+每張圖都有 SVG 與 PNG。全部表格另存於 `data/ALL_TABLES.xlsx`。
