@@ -8,7 +8,8 @@ agrees with x on A(x,u) has u's decision. Checking the distinct agreement patter
 Consequences used as invariants (tested):
   T1  UNION coverage = union of the clients' coverages, so aggregation alone never creates a NoRule row.
   T2  pooled oracle coverage <= union of client oracle coverages: a rule certain on pooled data stays certain at the
-      client that holds a supporting row. Fragmentation never removes POTENTIAL certain coverage.
+      client that holds a supporting row. Fragmentation never removes POTENTIAL certain coverage. Premise: every
+      training row is owned by a client (false for the OVERLAP_BOOT control, which leaves rows unassigned).
   T3  a row whose profile occurs in a client with one consistent decision is always matched there.
 
 Exclusive cause of a NoRule row = first true flag in ORDER; the flags themselves are kept (multi-label).

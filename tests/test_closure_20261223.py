@@ -281,3 +281,12 @@ def test_changed_raw_file_stops_loading(tmp_path, monkeypatch):
     data.load.cache_clear()
     with pytest.raises(RuntimeError, match="SHA-256"):
         data.load("balance")
+
+
+def test_t2_premise_unowned_rows_do_not_abort_the_overlap_control():
+    tr = pd.DataFrame([["0", "0", "0", "0", "k0"], ["1", "1", "1", "1", "k1"]], columns=[*COLS, "y"])
+    te = tr.iloc[[1]].assign(__row_id__=[0]).reset_index(drop=True)
+    parts = {"Client_1": np.array([0]), "Client_2": np.array([0])}                       # row 1 is owned by nobody
+    local, _, _, f, res = study.baseline(tr, te, COLS, "y", parts)
+    rec, _ = study.diagnose_cell(tr, te, COLS, "y", parts, local, f, res, np.zeros(1, bool))
+    assert rec[0]["pooled_certain_rule_exists"] and rec[0]["cause"] == "CERTAINTY_LIMIT"

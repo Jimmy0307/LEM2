@@ -19,7 +19,7 @@ from . import config as C
 from . import diagnose, partition
 from .data import Table, load
 from .lem2x import bootstrap_rules, dedup, induce, k_cover
-from .predict import ABSTAIN, Matcher, fit, predict, rule_stats, scores
+from .predict import Matcher, fit, predict, rule_stats, scores
 
 
 # ------------------------------------------------------------------ data --
@@ -205,11 +205,12 @@ def diagnose_cell(train, test, cols, target, parts, local, f, res, central_any):
     rows = np.flatnonzero(res["kind"] == "NoRule")
     rec = diagnose.attribute(tx, tr, ytr, parts, rows, raw_any, local_any, central_any, schema_ok)
     y = test[target].astype(str).to_numpy()
+    owned_all = len(np.unique(np.concatenate(list(parts.values())))) == len(train)      # premise of T2
     for i, r in zip(rows, rec):
         d = r.pop("best_decision")
         r.update(row_id=int(test["__row_id__"].iloc[i]),
                  best_missed_rule_correct=bool(d >= 0 and labels[d] == y[i]))
-        if r["pooled_certain_rule_exists"] and not r["SELECTION_LOSS"]:
+        if owned_all and r["pooled_certain_rule_exists"] and not r["SELECTION_LOSS"]:
             raise AssertionError("T2 violated: pooled oracle covers a row no client oracle covers")
     funnel = {"oracle_certain_pct": 100 * (1 - sum(r["cause"] == "CERTAINTY_LIMIT" for r in rec) / len(test)),
               "raw_pct": 100 * float(raw_any.mean()), "local_union_pct": 100 * float(local_any.mean()),
@@ -262,8 +263,8 @@ def main_cell(name: str, seed: int) -> dict:
         raise AssertionError("train/test overlap")
     train, test, cols = discretise(t, raw_tr, raw_te)
     y, tgt = test[t.target].astype(str).to_numpy(), t.target
-    out: Dict[str, list] = {k: [] for k in ("partition", "models", "policies", "strategies", "grid", "causes", "funnel", "subsets",
-                           "provenance", "stability", "cases")}
+    out: Dict[str, list] = {k: [] for k in ("partition", "models", "policies", "strategies", "grid", "causes", "funnel",
+                                            "subsets", "provenance", "stability", "cases")}
     t0 = perf_counter()
     whole = {"Central": np.arange(len(train))}
     _, crules, cpool, cf, cres = baseline(train, test, cols, tgt, whole)
