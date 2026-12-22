@@ -1,0 +1,12 @@
+{
+ "cells": 84,
+ "all_parts_disjoint": true,
+ "mismatches": {
+  "rule_count": 0,
+  "n_single": 0,
+  "n_conflict": 0,
+  "n_no_rule": 0,
+  "correct_single": 0
+ },
+ "PASS": true
+}
