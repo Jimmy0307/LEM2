@@ -1,0 +1,86 @@
+"""Statistics and figures of the closure study."""
+import itertools
+import math
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from experiments.closure_20261223 import analyze as A
+from experiments.closure_20261223 import figures as F
+
+DATA = Path(__file__).resolve().parents[1] / "docs/research/closure_20261223/data"
+
+
+def frame(values):
+    return pd.DataFrame([(d, s, v) for (d, s), v in values.items()], columns=["dataset", "seed", "m"])
+
+
+def test_paired_averages_seeds_inside_a_dataset_first():
+    a = frame({("x", 1): 10., ("x", 2): 20., ("y", 1): 5., ("z", 1): 1.})
+    b = frame({("x", 1): 0., ("x", 2): 0., ("y", 1): 0., ("z", 1): 0.})
+    r = A.paired(a, b, "m", "t")
+    assert r["n_datasets"] == 3 and r["diff_pp"] == pytest.approx((15 + 5 + 1) / 3) and (r["wins"], r["losses"]) == (3, 0)
+
+
+def test_per_dataset_interval_uses_the_nadeau_bengio_factor():
+    d = np.array([1., 2., 3., 4.])
+    a, b = frame({("x", i): v for i, v in enumerate(d)}), frame({("x", i): 0. for i in range(4)})
+    r = A.per_dataset(a, b, "m", "t").iloc[0]
+    half = 3.182446 * d.std(ddof=1) * math.sqrt(1 / 4 + .25)
+    assert r.nb_ci95_high - r.diff_pp == pytest.approx(half, rel=1e-5)
+
+
+def test_holm_is_applied_within_each_metric():
+    t = A.with_holm([{"metric": "a", "wilcoxon_p": .01}, {"metric": "a", "wilcoxon_p": .04}, {"metric": "b", "wilcoxon_p": .04}])
+    assert t.holm_p.tolist() == pytest.approx([.02, .04, .04])
+
+
+def test_shapley_matches_enumeration_of_orders_and_is_efficient():
+    v = {"": 0., "1": 5., "2": 7., "3": 1., "1+2": 9., "1+3": 6., "2+3": 8., "1+2+3": 10.}
+    sub = pd.DataFrame([{"dataset": "d", "seed": 1, "regime": "R", "subset": k, "match_coverage_pct": x, "correct_pct": x,
+                         "conflict_pct": x} for k, x in v.items() if k])
+    got = A.shapley(sub).query("metric == 'correct_pct'").set_index("client")["shapley"]
+    for c in "123":
+        exp = np.mean([v["+".join(sorted(o[:o.index(c) + 1]))] - v["+".join(sorted(o[:o.index(c)]))]
+                       for o in itertools.permutations("123")])
+        assert got[c] == pytest.approx(exp)
+    assert got.sum() == pytest.approx(10.)
+
+
+def test_incomplete_runs_are_refused(tmp_path):
+    with pytest.raises((RuntimeError, KeyError)):
+        A.read(tmp_path)
+
+
+@pytest.fixture(scope="module")
+def tables():
+    return A.summarise(A.load_raw(DATA))
+
+
+def test_published_tables_rebuild_from_the_published_raw_csv(tables):
+    for name, t in tables.items():
+        old = pd.read_csv(DATA / f"{name}.csv")
+        assert list(old) == list(t) and len(old) == len(t), name
+        for c in old:
+            if pd.api.types.is_numeric_dtype(old[c]) and not pd.api.types.is_bool_dtype(old[c]):
+                np.testing.assert_allclose(old[c], t[c].astype(float), rtol=1e-4, atol=1e-6, err_msg=f"{name}.{c}")
+
+
+def test_published_numbers_are_internally_consistent(tables):
+    m = pd.read_csv(DATA / "RAW_models.csv.gz")
+    np.testing.assert_allclose(m[["norule_pct", "single_pct", "consensus_pct", "conflict_pct"]].sum(axis=1), 100, atol=1e-3)
+    c = pd.read_csv(DATA / "RAW_cases.csv.gz")
+    f = m[(m.model == "FEDERATED") & (m.regime == "RANDOM_PERM")].set_index(["dataset", "seed"])
+    got = 100 * c.assign(z=c.kind == "NoRule").groupby(["dataset", "seed"])["z"].mean()
+    np.testing.assert_allclose(got, f["norule_pct"].reindex(got.index), atol=1e-3)
+    assert not c.loc[c.kind == "NoRule", "correct"].any() and c.loc[c.kind == "NoRule", "cause"].notna().all()
+    assert (tables["T07_norule_causes_overall"].query("cause == 'AGGREGATION_LOSS'")["rows"] == 0).all()
+
+
+def test_every_figure_is_generated_from_the_tables(tmp_path):
+    k = F.Kit(DATA, tmp_path, "test")
+    for f in (F.f01, F.f02, F.f03, F.f04, F.f05, F.f06, F.f07, F.f08, F.f09, F.f10, F.f11):
+        f(k)
+    assert len(list(tmp_path.glob("*.svg"))) == len(list(tmp_path.glob("*.png"))) == 11

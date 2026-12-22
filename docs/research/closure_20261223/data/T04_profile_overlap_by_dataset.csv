@@ -1,0 +1,15 @@
+dataset,OVERLAP_BOOT,RANDOM_PERM
+balance,19.619,0
+car,19.7144,0
+cmc,62.2423,62.3272
+german,19.8095,0.327381
+glass,75.188,76.469
+heart,22.3632,5.92287
+krkp,19.4629,0
+mushroom,19.5583,0
+nursery,19.5531,0
+tictactoe,19.5854,0
+vehicle,50.2005,47.1196
+voting,34.7701,24.5416
+wdbc,39.4976,30.4657
+yeast,92.9093,93.6134

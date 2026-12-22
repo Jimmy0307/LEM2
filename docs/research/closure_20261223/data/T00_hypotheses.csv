@@ -1,0 +1,15 @@
+hypothesis,supported,evidence
+H1a,True,"NoRule diff -0.03 pp, 90% CI [-0.18, 0.11]"
+H1b,True,"NoRule diff +0.15 pp, 90% CI [-0.05, 0.36]"
+H1c norule_pct,True,"diff +6.37 pp, Holm p 0.0231"
+H1c conflict_pct,True,"diff -40.87 pp, Holm p 0.0006"
+H2,True,SCHEMA_MISMATCH 0.0%; AGGREGATION_LOSS 0.0%; PRUNING_LOSS 1.0%; SELECTION_LOSS 9.2%; CERTAINTY_LIMIT 89.7%
+H3 B1_KEEP_REDUNDANT,False,"correct +0.02 pp (Holm p 1.0000); conflict +0.82 pp, 95% CI high 1.19"
+H3 B2_RELAXED,False,"correct +1.63 pp (Holm p 1.0000); conflict +9.70 pp, 95% CI high 12.87"
+H3 C1_KCOVER,False,"correct +0.02 pp (Holm p 1.0000); conflict +13.41 pp, 95% CI high 18.49"
+H3 C2_PARTIAL_MATCH,True,"correct +2.87 pp (Holm p 0.0133); conflict +0.00 pp, 95% CI high 0.00"
+H3 D_GLOBAL_CONF,False,"correct -1.02 pp (Holm p 0.0103); conflict -13.04 pp, 95% CI high -7.84"
+H3 E1_MAX_CORRECT,False,"correct +3.29 pp (Holm p 1.0000); conflict -8.78 pp, 95% CI high -3.72"
+H3 E2_LOW_CONFLICT,False,"correct +3.09 pp (Holm p 1.0000); conflict -12.56 pp, 95% CI high -7.02"
+H4a,True,"correct +7.79 pp, Holm p 0.0020"
+H4b,True,NoRule -14.00 pp (p 0.0015); Conflict +24.81 pp (p 0.0002)

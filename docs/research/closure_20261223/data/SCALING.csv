@@ -1,0 +1,29 @@
+dataset,rows,engine,seconds,peak_mb,rules
+nursery,500,"bitset, centralized",0.016939,0.13278,82
+nursery,500,"bitset, slowest of 3 clients",0.009572,0.081707,107
+nursery,500,"canonical, centralized",0.10457,0.85766,82
+nursery,1000,"bitset, centralized",0.029883,0.24283,138
+nursery,1000,"bitset, slowest of 3 clients",0.01397,0.12774,173
+nursery,1000,"canonical, centralized",0.26765,1.8451,138
+nursery,2000,"bitset, centralized",0.063374,0.43987,223
+nursery,2000,"bitset, slowest of 3 clients",0.025457,0.23231,297
+nursery,2000,"canonical, centralized",0.77903,3.5828,223
+nursery,4000,"bitset, centralized",0.22981,0.88223,347
+nursery,4000,"bitset, slowest of 3 clients",0.045724,0.41787,455
+nursery,4000,"canonical, centralized",2.7581,8.076,347
+nursery,8000,"bitset, centralized",0.60077,1.6692,469
+nursery,8000,"bitset, slowest of 3 clients",0.1007,0.83518,669
+nursery,12960,"bitset, centralized",0.42676,2.9423,555
+nursery,12960,"bitset, slowest of 3 clients",0.2251,1.3173,804
+krkp,500,"bitset, centralized",0.060718,0.44247,22
+krkp,500,"bitset, slowest of 3 clients",0.038352,0.27687,36
+krkp,500,"canonical, centralized",0.38576,2.5322,22
+krkp,1000,"bitset, centralized",0.082584,0.78009,30
+krkp,1000,"bitset, slowest of 3 clients",0.054366,0.43772,57
+krkp,1000,"canonical, centralized",0.89261,4.273,30
+krkp,2000,"bitset, centralized",0.11472,1.4318,39
+krkp,2000,"bitset, slowest of 3 clients",0.1039,0.76851,85
+krkp,2000,"canonical, centralized",2.4373,10.722,39
+krkp,3196,"bitset, centralized",0.16848,2.285,40
+krkp,3196,"bitset, slowest of 3 clients",0.11289,1.1565,93
+krkp,3196,"canonical, centralized",5.6162,14.752,40
