@@ -9,6 +9,9 @@ import pytest
 
 from experiments.closure_20261223 import analyze as A
 from experiments.closure_20261223 import figures as F
+from experiments.closure_20261223 import partial_audit as P
+from experiments.closure_20261223.predict import fit, predict
+from roughset.core import Rule
 
 DATA = Path(__file__).resolve().parents[1] / "docs/research/closure_20261223/data"
 
@@ -84,3 +87,15 @@ def test_every_figure_is_generated_from_the_tables(tmp_path):
     for f in (F.f01, F.f02, F.f03, F.f04, F.f05, F.f06, F.f07, F.f08, F.f09, F.f10, F.f11):
         f(k)
     assert len(list(tmp_path.glob("*.svg"))) == len(list(tmp_path.glob("*.png"))) == 11
+
+
+def test_partial_conflict_counts_rescued_rows_with_disagreeing_rules():
+    train = pd.DataFrame({"a": ["0", "1"], "b": ["0", "1"], "y": ["n", "p"]})
+    rules = [Rule((("a", "0"), ("b", "0")), "n", 1), Rule((("a", "1"), ("b", "1")), "p", 1)]
+    f = fit(rules, train, "y")
+    counts = f.matcher.counts(pd.DataFrame({"a": ["0", "0", "0"], "b": ["1", "0", "9"]}))
+    keep = np.ones(2, bool)
+    p = predict(f, counts, keep, .5)
+    assert p["rescued"].tolist() == [True, False, True]
+    assert P.partial_conflict(f, counts, keep, .5, p["rescued"]).tolist() == [True, False, False]
+    assert not P.partial_conflict(f, counts, keep, None, p["rescued"]).any()

@@ -11,5 +11,6 @@ H3 C2_PARTIAL_MATCH,True,"correct +2.87 pp (Holm p 0.0133); conflict +0.00 pp, 9
 H3 D_GLOBAL_CONF,False,"correct -1.02 pp (Holm p 0.0103); conflict -13.04 pp, 95% CI high -7.84"
 H3 E1_MAX_CORRECT,False,"correct +3.29 pp (Holm p 1.0000); conflict -8.78 pp, 95% CI high -3.72"
 H3 E2_LOW_CONFLICT,False,"correct +3.09 pp (Holm p 1.0000); conflict -12.56 pp, 95% CI high -7.02"
+H3 C2 (post hoc: conflict incl. partial matches),False,"conflict incl. partial +8.52 pp, 95% CI high 19.58"
 H4a,True,"correct +7.79 pp, Holm p 0.0020"
 H4b,True,NoRule -14.00 pp (p 0.0015); Conflict +24.81 pp (p 0.0002)

@@ -255,7 +255,7 @@ def f07(k: Kit):
     axs[0].invert_yaxis()
     fig.subplots_adjust(left=.2, right=.99, top=.86, bottom=.2, wspace=.1)
     k.save(fig, "fig07_models", "圖 7　Centralized、Local-only、Federated 的比較",
-           "14 個資料集平均。Local-only 每個 Client 只有 1/3 訓練資料。E1 = 只用訓練資料選出的策略；其 NoRule 欄為完整命中的 NoRule，不含 partial matching。")
+           "14 個資料集平均。Local-only 每個 Client 只有 1/3 訓練資料。E1 = 只用訓練資料選出的策略。NoRule 與 Conflict 只計完整命中；partial matching 內部的分歧見 T33。")
 
 
 def f08(k: Kit):

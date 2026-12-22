@@ -308,6 +308,22 @@ def post_hoc(t: dict, o: dict, fed, cen, local, st) -> dict:
     by = e.groupby(["model", "regime", "dataset"], sort=False)[cols].mean().reset_index()
     allm = by.groupby(["model", "regime"], sort=False)[cols].mean().reset_index().assign(dataset="MEAN OF 14")
     out["T32_error_sources"] = pd.concat([by, allm])
+    if "partial_audit" in t:                                  # written by partial_audit.py
+        u = t["partial_audit"]
+        u = u.assign(model_regime=np.where(u.model == "CENTRAL", "CENTRAL", u.regime))
+        cols = ["correct_pct", "balanced_acc_pct", "macro_f1_pct", "conflict_pct", "rescued_pct", "partial_conflict_pct",
+                "conflict_incl_partial_pct"]
+        out["T33_partial_audit"] = macro(u, ["model_regime", "arm"], cols)
+        rows = []
+        for reg, x in u.groupby("model_regime", sort=False):
+            arm = {k: v for k, v in x.groupby("arm")}
+            for a_, b_ in (("C2_PARTIAL_MATCH", "A_BASELINE"), ("E1_MAX_CORRECT", "A_BASELINE"), ("E2_LOW_CONFLICT", "A_BASELINE"),
+                           ("C2_PARTIAL_MATCH", "A_PLUS_MAJORITY"), ("E1_MAX_CORRECT", "A_PLUS_MAJORITY"),
+                           ("E2_LOW_CONFLICT", "A_PLUS_MAJORITY")):
+                rows += [{"regime": reg, **paired(arm[a_], arm[b_], k, f"{a_} - {b_}")} for k in
+                         ("correct_pct", "balanced_acc_pct", "macro_f1_pct", "conflict_incl_partial_pct")]
+        out["T34_partial_audit_tests"] = pd.concat([with_holm([q for q in rows if q["regime"] == reg])
+                                                    for reg in u.model_regime.unique()])
     return out
 
 
@@ -331,6 +347,11 @@ def hypotheses(o: dict) -> pd.DataFrame:
         rows.append((f"H3 {comp.split(' ')[0]}", bool(a.diff_pp > 0 and a.holm_p < .05 and b.ci95_high <= 2),
                      f"correct {a.diff_pp:+.2f} pp (Holm p {a.holm_p:.4f}); conflict {b.diff_pp:+.2f} pp, "
                      f"95% CI high {b.ci95_high:.2f}"))
+    if "T34_partial_audit_tests" in o:
+        z = o["T34_partial_audit_tests"].query("regime == 'RANDOM_PERM'").set_index(["comparison", "metric"])
+        b = z.loc[("C2_PARTIAL_MATCH - A_BASELINE", "conflict_incl_partial_pct")]
+        rows.append(("H3 C2 (post hoc: conflict incl. partial matches)", bool(b.ci95_high <= 2),
+                     f"conflict incl. partial {b.diff_pp:+.2f} pp, 95% CI high {b.ci95_high:.2f}"))
     q = o["T17_model_tests"].query("regime == 'RANDOM_PERM'").set_index(["comparison", "metric"])
     x = q.loc[("FEDERATED - LOCAL_MEAN", "correct_pct")]
     rows.append(("H4a", bool(x.diff_pp > 0 and x.holm_p < .05), f"correct {x.diff_pp:+.2f} pp, Holm p {x.holm_p:.4f}"))
