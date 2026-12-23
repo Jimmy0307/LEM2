@@ -1,0 +1,305 @@
+{
+ "seed": 1,
+ "rows": 12960,
+ "by_class": {
+  "client1": {
+   "not_recom": 1162,
+   "priority": 1138,
+   "spec_prior": 1060,
+   "very_recom": 96
+  },
+  "client2": {
+   "priority": 1169,
+   "not_recom": 1141,
+   "spec_prior": 1065,
+   "very_recom": 81
+  },
+  "client3": {
+   "not_recom": 1149,
+   "priority": 1112,
+   "spec_prior": 1101,
+   "very_recom": 93,
+   "recommend": 1
+  },
+  "server_test": {
+   "not_recom": 868,
+   "priority": 847,
+   "spec_prior": 818,
+   "very_recom": 58,
+   "recommend": 1
+  }
+ },
+ "majority_class": "not_recom",
+ "local_rules": {
+  "client1": 309,
+  "client2": 317,
+  "client3": 318
+ },
+ "global_rules": 759,
+ "rules_by_class": {
+  "priority": 346,
+  "spec_prior": 310,
+  "very_recom": 101,
+  "not_recom": 1,
+  "recommend": 1
+ },
+ "lem2_first": {
+  "decision": "not_recom",
+  "class_rows": 1162,
+  "still_uncovered": 1162,
+  "steps": [
+   {
+    "pair": "health=not_recom",
+    "block": 1162,
+    "overlap_with_goal": 1162,
+    "rows_matching_all": 1162,
+    "of_them_in_class": 1162
+   }
+  ],
+  "removed_by_minimise": [],
+  "rule": [
+   "health=not_recom"
+  ],
+  "support": 1162,
+  "newly_covered": 1162
+ },
+ "lem2_long": {
+  "decision": "priority",
+  "class_rows": 1138,
+  "still_uncovered": 1138,
+  "steps": [
+   {
+    "pair": "health=recommended",
+    "block": 1164,
+    "overlap_with_goal": 669,
+    "rows_matching_all": 1164,
+    "of_them_in_class": 669
+   },
+   {
+    "pair": "finance=convenient",
+    "block": 1719,
+    "overlap_with_goal": 341,
+    "rows_matching_all": 594,
+    "of_them_in_class": 341
+   },
+   {
+    "pair": "housing=convenient",
+    "block": 1152,
+    "overlap_with_goal": 131,
+    "rows_matching_all": 205,
+    "of_them_in_class": 131
+   },
+   {
+    "pair": "parents=great_pret",
+    "block": 1199,
+    "overlap_with_goal": 55,
+    "rows_matching_all": 64,
+    "of_them_in_class": 55
+   },
+   {
+    "pair": "social=nonprob",
+    "block": 1213,
+    "overlap_with_goal": 25,
+    "rows_matching_all": 25,
+    "of_them_in_class": 25
+   }
+  ],
+  "removed_by_minimise": [],
+  "rule": [
+   "health=recommended",
+   "finance=convenient",
+   "housing=convenient",
+   "parents=great_pret",
+   "social=nonprob"
+  ],
+  "support": 25,
+  "newly_covered": 25
+ },
+ "test_rows": 2592,
+ "agree": 2051,
+ "conflict": 529,
+ "norule": 12,
+ "agree_correct": 2041,
+ "conflict_correct": {
+  "FIRST_MATCH": 399,
+  "SIMPLE_VOTING": 439,
+  "STANDARD_VOTING": 481,
+  "GLOBAL_STRENGTH": 476,
+  "POPULATION_STANDARD": 481,
+  "POPULATION_GLOBAL": 476
+ },
+ "per_class_standard_voting": {
+  "not_recom": {
+   "rows": 868,
+   "correct": 868,
+   "norule": 0
+  },
+  "priority": {
+   "rows": 847,
+   "correct": 808,
+   "norule": 7
+  },
+  "recommend": {
+   "rows": 1,
+   "correct": 0,
+   "norule": 0
+  },
+  "spec_prior": {
+   "rows": 818,
+   "correct": 811,
+   "norule": 1
+  },
+  "very_recom": {
+   "rows": 58,
+   "correct": 35,
+   "norule": 4
+  }
+ },
+ "example_agree": {
+  "features": {
+   "parents": "usual",
+   "has_nurs": "less_proper",
+   "form": "foster",
+   "children": "3",
+   "housing": "convenient",
+   "finance": "convenient",
+   "social": "problematic",
+   "health": "recommended"
+  },
+  "true": "priority",
+  "matched": [
+   {
+    "rule": "health=recommended 且 parents=usual 且 social=problematic 且 has_nurs=less_proper",
+    "decision": "priority",
+    "clients_support": 76
+   },
+   {
+    "rule": "health=recommended 且 finance=convenient 且 social=problematic 且 has_nurs=less_proper 且 housing=convenient",
+    "decision": "priority",
+    "clients_support": 24
+   }
+  ],
+  "scores": {
+   "priority": {
+    "rules": 2,
+    "T": 100.0,
+    "U": 92.0,
+    "N": 3419.0
+   }
+  },
+  "answers": {
+   "FIRST_MATCH": "priority",
+   "SIMPLE_VOTING": "priority",
+   "STANDARD_VOTING": "priority",
+   "GLOBAL_STRENGTH": "priority",
+   "POPULATION_STANDARD": "priority",
+   "POPULATION_GLOBAL": "priority"
+  }
+ },
+ "example_conflict": {
+  "features": {
+   "parents": "pretentious",
+   "has_nurs": "less_proper",
+   "form": "foster",
+   "children": "2",
+   "housing": "critical",
+   "finance": "convenient",
+   "social": "nonprob",
+   "health": "not_recom"
+  },
+  "true": "not_recom",
+  "matched": [
+   {
+    "rule": "finance=convenient 且 housing=critical 且 has_nurs=less_proper 且 parents=pretentious 且 children=2",
+    "decision": "priority",
+    "clients_support": 5
+   },
+   {
+    "rule": "health=not_recom",
+    "decision": "not_recom",
+    "clients_support": 3452
+   }
+  ],
+  "scores": {
+   "priority": {
+    "rules": 1,
+    "T": 5.0,
+    "U": 5.0,
+    "N": 3419.0
+   },
+   "not_recom": {
+    "rules": 1,
+    "T": 3452.0,
+    "U": 3452.0,
+    "N": 3452.0
+   }
+  },
+  "answers": {
+   "FIRST_MATCH": "priority",
+   "SIMPLE_VOTING": "not_recom",
+   "STANDARD_VOTING": "not_recom",
+   "GLOBAL_STRENGTH": "not_recom",
+   "POPULATION_STANDARD": "not_recom",
+   "POPULATION_GLOBAL": "not_recom"
+  }
+ },
+ "example_conflict_wrong": {
+  "features": {
+   "parents": "great_pret",
+   "has_nurs": "proper",
+   "form": "complete",
+   "children": "3",
+   "housing": "convenient",
+   "finance": "convenient",
+   "social": "problematic",
+   "health": "recommended"
+  },
+  "true": "priority",
+  "matched": [
+   {
+    "rule": "health=recommended 且 finance=convenient 且 social=problematic 且 housing=convenient 且 has_nurs=proper",
+    "decision": "priority",
+    "clients_support": 29
+   },
+   {
+    "rule": "health=recommended 且 parents=great_pret 且 social=problematic 且 children=3",
+    "decision": "spec_prior",
+    "clients_support": 30
+   }
+  ],
+  "scores": {
+   "priority": {
+    "rules": 1,
+    "T": 29.0,
+    "U": 29.0,
+    "N": 3419.0
+   },
+   "spec_prior": {
+    "rules": 1,
+    "T": 30.0,
+    "U": 30.0,
+    "N": 3226.0
+   }
+  },
+  "answers": {
+   "FIRST_MATCH": "priority",
+   "SIMPLE_VOTING": "priority",
+   "STANDARD_VOTING": "spec_prior",
+   "GLOBAL_STRENGTH": "spec_prior",
+   "POPULATION_STANDARD": "spec_prior",
+   "POPULATION_GLOBAL": "spec_prior"
+  }
+ },
+ "example_norule": {
+  "parents": "pretentious",
+  "has_nurs": "less_proper",
+  "form": "completed",
+  "children": "1",
+  "housing": "less_conv",
+  "finance": "convenient",
+  "social": "slightly_prob",
+  "health": "recommended",
+  "class": "very_recom",
+  "closest_conditions_missing": 1
+ }
+}

@@ -1,5 +1,6 @@
 """Statistics and figures of the closure study."""
 import itertools
+import json
 import math
 from pathlib import Path
 
@@ -160,5 +161,30 @@ def test_professor_report_numbers_come_from_the_per_seed_file():
     for name in ("FIRST_MATCH", "SIMPLE_VOTING", "STANDARD_VOTING", "GLOBAL_STRENGTH", "POPULATION_STANDARD",
                  "POPULATION_GLOBAL"):
         label, c = name.replace("_", " ").title(), f"acc_{name}_pct"
-        row = next(x for x in text.splitlines() if x.startswith("|") and label in x)
+        row = next(x for x in text.splitlines() if x.startswith("|") and label in x and "±" in x)
         assert f"{full[c]:.1f} ± {sd[c]:.1f}%" in row
+
+
+def test_professor_walkthrough_agrees_with_the_official_run_and_the_report():
+    D = DATA.parent / "meeting"
+    w = json.loads((D / "global_model" / "walkthrough_seed1.json").read_text(encoding="utf-8"))
+    p = pd.read_csv(D / "global_model" / "per_seed.csv").query("seed == 1 and data_share == 1").iloc[0]
+    g = pd.read_csv(D / "global_model" / "stage_counts.csv")
+    n = w["test_rows"]
+    assert w["agree"] + w["conflict"] + w["norule"] == n == 2592
+    assert w["global_rules"] == p.rules == g.set_index("seed").rules_global[1]
+    for name, right in w["conflict_correct"].items():
+        np.testing.assert_allclose(100 * (w["agree_correct"] + right) / n, p[f"acc_{name}_pct"])
+    assert sum(c["correct"] for c in w["per_class_standard_voting"].values()) == (
+        w["agree_correct"] + w["conflict_correct"]["STANDARD_VOTING"])
+    text = (D / "0_GLOBAL_MODEL_REPORT.md").read_text(encoding="utf-8")
+    for s in w["lem2_long"]["steps"]:
+        cells = [s["pair"], *(f"{s[k]:,}" for k in ("block", "overlap_with_goal", "rows_matching_all", "of_them_in_class"))]
+        assert "| " + " | ".join(cells) + " |" in text
+    for c, v in w["per_class_standard_voting"].items():
+        assert f"| {c} | {v['rows']} | {v['correct']} | {100 * v['correct'] / v['rows']:.1f}% | {v['norule']} |" in text
+        cells = [f"{w['by_class'][k].get(c, 0):,}" for k in ("client1", "client2", "client3", "server_test")]
+        assert f"| {c} | " + " | ".join(cells) + " |" in text
+    m = g.mean()
+    assert f"| 42 次平均 | {m.rules_client1:.1f} | {m.rules_client2:.1f} | {m.rules_client3:.1f} |" in text
+    assert f"{m.duplicates_removed:.1f} | {m.rules_global:.1f} |" in text
