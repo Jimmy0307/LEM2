@@ -99,3 +99,32 @@ def test_partial_conflict_counts_rescued_rows_with_disagreeing_rules():
     assert p["rescued"].tolist() == [True, False, True]
     assert P.partial_conflict(f, counts, keep, .5, p["rescued"]).tolist() == [True, False, False]
     assert not P.partial_conflict(f, counts, keep, None, p["rescued"]).any()
+
+
+def test_gap_between_models_splits_exactly_by_row_type():
+    from experiments.closure_20261223 import academic_tables as T
+    t = T.build(DATA)
+    g = t["T35_gap_by_row_type"].pivot(index="regime", columns="part", values="diff_pp")
+    np.testing.assert_allclose(g[["conflict", "agree", "norule"]].sum(axis=1), g["total"], atol=1e-6)
+    raw = pd.read_csv(DATA / "RAW_academic_audit.csv.gz")
+    assert raw.counts_match.all() and len(raw) == 14 * 42 * 3
+    np.testing.assert_allclose(raw[["conf_left_two_sided_pct", "conf_left_one_sided_pct", "conf_left_uncovered_pct"]]
+                               .dropna().sum(axis=1), 100, atol=1e-6)
+    for name, df in t.items():
+        old = pd.read_csv(DATA / f"{name}.csv")
+        num = old.select_dtypes("number").columns
+        np.testing.assert_allclose(old[num], df[num].astype(float), rtol=1e-4, atol=1e-5, err_msg=name)
+
+
+def test_academic_audit_cell_reproduces_scores_and_client_counts(monkeypatch):
+    from experiments.closure_20261223 import academic_audit as Q
+    from experiments.closure_20261223.predict import Matcher
+    train = pd.DataFrame({"a": ["0", "0", "1"], "y": ["n", "p", "p"]})
+    rules = [Rule((("a", "0"),), "n", 1), Rule((("a", "1"),), "p", 1)]
+    f = fit(rules, train, "y")
+    assert Q.client_counts_match(rules, f, train, "y", {"1": [0], "2": [1, 2]})
+    assert not Q.client_counts_match(rules, f, train, "y", {"1": [0], "2": [2]})          # a missing row is noticed
+    M = Matcher([*rules, Rule((("a", "0"),), "p", 1)]).match(train)
+    f3 = fit([*rules, Rule((("a", "0"),), "p", 1)], train, "y")
+    c = Q.composition(f3, M, np.array([0]))
+    assert c["conf_has_false_rule_pct"] == 100 and c["conf_left_uncovered_pct"] == 100

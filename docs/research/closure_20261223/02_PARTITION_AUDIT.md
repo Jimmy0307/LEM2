@@ -2,7 +2,7 @@
 
 **結論**
 1. Random permutation 三等分已實作並驗證：互斥、聯集完整、人數最多差 1。
-2. 把分割從原本的「IID」（stratified）換成 random permutation，**不會改善 NoRule**：差 −0.03 pp，90% CI [−0.18, 0.11]，在 ±2 pp 內等效。
+2. 把分割從原本的「IID」（stratified）換成 random permutation，**不會改善 NoRule**：差 −0.03 pp，90% CI [−0.18, 0.11]，以 14 個資料集的**平均**而言在 ±2 pp 內等效。單一資料集不一定：cmc、glass、yeast、vehicle 的 90% 區間超出 ±2 pp（`T38`）；其餘 10 個的 NoRule 本來就 ≤1.3%，這個門檻對它們幾乎必然成立。
 3. 真正改變結果的是 **label skew**。α=0.1 時 NoRule 較低，但 Conflict 高出 40.9 pp，答對率低 13.4 pp。
 
 ## 1. 名詞

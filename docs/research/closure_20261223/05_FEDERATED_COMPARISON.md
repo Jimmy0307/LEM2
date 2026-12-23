@@ -1,8 +1,8 @@
 # 05 Centralized、Local-only、Federated（RQ4）
 
 **結論**
-1. **Federated 明確優於 Local-only**：答對率 +7.79 pp，14 個資料集方向全部一致；排除「拒答較少」的影響後仍有 +3.73 pp。
-2. **Federated 並不真的優於 Centralized。** 基準比較為 +7.41 pp，主要是因為集中式 LEM2 拒答較多。兩邊都用 E1 後，差距只剩 +0.13 pp（不顯著）。
+1. **Federated 明確優於 Local-only**：答對率 +7.79 pp，14 個資料集方向全部一致；NoRule 改猜多數類別後仍有 +3.73 pp（mushroom 只有 +0.02，實質上沒有差別）。Local-only 沒有做 E1 最佳化，因此「雙方都最佳化」的比較只涵蓋 Centralized。
+2. **不能主張 Federated 優於 Centralized。** 基準比較為 +7.41 pp，主要是因為集中式 LEM2 拒答較多；NoRule 改猜多數類別後為 +2.28 pp（95% CI [0.58, 4.14]，Holm p 0.042，逐一剔除資料集後 p 最高 0.08）；兩邊都用 E1 後為 +0.13 pp（95% CI [−1.41, 1.91]，不顯著，但也不構成等效證明）。在 nursery 上 Federated 較差：基準比較 −1.61 pp，NoRule 改猜多數類別後 −1.68 pp，42 個 seeds 全部同向。
 3. 合併規則的代價是 Conflict：由 Local 的 9.0% 升到 32.2%。
 
 ## 1. 整體結果（14 個資料集平均）
@@ -56,7 +56,7 @@ Local-only 為 3 個 Client 的平均，每個 Client 只有 1/3 訓練資料；
 | DIRICHLET_0.5 | FEDERATED - LOCAL_MEAN | 答對率（NoRule 改猜多數類別） | +6.28 | [4.10, 8.44] | <0.001 |
 | DIRICHLET_0.5 | FEDERATED - CENTRAL | 答對率（NoRule 改猜多數類別） | -4.45 | [-8.56, -0.88] | 0.055 |
 
-「已作答答對率」上 Centralized 反而較高（Federated −2.02 pp）：集中式的規則較可靠，只是較常不作答。
+「已作答答對率」上 Centralized 較高（Federated −2.02 pp），但兩者回答的列不同。只看**兩邊都有作答**的列，差距是 −0.57 pp（80.03% 對 80.60%，p = 0.54），所以不能說集中式的規則普遍較可靠（`T37`）。α=0.5 時在共同作答列上仍差 −7.62 pp（Holm p 0.002）。
 
 ## 3. 兩邊都最佳化後
 
@@ -94,7 +94,7 @@ Local-only 為 3 個 Client 的平均，每個 Client 只有 1/3 訓練資料；
 | E4 Unequal 60/30/10 | 165 | 16.73 | 53.91 |
 | 負對照：跨 Client 有放回 | 149 | 15.78 | 48.51 |
 
-訊息量以 JSON 估算，未計網路協定與加密。計數回合是 server 為了取得全域 support 所需的一次往返。**本研究沒有實作隱私保護；規則本身仍可能洩漏資訊。**
+訊息量以 JSON 估算，未計網路協定與加密。計數回合是 server 為了取得全域 support 所需的一次往返。估算不含分箱邊界、類別總數與 E1 的驗證回合；完整清單見 `11` 第 4 節。聯邦過程是在單機上模擬。**本研究沒有實作隱私保護；規則本身仍可能洩漏資訊。**
 
 ![圖 10](figures/fig10_scaling.png)
 

@@ -1,11 +1,11 @@
 # 03 NoRule 根因分析（RQ2）
 
 **結論**
-1. **聯邦合併沒有造成任何 NoRule**：12,169 筆中 0 筆。這可以證明，也逐列驗證過。
+1. **聯邦合併沒有造成任何 NoRule**：12,169 筆中 0 筆。這是聯集的定義性質，不是研究發現；逐列檢查只證明程式正確。
 2. NoRule 有兩種成因，依資料集而定：
-   - **確定性限制**：cmc、glass、yeast、vehicle。相同特徵組合在訓練資料中有不同答案，古典 LEM2 依定義不能產生確定規則。
-   - **規則生成**：其餘 9 個有 NoRule 的資料集，包含 nursery。確定規則存在，但 LEM2 的 local covering 沒有選入。
-3. 「NoRule 是主要瓶頸」只在 yeast、glass、tictactoe 成立。**其餘 11 個資料集中，Federated 的錯誤主要來自 Conflict。**
+   - **確定性限制**：cmc、glass、yeast、vehicle。離散化後，相同特徵組合在訓練資料中有不同答案，古典 LEM2 依定義不能產生確定規則。
+   - **規則生成**：其餘 9 個有 NoRule 的資料集，包含 nursery。訓練資料中存在可命中的局部確定規則，但 LEM2 的 local covering 沒有選入。**這些規則不保證正確**：在「未選入」的列中，support 最高的那條只有 40% 答對（448／1,125）。krkp（7 筆）、wdbc（6 筆）、voting（9 筆）的筆數太少，歸類僅供參考。
+3. 「NoRule 是主要瓶頸」只在 yeast、glass、tictactoe 成立。其餘 11 個資料集中，**發生在 Conflict 列的錯誤**多於 NoRule。這是描述性計數（Wilcoxon p = 0.068，不顯著），而且「發生在」不等於「由 Conflict 造成」，見第 4 節。
 
 ## 1. 逐列歸因（E1 random permutation，42 seeds 合計）
 
@@ -88,16 +88,32 @@
 
 從「理論上限」到「UNION 後」只流失不到 1 pp。最大的落差在 **Conflict**：random permutation 下有 32.2% 的列命中互相矛盾的規則。
 
-## 4. 錯誤到底來自哪裡
+## 4. 錯誤發生在哪些列
 
-| 模型 | 資料 | 總錯誤 % | 來自 NoRule | 來自 Conflict 裁決錯誤 | 來自 Single / Consensus 答錯 |
+| 模型 | 資料 | 總錯誤 % | NoRule 列 | Conflict 列 | Single / Consensus 列 |
 |---|---|---|---|---|---|
 | CENTRAL | 14 個資料集平均 | 33.41 | 22.52 | 2.88 | 8.01 |
 | FEDERATED | 14 個資料集平均 | 26.01 | 8.52 | 12.22 | 5.27 |
 | CENTRAL | nursery | 2.17 | 1.69 | 0.26 | 0.23 |
 | FEDERATED | nursery | 3.78 | 0.35 | 3.00 | 0.43 |
 
-NoRule 算錯時，nursery 的 3.78% 錯誤中有 3.00 個百分點來自 Conflict，只有 0.35 來自 NoRule。各資料集見 `T32`。
+NoRule 算錯時，nursery 的 3.78% 錯誤中有 3.00 個百分點發生在 Conflict 列，只有 0.35 在 NoRule 列。各資料集見 `T32`。
+
+**發生在 Conflict 列，不等於由 Conflict 造成。** 衝突的列可能本來就難。用同一批列比較 Centralized（NoRule 改猜多數類別）：
+
+| 分割 | Conflict 列上 Federated 答對 % | 同一批列 Centralized 答對 % | Conflict 列對總差距的貢獻 (pp) | 95% CI | Holm p |
+|---|---:|---:|---:|---:|---:|
+| Random permutation | 66.3 | 69.9 | +0.54 | [−0.59, 1.80] | 0.63 |
+| Dirichlet α=0.5 | 59.6 | 72.0 | −5.16 | [−9.08, −1.94] | 0.03 |
+| Dirichlet α=0.1 | 54.6 | 74.1 | −13.06 | [−18.80, −7.55] | 0.002 |
+
+- **Random permutation**：沒有證據顯示 Conflict 列拖累整體成績：對總差距的貢獻接近零。各資料集不加權平均時，這些列的答對率低 3.6 pp，但區間很寬（95% CI [−13.1, 3.1]，p = 0.90，7 勝 7 負），因此也不能說沒有損失。
+- **Label skew**：Federated 落後 Centralized 的部分，幾乎全部發生在 Conflict 列。
+- **nursery** 是例外：即使用 random permutation，Conflict 列上也是 83.8% 對 94.5%，貢獻 −1.98 pp。
+
+這是事後分析（`T35`–`T37`、圖 12）。
+
+![圖 12](figures/fig12_gap_by_row_type.png)
 
 ![圖 3](figures/fig03_case_types.png)
 

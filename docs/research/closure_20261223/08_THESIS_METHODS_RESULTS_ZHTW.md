@@ -8,7 +8,7 @@
 
 令訓練資料 \(U_{train}\) 由 \(K=3\) 個 Client 持有，且
 \(\bigcup_i U_i = U_{train}\)、\(U_i \cap U_j = \emptyset\;(i \ne j)\)。
-各 Client 以 LEM2〔Grzymala-Busse, 1992〕由下近似（lower approximation）產生確定規則，只將規則送至 server。Server 以聯集（UNION）合併並移除完全相同的規則，再以一次計數回合取得各規則在所有 Client 的 support，不傳送資料列。
+各 Client 以 LEM2〔Grzymala-Busse, 1992〕由下近似（lower approximation）產生確定規則，將規則送至 server。Server 以聯集（UNION）合併並移除完全相同的規則，再以一次計數回合取得各規則在所有 Client 的命中數與 support。此外，共用的離散化邊界需要各 Client 每個連續特徵的最小與最大值，預設類別需要各類別筆數；策略選擇（E1、E2）另需驗證資料上的彙總計數。以上都不傳送資料列，但極值與低 support 規則仍可能洩漏個別資訊。本研究以單機模擬聯邦過程。此架構（全域分箱、本地 LEM2、UNION）與 Wozniak、Sousa 與 Sniezynski（2026）相近，不是本研究的貢獻。
 
 ### 3.2 資料與前處理
 
@@ -42,7 +42,7 @@
 
 ### 4.1 分割方法
 
-Random permutation 與 stratified 的 NoRule 比率相差 −0.03 個百分點（90% CI [−0.18, 0.11]），符合等效判準。相對於 α = 0.1 的 label skew，random permutation 的 NoRule 高 6.37 個百分點，但 Conflict 低 40.87 個百分點，答對率高 13.37 個百分點（Holm p 皆小於 0.05）。因此較低的 NoRule 比率不等於較好的模型。
+Random permutation 與 stratified 的 NoRule 比率相差 −0.03 個百分點（90% CI [−0.18, 0.11]），就 14 個資料集的平均而言符合等效判準；cmc、glass、yeast、vehicle 個別的區間則超出 ±2 個百分點。相對於 α = 0.1 的 label skew，random permutation 的 NoRule 高 6.37 個百分點，但 Conflict 低 40.87 個百分點，答對率高 13.37 個百分點（Holm p 皆小於 0.05）。因此較低的 NoRule 比率不等於較好的模型。
 
 ### 4.2 NoRule 的成因
 
@@ -50,19 +50,21 @@ Random permutation 與 stratified 的 NoRule 比率相差 −0.03 個百分點�
 
 將特徵限制為前 6 個時，12 個適用資料集的 NoRule 平均增加 25.6 個百分點（Holm p = 0.017）。增加訓練資料則沒有一致的效果。
 
-### 4.3 錯誤的來源
+### 4.3 錯誤發生的位置
 
-Federated 模型平均答錯 26.0%，其中 12.2 個百分點來自 Conflict 的裁決，8.5 個百分點來自 NoRule，5.3 個百分點來自決策一致但錯誤的規則。14 個資料集中，有 11 個的 Conflict 錯誤多於 NoRule 錯誤。
+Federated 模型平均答錯 26.0%，其中 12.2 個百分點發生在 Conflict 樣本，8.5 個在 NoRule 樣本，5.3 個在決策一致的樣本。14 個資料集中，有 11 個的 Conflict 樣本錯誤多於 NoRule 樣本，但此差異未達顯著（Wilcoxon p = 0.068）。
+
+為區分「發生在衝突樣本」與「由衝突造成」，本研究在同一批樣本上比較 Centralized（NoRule 改猜多數類別）。Random permutation 下，Conflict 樣本對兩者差距的貢獻為 +0.54 個百分點（95% CI [−0.59, 1.80]），與零無顯著差異；這些樣本的答對率為 66.3% 對 69.9%，差異不顯著但區間很寬（95% CI [−13.1, 3.1]）。α = 0.5 與 0.1 時則為 −5.16 與 −13.06 個百分點，幾乎等於全部差距（−4.45 與 −13.23）。因此，衝突造成的額外損失主要出現在 label skew。此為事後分析。
 
 ### 4.4 規則策略
 
-在 random permutation 下，以驗證資料選出的策略答對率為 77.29%，「基準加上多數類別」為 76.98%，差異不顯著（Holm p = 1.000）。LERS partial matching 雖使所有樣本都得到預測，但被救回的樣本全部同時部分命中不同決策的規則，成績也與預測多數類別相當。
+在 random permutation 下，以驗證資料選出的策略答對率為 77.29%，「基準加上多數類別」為 76.98%，差異不顯著（Holm p = 1.000；95% CI [−0.78, 1.82]）。LERS partial matching 雖使所有樣本都得到預測，但被救回的樣本全部同時部分命中不同決策的規則，成績也與預測多數類別相當。
 
 在 α = 0.5 下，策略選擇使答對率提高 7.42 個百分點，相對於多數類別對照仍高 5.48 個百分點（Holm p = 0.001），Conflict 由 50.3% 降至 20.4%（計入 partial matching 內部分歧則為 32.9%）。此比較屬探索性。
 
 ### 4.5 與 Local-only 及 Centralized 的比較
 
-Federated 較 Local-only 平均高 7.79 個百分點，14 個資料集方向一致。相對於 Centralized，基準設定下高 7.41 個百分點；NoRule 改猜多數類別後縮小為 2.28 個百分點；雙方都經策略選擇後為 0.13 個百分點且不顯著。因此，本研究不主張 Federated 優於 Centralized；觀察到的差距主要反映兩者拒答比例不同。
+Federated 較 Local-only 平均高 7.79 個百分點，14 個資料集方向一致。相對於 Centralized，基準設定下高 7.41 個百分點；NoRule 改猜多數類別後縮小為 2.28 個百分點（95% CI [0.58, 4.14]，Holm p = 0.042）；雙方都經策略選擇後為 0.13 個百分點（95% CI [−1.41, 1.91]）且不顯著。在 nursery 的基準設定上，Federated 則低 1.61 個百分點。因此，本研究不主張 Federated 優於 Centralized；觀察到的差距主要反映兩者拒答比例不同。
 
 ### 4.6 限制
 

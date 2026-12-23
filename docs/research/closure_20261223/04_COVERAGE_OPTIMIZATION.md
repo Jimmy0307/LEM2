@@ -1,9 +1,9 @@
 # 04 Coverage 與規則策略（RQ3）
 
 **結論**
-1. Coverage 可以提高，**但在 random permutation 下，沒有任何策略勝過最簡單的做法「NoRule 就猜多數類別」**。這是負面結果。
+1. Coverage 可以提高，**但在 random permutation 下，未能證明任何策略勝過最簡單的做法「NoRule 就猜多數類別」**（E1 +0.31 pp，95% CI [−0.78, 1.82]）。這是負面結果。
 2. 在 label skew（α=0.5）下，用驗證集選出的組合策略 E1 有實質改善：答對率 +7.42 pp，比「猜多數類別」對照仍多 5.48 pp。這個比較不在事前假說內，屬探索性。
-3. Partial matching（C2）讓全部測試列都有答案，表面上通過 H3；事後稽核發現，它救回的列**每一筆**內部都有互相矛盾的規則，等於把 NoRule 換成 Conflict。
+3. Partial matching（C2）讓全部測試列都有答案，表面上通過 H3；事後稽核發現，它救回的列**每一筆**內部都有互相矛盾的規則，等於把 NoRule 換成 Conflict。這與採用的低門檻有關（θ = 0.5 或 0.01 會納入很多規則），不是 partial matching 的普遍性質。
 
 ## 1. 既有篩選的盤點
 
@@ -90,7 +90,7 @@ C2 依原判準「符合」，因為原指標只計完整命中的 Conflict。�
 | DIRICHLET_0.5 | E1_MAX_CORRECT - A_PLUS_MAJORITY | +5.48 | +3.05 | [2.92, 8.60] | 13／1 | 0.001 |
 | DIRICHLET_0.5 | E2_LOW_CONFLICT - A_PLUS_MAJORITY | +5.29 | +2.85 | [2.66, 8.49] | 13／1 | 0.001 |
 
-關鍵是**刪除全域不可靠的規則**。D 單獨使用時，Conflict 由 50.3% 降到 16.2%，代價是 NoRule 由 5.3% 升到 12.9%；E1 再以 partial matching 補上空缺。Balanced Accuracy 的改善校正後不顯著（+4.80 pp，Holm p 0.083）。
+關鍵是**刪除全域不可靠的規則**。D 單獨使用時，Conflict 由 50.3% 降到 16.2%，代價是 NoRule 由 5.3% 升到 12.9%；E1 再以 partial matching 補上空缺。Balanced Accuracy 的改善校正後不顯著（+4.80 pp，Holm p 0.083）。更嚴格的對照是「D + 猜多數類別」：兩邊都猜多數類別時，篩選比基準高 4.69 pp（13 勝 1 負），E1 比篩選再高 0.96 pp（未校正 p = 0.035，`T40`）。所以大部分改善來自篩選這一步。
 
 ## 5. 取捨
 
