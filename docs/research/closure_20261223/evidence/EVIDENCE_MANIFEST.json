@@ -85,21 +85,60 @@
    "commit": "71a52c61",
    "exit_code": 0,
    "summary": "all CSV, SVG and PNG byte-identical; XLSX cell-identical (Windows)"
+  },
+  {
+   "item": "academic review: full test suite, Linux, fresh GitHub clone",
+   "command": "python -m pytest tests -n 4 -q -rfE -p no:cacheprovider",
+   "commit": "e8b37122",
+   "exit_code": 1,
+   "summary": "32 failed, 1928 passed, 17 skipped",
+   "artifact": "evidence/FAILURES_LINUX_FINAL.txt",
+   "note": "failure names identical to this list"
+  },
+  {
+   "item": "academic review: full test suite, Windows",
+   "command": "python -m pytest tests -n 6 -q -rfE -p no:cacheprovider",
+   "commit": "e8b37122",
+   "exit_code": 1,
+   "summary": "10 failed, 1815 passed, 25 skipped, 7 errors",
+   "artifact": "evidence/FAILURES_WINDOWS_FINAL.txt",
+   "note": "failure names identical to this list"
+  },
+  {
+   "item": "academic audit (post hoc, baseline models only)",
+   "command": "python -m experiments.closure_20261223.academic_audit --data docs/research/closure_20261223/data --workers 6",
+   "commit": "e8b37122",
+   "exit_code": 0,
+   "summary": "1764 rows; stored scores reproduced; client counts equal pooled counts",
+   "artifact": "data/RAW_academic_audit.csv.gz"
+  },
+  {
+   "item": "T35-T40 rebuilt from a fresh GitHub clone, Linux",
+   "command": "python -m experiments.closure_20261223.academic_tables --data DATA --out FIGURES",
+   "commit": "e8b37122",
+   "exit_code": 0,
+   "summary": "no difference in the CSV files"
   }
  ],
  "artifacts_sha256": {
   "01_RESEARCH_DESIGN.md": "8a11e6532c8a581d296ea35be97c7ea02738b86abc0eece4cdb1b1d68c2794b1",
-  "02_PARTITION_AUDIT.md": "b2dfbb43deb68553dda6690d20c73f5342126ec8d53296743259ad1fa79907ff",
-  "03_NORULE_ROOT_CAUSE.md": "f9e0748aebefc11798dc123f1705055cb78576d69e061df80faca625cc641fd3",
-  "04_COVERAGE_OPTIMIZATION.md": "9852f11955b83c47d386d06185d7df7de950a7b3a3831880cfe292783b6cc7a5",
-  "05_FEDERATED_COMPARISON.md": "a44a09a617aa2c495c6beabedf90eb89f52482eb4dd70e3fd0bc277bb05a6a52",
+  "02_PARTITION_AUDIT.md": "cf36bd090e6f0e3e8413d8b69afa518fbee9eaab527761126a560e34cd41deb8",
+  "03_NORULE_ROOT_CAUSE.md": "cb821751490438e514b09aa0c23ced0dfb749e6d3798be6d9be2dfde493603e4",
+  "04_COVERAGE_OPTIMIZATION.md": "c938c409800daa7ef080e2ea96a7462b991e84811e107a2185e7b50b1d8bace5",
+  "05_FEDERATED_COMPARISON.md": "88f3b4300a582dc63f72ec933a4194e18d372fec6cbd45ac5cbadf1ad51f1e5a",
   "06_STATISTICAL_VALIDATION.md": "0055d9fbbdf04074922d1e821f6dd7bf09cccddee8d3f15d0635f195542fdc09",
-  "07_FINAL_RESULTS.md": "1b572f697c29623be8ab3ba070aa07d1ee9b83c345d6ff84d7a420130ac17932",
-  "08_THESIS_METHODS_RESULTS_ZHTW.md": "203ac98e8c03d75b02caad1c237e777ea9d939b079929d9a201e4b3003940669",
-  "09_TEACHER_MEETING_BRIEF.md": "8e9fa9a1a28d2270a582069bcaa4fafe53deb38ba919685b8b53353209b1712e",
-  "10_FINAL_ACCEPTANCE.md": "d3efe7cce7e13d3707c2d636cb9272cd79aac2bd6344ecfb7a0d50d5784a2192",
+  "07_FINAL_RESULTS.md": "83c590eb5d6c0387abce4726fdde77e70e066b547ccd06a67502c3d32dc1c763",
+  "08_THESIS_METHODS_RESULTS_ZHTW.md": "1e19078514569ba3ba7298fcd5d94e861321e499ad08e9f6fc87a362a090708a",
+  "09_TEACHER_MEETING_BRIEF.md": "4faad5d27eeca168e6e90ea14fbe59a137c3b6c1fa2ff38a5f23718271dd6555",
+  "10_FINAL_ACCEPTANCE.md": "c3b382d571af2657d51bc0c2ee796cab333e3e78dd76020cb907a6364d43431f",
+  "11_ACADEMIC_REVIEW.md": "e15c28af09c6c8045c27c31bbe6d58f32db73091f2024f351370032dbd8e2b34",
+  "12_CONTRIBUTION_ASSESSMENT.md": "e5e60b0808487f6c6dd833e532932156a897d901ababf050d28e128b199d2751",
+  "13_ACCEPTANCE_DECISION_RECORD.md": "0aaddd6a585e7673d98952a04a01888507a031f9a9e3d725a18b9757903bbf89",
+  "14_NEXT_RESEARCH_DECISION.md": "249b19d7fa7287701bd9f589d4b9f129965031dd9b97a47c8a81e1fb5abadaf4",
+  "README.md": "04eee1903df1b6035a031cdd669c83a19fa3647777f3226c67224bb3d20acef1",
   "data/ALL_TABLES.xlsx": "3f776cbbd12c06e229ae56a11671b4764870cb7b992623d52b135a98264dc0c1",
   "data/RAW_ablation.csv.gz": "ca4170b1acba6994c22490dc1d6f18a1a5b04caaa1de1a4a2289c48826e9f136",
+  "data/RAW_academic_audit.csv.gz": "e816913638ad98c373806c3cc6bd95bfe88918d645cc30659c3f1eb776998d64",
   "data/RAW_cases.csv.gz": "dc66ac6e67fccb28daedc6180e2efb67b879c0b5c5e9d1a93d5150915f865289",
   "data/RAW_causes.csv.gz": "5eefd652386674e43f398017ff2951ed4ae6e5f065d8c7d3fa09924bd705d34b",
   "data/RAW_cells.csv.gz": "723e09ff6156ccf22f8620473e4003aa56b1e745c121cc4e7edce6b73fb1fb4e",
@@ -153,6 +192,13 @@
   "data/T32_error_sources.csv": "955a6c5840092cc490ef929f7341e910558d0bb350feb49feae16456fb26b8a9",
   "data/T33_partial_audit.csv": "273f8117eaf973942d3f4f52bfb30599e7b71055db3f0f6703c2ea784cb95c98",
   "data/T34_partial_audit_tests.csv": "8ee63c26f9046b6e956a42336351ce8ef97ee06c74e36f031d663c34726a2c9f",
+  "data/T35_gap_by_row_type.csv": "61b9f60e93439c6d9c53609ba40fd48659680c8c38daa99ed3d920d5e1c2bc86",
+  "data/T35b_gap_by_dataset.csv": "e67fe2f424ccf014e7ed475bf0f7a6c3c637759615fd0ea3d40b26b585fc7fcf",
+  "data/T36_audit_means.csv": "41a324391095d3c0c59fe0bd612d2c6967822e60ff3c05b8bf2030bf35c93314",
+  "data/T37_audit_tests.csv": "078aaa19ec44d1165de0bfaeea6669dd086e8869df4b768364edc7dacbb2094b",
+  "data/T38_equivalence_by_dataset.csv": "4f2eff157813bdbce54a29d119eca767b7a633166ec3f97ee8ac813d611627d8",
+  "data/T39_fed_vs_central_with_default_class.csv": "6a5ae801da3d4062d439f6a2fbb3ae254905f8877807f2dba660a115cbe03a2c",
+  "data/T40_filter_vs_combination.csv": "4f2bd082955b0d964a7f91ebdcbdf890492413b4fcc1c399298466eb468fd5e8",
   "evidence/FAILURES_LINUX_BASELINE.txt": "a89b23e5de9612c09a24e6a4196308e8aff662d4556e84ce606058399f493cc8",
   "evidence/FAILURES_LINUX_FINAL.txt": "a89b23e5de9612c09a24e6a4196308e8aff662d4556e84ce606058399f493cc8",
   "evidence/FAILURES_WINDOWS_BASELINE.txt": "42cb74c9c9923cb751fbca1983372b0476947a716bbdd8d29623ccbf669a8eb7",
@@ -182,6 +228,16 @@
   "figures/fig10_scaling.svg": "66cd977edbc11b624d7e11246eebb9acbeedca2cac8cdd08e5edb0dee35e1d37",
   "figures/fig11_learning_curve.png": "a84269ccb7ba2ac871ce6360ede3494c9836327b397bbef6cbc1078d9af6cece",
   "figures/fig11_learning_curve.svg": "eacb795e802d2fe2fd6a187a4deedd82b22ab55ba67ad43296e72f4a73d25bfa",
-  "README.md": "78cfd788ae3724f9284233b0aac78241c1385a6e94a7f443bdb53fb0cf1cdd79"
- }
+  "figures/fig12_gap_by_row_type.png": "782c7f9fcc0aed4898ef5aab64308716467fe9384bd930b00468cb8298d8282f",
+  "figures/fig12_gap_by_row_type.svg": "230435be924860241afce8f8d0af2c632de79e4554e8b9a662f716757c761af7",
+  "meeting/1_PROFESSOR_SUMMARY.md": "aa630e869b5c8244e53435cae2a466121f5011286f6abeb7d17e21d9500af98d",
+  "meeting/2_SLIDES.md": "046447e52810b9cb7d29bf999d4bc92df463c158f1235685848564450be6f414",
+  "meeting/3_TEN_QUESTIONS.md": "6eb9217ef4c5bae68fe00deb848872fc105dcaa585d8796a50f8560dc76c3e5e",
+  "meeting/4_DECISION_TABLE.md": "f22ed1a7b9e41661fe010fa4b48fdf65c56342f1c60838fbcc434166186b8542"
+ },
+ "status_by_scope": {
+  "research": "PASS WITH LIMITATIONS (proposed)",
+  "repository": "PARTIAL"
+ },
+ "review_commit": "e8b37122"
 }
