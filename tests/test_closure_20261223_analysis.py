@@ -128,3 +128,37 @@ def test_academic_audit_cell_reproduces_scores_and_client_counts(monkeypatch):
     f3 = fit([*rules, Rule((("a", "0"),), "p", 1)], train, "y")
     c = Q.composition(f3, M, np.array([0]))
     assert c["conf_has_false_rule_pct"] == 100 and c["conf_left_uncovered_pct"] == 100
+
+
+def test_professor_split_and_owner_only_votes():
+    from experiments.closure_20261223 import teacher_global as G
+    train, server = G.split(np.arange(12960), np.random.default_rng(1))
+    assert [len(v) for v in train.values()] == [3456] * 3 and len(server) == 2592
+    everything = np.concatenate([*train.values(), server])
+    assert len(np.unique(everything)) == 12960                                  # nothing missing, nothing repeated
+    df = pd.DataFrame({"a": ["0", "0", "0"], "y": ["p", "p", "n"]})
+    rule = Rule((("a", "0"),), "p", 1)
+    weights, supports, sizes = G.owner_context({"c1": [rule], "c2": []}, df, {"c1": [0, 1], "c2": [2]}, "y")
+    assert weights[rule.key] == 2 and len(supports[rule.key]) == 2              # client 2 did not make the rule: no vote
+    assert sizes == {"p": 2, "n": 1}
+
+
+def test_professor_report_numbers_come_from_the_per_seed_file():
+    D = DATA.parent / "meeting" / "global_model"
+    p, s = pd.read_csv(D / "per_seed.csv"), pd.read_csv(D / "summary.csv")
+    assert p.groupby("data_share").seed.nunique().eq(42).all()
+    np.testing.assert_allclose(p[["agree_pct", "conflict_pct", "norule_pct"]].sum(axis=1), 100, atol=1e-6)
+    m = p.groupby("data_share").mean()
+    for c in ("norule_pct", "acc_STANDARD_VOTING_pct", "acc_conflict_wrong_pct"):
+        np.testing.assert_allclose(s[f"{c}_mean"], m[c], rtol=1e-4)
+    text = (D.parent / "0_GLOBAL_MODEL_REPORT.md").read_text(encoding="utf-8")
+    for share, r in m.iterrows():                                               # the data-size table
+        row = next(x for x in text.splitlines() if f"{round(12960 * share):,} 筆（" in x and x.startswith("|"))
+        assert [x.strip(" *") for x in row.split("|")[2:5]] == [
+            f"{r.norule_pct:.2f}%", f"{r.conflict_pct:.1f}%", f"{r.acc_STANDARD_VOTING_pct:.1f}%"]
+    full, sd = m.loc[1.0], p[p.data_share == 1].std()
+    for name in ("FIRST_MATCH", "SIMPLE_VOTING", "STANDARD_VOTING", "GLOBAL_STRENGTH", "POPULATION_STANDARD",
+                 "POPULATION_GLOBAL"):
+        label, c = name.replace("_", " ").title(), f"acc_{name}_pct"
+        row = next(x for x in text.splitlines() if x.startswith("|") and label in x)
+        assert f"{full[c]:.1f} ± {sd[c]:.1f}%" in row

@@ -1,6 +1,6 @@
 # Federated LEM2 研究結案（2026-12-23）
 
-見教授前看 [meeting/](meeting/1_PROFESSOR_SUMMARY.md)；完整結果看 [07](07_FINAL_RESULTS.md)；審查看 [11](11_ACADEMIC_REVIEW.md)；驗收狀態看 [13](13_ACCEPTANCE_DECISION_RECORD.md)。
+見教授用 [global model 報告](meeting/0_GLOBAL_MODEL_REPORT.md)（單一資料集）；多資料集的補充資料在 [meeting/](meeting/1_PROFESSOR_SUMMARY.md)；完整結果看 [07](07_FINAL_RESULTS.md)；審查看 [11](11_ACADEMIC_REVIEW.md)；驗收狀態看 [13](13_ACCEPTANCE_DECISION_RECORD.md)。
 
 | 位置 | 內容 |
 |---|---|

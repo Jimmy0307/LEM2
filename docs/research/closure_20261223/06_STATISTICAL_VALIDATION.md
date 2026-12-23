@@ -74,7 +74,7 @@
 
 | 階段 | 結果 |
 |---|---|
-| Smoke 與回歸 | 與 12/21 nursery 結果 84/84 cells 完全相同（`evidence/TEACHER_PROTOCOL_REGRESSION.json`） |
+| Smoke 與回歸 | 與 12/21 nursery 結果 84/84 cells 的規則數與命中組成完全相同，此檢查不含投票後的答對率（`evidence/TEACHER_PROTOCOL_REGRESSION.json`） |
 | Pilot | seeds 1001–1003，90 cells，0 失敗；只用於除錯與估時 |
 | 正式確認 | seeds 1–42，1,260 cells，0 失敗 |
 | 敏感度 | 特徵數、bins、reduct、訓練量（`T09`、`T10`）；逐一剔除資料集（`T30`） |

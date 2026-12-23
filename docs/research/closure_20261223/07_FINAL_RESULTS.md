@@ -39,7 +39,7 @@
 | Centralized | 1.69 | 2.26 | 97.83 |
 | Federated，random permutation | 0.35 | 18.57 | 96.22 |
 
-與 12/21 的 nursery 結果（NoRule 0.35%、Conflict 18.98%）相近但不逐一相同，因為這裡先切 80/20 再分 Client。教授版流程另以回歸測試核對，84/84 完全相同。
+與 12/21 的 nursery 結果（NoRule 0.35%、Conflict 18.98%）相近但不逐一相同，因為這裡先切 80/20 再分 Client。教授版流程另以回歸測試核對，84/84 的規則數與命中組成相同。投票後的答對率另由 [global model 報告](meeting/0_GLOBAL_MODEL_REPORT.md) 核對，42/42 相同。兩者的票數算法不同：本表由所有 Client 計票，教授版只由產生規則的 Client 計票。
 
 ## 圖表索引
 
