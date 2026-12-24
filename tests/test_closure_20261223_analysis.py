@@ -188,3 +188,51 @@ def test_professor_walkthrough_agrees_with_the_official_run_and_the_report():
     m = g.mean()
     assert f"| 42 次平均 | {m.rules_client1:.1f} | {m.rules_client2:.1f} | {m.rules_client3:.1f} |" in text
     assert f"{m.duplicates_removed:.1f} | {m.rules_global:.1f} |" in text
+
+
+def test_professor_pretraining_split_and_choice():
+    from experiments.closure_20261223 import teacher_global as G
+    from experiments.closure_20261223 import teacher_pretrain as T
+    p80, server = G.split(np.arange(12960), np.random.default_rng(3))
+    p60, valid = T.inner_split(p80)
+    assert [len(v) for v in p60.values()] == [2592] * 3 and len(valid) == len(server) == 2592
+    assert len(np.unique(np.concatenate([*p60.values(), valid, server]))) == 12960
+    assert T.choose(dict.fromkeys(T.TIE_ORDER, 90.0)) == "SIMPLE_VOTING"
+    assert T.choose({**dict.fromkeys(T.TIE_ORDER, 90.0), "POPULATION_GLOBAL": 91.0}) == "POPULATION_GLOBAL"
+
+
+def test_professor_reduct_and_conflict_origin_on_a_small_table():
+    from experiments.closure_20261223 import teacher_pretrain as T
+    d = pd.DataFrame({"a": ["0", "0", "1", "1"], "b": ["0", "1", "0", "1"], "y": ["n", "p", "n", "p"]})
+    assert T.indispensable(d, ["a", "b"], "y") == {"a": 0, "b": 4}                # b alone decides y: a can go
+    one, two = Rule((("a", "0"),), "n", "c1"), Rule((("b", "1"),), "p", "c2")
+    split_up = T.conflict_origin({"c1": [one], "c2": [two]}, [one, two], d)
+    assert (split_up["conflict_rows"], split_up["conflict_only_after_merging"]) == (1, 1)
+    inside = T.conflict_origin({"c1": [one, two]}, [one, two], d)
+    assert inside["conflict_already_inside_a_client"] == 1
+
+
+def test_professor_pretraining_report_matches_its_data():
+    D = DATA.parent / "meeting"
+    p = pd.read_csv(D / "global_model" / "pretrain_per_seed.csv")
+    g = pd.read_csv(D / "global_model" / "per_seed.csv").query("data_share == 1")
+    np.testing.assert_allclose(p.test80_fixed, g.acc_STANDARD_VOTING_pct)          # same test rows, same 80% model
+    text = (D / "0B_PRETRAINED_60_20_20_REPORT.md").read_text(encoding="utf-8")
+    for c in ("FIRST_MATCH", "SIMPLE_VOTING", "STANDARD_VOTING", "GLOBAL_STRENGTH", "POPULATION_STANDARD",
+              "POPULATION_GLOBAL"):
+        v = p[f"val_{c}"]
+        assert f"| {c.replace('_', ' ').title()} | {v[0]:.2f}% | {v.mean():.2f}% | {(p.chosen == c).sum()} |" in text
+    for c in ("test60_fixed", "test60_chosen", "test80_chosen", "test80_fixed"):
+        assert f"{p[c].mean():.2f} ± {p[c].std():.2f}%" in text
+    for a, b in (("test60_chosen", "test60_fixed"), ("test80_chosen", "test80_fixed"), ("test60_chosen", "test80_fixed"),
+                 ("test60_fixed", "test80_fixed")):
+        d = p[a] - p[b]
+        assert f"| −{-d.mean():.2f} | {(d > 0).sum()} 次 | {(d == 0).sum()} 次 | {(d < 0).sum()} 次 |" in text
+    main = (D / "0_GLOBAL_MODEL_REPORT.md").read_text(encoding="utf-8")
+    r = pd.read_csv(D / "global_model" / "reduct_check.csv").query("training == '80%'")
+    first = r[(r.seed == 1) & (r.client == "client1")].iloc[0]
+    for a in r.columns[3:]:
+        assert r[a].min() > 0 and f"| {a} | {first[a]:,} | {r[a].min():,} |" in main
+    o = pd.read_csv(D / "global_model" / "conflict_origin.csv")
+    for c in ("conflict_already_inside_a_client", "conflict_only_after_merging"):
+        assert f"| {o[c][0]} | {o[c].mean():.1f} | {100 * o[c].sum() / o.conflict_rows.sum():.0f}% |" in main
