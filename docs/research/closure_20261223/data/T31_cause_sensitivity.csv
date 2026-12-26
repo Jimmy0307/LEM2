@@ -1,0 +1,13 @@
+regime,datasets,n_with_norule,norule_rows,certainty_pct_pooled,certainty_pct_mean_of_datasets,datasets_certainty_majority,datasets_selection_majority
+RANDOM_PERM,all,13,12169,89.728,27.2371,4,9
+RANDOM_PERM,without yeast,12,3497,66.5142,21.2494,3,9
+STRATIFIED,all,13,12127,90.2944,28.0435,4,9
+STRATIFIED,without yeast,12,3414,67.3111,22.1055,3,9
+DIRICHLET_0.5,all,13,7716,90.6428,23.5788,4,8
+DIRICHLET_0.5,without yeast,12,1304,57.8988,17.4352,3,8
+DIRICHLET_0.1,all,13,3487,83.9403,15.5035,2,10
+DIRICHLET_0.1,without yeast,12,282,20.922,9.33837,1,10
+UNEQUAL,all,13,9731,83.9379,22.9132,3,10
+UNEQUAL,without yeast,12,2453,47.0037,16.7904,2,10
+OVERLAP_BOOT,all,13,12036,88.6756,27.7833,4,9
+OVERLAP_BOOT,without yeast,12,3485,62.2669,21.812,3,9

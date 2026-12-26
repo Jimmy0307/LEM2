@@ -1,0 +1,17 @@
+ERROR tests/test_harness.py
+ERROR tests/test_phase3.py
+ERROR tests/test_phase3_v31_audit_recovery.py
+ERROR tests/test_phase3_v31_cost_registry.py
+ERROR tests/test_phase3_v31_defect_dotted_cache.py
+ERROR tests/test_phase3_v3_remote_audit.py
+ERROR tests/test_phase3_v3_scheduler.py
+FAILED tests/test_exact_engine.py::test_golden_and_trace_parity[lem2-cpu_bitset]
+FAILED tests/test_exact_engine.py::test_golden_and_trace_parity[lem2-cpu_dense]
+FAILED tests/test_exact_engine.py::test_golden_and_trace_parity[prism-cpu_bitset]
+FAILED tests/test_exact_engine.py::test_golden_and_trace_parity[prism-cpu_dense]
+FAILED tests/test_exact_engine.py::test_golden_and_trace_parity[ripper_style-cpu_bitset]
+FAILED tests/test_exact_engine.py::test_golden_and_trace_parity[ripper_style-cpu_dense]
+FAILED tests/test_exact_engine.py::test_prism_and_ripper_induction_not_claimed_on_backend
+FAILED tests/test_exact_engine.py::test_swapped_rule_order_is_detected
+FAILED tests/test_reference_baseline.py::test_golden_fixtures_reproduce[lem2]
+FAILED tests/test_reference_baseline.py::test_golden_fixtures_reproduce[ripper_style]

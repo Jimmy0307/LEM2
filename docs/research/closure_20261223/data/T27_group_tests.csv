@@ -1,0 +1,13 @@
+comparison,metric,dataset,n_seeds,mean_a,mean_b,diff_pp,sd_diff_pp,median_diff_pp,nb_ci95_low,nb_ci95_high,seeds_positive,seeds_negative
+row split - subject split,correct_pct,diabetes130,42,50.1941,49.3363,0.85784,3.24783,1.30032,-2.57434,4.29002,26,16
+row split - subject split,balanced_acc_pct,diabetes130,42,35.3417,34.1954,1.14633,1.99355,1.08175,-0.960372,3.25304,30,12
+row split - subject split,norule_pct,diabetes130,42,1.11715,1.2298,-0.112652,0.835626,-0.0682257,-0.995709,0.770406,19,23
+row clients - subject clients,correct_pct,diabetes130,42,49.3363,49.9042,-0.567902,2.14964,-0.815734,-2.83956,1.70376,12,28
+row clients - subject clients,conflict_pct,diabetes130,42,79.5955,78.9965,0.598952,2.67063,0.0831947,-2.22327,3.42117,21,19
+row clients - subject clients,norule_pct,diabetes130,42,1.2298,1.27464,-0.0448422,0.85477,-0.184332,-0.94813,0.858446,15,23
+row split - subject split,correct_pct,parkinsons,42,85.0427,79.834,5.20877,13.2284,5.97166,-8.7705,19.188,30,12
+row split - subject split,balanced_acc_pct,parkinsons,42,75.509,68.5493,6.95966,19.4147,7.23856,-13.5571,27.4764,28,14
+row split - subject split,norule_pct,parkinsons,42,0.30525,0.710015,-0.404764,2.22587,0,-2.75698,1.94745,4,8
+row clients - subject clients,correct_pct,parkinsons,42,79.834,79.2583,0.57567,8.77183,0,-8.69406,9.8454,12,19
+row clients - subject clients,conflict_pct,parkinsons,42,43.0007,52.3873,-9.38664,19.6964,-5.48048,-30.201,11.4277,14,26
+row clients - subject clients,norule_pct,parkinsons,42,0.710015,0.0661376,0.643877,1.93993,0,-1.40617,2.69392,8,1

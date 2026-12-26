@@ -1,0 +1,3 @@
+regime,rules_from_1_clients_pct,rules_from_2_clients_pct,rules_from_3_clients_pct,conf_global_src1,conf_global_src2,conf_global_src3,rows_covered_by_one_client_pct,rows_covered_by_one_client_acc_pct
+RANDOM_PERM,87.3452,5.26826,7.38656,0.740039,0.927523,1,7.18148,67.2967
+DIRICHLET_0.5,93.9054,4.87385,1.22079,0.735959,0.921314,1,7.60196,62.9725

@@ -19,3 +19,4 @@ venv/
 *.log
 data_cache/
 _site/
+*.egg-info/

@@ -1,0 +1,7 @@
+regime,metric,shapley,leave_one_out
+DIRICHLET_0.5,match_coverage_pct,31.5711,2.53399
+DIRICHLET_0.5,correct_pct,22.77,2.87223
+DIRICHLET_0.5,conflict_pct,16.7814,16.062
+RANDOM_PERM,match_coverage_pct,30.4937,2.39383
+RANDOM_PERM,correct_pct,24.6645,1.8751
+RANDOM_PERM,conflict_pct,10.7205,9.41074

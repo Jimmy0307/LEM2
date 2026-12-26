@@ -1,0 +1,19 @@
+{
+ "code_hash": "c6620f2a7f1d82d5",
+ "git_commit": "5afa9d4bd9445fd1ebe6c9355c0a6d1b7b23a672",
+ "git_dirty_study_code": true,
+ "command": "C:\\Users\\user\\Research\\LEM2-closure-20261223\\experiments\\closure_20261223\\run.py --out C:/Users/user/Research/LEM2-closure-data/runs --seeds confirm --workers 7",
+ "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "numpy": "2.3.5",
+ "pandas": "2.2.3",
+ "workers": 7,
+ "cells": 1260,
+ "resumed": 200,
+ "wall_seconds": 1307.7178824000293,
+ "failed": 0,
+ "checkpoints": 1260,
+ "checkpoints_sha256": "7d281b3bfe50d743b8b736f48a13cacc1699ac3fb5d9659473ceafff82193550",
+ "code_hash_equals_commit": "5afa9d4b",
+ "note": "git_dirty_study_code was true only because analyze.py / scaling.py were untracked; the hash of all science files equals the commit. The first session (14 workers) was stopped by the host at low memory after 200 cells; the remaining 1060 were resumed with 7 workers."
+}
