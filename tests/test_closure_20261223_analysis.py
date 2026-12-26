@@ -217,7 +217,7 @@ def test_professor_pretraining_report_matches_its_data():
     p = pd.read_csv(D / "global_model" / "pretrain_per_seed.csv")
     g = pd.read_csv(D / "global_model" / "per_seed.csv").query("data_share == 1")
     np.testing.assert_allclose(p.test80_fixed, g.acc_STANDARD_VOTING_pct)          # same test rows, same 80% model
-    text = (D / "0B_PRETRAINED_60_20_20_REPORT.md").read_text(encoding="utf-8")
+    text = (D / "0_GLOBAL_MODEL_REPORT.md").read_text(encoding="utf-8")
     for c in ("FIRST_MATCH", "SIMPLE_VOTING", "STANDARD_VOTING", "GLOBAL_STRENGTH", "POPULATION_STANDARD",
               "POPULATION_GLOBAL"):
         v = p[f"val_{c}"]
@@ -236,3 +236,34 @@ def test_professor_pretraining_report_matches_its_data():
     o = pd.read_csv(D / "global_model" / "conflict_origin.csv")
     for c in ("conflict_already_inside_a_client", "conflict_only_after_merging"):
         assert f"| {o[c][0]} | {o[c].mean():.1f} | {100 * o[c].sum() / o.conflict_rows.sum():.0f}% |" in main
+
+
+def test_professor_case_flow_matches_the_report():
+    D = DATA.parent / "meeting"
+    c = pd.read_csv(D / "global_model" / "case_flow.csv")
+    p = pd.read_csv(D / "global_model" / "pretrain_per_seed.csv")
+    assert (c.agree + c.conflict + c.norule == c.rows).all()                       # every row is in exactly one case
+    assert (c.agree_correct + c.conflict_correct == c.correct).all()               # a row without a rule is never correct
+    part = {k: g.reset_index(drop=True) for k, g in c.groupby(["version", "stage"])}
+    a, v, b = part["A", "test"], part["B", "validation"], part["B", "test"]
+    np.testing.assert_allclose(100 * a.correct / a.rows, p.test80_fixed)
+    np.testing.assert_allclose(100 * b.correct / b.rows, p.test80_chosen)
+    assert (b.method == p.chosen).all()
+    text = (D / "0_GLOBAL_MODEL_REPORT.md").read_text(encoding="utf-8")
+    for name, g in (("版本 A 測試", a), ("版本 B 驗證（60% 模型）", v), ("版本 B 測試", b)):
+        m = g.mean(numeric_only=True)
+        assert (f"| {name} | {m.conflict:.1f} | {m.conflict_correct:.1f} | {m.conflict_wrong:.1f} | "
+                f"{100 * m.conflict_correct / m.conflict:.1f}% |") in text
+    wrong = [{"規則衝突，投票選錯": g.conflict_wrong.mean(), "答案一致，但是錯的": (g.agree - g.agree_correct).mean(),
+              "No-Rule": g.norule.mean()} for g in (a, b)]
+    for k in wrong[0]:
+        cells = " | ".join(f"{w[k]:.1f} | {100 * w[k] / sum(w.values()):.0f}%" for w in wrong)
+        assert f"| {k} | {cells} |" in text
+    totals = " | ".join(f"**{sum(w.values()):.1f}** | **100%**" for w in wrong)
+    assert f"| **合計** | {totals} |" in text
+    n = pd.read_csv(D / "global_model" / "norule_origin.csv")
+    assert (n.norule_global == a.norule).all() and (n.norule_one_condition_short == n.norule_global).all()
+    assert f"共 {n.norule_global.sum()} 筆" in text
+    for k in (1, 2, 3):
+        m = n[f"norule_client{k}_rules_only"]
+        assert (n.norule_global <= m).all() and f"| 只用 Client {k} 的規則 | {m.mean():.1f} | {m.mean() / 25.92:.2f}% |" in text

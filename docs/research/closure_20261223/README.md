@@ -1,6 +1,6 @@
 # Federated LEM2 研究結案（2026-12-23）
 
-見教授用 [global model 報告](meeting/0_GLOBAL_MODEL_REPORT.md)（單一資料集，直接 80/20）與[有預先訓練的 60/20/20 版](meeting/0B_PRETRAINED_60_20_20_REPORT.md)；多資料集的補充資料在 [meeting/](meeting/1_PROFESSOR_SUMMARY.md)；完整結果看 [07](07_FINAL_RESULTS.md)；審查看 [11](11_ACADEMIC_REVIEW.md)；驗收狀態看 [13](13_ACCEPTANCE_DECISION_RECORD.md)。
+見教授用 [global model 報告](meeting/0_GLOBAL_MODEL_REPORT.md)（單一資料集，直接 80/20 與有預先訓練兩個版本）；多資料集的補充資料在 [meeting/](meeting/1_PROFESSOR_SUMMARY.md)；完整結果看 [07](07_FINAL_RESULTS.md)；審查看 [11](11_ACADEMIC_REVIEW.md)；驗收狀態看 [13](13_ACCEPTANCE_DECISION_RECORD.md)。
 
 | 位置 | 內容 |
 |---|---|
